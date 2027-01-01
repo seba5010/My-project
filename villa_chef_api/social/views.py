@@ -26,6 +26,11 @@ class ReportThrottle(UserRateThrottle):
     rate = '10/hour'
 
 
+class TransferThrottle(UserRateThrottle):
+    scope = 'social_transfers'
+    rate = '120/hour'
+
+
 def _handle(fn, *args, ok_status=status.HTTP_200_OK, **kwargs):
     try:
         data = fn(*args, **kwargs)
@@ -67,10 +72,12 @@ class RequestsView(APIView):
     throttle_classes = [FriendRequestThrottle]
 
     def post(self, request):
+        data = request.data if hasattr(request.data, 'get') else {}
         return _handle(
             services.send_friend_request,
             request.user,
-            request.data.get('code') if isinstance(request.data, dict) else None,
+            data.get('code'),
+            user_id=data.get('user_id'),
             ok_status=status.HTTP_201_CREATED,
         )
 
@@ -87,6 +94,13 @@ class RequestDeleteView(APIView):
 
     def delete(self, request, req_id):
         return _handle(services.delete_friend_request, request.user, req_id, ok_status=status.HTTP_204_NO_CONTENT)
+
+
+class RecentView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        return _handle(services.get_recent, request.user)
 
 
 class BlocksView(APIView):
@@ -144,6 +158,32 @@ class MessagesReadView(APIView):
             request.data,
             ok_status=status.HTTP_204_NO_CONTENT,
         )
+
+
+class TransfersView(APIView):
+    permission_classes = [IsAuthenticated]
+    throttle_classes = [TransferThrottle]
+
+    def get(self, request):
+        return _handle(services.list_transfers, request.user)
+
+    def post(self, request):
+        data = request.data if hasattr(request.data, 'get') else {}
+        return _handle(
+            services.send_transfer,
+            request.user,
+            data,
+            ok_status=status.HTTP_201_CREATED,
+        )
+
+
+class TransferReceiveView(APIView):
+    permission_classes = [IsAuthenticated]
+    throttle_classes = [TransferThrottle]
+
+    def post(self, request, transfer_id):
+        data = request.data if isinstance(request.data, dict) else {}
+        return _handle(services.receive_transfer, request.user, transfer_id, data)
 
 
 class ReportsView(APIView):

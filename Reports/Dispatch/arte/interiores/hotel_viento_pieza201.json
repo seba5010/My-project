@@ -1,0 +1,200 @@
+{
+ "id": "hotel_viento_pieza201",
+ "nombre": "Hotel Viento Tibio: pieza 201",
+ "anchoPx": 480,
+ "altoPx": 392,
+ "fondo": "Interiores/hotel_viento_pieza201_fondo",
+ "entradaX": 240,
+ "entradaY": 46,
+ "salida": {
+  "x": 0,
+  "y": 392,
+  "ancho": 0,
+  "alto": 0
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 260,
+   "ancho": 480,
+   "alto": 132
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 392
+  },
+  {
+   "x": 472,
+   "y": 0,
+   "ancho": 8,
+   "alto": 392
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 212,
+   "alto": 18
+  },
+  {
+   "x": 268,
+   "y": 0,
+   "ancho": 212,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/hotel_viento_pieza201_cama",
+   "x": 210,
+   "pieY": 138,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 133,
+    "alto": 110
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_viento_pieza201_velador",
+   "x": 178,
+   "pieY": 226,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 31,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_viento_pieza201_velador",
+   "x": 352,
+   "pieY": 226,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 31,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_viento_pieza201_banqueta",
+   "x": 236,
+   "pieY": 104,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 92,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_viento_pieza201_pantuflas",
+   "x": 186,
+   "pieY": 138,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 0,
+    "y": 0,
+    "ancho": 0,
+    "alto": 0
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_viento_pieza201_monstera",
+   "x": 12,
+   "pieY": 184,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 34,
+    "y": 0,
+    "ancho": 24,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_viento_pieza201_butaca",
+   "x": 28,
+   "pieY": 88,
+   "desdePieSprite": 7,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 51,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_viento_pieza201_mesita",
+   "x": 30,
+   "pieY": 38,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 12,
+    "y": 0,
+    "ancho": 31,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_viento_pieza201_maleta",
+   "x": 402,
+   "pieY": 172,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 45,
+    "alto": 12
+   }
+  }
+ ],
+ "personas": [],
+ "puntos": [
+  {
+   "id": "ventana",
+   "x": 122,
+   "y": 244,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "La ventana da al jardín. Se siente el viento tibio de la tarde."
+  },
+  {
+   "id": "cama",
+   "x": 196,
+   "y": 172,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "La cama está estirada como sobre de carta. Da pena desarmarla."
+  },
+  {
+   "id": "bano",
+   "x": 428,
+   "y": 248,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "El baño tiene toallas dobladas en forma de cisne."
+  }
+ ],
+ "pasos": [
+  {
+   "id": "puerta",
+   "x": 240,
+   "y": 24,
+   "radio": 26,
+   "destino": "hotel_viento_p2",
+   "destinoPaso": "pieza201",
+   "texto": "Salir al balcón",
+   "llegadaX": 240,
+   "llegadaY": 52
+  }
+ ]
+}

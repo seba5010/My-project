@@ -71,6 +71,7 @@ namespace VillaDelChef.UI
             vlg.childForceExpandHeight = false;
             vlg.spacing = spacing;
             vlg.padding = new RectOffset(24, 24, 12, 12);
+            AjustarTarjetaAlContenido(block, blockHeight);
 
             AddLabel(block, "LO QUE VIENE", 16, TextAnchor.MiddleLeft, BankTitle, true, 24f);
 
@@ -82,7 +83,12 @@ namespace VillaDelChef.UI
                 AddPresupuestoRow(block, "Boleta por pagar", ChileanCurrency.Format(boleta), CardSoftRedText, 15, false, 22f);
 
             if (cuotas > 0)
-                AddPresupuestoRow(block, "Cuotas CTM, próximos 7 días", ChileanCurrency.Format(cuotas), CardSoftRedText, 15, false, 22f);
+            {
+                string etiquetaCuotas = PrestamoSucursal.Cantidad > 0
+                    ? "Cuotas préstamos, próximos 7 días"
+                    : "Cuotas CTM, próximos 7 días";
+                AddPresupuestoRow(block, etiquetaCuotas, ChileanCurrency.Format(cuotas), CardSoftRedText, 15, false, 22f);
+            }
 
             AddPresupuestoDivider(block);
 
@@ -104,7 +110,10 @@ namespace VillaDelChef.UI
                     faltaTxt = ahorro > 0
                         ? $"Te faltan {ChileanCurrency.Format(falta)} (contando tu ahorro)"
                         : $"Te faltan {ChileanCurrency.Format(falta)}";
-                AddLabel(block, faltaTxt, 15, TextAnchor.MiddleLeft, falta == 0 ? PresupuestoFreeGreen : BankText, true, 22f);
+                Text faltaLabel = AddLabel(block, faltaTxt, 15, TextAnchor.MiddleLeft, falta == 0 ? PresupuestoFreeGreen : BankText, true, 22f);
+                faltaLabel.verticalOverflow = VerticalWrapMode.Overflow;
+                LayoutElement faltaLe = faltaLabel.GetComponent<LayoutElement>();
+                if (faltaLe != null) faltaLe.preferredHeight = -1f;
 
                 if (masDeUnaMeta)
                 {
@@ -132,7 +141,7 @@ namespace VillaDelChef.UI
             RectTransform row = NewUIObject("PresupuestoRow", parent).GetComponent<RectTransform>();
             LayoutElement le = row.gameObject.AddComponent<LayoutElement>();
             le.minHeight = height;
-            le.preferredHeight = height;
+            le.preferredHeight = -1f;
 
             HorizontalLayoutGroup hlg = row.gameObject.AddComponent<HorizontalLayoutGroup>();
             hlg.childAlignment = TextAnchor.MiddleLeft;
@@ -145,15 +154,24 @@ namespace VillaDelChef.UI
             LayoutElement leftLe = left.GetComponent<LayoutElement>();
             if (leftLe == null) leftLe = left.gameObject.AddComponent<LayoutElement>();
             leftLe.flexibleWidth = 1f;
+            leftLe.minWidth = 0f;
+            leftLe.preferredHeight = -1f;
+            left.verticalOverflow = VerticalWrapMode.Overflow;
             left.resizeTextForBestFit = true;
             left.resizeTextMinSize = 14;
-            left.resizeTextMaxSize = fontSize;
+            left.resizeTextMaxSize = left.fontSize;
 
             Text right = AddLabel(row, rightText, fontSize, TextAnchor.MiddleRight, rightColor, bold, height);
             LayoutElement rightLe = right.GetComponent<LayoutElement>();
             if (rightLe == null) rightLe = right.gameObject.AddComponent<LayoutElement>();
             rightLe.flexibleWidth = 0f;
+            rightLe.minWidth = 72f;
+            rightLe.preferredHeight = -1f;
             right.horizontalOverflow = HorizontalWrapMode.Overflow;
+            right.verticalOverflow = VerticalWrapMode.Overflow;
+            right.resizeTextForBestFit = true;
+            right.resizeTextMinSize = 14;
+            right.resizeTextMaxSize = right.fontSize;
         }
 
         private static void AddPresupuestoDivider(RectTransform parent)

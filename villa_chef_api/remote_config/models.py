@@ -4,7 +4,11 @@ from django.db import models
 class RemoteConfig(models.Model):
     """Configuración remota de una sola fila (singleton), editable desde el admin."""
     vs_mode_enabled = models.BooleanField(
-        default=False, help_text='Habilita el modo Chef vs Chef'
+        default=True, help_text='Habilita el modo Chef vs Chef'
+    )
+    ciudad_en_linea = models.BooleanField(default=True)
+    ciudad_activa = models.BooleanField(
+        default=True, help_text='Habilita la ciudad'
     )
     maintenance_message = models.CharField(
         max_length=255, default='', blank=True,

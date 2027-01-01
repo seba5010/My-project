@@ -29,9 +29,14 @@ namespace VillaDelChef.Characters
         [SerializeField, Min(0.1f)] private float aceleracionExterior = 42f;
         private bool enVicuna;
         private float velocidadActual;
+        private URBAN.BicicletaCiudad vehiculo;
+        private void OnCollisionEnter2D(Collision2D otro)
+        {
+            if (vehiculo != null && vehiculo.Montado) velocidadActual = 0;
+        }
 
         public float VelocidadParaEscena(string escena) =>
-            escena == NPC.ShopTransitionManager.CitySceneName ? velocidadExterior : moveSpeed;
+            VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(escena) ? velocidadExterior : moveSpeed;
 
         /// <summary>
         /// L3-07: velocidad de movimiento con el multiplicador del Milagro activo
@@ -45,6 +50,44 @@ namespace VillaDelChef.Characters
         public Vector2 walkBoundsMin = new Vector2(-13.5f, -21.5f);
         public Vector2 walkBoundsMax = new Vector2(73.5f, 41.5f);
         private bool limitesPropios;
+
+        /// <summary>
+        /// Calcula los límites de caminata según la escena. En cualquier escena de ciudad
+        /// (05_Vicuna o Ciudad_Base) usa los límites urbanos o, si aún no existen,
+        /// el rectángulo canónico de Vicuña Centro; nunca los límites del restaurante.
+        /// </summary>
+        public static void ResolverLimitesCaminataEscena(
+            string nombreEscena,
+            bool tieneLimitesPropios,
+            Vector2 actualMin,
+            Vector2 actualMax,
+            out Vector2 min,
+            out Vector2 max)
+        {
+            min = actualMin;
+            max = actualMax;
+            if (tieneLimitesPropios) return;
+
+            if (VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(nombreEscena))
+            {
+                Rect zona;
+                if (!CameraController2D.TryGetCityBounds(out zona))
+                {
+                    RectInt limite = VillaDelChef.URBAN.CiudadSecciones.LimitesCentro;
+                    zona = Rect.MinMaxRect(limite.xMin, limite.yMin, limite.xMax, limite.yMax);
+                }
+                // Reservar espacio para el radio y el desplazamiento de los pies.
+                min = zona.min + Vector2.one * 0.5f;
+                max = zona.max - Vector2.one * 0.5f;
+                return;
+            }
+
+            if (max.x < 70f)
+            {
+                min = new Vector2(-13.5f, -21.5f);
+                max = new Vector2(73.5f, 41.5f);
+            }
+        }
 
         /// <summary>
         /// Fija límites de caminata propios (p. ej. interiores) para que Start() no los sobrescriba.
@@ -100,6 +143,7 @@ namespace VillaDelChef.Characters
             }
 
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
+            if (spriteRenderer != null) spriteRenderer.spriteSortPoint = SpriteSortPoint.Pivot;
             if (animator == null) animator = GetComponent<Animator>();
             if (appearanceController == null) appearanceController = GetComponent<CharacterAppearanceController>();
             CharacterContactShadow.Ensure(gameObject, spriteRenderer);
@@ -165,20 +209,20 @@ namespace VillaDelChef.Characters
             ApplySelectedCharacterFromSave();
 
             // Garantizar que los límites de movimiento cubran toda la Plaza y el mundo de Vicuña
-            enVicuna = gameObject.scene.name == NPC.ShopTransitionManager.CitySceneName;
+            enVicuna = VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(gameObject.scene.name);
+            if (enVicuna && Application.isPlaying)
+                vehiculo = GetComponent<URBAN.BicicletaCiudad>() ?? gameObject.AddComponent<URBAN.BicicletaCiudad>();
             if (!limitesPropios)
             {
-                if (enVicuna && CameraController2D.TryGetCityBounds(out Rect zona))
-                {
-                    // Reservar espacio para el radio y el desplazamiento de los pies.
-                    walkBoundsMin = zona.min + Vector2.one * 0.5f;
-                    walkBoundsMax = zona.max - Vector2.one * 0.5f;
-                }
-                else if (walkBoundsMax.x < 70f)
-                {
-                    walkBoundsMin = new Vector2(-13.5f, -21.5f);
-                    walkBoundsMax = new Vector2(73.5f, 41.5f);
-                }
+                ResolverLimitesCaminataEscena(
+                    gameObject.scene.name,
+                    false,
+                    walkBoundsMin,
+                    walkBoundsMax,
+                    out Vector2 minEscena,
+                    out Vector2 maxEscena);
+                walkBoundsMin = minEscena;
+                walkBoundsMax = maxEscena;
             }
 
             // 2. Registrar como objetivo primario para la cámara y centrar de inmediato
@@ -508,7 +552,7 @@ namespace VillaDelChef.Characters
             {
                 // Acelerar al caminar y detenerse sin derrape al soltar el control.
                 velocidadActual = moveInput == Vector2.zero ? 0f :
-                    Mathf.MoveTowards(velocidadActual, VelocidadParaEscena(gameObject.scene.name),
+                    Mathf.MoveTowards(velocidadActual, VelocidadParaEscena(gameObject.scene.name) * (vehiculo != null ? vehiculo.Factor : 1f),
                         aceleracionExterior * Time.fixedDeltaTime);
                 velocidad = velocidadActual;
             }
@@ -548,7 +592,7 @@ namespace VillaDelChef.Characters
                     if (spriteRenderer != null && spriteRenderer.flipX) spriteRenderer.flipX = false;
                     animator.SetFloat("MoveX", dirX);
                     animator.SetFloat("MoveY", dirY);
-                    animator.SetFloat("Speed", 1f);
+                    animator.SetFloat("Speed", vehiculo != null && vehiculo.VaDePie ? 0f : 1f);
                 }
                 else if (spriteRenderer != null && Mathf.Abs(dir.x) > 0.05f)
                 {
@@ -704,85 +748,6 @@ namespace VillaDelChef.Characters
             }
 
             return dialogue;
-        }
-    }
-
-    /// <summary>
-    /// Sombra de contacto compartida por jugador, clientes y ayudantes. Se genera en
-    /// runtime para que todos los personajes mantengan el mismo anclaje visual al suelo.
-    /// </summary>
-    public sealed class CharacterContactShadow : MonoBehaviour
-    {
-        private const string ShadowName = "ContactShadow";
-        private static Sprite cachedShadowSprite;
-
-        public SpriteRenderer ShadowRenderer { get; private set; }
-
-        public static CharacterContactShadow Ensure(GameObject owner, SpriteRenderer characterRenderer)
-        {
-            if (owner == null) return null;
-            CharacterContactShadow component = owner.GetComponent<CharacterContactShadow>();
-            if (component == null) component = owner.AddComponent<CharacterContactShadow>();
-            component.Build(characterRenderer);
-            return component;
-        }
-
-        private void Awake()
-        {
-            Build(GetComponentInChildren<SpriteRenderer>());
-        }
-
-        private void Build(SpriteRenderer characterRenderer)
-        {
-            Transform child = transform.Find(ShadowName);
-            if (child == null)
-            {
-                GameObject shadow = new GameObject(ShadowName);
-                shadow.transform.SetParent(transform, false);
-                child = shadow.transform;
-            }
-
-            child.localPosition = new Vector3(0f, -0.31f, 0f);
-            child.localRotation = Quaternion.identity;
-            child.localScale = Vector3.one;
-
-            ShadowRenderer = child.GetComponent<SpriteRenderer>();
-            if (ShadowRenderer == null) ShadowRenderer = child.gameObject.AddComponent<SpriteRenderer>();
-            ShadowRenderer.sprite = GetOrCreateShadowSprite();
-            ShadowRenderer.color = new Color(0.10f, 0.07f, 0.05f, 0.42f);
-            ShadowRenderer.sortingLayerID = characterRenderer != null ? characterRenderer.sortingLayerID : 0;
-            ShadowRenderer.sortingOrder = characterRenderer != null ? characterRenderer.sortingOrder - 1 : -1;
-        }
-
-        private static Sprite GetOrCreateShadowSprite()
-        {
-            if (cachedShadowSprite != null) return cachedShadowSprite;
-
-            const int width = 32;
-            const int height = 16;
-            Texture2D texture = new Texture2D(width, height, TextureFormat.RGBA32, false)
-            {
-                name = "character_contact_shadow_runtime",
-                filterMode = FilterMode.Bilinear,
-                wrapMode = TextureWrapMode.Clamp
-            };
-
-            Vector2 center = new Vector2((width - 1) * 0.5f, (height - 1) * 0.5f);
-            for (int y = 0; y < height; y++)
-            {
-                for (int x = 0; x < width; x++)
-                {
-                    float nx = (x - center.x) / (width * 0.48f);
-                    float ny = (y - center.y) / (height * 0.42f);
-                    float distance = Mathf.Sqrt(nx * nx + ny * ny);
-                    float alpha = Mathf.SmoothStep(1f, 0f, Mathf.Clamp01(distance));
-                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
-                }
-            }
-            texture.Apply(false, true);
-            cachedShadowSprite = Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(0.5f, 0.5f), 32f);
-            cachedShadowSprite.name = "character_contact_shadow_runtime";
-            return cachedShadowSprite;
         }
     }
 }

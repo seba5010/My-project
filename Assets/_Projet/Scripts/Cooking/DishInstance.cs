@@ -14,6 +14,8 @@ namespace VillaDelChef.Cooking
         public bool kitchenMasteryCredited = false;
         // Una devolución al mostrador no representa otra cocción.
         internal bool pendingDishReady = true;
+        /// <summary>El aviso de listo llega dos veces (cocina y mesón); la estadística cuenta el plato una.</summary>
+        internal bool contadoEnEstadisticas;
         [System.NonSerialized] public object targetCustomer;
         [System.NonSerialized] public object targetTable;
         [System.NonSerialized] public object targetDinerOrder;
@@ -321,6 +323,7 @@ namespace VillaDelChef.Cooking
         private void MarkFresh()
         {
             pendingDishReady = true;
+            contadoEnEstadisticas = false;
             isChilled = false;
             isFrozen = false;
             heatLevel = 1f;

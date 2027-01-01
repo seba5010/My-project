@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
+using VillaDelChef.Network.Contenido;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -48,7 +49,7 @@ namespace VillaDelChef.UI
             }
         }
 
-        public enum View { Inicio, Tienda, Producto, Paquetes, Musica, Chat, Perfil, Carta, CartaDetalle, Carrito, CarritoResultado, Mensajes, Recetario, RecetaPagina, RecetarioLaboratorio, Misiones, Multijugador, Mapa, Milagros, MiDia, Personal, Album, Ajustes, Expansiones, Banco, TarjetaPedir, TarjetaCuotas, Boletas, Boleta, Amigos, AmigoPerfil, Conversacion, Bloqueados, Taxi }
+        public enum View { Inicio, Tienda, Producto, Paquetes, Musica, Chat, Perfil, Carta, CartaDetalle, Carrito, CarritoResultado, Mensajes, Recetario, RecetaPagina, RecetarioLaboratorio, Misiones, Multijugador, Mapa, Milagros, MiDia, Personal, Album, Ajustes, Expansiones, Banco, TarjetaPedir, TarjetaCuotas, Boletas, Boleta, Amigos, AmigoPerfil, Conversacion, Bloqueados, Taxi, Novedades }
         public enum ShopCategory { Todos = 0, Verduras = 1, Carnes = 2, Despensa = 3, Condimentos = 4, Procesados = 5, Semillas = 6, Decoracion = 7 }
         public enum ChatSubtab { Conversaciones, Amigos }
 
@@ -292,10 +293,17 @@ namespace VillaDelChef.UI
 
         private void OnEnable()
         {
+            GameEvents.OnClockTick -= HandleClockTick;
             GameEvents.OnClockTick += HandleClockTick;
+            GameEvents.OnBuildModeToggled -= HandleBuildModeToggled;
             GameEvents.OnBuildModeToggled += HandleBuildModeToggled;
+            GameEvents.OnCoinsChanged -= HandleGoldChanged;
             GameEvents.OnCoinsChanged += HandleGoldChanged;
+            GameEvents.OnReputationChanged -= HandleReputationChanged;
             GameEvents.OnReputationChanged += HandleReputationChanged;
+            GameEvents.OnLevelUp -= HandleNivelSubido;
+            GameEvents.OnLevelUp += HandleNivelSubido;
+            QuestManager.OnQuestsChanged -= HandleQuestsChanged;
             QuestManager.OnQuestsChanged += HandleQuestsChanged;
             if (IsBuildModeBlocked)
             {
@@ -311,11 +319,24 @@ namespace VillaDelChef.UI
             GameEvents.OnClockTick -= HandleClockTick;
             GameEvents.OnCoinsChanged -= HandleGoldChanged;
             GameEvents.OnReputationChanged -= HandleReputationChanged;
+            GameEvents.OnLevelUp -= HandleNivelSubido;
             QuestManager.OnQuestsChanged -= HandleQuestsChanged;
             DisconnectMusicHub();
             DesuscribirEventosSociales();
             LimpiarFocoConversacionSocial();
             GameEvents.OnBuildModeToggled -= HandleBuildModeToggled;
+        }
+
+        /// <summary>La ciudad y el multijugador se abren por nivel: se actualiza sin reiniciar.</summary>
+        private void HandleNivelSubido(int nivel)
+        {
+            if (mapTab != null) mapTab.gameObject.SetActive(!IsBuildModeBlocked && VillaDelChef.Core.CityAccessConfig.IsCityAccessAllowed(out _));
+            if (currentView != View.Mapa && currentView != View.Misiones && currentView != View.Multijugador) return;
+            // Cerrado: basta con volver al inicio, que se arma de nuevo al abrir.
+            if (!opened) currentView = View.Inicio;
+            else if (currentView == View.Mapa) ShowMapa();
+            else if (currentView == View.Misiones) ShowMissions();
+            else ShowMultijugador();
         }
 
         private void HandleQuestsChanged()
@@ -361,6 +382,7 @@ namespace VillaDelChef.UI
             LimpiarFocoConversacionSocial();
             CancelarRestauracionFocoSocial();
             ResetearEstadoTaxi();
+            ResetMapExpanded();
             opened = false;
             revealProgress = 0f;
             screenFade = 0f;
@@ -405,6 +427,7 @@ namespace VillaDelChef.UI
             DisconnectMusicHub();
             DesuscribirEventosSociales();
             LimpiarFocoConversacionSocial();
+            LiberarImagenesNovedades();
             if (active == this) active = null;
             if (phoneCanvas != null) RemoveUIObject(phoneCanvas.gameObject);
             if (buttonSurface != null)
@@ -505,14 +528,18 @@ namespace VillaDelChef.UI
             float availableWidth = Mathf.Max(1f, safe.width / scale - 48f);
             float tabFit = Mathf.Clamp(availableWidth / 215f, 0.7f, 1f);
             bool movil = MobileTouchControlsUI.IsMobilePlatform();
+            bool expandedMap = _mapExpanded && opened && currentView == View.Mapa;
             float phoneBottom = movil ? 12f : 110f;
-            float panelHeight = movil ? MobilePanelHeight : PanelHeight;
-            panel.sizeDelta = new Vector2(PanelWidth, panelHeight);
+            float panelWidth = expandedMap ? 960f : PanelWidth;
+            float panelHeight = expandedMap ? 640f : (movil ? MobilePanelHeight : PanelHeight);
+            panel.sizeDelta = new Vector2(panelWidth, panelHeight);
+            float sideMargin = expandedMap ? 24f : 48f;
+            float availableWidthPanel = Mathf.Max(1f, safe.width / scale - sideMargin);
             float availableHeight = Mathf.Max(1f, safe.height / scale - phoneBottom - (movil ? 12f : 24f));
-            float fit = Mathf.Min(movil ? 2f : 1f, Mathf.Min(availableWidth / PanelWidth, availableHeight / panelHeight));
+            float fit = Mathf.Min(movil && !expandedMap ? 2f : 1f, Mathf.Min(availableWidthPanel / panelWidth, availableHeight / panelHeight));
             panel.localScale = new Vector3(fit, fit, 1f);
-            openOffset = -24f - right;
-            bottomOffset = phoneBottom + bottom;
+            openOffset = (expandedMap ? -12f : -24f) - right;
+            bottomOffset = (expandedMap ? Mathf.Max(8f, bottom) : phoneBottom + bottom);
             lastSafeArea = safe;
             lastScreenSize = new Vector2Int(Screen.width, Screen.height);
             lastCanvasScale = scale;
@@ -577,6 +604,13 @@ namespace VillaDelChef.UI
 
             bool textInputFocused = UIInputFocusGuard.IsTextInputFocused;
             if (!textInputFocused && !IsBuildModeBlocked && !PauseMenuUI.IsPaused && Input.GetKeyDown(KeyCode.P)) TogglePhone();
+            if (!textInputFocused && !IsBuildModeBlocked && !PauseMenuUI.IsPaused
+                && !VillaDelChef.UI.Multiplayer.Junta3UI.Abierta
+                && !VillaDelChef.UI.Pool.PoolUI.Abierta
+                && Input.GetKeyDown(KeyCode.Tab))
+            {
+                TogglePhone();
+            }
             if (VillaDelChef.Characters.PlayerController.Instance == null &&
                 UIInputFocusGuard.IsGamepadNorthPressed() &&
                 !textInputFocused &&
@@ -859,7 +893,7 @@ namespace VillaDelChef.UI
             _lastAppliedShadeView = currentView;
             _lastAppliedPanelActive = panel.gameObject.activeInHierarchy;
             float eased = Mathf.SmoothStep(0f, 1f, revealProgress);
-            float closedX = PanelWidth * panel.localScale.x + 48f;
+            float closedX = (panel != null ? panel.sizeDelta.x : PanelWidth) * panel.localScale.x + 48f;
             panel.anchoredPosition = new Vector2(Mathf.Lerp(closedX, openOffset, eased), bottomOffset);
             panelGroup.alpha = eased;
             panelGroup.blocksRaycasts = opened && revealProgress >= 0.85f;
@@ -1308,6 +1342,7 @@ namespace VillaDelChef.UI
                 LimpiarFocoConversacionSocial();
                 CancelarRestauracionFocoSocial();
                 ResetearEstadoTaxi();
+                ResetMapExpanded();
             }
             ApplyPhoneReveal();
         }
@@ -1361,6 +1396,7 @@ namespace VillaDelChef.UI
                 case View.Conversacion: ShowConversacion(_socialAmigoActivoId); break;
                 case View.Bloqueados: ShowBloqueados(); break;
                 case View.Taxi: ShowTaxi(); break;
+                case View.Novedades: ShowNovedades(); break;
                 default: ShowHome(); break;
             }
         }
@@ -1375,6 +1411,7 @@ namespace VillaDelChef.UI
             else if (currentView == View.Boletas || currentView == View.TarjetaPedir || currentView == View.TarjetaCuotas) ShowBank();
             else if (currentView == View.Conversacion || currentView == View.AmigoPerfil || currentView == View.Bloqueados) ShowAmigos();
             else if (currentView == View.Amigos) ShowMultijugador();
+            else if (currentView == View.Novedades) ShowMessages();
             else if (currentView == View.Mensajes && screenContent != null)
             {
                 PhoneMessageUI msgUi = screenContent.GetComponentInChildren<PhoneMessageUI>(true);
@@ -1391,7 +1428,8 @@ namespace VillaDelChef.UI
             int ready = (Shop != null ? Shop.ReadyParcelCount() : 0)
                       + GetClaimableMissionsCount()
                       + GetUnreadMessagesCount()
-                      + socialUnread;
+                      + socialUnread
+                      + ContenidoRemoto.NovedadesSinLeer();
             if (phoneTabBadgeObj != null)
             {
                 phoneTabBadgeObj.SetActive(ready > 0);
@@ -1416,6 +1454,8 @@ namespace VillaDelChef.UI
             resetScreenScroll = cambioVista;
             scrollScreenToBottom = false;
             if (cambioVista) CancelarRestauracionFocoSocial();
+            if (cambioVista && currentView == View.Mapa && view != View.Mapa)
+                ResetMapExpanded();
             // Un aviso ya leído no se queda encima de otra pantalla; el que acaba de salir sí se alcanza a leer.
             if (cambioVista && toastRemaining > 0f && toastRemaining < 3f && statusToast != null)
             {
@@ -1424,6 +1464,7 @@ namespace VillaDelChef.UI
             }
             currentView = view;
             if (view != View.Taxi) ResetearEstadoTaxi();
+            if (view != View.Novedades) LiberarImagenesNovedades();
             if (view != View.Conversacion) LimpiarFocoConversacionSocial();
             if (view != View.Tienda && shopShade != null) shopShade.SetActive(false);
             pendingScreenLayout = true;
@@ -1459,7 +1500,7 @@ namespace VillaDelChef.UI
 
             int readyParcels = Shop != null ? Shop.ReadyParcelCount() : 0;
             int claimableMissions = GetClaimableMissionsCount();
-            int unreadMessages = GetUnreadMessagesCount();
+            int unreadMessages = GetUnreadMessagesCount() + ContenidoRemoto.NovedadesSinLeer();
 
             RecipeSO menuCover = Resources.Load<RecipeSO>("Recipes/rec_completo_italiano");
             Sprite fallbackMenuIcon = menuCover != null ? ((menuCover.finishedDishSprite != null ? menuCover.finishedDishSprite : menuCover.icon)) : null;
@@ -1536,7 +1577,7 @@ namespace VillaDelChef.UI
 
         private void BuildNextObjectiveWidget()
         {
-            RectTransform card = AddCard("NextObjectiveWidget", 142, ScreenCreamColor);
+            RectTransform card = AddCard("NextObjectiveWidget", 194, ScreenCreamColor);
             VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
             vlg.childAlignment = TextAnchor.UpperLeft;
             vlg.childControlWidth = true;
@@ -1545,6 +1586,7 @@ namespace VillaDelChef.UI
             vlg.childForceExpandHeight = false;
             vlg.spacing = 4;
             vlg.padding = new RectOffset(14, 14, 10, 10);
+            AjustarTarjetaAlContenido(card, 194f);
 
             QuestManager questMgr = QuestManager.Instance;
             ActiveQuest primaryQuest = QuestHUDTrackerUI.SelectPrimaryActiveQuest(questMgr);
@@ -1626,15 +1668,25 @@ namespace VillaDelChef.UI
                 progressLine = "Explora la villa o revisa tus encargos diarios.";
             }
 
-            Text titleTxt = AddLabel(card, titleLine, 16, TextAnchor.MiddleLeft, DarkText, true, 24);
+            Text titleTxt = AddLabel(card, titleLine, 16, TextAnchor.MiddleLeft, DarkText, true, 28);
             titleTxt.name = "NextObjectiveTitle";
-            Text progTxt = AddLabel(card, progressLine, 14, TextAnchor.MiddleLeft, MutedText, false, 22);
+            titleTxt.verticalOverflow = VerticalWrapMode.Overflow;
+            LayoutElement titleLe = titleTxt.GetComponent<LayoutElement>();
+            if (titleLe != null) titleLe.preferredHeight = -1f;
+
+            Text progTxt = AddLabel(card, progressLine, 16, TextAnchor.MiddleLeft, MutedText, false, 24);
             progTxt.name = "NextObjectiveProgress";
+            progTxt.verticalOverflow = VerticalWrapMode.Overflow;
+            LayoutElement progLe = progTxt.GetComponent<LayoutElement>();
+            if (progLe != null) progLe.preferredHeight = -1f;
 
             // Línea de clima, estación y evento activo (SeasonManager)
             string climateLine = BuildClimateSeasonLine(SeasonManager.Instance);
-            Text climateTxt = AddLabel(card, climateLine, 14, TextAnchor.MiddleLeft, EmeraldGreen, true, 22);
+            Text climateTxt = AddLabel(card, climateLine, 16, TextAnchor.MiddleLeft, EmeraldGreen, true, 22);
             climateTxt.name = "ClimateSeasonLine";
+            climateTxt.verticalOverflow = VerticalWrapMode.Overflow;
+            LayoutElement climateLe = climateTxt.GetComponent<LayoutElement>();
+            if (climateLe != null) climateLe.preferredHeight = -1f;
         }
 
         /// <summary>Read-only dish catalog: recipe data never implies prepared stock.</summary>
@@ -1782,11 +1834,10 @@ namespace VillaDelChef.UI
             }
             if (recipe.requiredToolIDs != null && recipe.requiredToolIDs.Count > 0)
             {
-                KitchenToolSO[] tools = Resources.LoadAll<KitchenToolSO>("KitchenTools");
                 AddInfoText("UTENSILIOS REQUERIDOS", 40);
                 foreach (string id in recipe.requiredToolIDs)
                 {
-                    KitchenToolSO tool = tools.FirstOrDefault(candidate => candidate != null && candidate.toolID == id);
+                    KitchenToolSO tool = Cooking.KitchenEquipment.Find(id);
                     AddInfoText(tool != null ? tool.toolName : "Utensilio pendiente de registrar", 48);
                 }
             }
@@ -1921,6 +1972,9 @@ namespace VillaDelChef.UI
             label.color = DarkText;
             label.horizontalOverflow = HorizontalWrapMode.Wrap;
             label.verticalOverflow = VerticalWrapMode.Truncate;
+            label.resizeTextForBestFit = true;
+            label.resizeTextMinSize = 14;
+            label.resizeTextMaxSize = label.fontSize;
             label.raycastTarget = false;
             UIFontHelper.RegisterScaledText(label, 14, 14);
 
@@ -3626,9 +3680,17 @@ namespace VillaDelChef.UI
         public void ShowMessages()
         {
             BeginScreen(View.Mensajes, "MENSAJES");
+            AgregarTarjetasNovedades();
 
             // Crear o reutilizar PhoneMessageUI dentro del screenContent
             Transform messageUIObj = screenContent.Find("PhoneMessageUI");
+            // El contenido va en una lista deslizable: sin medir la pantalla, Mensajes ocupaba solo la mitad.
+            float alto = 520f;
+            if (screenContent.parent is RectTransform visor)
+            {
+                Canvas.ForceUpdateCanvases();
+                alto = Mathf.Max(alto, visor.rect.height - 28f);
+            }
             PhoneMessageUI messageUI;
             if (messageUIObj != null)
             {
@@ -3645,7 +3707,19 @@ namespace VillaDelChef.UI
                 rt.anchorMax = Vector2.one;
                 rt.offsetMin = rt.offsetMax = Vector2.zero;
                 var le = messageUIObj.gameObject.AddComponent<LayoutElement>();
-                le.flexibleWidth = le.flexibleHeight = 1;
+                le.flexibleWidth = 1f;
+                le.flexibleHeight = 1f;
+                le.minHeight = alto;
+                le.preferredHeight = -1f;
+            }
+
+            var existingLe = messageUIObj.GetComponent<LayoutElement>();
+            if (existingLe != null)
+            {
+                existingLe.flexibleWidth = 1f;
+                existingLe.flexibleHeight = 1f;
+                existingLe.minHeight = alto;
+                existingLe.preferredHeight = -1f;
             }
 
             if (messageUI.EnsureInitialized())
@@ -3803,6 +3877,7 @@ namespace VillaDelChef.UI
             text.font = uiFont;
             text.text = content;
             text.fontSize = UIFontHelper.ScaleFontSize(Mathf.Max(15, size), 15);
+            UIFontHelper.RegisterScaledText(text, Mathf.Max(15, size), 15);
             text.horizontalOverflow = HorizontalWrapMode.Wrap;
             text.verticalOverflow = VerticalWrapMode.Truncate;
             text.alignment = align;
@@ -3825,6 +3900,7 @@ namespace VillaDelChef.UI
             text.font = uiFont;
             text.text = content;
             text.fontSize = UIFontHelper.ScaleFontSize(Mathf.Max(15, size), 15);
+            UIFontHelper.RegisterScaledText(text, Mathf.Max(15, size), 15);
             text.horizontalOverflow = HorizontalWrapMode.Wrap;
             text.verticalOverflow = VerticalWrapMode.Truncate;
             text.alignment = align;

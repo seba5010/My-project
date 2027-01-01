@@ -1,0 +1,60 @@
+{% extends "panel/base.html" %}
+{% block title %}Error — Panel Villa del Chef{% endblock %}
+
+{% block top_meta %}
+<a class="btn btn-secondary" href="{% url 'panel:errores' %}">← Volver a errores</a>
+{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2 class="texto-novedad">{{ fila.titulo }}</h2>
+  <p class="muted">
+    {{ error.get_estado_display }}{% if error.volvio %} · <strong>Volvió después de arreglado</strong>{% endif %}
+    · {{ error.count }} veces · {{ error.equipos }} equipos · primera {{ primera }} · última {{ fila.ultima }}
+    · versión {{ error.client_version|default:"—" }} · {{ error.scene|default:"—" }} · {{ fila.plataforma }} {{ error.device_model }}
+  </p>
+  <h2>Mensaje</h2>
+  <pre class="registro">{{ error.message }}</pre>
+  <h2>Pila</h2>
+  <pre class="registro">{{ error.stack|default:"(sin pila)" }}</pre>
+</section>
+
+<section class="card formulario">
+  <h2>Seguimiento</h2>
+  <form method="post" action="{% url 'panel:error_cambiar' error.id %}" class="campos">
+    {% csrf_token %}
+    <div>
+      <label for="estado">Estado</label>
+      <select name="estado" id="estado">
+        {% for valor, nombre in estados %}<option value="{{ valor }}"{% if error.estado == valor %} selected{% endif %}>{{ nombre }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="version_arreglado">Arreglado en la versión</label>
+      <input type="text" name="version_arreglado" id="version_arreglado" maxlength="32" value="{{ error.version_arreglado }}">
+    </div>
+    <div>
+      <label for="nota">Nota</label>
+      <textarea name="nota" id="nota" rows="3" maxlength="4000">{{ error.nota }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Últimas apariciones</h2>
+  {% for x in apariciones %}
+  <details class="aparicion"{% if forloop.first %} open{% endif %}>
+    <summary>{{ x.fecha }} · {{ x.plataforma }} {{ x.a.device_model }} · versión {{ x.a.client_version|default:"—" }} · {{ x.a.count }} veces</summary>
+    <p class="muted texto-novedad">
+      Sistema: {{ x.a.os|default:"—" }} · RAM: {{ x.a.ram_mb|default_if_none:"—" }} MB · Memoria usada: {{ x.a.memory_mb|default_if_none:"—" }} MB
+      · Pantalla: {{ x.a.resolution|default:"—" }} · Sesión: {{ x.a.session_minutes|default_if_none:"—" }} min
+      · Día {{ x.a.game_day|default_if_none:"—" }}, nivel {{ x.a.level|default_if_none:"—" }} · Escena: {{ x.a.scene|default:"—" }}
+    </p>
+    <pre class="registro">{{ x.a.previous_log|default:"(sin registro previo)" }}</pre>
+  </details>
+  {% empty %}
+  <p class="muted">No quedan apariciones guardadas (se borran a los 90 días).</p>
+  {% endfor %}
+</section>
+{% endblock %}

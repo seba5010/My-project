@@ -57,6 +57,18 @@ namespace VillaDelChef.URBAN
         private string _taxiSearchQuery = string.Empty;
         private bool _taxiMenuAbierto;
 
+        public bool MenuTaxiAbierto => _taxiMenuAbierto && _taxiMenuPanel != null && _taxiMenuPanel.activeInHierarchy;
+
+        private void Update() => ProcesarAtras();
+
+        /// <summary>Atrás cierra la lista de destinos, salvo que el teléfono esté encima.</summary>
+        public bool ProcesarAtras(bool? pulsado = null)
+        {
+            if (!MenuTaxiAbierto || UIInputFocusGuard.IsPhoneBlockingWorld || !UIInputFocusGuard.TomarAtras(pulsado)) return false;
+            CerrarMenuTaxiDirecto();
+            return true;
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
@@ -567,7 +579,7 @@ namespace VillaDelChef.URBAN
 
         public string InteractionPrompt => _esTaxi
             ? $"Tomar taxi ({ChileanCurrency.Format(ChileEconomyPrices.TarifaTaxiClp)})"
-            : $"Tomar colectivo Línea {_lineaColectivo} ({ChileanCurrency.Format(ChileEconomyPrices.TarifaColectivoClp)})";
+            : $"Tomar coleto Línea {_lineaColectivo} ({ChileanCurrency.Format(ChileEconomyPrices.TarifaColectivoClp)})";
 
         public bool CanInteract => isActiveAndEnabled && !ViajeCiudad.ViajeEnCurso;
 

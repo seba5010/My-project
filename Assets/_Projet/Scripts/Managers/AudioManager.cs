@@ -398,7 +398,22 @@ namespace VillaDelChef.Managers
             return Mathf.Approximately(savedVolume, 1f) ? migratedVolume : savedVolume;
         }
 
-        private static bool MusicBlocked
+        private const string VolumenGeneralPrefsKey = "VDC_VolumenGeneral";
+
+        /// <summary>Volumen de todo el juego junto: música, radio, efectos y voces.</summary>
+        public static float VolumenGeneral => Mathf.Clamp01(PlayerPrefs.GetFloat(VolumenGeneralPrefsKey, 1f));
+
+        public static void FijarVolumenGeneral(float volumen)
+        {
+            PlayerPrefs.SetFloat(VolumenGeneralPrefsKey, Mathf.Clamp01(volumen));
+            PlayerPrefs.Save();
+            AudioListener.volume = VolumenGeneral;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void AplicarVolumenGeneral() => AudioListener.volume = VolumenGeneral;
+
+        internal static bool MusicBlocked
         {
             get
             {
@@ -726,9 +741,31 @@ namespace VillaDelChef.Managers
         public void PlayMicrowave(float volume = 1f) => PlaySFX(microwaveHumSFX != null ? microwaveHumSFX : cookingSFX, volume);
         public void PlayOven(float volume = 1f) => PlaySFX(ovenFlameSFX != null ? ovenFlameSFX : cookingSFX, volume);
 
+        private bool musicaMudaPorCero;
+        private bool efectosMudosPorCero;
+
+        /// <summary>En 0 % la fuente queda muda; al subir se quita solo ese silencio, no el que haya puesto otro sistema.</summary>
+        private static void SilenciarPorCero(AudioSource fuente, float volumen, ref bool mudaPorCero)
+        {
+            if (volumen <= 0.0001f)
+            {
+                if (fuente.mute) return;
+                fuente.mute = mudaPorCero = true;
+            }
+            else if (mudaPorCero)
+            {
+                fuente.mute = mudaPorCero = false;
+            }
+        }
+
         public void SetMusicVolume(float volume)
         {
-            if (musicSource != null) musicSource.volume = volume;
+            float clamped = Mathf.Clamp01(volume);
+            if (musicSource != null)
+            {
+                musicSource.volume = clamped;
+                SilenciarPorCero(musicSource, clamped, ref musicaMudaPorCero);
+            }
             // A6: todo cambio de volumen debe ensuciar el guardado para que el
             // autosave (SaveManager.cs:291-305) lo vuelque sin depender de cierres.
             SaveManager saveManager = SaveManager.Instance;
@@ -736,7 +773,7 @@ namespace VillaDelChef.Managers
             {
                 if (saveManager.CurrentSave != null)
                 {
-                    saveManager.CurrentSave.musicVolume = volume;
+                    saveManager.CurrentSave.musicVolume = clamped;
                 }
                 saveManager.MarkDirty();
             }
@@ -744,7 +781,12 @@ namespace VillaDelChef.Managers
 
         public void SetSFXVolume(float volume)
         {
-            if (sfxSource != null) sfxSource.volume = volume;
+            float clamped = Mathf.Clamp01(volume);
+            if (sfxSource != null)
+            {
+                sfxSource.volume = clamped;
+                SilenciarPorCero(sfxSource, clamped, ref efectosMudosPorCero);
+            }
             SyncPitchedSFX();
             // A6: ídem SetMusicVolume.
             SaveManager saveManager = SaveManager.Instance;
@@ -752,7 +794,7 @@ namespace VillaDelChef.Managers
             {
                 if (saveManager.CurrentSave != null)
                 {
-                    saveManager.CurrentSave.sfxVolume = volume;
+                    saveManager.CurrentSave.sfxVolume = clamped;
                 }
                 saveManager.MarkDirty();
             }

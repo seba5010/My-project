@@ -164,6 +164,18 @@
         "ancho": 70,
         "alto": 30
       }
+    },
+    {
+      "sprite": "Interiores/tienda_cachivache_exhibidor",
+      "x": 96,
+      "pieY": 216,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 56,
+        "alto": 16
+      }
     }
   ],
   "personas": [
@@ -175,6 +187,14 @@
     }
   ],
   "puntos": [
+    {
+      "id": "tacos",
+      "x": 129,
+      "y": 202,
+      "radio": 28,
+      "texto": "Ver los tacos de pool",
+      "accion": "tienda_tacos"
+    },
     {
       "id": "meson",
       "x": 250,

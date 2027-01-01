@@ -10,7 +10,7 @@ namespace VillaDelChef.UI.Multiplayer
     public enum PosePelea { Guardia, Puno, Patada, Salto, Defensa, Golpeado, Caido, Victoria, Agachado, Barrida, Gancho, Remate, Caminar, PatadaAerea, Volando }
 
     /// <summary>
-    /// Hoja de pelea de un chef: Resources/Characters/Pelea/ID_negro o ID_blanco, 1280x1920, 24 dibujos en celdas de 320 px.
+    /// Hoja de pelea de un chef: Resources/Characters/Pelea/ID_negro, ID_blanco o ID_normal, 1280x1920, 24 dibujos en celdas de 320 px.
     /// Todos miran a la derecha. La arma Reports/Dispatch/arte/empaqueta_pelea.py.
     /// La hoja de caminar es aparte: ID_negro_paso o ID_blanco_paso, 1920x320, con los 6 momentos de un paso completo.
     /// Mientras un chef no tenga la suya, pelea con los movimientos del juego.
@@ -49,15 +49,19 @@ namespace VillaDelChef.UI.Multiplayer
         }
 
         public static string Ruta(string id, CharacterOutfit traje) =>
-            $"Characters/Pelea/{id}_{(traje == CharacterOutfit.ChefWhite ? "blanco" : "negro")}";
+            $"Characters/Pelea/{id}_{(traje == CharacterOutfit.Normal ? "normal" : traje == CharacterOutfit.ChefWhite ? "blanco" : "negro")}";
+
+        public static void VaciarCache() => Cargadas.Clear();
 
         public static Sprite[] Cargar(string id, CharacterOutfit traje)
         {
             string ruta = Ruta(id, traje);
             if (Cargadas.TryGetValue(ruta, out var hoja)) return hoja;
             var textura = Resources.Load<Texture2D>(ruta);
-            // Si todavía falta un traje, pelea con el otro.
-            if (textura == null) textura = Resources.Load<Texture2D>(Ruta(id, traje == CharacterOutfit.ChefWhite ? CharacterOutfit.ChefBlack : CharacterOutfit.ChefWhite));
+            // Hasta que esté disponible la ropa normal se conserva el uniforme blanco anterior.
+            if (textura == null && traje == CharacterOutfit.Normal)
+                textura = Resources.Load<Texture2D>(Ruta(id, CharacterOutfit.ChefWhite));
+            if (textura == null) textura = Resources.Load<Texture2D>(Ruta(id, traje == CharacterOutfit.ChefBlack ? CharacterOutfit.ChefWhite : CharacterOutfit.ChefBlack));
             // La de caminar tiene que ser del mismo traje que se está usando.
             var paso = textura == null ? null : Resources.Load<Texture2D>($"Characters/Pelea/{textura.name}_paso");
             if (paso != null && (paso.width != Celda * Paso.Length || paso.height != Celda)) paso = null;
@@ -143,6 +147,8 @@ namespace VillaDelChef.UI.Multiplayer
             var so = CharacterCatalog.Load(id);
             if (so == null) so = CharacterCatalog.Load("camilo");
             if (so != null) fuente.GetComponent<CharacterAppearanceController>().ApplyCharacter(so, traje);
+            // Don Voltio y otros rivales de historia no tienen hoja de caminar: usan siempre la de pelea.
+            if (CharacterCatalog.Load(id) == null && chef._hojaPelea != null) chef._transformado = true;
             chef.Quieto();
             return chef;
         }

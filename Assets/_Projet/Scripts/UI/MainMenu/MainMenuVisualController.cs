@@ -117,6 +117,8 @@ namespace VillaDelChef.UI.MainMenu
                     float ratio = (float)villaBackgroundImage.sprite.rect.width / Mathf.Max(villaBackgroundImage.sprite.rect.height, 1f);
                     backgroundAspectFitter.aspectRatio = ratio;
                     backgroundAspectFitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+                    // El título está pintado arriba: en pantallas anchas se recorta solo por abajo.
+                    villaBackgroundImage.rectTransform.pivot = new Vector2(0.5f, 1f);
                 }
             }
         }
@@ -226,6 +228,7 @@ namespace VillaDelChef.UI.MainMenu
             if (menuButtonsPanel != null)
             {
                 menuButtonsPanel.gameObject.SetActive(true);
+                CompactarPanel(menuButtonsPanel);
 
                 if (menuButtonsCanvasGroup == null)
                 {
@@ -269,6 +272,7 @@ namespace VillaDelChef.UI.MainMenu
             if (menuButtonsPanel != null)
             {
                 menuButtonsPanel.gameObject.SetActive(true);
+                CompactarPanel(menuButtonsPanel);
                 menuButtonsPanel.localScale = Vector3.one * MenuFitScale();
                 if (menuButtonsCanvasGroup != null)
                 {
@@ -310,8 +314,42 @@ namespace VillaDelChef.UI.MainMenu
             if (Screen.height > Screen.width)
                 return Mathf.Min(Mathf.Max(1f, parent.rect.width - 48f) * 0.8f / Mathf.Max(1f, menuButtonsPanel.rect.width),
                     Mathf.Max(1f, parent.rect.height - 48f) * 0.6f / Mathf.Max(1f, menuButtonsPanel.rect.height));
-            return Mathf.Min(1f, Mathf.Max(1f, parent.rect.width - 48f) / Mathf.Max(1f, menuButtonsPanel.rect.width),
-                Mathf.Max(1f, parent.rect.height - 48f) / Mathf.Max(1f, menuButtonsPanel.rect.height));
+            return EscalaMenu(parent.rect.size, menuButtonsPanel.rect.size);
+        }
+
+        // Fracción del alto libre bajo el título pintado, y borde inferior del panel (sobre la cinta).
+        public const float AltoBajoTitulo = 0.56f;
+        public const float BaseDelPanel = 90f;
+        public const float EscalaMaximaMenu = 1.35f;
+
+        /// <summary>Escala del panel en horizontal: lo más grande que quepa entre el título y la cinta.</summary>
+        public static float EscalaMenu(Vector2 area, Vector2 panel) =>
+            Mathf.Min(EscalaMaximaMenu,
+                Mathf.Max(1f, area.x - 48f) / Mathf.Max(1f, panel.x),
+                Mathf.Max(1f, area.y * AltoBajoTitulo - BaseDelPanel) / Mathf.Max(1f, panel.y));
+
+        /// <summary>Posición Y (ancla al centro) para que el panel apoye sobre la cinta.</summary>
+        public static float PosicionMenu(float altoArea, float altoPanel, float pivoteY, float escala) =>
+            -altoArea * 0.5f + BaseDelPanel + pivoteY * altoPanel * escala;
+
+        /// <summary>Centra los botones visibles y ajusta el alto del panel a ellos (sin huecos).</summary>
+        public static void CompactarPanel(RectTransform panel)
+        {
+            const float margen = 34f;
+            float arriba = float.NegativeInfinity, abajo = float.PositiveInfinity;
+            var botones = new System.Collections.Generic.List<RectTransform>();
+            foreach (Button boton in panel.GetComponentsInChildren<Button>(true))
+            {
+                if (!boton.gameObject.activeSelf) continue;
+                var rt = (RectTransform)boton.transform;
+                botones.Add(rt);
+                arriba = Mathf.Max(arriba, rt.anchoredPosition.y + rt.sizeDelta.y * 0.5f);
+                abajo = Mathf.Min(abajo, rt.anchoredPosition.y - rt.sizeDelta.y * 0.5f);
+            }
+            if (botones.Count == 0) return;
+            float centro = (arriba + abajo) * 0.5f;
+            foreach (var rt in botones) rt.anchoredPosition -= new Vector2(0f, centro);
+            panel.sizeDelta = new Vector2(panel.sizeDelta.x, arriba - abajo + margen * 2f);
         }
 
         private void OnEnable()
@@ -321,11 +359,29 @@ namespace VillaDelChef.UI.MainMenu
             else ShowStartPrompt();
         }
 
+        /// <summary>Los personajes caminan sobre un plano de 1920x1080: que siga al fondo.</summary>
+        private void AlinearPersonajes()
+        {
+            if (villaBackgroundImage == null) return;
+            var fondo = villaBackgroundImage.rectTransform;
+            var lienzo = fondo.parent != null ? fondo.parent.parent : null;
+            var mundo = lienzo != null ? lienzo.Find("AmbientWorld") as RectTransform : null;
+            var marco = fondo.parent as RectTransform;
+            if (mundo == null || marco == null || fondo.rect.width <= 0f) return;
+            mundo.localScale = Vector3.one * (fondo.rect.width / 1920f);
+            mundo.anchoredPosition = new Vector2(0f, (marco.rect.height - fondo.rect.height) * 0.5f);
+        }
+
         private void LateUpdate()
         {
+            AlinearPersonajes();
             UpdateLocationRibbon();
             if (menuButtonsPanel == null || !menuButtonsPanel.gameObject.activeInHierarchy) return;
             if (panelTransitionCoroutine == null) menuButtonsPanel.localScale = Vector3.one * MenuFitScale();
+            var area = menuButtonsPanel.parent as RectTransform;
+            if (area != null && Screen.width >= Screen.height)
+                menuButtonsPanel.anchoredPosition = new Vector2(menuButtonsPanel.anchoredPosition.x,
+                    PosicionMenu(area.rect.height, menuButtonsPanel.rect.height, menuButtonsPanel.pivot.y, menuButtonsPanel.localScale.y));
             MainMenuController.ClampPanelToParent(menuButtonsPanel, 24f, 100f);
         }
 
@@ -340,7 +396,7 @@ namespace VillaDelChef.UI.MainMenu
                 locationRibbon.anchorMin = locationRibbon.anchorMax = new Vector2(0.5f, 0f);
                 locationRibbon.pivot = new Vector2(0.5f, 0f);
                 Image background = ribbon.GetComponent<Image>();
-                background.sprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+                background.sprite = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice");
                 background.type = Image.Type.Sliced;
                 background.raycastTarget = false;
                 if (background.sprite == null) background.color = UIDesignTheme.ColorWoodBase;
@@ -354,16 +410,16 @@ namespace VillaDelChef.UI.MainMenu
                 locationLabel.raycastTarget = false;
                 locationLabel.rectTransform.anchorMin = Vector2.zero;
                 locationLabel.rectTransform.anchorMax = Vector2.one;
-                locationLabel.rectTransform.offsetMin = new Vector2(16, 6);
-                locationLabel.rectTransform.offsetMax = new Vector2(-16, -6);
+                locationLabel.rectTransform.offsetMin = new Vector2(16, 4);
+                locationLabel.rectTransform.offsetMax = new Vector2(-16, -4);
             }
             // El aviso de inicio ocupa ese lugar; la cinta aparece junto con el menú.
             locationRibbon.gameObject.SetActive(isMenuRevealed);
-            locationRibbon.sizeDelta = new Vector2(400f, 38f);
-            locationRibbon.anchoredPosition = new Vector2(0f, 24f);
+            locationRibbon.sizeDelta = new Vector2(480f, 52f);
+            locationRibbon.anchoredPosition = new Vector2(0f, 22f);
             if (locationLabel != null)
             {
-                locationLabel.fontSize = 18;
+                locationLabel.fontSize = 24;
                 locationLabel.text = "Plaza Gabriela Mistral · Vicuña";
             }
         }

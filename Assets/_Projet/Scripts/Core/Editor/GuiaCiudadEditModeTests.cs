@@ -169,7 +169,7 @@ namespace VillaDelChef.EditorTests
 
             phone.ShowMapa();
 
-            Assert.AreEqual(47, phone.MapRenderedPoiCount, "Debe contar todos los puntos del centro sin escenas cargadas.");
+            Assert.AreEqual(49, phone.MapRenderedPoiCount, "Debe contar todos los puntos del centro sin escenas cargadas.");
 
             GameObject canvasRoot = GameObject.Find("PhoneCanvas_Root");
             Assert.IsNotNull(canvasRoot);
@@ -179,7 +179,7 @@ namespace VillaDelChef.EditorTests
                 if (t != null && t.name.StartsWith("POI_", StringComparison.Ordinal))
                     pinCount++;
             }
-            Assert.AreEqual(47, pinCount, "Con zoom acercado deben existir los 47 pines individuales en el viewport.");
+            Assert.AreEqual(49, pinCount, "Con zoom acercado deben existir los 49 pines individuales en el viewport.");
         }
 
         [Test]
@@ -251,13 +251,15 @@ namespace VillaDelChef.EditorTests
 
             float largo = GuiaCiudad.CalcularDistanciaRuta(ruta);
             float manhattan = Mathf.Abs(banco.PuertaMundo.x - origen.x) + Mathf.Abs(banco.PuertaMundo.y - origen.y);
-            Assert.Less(largo, 1.35f * manhattan,
-                $"Ruta restaurante->banco demasiado larga: {largo:F2} vs 1.35*Manhattan={1.35f * manhattan:F2}.");
+            // La puerta del banco mira al paseo del sur: hay que rodear la hilera de locales por un pasaje.
+            Assert.Less(largo, 1.7f * manhattan,
+                $"Ruta restaurante->banco demasiado larga: {largo:F2} vs 1.7*Manhattan={1.7f * manhattan:F2}.");
 
             for (int i = 0; i < ruta.Count; i++)
             {
-                Assert.GreaterOrEqual(ruta[i].x, 50f,
-                    $"Waypoint {i} ({ruta[i]}) retrocede al oeste de X=50.");
+                // el pasaje para rodear la hilera pasa por X=49
+                Assert.GreaterOrEqual(ruta[i].x, 48f,
+                    $"Waypoint {i} ({ruta[i]}) retrocede al oeste de X=48.");
             }
         }
 

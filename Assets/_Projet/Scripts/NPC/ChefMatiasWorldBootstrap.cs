@@ -29,15 +29,19 @@ namespace VillaDelChef.NPC
 
         public static void EnsureChefMatiasInScene(Scene scene)
         {
-            if (!scene.IsValid() || scene.name != CitySceneName) return;
+            if (!scene.IsValid() || !VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(scene.name)) return;
 
-            // Verificar si ya existe en la escena
-            if (Object.FindAnyObjectByType<ChefMatiasVendorController>() != null) return;
+            // Verificar si ya existe en la escena (solo dentro de sus raíces, no en otras escenas aditivas)
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                if (root != null && root.GetComponentInChildren<ChefMatiasVendorController>(true) != null) return;
+            }
 
             // Posición canónica en la zona comercial / plaza de Vicuña (fácil acceso, sin colisiones)
             Vector3 matiasPos = new Vector3(28.0f, 7.0f, 0f);
 
             GameObject matiasRoot = new GameObject("NPC_Chef_Matias");
+            if (scene.isLoaded) SceneManager.MoveGameObjectToScene(matiasRoot, scene);
             matiasRoot.transform.position = matiasPos;
 
             // 1. Puesto rústico de mercado de fondo

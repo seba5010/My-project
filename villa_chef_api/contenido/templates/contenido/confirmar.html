@@ -1,0 +1,21 @@
+{% extends "panel/base.html" %}
+{% block title %}Confirmar — Panel Villa del Chef{% endblock %}
+
+{% block content %}
+<section class="card">
+  {% if accion == 'publicar' %}
+  <h1>¿Publicar «{{ objeto.titulo_visible }}»?</h1>
+  <p>Los jugadores lo verán en el juego.</p>
+  {% if vencida %}<div class="alert alert-error" role="alert">Ojo: su fecha de término ya pasó, así que no se mostrará. Edítala antes.</div>{% endif %}
+  {% else %}
+  <h1>¿Retirar «{{ objeto.titulo_visible }}»?</h1>
+  <p>Los jugadores dejarán de verlo. No se borra: puedes volver a publicarlo.</p>
+  {% endif %}
+  {% include "contenido/_vista_previa.html" %}
+  <form method="post" class="acciones">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-primary">{% if accion == 'publicar' %}Sí, publicar{% else %}Sí, retirar{% endif %}</button>
+    <a class="btn btn-secondary" href="{% url 'panel:contenido:ver' tipo objeto.pk %}">No, volver</a>
+  </form>
+</section>
+{% endblock %}

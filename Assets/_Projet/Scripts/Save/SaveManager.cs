@@ -1324,7 +1324,8 @@ namespace VillaDelChef.Save
         public static bool IsNonRestaurantGameplayScene(string sceneName)
         {
             if (string.IsNullOrEmpty(sceneName)) return false;
-            return string.Equals(sceneName, VillaDelChef.NPC.ShopTransitionManager.CitySceneName, StringComparison.OrdinalIgnoreCase) ||
+            return VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(sceneName) ||
+                   string.Equals(sceneName, VillaDelChef.NPC.ShopTransitionManager.CitySceneName, StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(sceneName, VillaDelChef.NPC.ShopTransitionManager.ShopInteriorSceneName, StringComparison.OrdinalIgnoreCase);
         }
 
@@ -1501,6 +1502,8 @@ namespace VillaDelChef.Save
             ClearNewGameTutorialPreferences();
             VillaDelChef.NPC.ShopTransitionManager.ResetTransitionStateForTests();
             ResetSaveData();
+            // Casino y pool guardan en archivos propios: la partida nueva no hereda topes ni tacos.
+            PartidaNuevaLimpieza.LimpiarDatosDeMinijuegos();
             // F12 (L4_12): ResetSaveData() devuelve musicVolume/sfxVolume al valor por defecto (1f).
             // Sincronizar las fuentes persistentes de AudioManager para que no hereden el
             // volumen de la partida anterior (los setters escriben el mismo valor ya reseteado).

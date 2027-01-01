@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using VillaDelChef.Economy;
 using VillaDelChef.Managers;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
@@ -243,7 +244,9 @@ namespace VillaDelChef.UI
             }
             if (inviteBodyText != null)
             {
-                inviteBodyText.text = StrangerDialogBody;
+                int nivelSueldo = SueldoAyudante.NivelRestaurante();
+                inviteBodyText.text = StrangerDialogBody + "\nSueldo: " + ChileanCurrency.Format(SueldoAyudante.SueldoDelMes(nivelSueldo))
+                    + " al mes (" + SueldoAyudante.JornadaEtiqueta(nivelSueldo) + "), pagado por quincena.";
                 inviteBodyText.horizontalOverflow = HorizontalWrapMode.Wrap;
                 ApplyScaledSceneText(inviteBodyText, 16, true);
             }
@@ -296,41 +299,87 @@ namespace VillaDelChef.UI
         public static List<CharacterSO> GetEligibleHelperFriends()
         {
             var eligible = new List<CharacterSO>();
-            var helperIds = VillaDelChef.Characters.CharacterCatalog.GetIds(VillaDelChef.Characters.CharacterFilter.Helper);
-            if (helperIds == null || helperIds.Count == 0) return eligible;
-
-            string playerID = SaveManager.Instance != null && SaveManager.Instance.SaveData != null
-                ? SaveManager.Instance.SaveData.selectedPlayerCharacterID
-                : "";
-
-            foreach (var id in helperIds)
+            foreach (var id in IdsDeAyudantes())
             {
-                if (string.IsNullOrEmpty(id)) continue;
-                if (!string.IsNullOrEmpty(playerID) &&
-                    string.Equals(id, playerID, StringComparison.OrdinalIgnoreCase))
-                {
-                    continue;
-                }
-
-                var ch = VillaDelChef.Characters.CharacterCatalog.Load(id);
-                if (ch == null || string.IsNullOrEmpty(ch.characterID)) continue;
-                if (!string.IsNullOrEmpty(playerID) &&
-                    string.Equals(ch.characterID, playerID, StringComparison.OrdinalIgnoreCase))
-                {
-                    continue;
-                }
-                if (!ch.selectableAsHelper) continue;
-                if (!ch.HasCompleteOutfit(CharacterOutfit.ChefWhite) &&
-                    !ch.HasCompleteOutfit(CharacterOutfit.ChefBlack))
-                {
-                    continue;
-                }
-
-                eligible.Add(ch);
+                var ch = CargarSiSirveDeAyudante(id);
+                if (ch != null) eligible.Add(ch);
             }
 
             eligible.Sort((a, b) => string.Compare(a.characterID, b.characterID, StringComparison.OrdinalIgnoreCase));
             return eligible;
+        }
+
+        private static string IdDelJugador() => SaveManager.Instance != null && SaveManager.Instance.SaveData != null
+            ? SaveManager.Instance.SaveData.selectedPlayerCharacterID
+            : "";
+
+        /// <summary>Candidatos según el índice, en orden y sin el protagonista. No carga hojas.</summary>
+        private static List<string> IdsDeAyudantes()
+        {
+            var ids = VillaDelChef.Characters.CharacterCatalog.GetIds(VillaDelChef.Characters.CharacterFilter.Helper);
+            string playerID = IdDelJugador();
+            ids.RemoveAll(id => string.IsNullOrEmpty(id) ||
+                string.Equals(id, playerID, StringComparison.OrdinalIgnoreCase));
+            ids.Sort(StringComparer.OrdinalIgnoreCase);
+            return ids;
+        }
+
+        private static CharacterSO CargarSiSirveDeAyudante(string id)
+        {
+            var ch = VillaDelChef.Characters.CharacterCatalog.Load(id);
+            if (ch == null || string.IsNullOrEmpty(ch.characterID)) return null;
+            if (string.Equals(ch.characterID, IdDelJugador(), StringComparison.OrdinalIgnoreCase)) return null;
+            if (!ch.selectableAsHelper) return null;
+            if (!ch.HasCompleteOutfit(CharacterOutfit.ChefWhite) &&
+                !ch.HasCompleteOutfit(CharacterOutfit.ChefBlack)) return null;
+            return ch;
+        }
+
+        // ---- Fichas para las tarjetas: retrato y nombre, sin las hojas de movimiento. ----
+        private static readonly Dictionary<string, CharacterSO> Fichas =
+            new Dictionary<string, CharacterSO>(StringComparer.OrdinalIgnoreCase);
+
+        public static void VaciarFichas() => Fichas.Clear();
+
+        /// <summary>Lo que muestran las tarjetas. En el juego son fichas livianas; en el editor, los assets.</summary>
+        public static List<CharacterSO> AyudantesParaMostrar() =>
+            Application.isPlaying ? FichasDeAyudantes() : GetEligibleHelperFriends();
+
+        public static List<CharacterSO> FichasDeAyudantes()
+        {
+            var retratos = Resources.Load<RetratosPersonajesSO>(RetratosPersonajesSO.Ruta);
+            var lista = new List<CharacterSO>();
+            foreach (var id in IdsDeAyudantes())
+            {
+                var entrada = retratos != null ? retratos.Buscar(id) : null;
+                if (entrada == null)
+                {
+                    // Personaje nuevo que todavía no está en los retratos: se carga como antes.
+                    var real = CargarSiSirveDeAyudante(id);
+                    if (real != null) lista.Add(real);
+                    continue;
+                }
+                if (!entrada.puedeAyudar) continue;
+                if (!Fichas.TryGetValue(id, out var ficha) || ficha == null)
+                {
+                    ficha = ScriptableObject.CreateInstance<CharacterSO>();
+                    ficha.name = ficha.characterID = entrada.id;
+                    ficha.displayName = entrada.nombre;
+                    ficha.normalPreview = ficha.portrait = entrada.retrato;
+                    ficha.selectableAsHelper = true;
+                    Fichas[id] = ficha;
+                }
+                lista.Add(ficha);
+            }
+            return lista;
+        }
+
+        /// <summary>Del elegido sí se carga el asset completo.</summary>
+        public static CharacterSO FichaCompleta(CharacterSO elegido)
+        {
+            if (elegido == null || !Fichas.TryGetValue(elegido.characterID, out var ficha) || ficha != elegido) return elegido;
+            var real = VillaDelChef.Characters.CharacterCatalog.Load(elegido.characterID);
+            return real != null ? real : elegido;
         }
 
         /// <summary>
@@ -339,15 +388,17 @@ namespace VillaDelChef.UI
         /// </summary>
         public static CharacterSO ResolveStrangerCandidate()
         {
-            var eligible = GetEligibleHelperFriends();
-            foreach (var ch in eligible)
+            foreach (var id in IdsDeAyudantes())
             {
+                var ch = CargarSiSirveDeAyudante(id);
+                if (ch == null) continue;
                 bool isVisiting = CustomerManager.Instance != null &&
                                   CustomerManager.Instance.IsFriendCurrentlyCustomer(ch.characterID);
                 if (!isVisiting)
                 {
                     return ch;
                 }
+                VillaDelChef.Characters.CharacterCatalog.Release(id);
             }
             return null;
         }
@@ -492,7 +543,7 @@ namespace VillaDelChef.UI
             }
             if (confirmHelperBtn != null) confirmHelperBtn.interactable = false;
 
-            availableFriends.AddRange(GetEligibleHelperFriends());
+            availableFriends.AddRange(AyudantesParaMostrar());
 
             EnsureScrollableGrid();
             PopulateGrid();
@@ -616,6 +667,7 @@ namespace VillaDelChef.UI
 
         private void SelectCharacter(CharacterSO character)
         {
+            character = FichaCompleta(character);
             selectedHelperCharacter = character;
             if (selectedFriendNameText != null && character != null)
             {

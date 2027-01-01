@@ -101,15 +101,22 @@ def fondo():
     for q in range(5): f.px(474+q,27+q//2,NEG[3])
     f.px(474,27,ROJ[1])
     # muro izquierdo del fondo: televisor, camara y aire acondicionado
-    f.R(16,18,72,48,NEG[4]); f.R(17,19,71,46,NEG[3])
-    f.G(19,21,69,44,AZ,.30,.3,.25,.02); pega(f,logo.resize((18,18),Image.LANCZOS),21,24)
-    f.txt('AHORRO',42,26,'ffffff',None,L3); f.txt('AL DIA',42,34,'ffd75a',None,L3)
-    for x in range(16,73): f.px(x,18,NEG[0]); f.mul(x,49,.75); f.mul(x,50,.86)
-    f.px(69,47,'5dff8a')
-    caja(f,80,14,116,27,['ffffff','eef2f4','d5dde2','b2bdc5','8b98a2'],.1,.2,.3)
+    f.R(11,18,63,48,NEG[4]); f.R(12,19,62,46,NEG[3])
+    f.G(14,21,60,44,AZ,.30,.3,.25,.02); pega(f,logo.resize((18,18),Image.LANCZOS),15,24)
+    f.txt('AHORRO',35,26,'ffffff',None,L3); f.txt('AL DIA',35,34,'ffd75a',None,L3)
+    for x in range(11,64): f.px(x,18,NEG[0]); f.mul(x,49,.75); f.mul(x,50,.86)
+    f.px(60,47,'5dff8a')
+    # escala al segundo piso, donde atienden los ejecutivos
+    f.R(66,24,104,79,ORO[3]); f.R(66,24,104,24,ORO[1]); f.G(67,25,103,79,TRA,.10,.3,.3)
+    for y in range(29,80):
+        for x in range(70,101): f.px(x,y,ramp(['8a7e74','544a44','342c2a','1c1817'],.62-.45*(y-29)/51+.20*abs((x-70)/30-.5)+r(.03)))
+    for q in range(6): y=74-q*7; a=71+q*2; f.G(a,y,171-a,y+2,TRA,.02+.11*q,.1,.2); f.R(a,y+2,171-a,y+2,ORO[2]); f.G(a,y+3,171-a,y+5,TRA,.45+.07*q,.1,.1)
+    for q in range(34): X=71+q//3; f.px(X,64-q,ORO[1]); f.px(X,65-q,ORO[3]); f.px(171-X,64-q,ORO[1]); f.px(171-X,65-q,ORO[3]); q%8==0 and [f.px(X_,66-q+j,NEG[1]) for X_ in (X,171-X) for j in range(9)]
+    f.R(64,11,106,22,AZ[4]); f.G(65,12,105,21,AZ,.25,.2,.3); f.txt('EJECUTIVOS',85-f.ancho('EJECUTIVOS',L3)//2,14,'ffd75a',None,L3)
+    caja(f,122,14,158,27,['ffffff','eef2f4','d5dde2','b2bdc5','8b98a2'],.1,.2,.3)
     for y in (22,24): 
-        for x in range(83,114): f.px(x,y,'8b98a2')
-    f.px(111,17,'5dff8a'); [f.mul(x,28,.8) for x in range(81,117)]
+        for x in range(125,156): f.px(x,y,'8b98a2')
+    f.px(153,17,'5dff8a'); [f.mul(x,28,.8) for x in range(123,159)]
     f.camara(10,9)
     # muros laterales y de entrada vistos desde arriba
     for y in range(0,H):
@@ -309,19 +316,18 @@ P={'banco_patito_fondo':fondo,'banco_patito_meson':meson,'banco_patito_sillas':s
 S={n:g().im for n,g in P.items()}
 for n,i in S.items(): i.save(D+n+'.png')
 # (sprite, x izquierda, y de los pies)
-M=[('banco_patito_meson',104,151),('banco_patito_cajero',14,132),('banco_patito_pendon',62,134),('banco_patito_planta',470,360),('banco_patito_planta',12,360)]
+M=[('banco_patito_meson',104,151),('banco_patito_cajero',14,132),('banco_patito_pendon',440,328),('banco_patito_planta',470,360),('banco_patito_planta',12,360)]
 for y in (212,256,300):
     M+=[('banco_patito_sillas',24,y),('banco_patito_sillas',122,y),('banco_patito_sillas',306,y),('banco_patito_sillas',402,y)]
 M=[m for m in M if m!=('banco_patito_sillas',402,300)]
 PIE={'banco_patito_meson':120,'banco_patito_cajero':60,'banco_patito_pendon':66,'banco_patito_planta':54,'banco_patito_sillas':31,'banco_patito_separafila':26}
 # gente del juego: personaje, columna, fila de la hoja, centro x, pies y
-G=[('andrea',0,0,274,128),('dana',0,0,366,128),('conny',0,0,452,128),('millaray',0,0,140,128),
-   ('camilo',0,3,366,170),('nico',0,3,450,170),('seba',0,3,256,222)]
+G=[('banquera_nelda',274,128),('banquero_ivan',366,128),('banquero_osvaldo',452,128),('banquera_ruth',140,128),('guardia_banco',214,254)]
 def muestra(ruta):
     e=S['banco_patito_fondo'].copy(); L=[]
     for n,x,y in M: L.append((y,S[n],x,y-PIE[n]))
-    for n,co,fi,x,y in G:
-        h=Image.open(f'Assets/_Projet/Generated/CharacterSprites/{n}/movimientos_rnormal_reconstructed.png').convert('RGBA').crop((co*128,fi*128,co*128+128,fi*128+128))
+    for n,x,y in G:
+        h=Image.open(f'Reports/Dispatch/arte/personal/listo/{n}.png').convert('RGBA').crop((0,0,128,128))
         h=h.resize((40,40),Image.LANCZOS); L.append((y,h,x-20,y-39))
     for y,i,x,t in sorted(L,key=lambda q:q[0]): 
         z=Image.new('RGBA',e.size,(0,0,0,0)); z.paste(i,(x,t)); e=Image.alpha_composite(e,z)

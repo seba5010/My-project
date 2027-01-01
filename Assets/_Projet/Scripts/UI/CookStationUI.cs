@@ -308,6 +308,12 @@ namespace VillaDelChef.UI
                 hasOpenPlayerPosition = false;
             }
         }
+        public static void VaciarCache()
+        {
+            characterCache.Clear();
+            ingredientIconCache.Clear();
+        }
+
         private Characters.PlayerController ResolveCachedPlayer()
         {
             if (cachedPlayer == null)

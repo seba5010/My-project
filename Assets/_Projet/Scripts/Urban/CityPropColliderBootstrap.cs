@@ -5,13 +5,13 @@ namespace VillaDelChef.URBAN
 {
     /// <summary>
     /// Añade colliders físicos a los props serializados de la calle que no los tenían
-    /// (UAT-037) sin editar el YAML de la escena. Se ejecuta solo en 02_Restaurant.
+    /// (UAT-037) sin editar el YAML de la escena. Se ejecuta en 02_Restaurant y en las
+    /// escenas de ciudad (05_Vicuna o Ciudad_Base).
     /// No toca Scenery_Left/Right ni el vano del arco para no bloquear el corredor.
     /// </summary>
     public static class CityPropColliderBootstrap
     {
         private const string RestaurantSceneName = "02_Restaurant";
-        private const string CitySceneName = "05_Vicuna";
 
         private static readonly string[] FullPropNames =
         {
@@ -53,23 +53,36 @@ namespace VillaDelChef.URBAN
 
         public static void EnsureForScene(Scene scene)
         {
-            if (!scene.IsValid() || (scene.name != RestaurantSceneName && scene.name != CitySceneName)) return;
+            if (!scene.IsValid()) return;
+            bool esRestaurante = string.Equals(scene.name, RestaurantSceneName, System.StringComparison.OrdinalIgnoreCase);
+            if (!esRestaurante && !CiudadSecciones.EsEscenaCiudad(scene.name)) return;
 
-            foreach (GameObject go in Object.FindObjectsByType<GameObject>(FindObjectsInactive.Include))
+            GameObject wallLeft = null;
+            GameObject wallRight = null;
+
+            // Inspeccionar solo los objetos de esta escena.
+            foreach (GameObject root in scene.GetRootGameObjects())
             {
-                if (go == null) continue;
-                if (System.Array.IndexOf(FullPropNames, go.name) >= 0)
+                if (root == null) continue;
+                foreach (Transform tr in root.GetComponentsInChildren<Transform>(true))
                 {
-                    EnsureCollider(go, fullSprite: true);
-                }
-                else if (System.Array.IndexOf(BasePropNames, go.name) >= 0)
-                {
-                    EnsureCollider(go, fullSprite: false);
+                    if (tr == null) continue;
+                    GameObject go = tr.gameObject;
+                    if (wallLeft == null && go.name == "Wall_Top_Left") wallLeft = go;
+                    if (wallRight == null && go.name == "Wall_Top_Right") wallRight = go;
+
+                    if (System.Array.IndexOf(FullPropNames, go.name) >= 0)
+                    {
+                        EnsureCollider(go, fullSprite: true);
+                    }
+                    else if (System.Array.IndexOf(BasePropNames, go.name) >= 0)
+                    {
+                        EnsureCollider(go, fullSprite: false);
+                    }
                 }
             }
 
             // Calibracion de muros superiores para garantizar que no obstruyan el umbral de entrada (UAT-037/VDC-CITY-002)
-            var wallLeft = GameObject.Find("Wall_Top_Left");
             if (wallLeft != null)
             {
                 var box = wallLeft.GetComponent<BoxCollider2D>();
@@ -80,7 +93,6 @@ namespace VillaDelChef.URBAN
                 }
             }
 
-            var wallRight = GameObject.Find("Wall_Top_Right");
             if (wallRight != null)
             {
                 var box = wallRight.GetComponent<BoxCollider2D>();

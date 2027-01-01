@@ -1,0 +1,56 @@
+{% extends "panel/base.html" %}
+{% block title %}Contenido — Panel Villa del Chef{% endblock %}
+
+{% block content %}
+<h1 class="titulo">CONTENIDO</h1>
+{% include "contenido/_ayuda.html" %}
+
+<section class="card">
+  <h2>Interruptores</h2>
+  <ul>
+    <li>Ciudad: <strong>{{ config.ciudad_activa|yesno:"abierta,cerrada" }}</strong></li>
+    <li>Multijugador: <strong>{{ config.vs_mode_enabled|yesno:"activo,apagado" }}</strong></li>
+    <li>Mensaje de mantenimiento: <strong>{{ config.maintenance_message|default:"ninguno" }}</strong></li>
+  </ul>
+  <div class="acciones">
+    <a class="btn btn-primary" href="{% url 'panel:contenido:interruptores' %}">Cambiar interruptores</a>
+    <a class="btn btn-secondary" href="{% url 'panel:contenido:historial' %}">Ver historial (revisión {{ revision }})</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Escenarios de pelea</h2>
+  <p><a class="btn btn-primary" href="{% url 'panel:contenido:nuevo' 'escenarios' %}">Nuevo escenario</a></p>
+  <ul class="lista-contenido">
+    {% for o in escenarios %}
+    <li>
+      <a href="{% url 'panel:contenido:ver' 'escenarios' o.pk %}">
+        <img src="{{ o.dia.url }}" alt="" loading="lazy">
+        <span><strong>{{ o.nombre }}</strong><small>{{ o.codigo }} · orden {{ o.orden }}</small></span>
+      </a>
+      {% include "contenido/_estado.html" %}
+    </li>
+    {% empty %}
+    <li class="muted">Todavía no hay escenarios.</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Novedades</h2>
+  <p><a class="btn btn-primary" href="{% url 'panel:contenido:nuevo' 'novedades' %}">Nueva novedad</a></p>
+  <ul class="lista-contenido">
+    {% for o in novedades %}
+    <li>
+      <a href="{% url 'panel:contenido:ver' 'novedades' o.pk %}">
+        {% if o.imagen %}<img src="{{ o.imagen.url }}" alt="" loading="lazy">{% endif %}
+        <span><strong>{{ o.titulo }}</strong><small>{{ o.codigo }} · desde {{ o.desde|date:"d/m/Y H:i" }}{% if o.fijada %} · fijada{% endif %}</small></span>
+      </a>
+      {% include "contenido/_estado.html" %}
+    </li>
+    {% empty %}
+    <li class="muted">Todavía no hay novedades.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

@@ -261,6 +261,7 @@ namespace VillaDelChef.EditorTools
                     var sr = vehGo.AddComponent<SpriteRenderer>();
                     sr.sprite = sp;
                     sr.enabled = sp != null;
+                    sr.spriteSortPoint = SpriteSortPoint.Pivot;
                     sr.sortingOrder = PlayerController.GetDepthSortingOrder(wy);
                     vehGo.AddComponent<TerminalVehiculoTinteNocturno>();
 
@@ -303,6 +304,7 @@ namespace VillaDelChef.EditorTools
                     perGo.transform.position = new Vector3(wx, wy, 0f);
 
                     var sr = perGo.AddComponent<SpriteRenderer>();
+                    sr.spriteSortPoint = SpriteSortPoint.Pivot;
                     sr.sortingOrder = PlayerController.GetDepthSortingOrder(wy);
 
                     Texture2D hoja = !string.IsNullOrEmpty(per.id)

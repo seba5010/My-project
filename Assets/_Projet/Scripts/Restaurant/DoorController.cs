@@ -53,7 +53,8 @@ namespace VillaDelChef.Restaurant
                 string openName = closedName.Replace("_closed", "_open");
                 if (!openName.EndsWith("_open")) openName += "_open";
 
-                spriteOpen = (Resources.Load<Sprite>($"Decorations/{openName}") is var spriteRef2 && spriteRef2 != null ? spriteRef2 : Resources.Load<Sprite>(openName));
+                spriteOpen = (Resources.Load<Sprite>($"Construction/{openName}") is var spriteRefC && spriteRefC != null ? spriteRefC
+                             : (Resources.Load<Sprite>($"Decorations/{openName}") is var spriteRef2 && spriteRef2 != null ? spriteRef2 : Resources.Load<Sprite>(openName)));
 #if UNITY_EDITOR
                 if (spriteOpen == null)
                 {

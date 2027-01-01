@@ -1,200 +1,170 @@
 {
  "id": "farmacia_alivio",
  "nombre": "Farmacia Don Alivio",
- "anchoPx": 512,
- "altoPx": 384,
+ "anchoPx": 560,
+ "altoPx": 400,
  "fondo": "Interiores/farmacia_alivio_fondo",
- "entradaX": 256,
- "entradaY": 34,
+ "entradaX": 280,
+ "entradaY": 44,
  "salida": {
-  "x": 230,
+  "x": 258,
   "y": 0,
-  "ancho": 52,
+  "ancho": 44,
   "alto": 14
  },
  "muros": [
   {
    "x": 0,
-   "y": 278,
-   "ancho": 512,
-   "alto": 106
+   "y": 232,
+   "ancho": 560,
+   "alto": 168
   },
   {
    "x": 0,
    "y": 0,
    "ancho": 8,
-   "alto": 384
+   "alto": 400
   },
   {
-   "x": 504,
+   "x": 552,
    "y": 0,
    "ancho": 8,
-   "alto": 384
+   "alto": 400
   },
   {
    "x": 0,
    "y": 0,
-   "ancho": 228,
+   "ancho": 258,
    "alto": 18
   },
   {
-   "x": 284,
+   "x": 302,
    "y": 0,
-   "ancho": 228,
+   "ancho": 258,
    "alto": 18
   }
  ],
  "muebles": [
   {
    "sprite": "Interiores/farmacia_alivio_meson",
-   "x": 122,
-   "pieY": 172,
-   "desdePieSprite": 5,
+   "x": 110,
+   "pieY": 156,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 3,
+    "x": 5,
     "y": 0,
-    "ancho": 270,
+    "ancho": 321,
+    "alto": 30
+   }
+  },
+  {
+   "sprite": "Interiores/farmacia_alivio_pesa",
+   "x": 492,
+   "pieY": 166,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 35,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/farmacia_alivio_gond_a",
+   "x": 30,
+   "pieY": 60,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 120,
     "alto": 28
    }
   },
   {
-   "sprite": "Interiores/farmacia_alivio_estante_a",
-   "x": 14,
-   "pieY": 208,
+   "sprite": "Interiores/farmacia_alivio_gond_b",
+   "x": 372,
+   "pieY": 74,
    "desdePieSprite": 6,
    "colisionador": {
-    "x": 4,
+    "x": 5,
     "y": 0,
-    "ancho": 98,
-    "alto": 14
-   }
-  },
-  {
-   "sprite": "Interiores/farmacia_alivio_estante_b",
-   "x": 398,
-   "pieY": 208,
-   "desdePieSprite": 6,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 98,
-    "alto": 14
-   }
-  },
-  {
-   "sprite": "Interiores/farmacia_alivio_gondola_a",
-   "x": 62,
-   "pieY": 98,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 104,
-    "alto": 30
-   }
-  },
-  {
-   "sprite": "Interiores/farmacia_alivio_gondola_b",
-   "x": 196,
-   "pieY": 98,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 104,
-    "alto": 30
-   }
-  },
-  {
-   "sprite": "Interiores/farmacia_alivio_gondola_a",
-   "x": 330,
-   "pieY": 98,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 104,
-    "alto": 30
+    "ancho": 120,
+    "alto": 28
    }
   },
   {
    "sprite": "Interiores/farmacia_alivio_banca",
+   "x": 76,
+   "pieY": 30,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 95,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/farmacia_alivio_verde",
    "x": 40,
-   "pieY": 28,
-   "desdePieSprite": 5,
+   "pieY": 198,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 4,
+    "x": 22,
     "y": 0,
-    "ancho": 70,
-    "alto": 18
+    "ancho": 21,
+    "alto": 8
    }
   },
   {
-   "sprite": "Interiores/farmacia_alivio_balanza",
-   "x": 452,
-   "pieY": 134,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 6,
-    "y": 0,
-    "ancho": 33,
-    "alto": 14
-   }
-  },
-  {
-   "sprite": "Interiores/farmacia_alivio_gondola_b",
-   "x": 342,
-   "pieY": 32,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 104,
-    "alto": 30
-   }
-  },
-  {
-   "sprite": "Interiores/farmacia_alivio_verde",
-   "x": 14,
-   "pieY": 170,
-   "desdePieSprite": 4,
-   "colisionador": {
-    "x": 8,
-    "y": 0,
-    "ancho": 25,
-    "alto": 12
-   }
-  },
-  {
-   "sprite": "Interiores/farmacia_alivio_verde",
+   "sprite": "Interiores/farmacia_alivio_gomero",
    "x": 462,
-   "pieY": 18,
-   "desdePieSprite": 4,
+   "pieY": 16,
+   "desdePieSprite": 8,
    "colisionador": {
-    "x": 8,
+    "x": 40,
     "y": 0,
     "ancho": 25,
-    "alto": 12
+    "alto": 10
    }
   }
  ],
  "personas": [
   {
    "personaje": "optica_ximena",
-   "x": 330,
-   "pieY": 206,
+   "x": 460,
+   "pieY": 160,
    "mirada": "abajo"
   }
  ],
  "puntos": [
   {
    "id": "caja",
-   "x": 374,
-   "y": 158,
-   "radio": 30,
+   "x": 444,
+   "y": 134,
+   "radio": 38,
    "texto": "Hablar",
    "accion": "decir",
-   "dice": "¿Le duele la guata? Primero agüita de menta, después vemos."
+   "dice": "Tómese una cada ocho horas y no me lea el papelito, que se asusta."
+  },
+  {
+   "id": "pesa",
+   "x": 517,
+   "y": 150,
+   "radio": 28,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "La pesa cobra cien pesos y siempre dice de más."
+  },
+  {
+   "id": "penas",
+   "x": 500,
+   "y": 222,
+   "radio": 24,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Estante de las penas: agüita de melisa y un pañuelo."
   }
  ]
 }

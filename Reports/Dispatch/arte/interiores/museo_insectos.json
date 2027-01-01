@@ -1,209 +1,236 @@
 {
  "id": "museo_insectos",
- "nombre": "Museo Entomológico",
- "anchoPx": 512,
- "altoPx": 384,
+ "nombre": "Museo de Insectos",
+ "anchoPx": 656,
+ "altoPx": 432,
  "fondo": "Interiores/museo_insectos_fondo",
- "entradaX": 256,
- "entradaY": 34,
+ "entradaX": 328,
+ "entradaY": 44,
  "salida": {
-  "x": 230,
+  "x": 306,
   "y": 0,
-  "ancho": 52,
+  "ancho": 44,
   "alto": 14
  },
  "muros": [
   {
    "x": 0,
-   "y": 278,
-   "ancho": 512,
-   "alto": 106
+   "y": 252,
+   "ancho": 656,
+   "alto": 180
   },
   {
    "x": 0,
    "y": 0,
    "ancho": 8,
-   "alto": 384
+   "alto": 432
   },
   {
-   "x": 504,
+   "x": 648,
    "y": 0,
    "ancho": 8,
-   "alto": 384
+   "alto": 432
   },
   {
    "x": 0,
    "y": 0,
-   "ancho": 228,
+   "ancho": 306,
    "alto": 18
   },
   {
-   "x": 284,
+   "x": 350,
    "y": 0,
-   "ancho": 228,
+   "ancho": 306,
    "alto": 18
   }
  ],
  "muebles": [
   {
-   "sprite": "Interiores/museo_insectos_meson",
-   "x": 186,
-   "pieY": 194,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 3,
-    "y": 0,
-    "ancho": 132,
-    "alto": 26
-   }
-  },
-  {
-   "sprite": "Interiores/museo_insectos_urna0",
-   "x": 44,
-   "pieY": 178,
-   "desdePieSprite": 5,
+   "sprite": "Interiores/museo_insectos_recep",
+   "x": 250,
+   "pieY": 174,
+   "desdePieSprite": 6,
    "colisionador": {
     "x": 5,
     "y": 0,
-    "ancho": 67,
-    "alto": 20
+    "ancho": 149,
+    "alto": 28
    }
   },
   {
-   "sprite": "Interiores/museo_insectos_urna1",
-   "x": 394,
-   "pieY": 178,
-   "desdePieSprite": 5,
+   "sprite": "Interiores/museo_insectos_escar",
+   "x": 26,
+   "pieY": 164,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 5,
+    "x": 7,
     "y": 0,
-    "ancho": 67,
-    "alto": 20
+    "ancho": 105,
+    "alto": 30
    }
   },
   {
-   "sprite": "Interiores/museo_insectos_urna2",
-   "x": 44,
-   "pieY": 84,
-   "desdePieSprite": 5,
+   "sprite": "Interiores/museo_insectos_morfo",
+   "x": 136,
+   "pieY": 164,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 5,
+    "x": 7,
     "y": 0,
-    "ancho": 67,
-    "alto": 20
+    "ancho": 105,
+    "alto": 30
    }
   },
   {
-   "sprite": "Interiores/museo_insectos_urna3",
-   "x": 394,
-   "pieY": 84,
-   "desdePieSprite": 5,
+   "sprite": "Interiores/museo_insectos_fosil",
+   "x": 428,
+   "pieY": 164,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 5,
+    "x": 7,
     "y": 0,
-    "ancho": 67,
-    "alto": 20
+    "ancho": 105,
+    "alto": 30
    }
   },
   {
-   "sprite": "Interiores/museo_insectos_urna0",
-   "x": 152,
-   "pieY": 94,
-   "desdePieSprite": 5,
+   "sprite": "Interiores/museo_insectos_aranas",
+   "x": 528,
+   "pieY": 164,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 5,
+    "x": 7,
     "y": 0,
-    "ancho": 67,
-    "alto": 20
+    "ancho": 105,
+    "alto": 30
    }
   },
   {
-   "sprite": "Interiores/museo_insectos_urna1",
-   "x": 286,
-   "pieY": 94,
-   "desdePieSprite": 5,
+   "sprite": "Interiores/museo_insectos_amonite",
+   "x": 290,
+   "pieY": 68,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 5,
+    "x": 12,
     "y": 0,
-    "ancho": 67,
-    "alto": 20
+    "ancho": 53,
+    "alto": 22
    }
   },
   {
-   "sprite": "Interiores/museo_insectos_verde",
-   "x": 14,
-   "pieY": 18,
-   "desdePieSprite": 4,
+   "sprite": "Interiores/museo_insectos_morfo",
+   "x": 70,
+   "pieY": 58,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 8,
+    "x": 7,
     "y": 0,
-    "ancho": 25,
-    "alto": 12
+    "ancho": 105,
+    "alto": 30
    }
   },
   {
-   "sprite": "Interiores/museo_insectos_verde",
-   "x": 460,
-   "pieY": 18,
-   "desdePieSprite": 4,
+   "sprite": "Interiores/museo_insectos_aranas",
+   "x": 470,
+   "pieY": 58,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 8,
+    "x": 7,
     "y": 0,
-    "ancho": 25,
-    "alto": 12
+    "ancho": 105,
+    "alto": 30
    }
   },
   {
    "sprite": "Interiores/museo_insectos_banca",
-   "x": 90,
-   "pieY": 22,
-   "desdePieSprite": 5,
+   "x": 160,
+   "pieY": 30,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 4,
+    "x": 7,
     "y": 0,
-    "ancho": 66,
-    "alto": 18
+    "ancho": 91,
+    "alto": 14
    }
   },
   {
-   "sprite": "Interiores/museo_insectos_banca",
-   "x": 344,
+   "sprite": "Interiores/museo_insectos_verde",
+   "x": 6,
    "pieY": 22,
-   "desdePieSprite": 5,
+   "desdePieSprite": 8,
    "colisionador": {
-    "x": 4,
+    "x": 40,
     "y": 0,
-    "ancho": 66,
-    "alto": 18
+    "ancho": 25,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/museo_insectos_verde",
+   "x": 560,
+   "pieY": 22,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 40,
+    "y": 0,
+    "ancho": 25,
+    "alto": 10
    }
   }
  ],
  "personas": [
   {
    "personaje": "guia_museo",
-   "x": 262,
-   "pieY": 224,
+   "x": 420,
+   "pieY": 178,
    "mirada": "abajo"
   }
  ],
  "puntos": [
   {
    "id": "meson",
-   "x": 252,
-   "y": 180,
-   "radio": 30,
+   "x": 420,
+   "y": 152,
+   "radio": 34,
    "texto": "Hablar",
    "accion": "decir",
    "dice": "Tranquilo, están todos dormidos. Bueno, casi todos."
   },
   {
    "id": "urna",
-   "x": 82,
-   "y": 164,
-   "radio": 30,
+   "x": 85,
+   "y": 150,
+   "radio": 34,
    "texto": "Mirar",
    "accion": "decir",
    "dice": "Un escarabajo que brilla como moneda nueva."
+  },
+  {
+   "id": "aranas",
+   "x": 594,
+   "y": 150,
+   "radio": 34,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Ocho tarántulas. La etiqueta dice nueve."
+  },
+  {
+   "id": "amonite",
+   "x": 328,
+   "y": 52,
+   "radio": 34,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Un caracol de cuando aquí había mar. Pesa más que la entrada."
+  },
+  {
+   "id": "morfos",
+   "x": 262,
+   "y": 242,
+   "radio": 22,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Ese azul no es pintura: es pura luz en el ala."
   }
  ]
 }

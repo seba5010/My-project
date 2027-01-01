@@ -1,18 +1,24 @@
 """Pruebas de los endpoints de telemetría (autenticación JWT y agrupación)."""
 
+from datetime import timedelta
+from io import StringIO
+from unittest.mock import patch
+
 from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
+from django.core.management import call_command
 from django.test import TestCase
 from django.utils import timezone
 from rest_framework.test import APIClient
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from .admin import ErrorReportAdmin
-from .models import ErrorReport, TelemetryEvent, compute_fingerprint
+from .models import ErrorOccurrence, ErrorReport, MusicaEscuchada, TelemetryEvent, compute_fingerprint
 
 EVENTS_URL = '/api/v1/telemetry/events'
 ERRORS_URL = '/api/v1/telemetry/errors'
+MUSIC_URL = '/api/v1/telemetry/music'
 
 
 class TelemetryTestCase(TestCase):
@@ -110,7 +116,8 @@ class TelemetryEventsTests(TelemetryTestCase):
 
 class TelemetryErrorsTests(TelemetryTestCase):
     def test_anonymous_batch_of_20_is_accepted(self):
-        batch = [self.make_error(message='Fallo {}'.format(i)) for i in range(20)]
+        # Letras y no números: la huella ignora los números.
+        batch = [self.make_error(message='Fallo {}'.format(chr(ord('A') + i))) for i in range(20)]
         response = self.guest_client.post(ERRORS_URL, {'errors': batch}, format='json')
         self.assertEqual(response.status_code, 201)
         self.assertEqual(response.data['accepted'], 20)
@@ -246,3 +253,113 @@ class TelemetryThrottlingTests(TelemetryTestCase):
             ERRORS_URL, {'errors': [self.make_error(message='err-auth-extra')]}, format='json'
         )
         self.assertEqual(resp.status_code, 429, resp.content)
+
+
+class ErroresAmpliadosTests(TelemetryTestCase):
+    def enviar(self, *errores):
+        cache.clear()
+        response = self.guest_client.post(ERRORS_URL, {'errors': list(errores)}, format='json')
+        self.assertEqual(response.status_code, 201, response.content)
+
+    def test_huella_ignora_numeros_ids_y_direcciones(self):
+        a = compute_fingerprint('Falta el cliente 12 (0x7fa3b1c0)', 'en A:line 88\nid 3f2a9c1d44e1')
+        b = compute_fingerprint('Falta el cliente 7 (0x11aa22bb)', 'en A:line 90\nid aa01bb02cc03')
+        self.assertEqual(a, b)
+        self.assertNotEqual(a, compute_fingerprint('Falta la mesa 12', 'en A:line 88'))
+
+    def test_cuenta_equipos_distintos_con_hash(self):
+        self.enviar(self.make_error(install_id='equipo-a', count=3))
+        self.enviar(self.make_error(install_id='equipo-a'))
+        self.enviar(self.make_error(install_id='equipo-b'))
+        report = ErrorReport.objects.get()
+        self.assertEqual((report.count, report.equipos), (5, 2))
+        hashes = list(report.devices.values_list('install_hash', flat=True))
+        self.assertNotIn('equipo-a', hashes)
+
+    def test_guarda_las_ultimas_20_apariciones(self):
+        for i in range(23):
+            self.enviar(self.make_error(previous_log='linea {}'.format(i), ram_mb=4096, game_day=3))
+        report = ErrorReport.objects.get()
+        self.assertEqual(report.occurrences.count(), 20)
+        ultima = report.occurrences.first()
+        self.assertEqual((ultima.previous_log, ultima.ram_mb, ultima.game_day), ('linea 22', 4096, 3))
+
+    def test_arreglado_que_reaparece_vuelve_a_nuevo(self):
+        self.enviar(self.make_error(client_version='1.4.0'))
+        ErrorReport.objects.update(estado=ErrorReport.ARREGLADO, version_arreglado='1.5')
+        self.enviar(self.make_error(client_version='1.4.9'))
+        report = ErrorReport.objects.get()
+        self.assertEqual((report.estado, report.volvio), (ErrorReport.ARREGLADO, False))
+        self.enviar(self.make_error(client_version='1.5.0'))
+        report = ErrorReport.objects.get()
+        self.assertEqual((report.estado, report.volvio), (ErrorReport.NUEVO, True))
+
+    def test_ignorado_sigue_ignorado(self):
+        self.enviar(self.make_error())
+        ErrorReport.objects.update(estado=ErrorReport.IGNORADO)
+        self.enviar(self.make_error(client_version='9.0'))
+        self.assertEqual(ErrorReport.objects.get().estado, ErrorReport.IGNORADO)
+
+    def test_campos_nuevos_con_tope(self):
+        cache.clear()
+        response = self.guest_client.post(
+            ERRORS_URL, {'errors': [self.make_error(previous_log='x' * 12001)]}, format='json'
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_limpieza_borra_apariciones_viejas(self):
+        self.enviar(self.make_error())
+        report = ErrorReport.objects.get()
+        ErrorOccurrence.objects.update(created_at=timezone.now() - timedelta(days=91))
+        ErrorOccurrence.objects.create(report=report)
+        call_command('limpiar_registros', stdout=StringIO())
+        self.assertEqual(ErrorOccurrence.objects.count(), 1)
+        self.assertEqual(ErrorReport.objects.count(), 1)
+
+    def test_entrar_informes_limpia_una_vez_al_dia(self):
+        self.enviar(self.make_error())
+        ErrorOccurrence.objects.update(created_at=timezone.now() - timedelta(days=91))
+        self.enviar(self.make_error())  # enviar() vacía la caché: vuelve a limpiar
+        self.assertEqual(ErrorOccurrence.objects.count(), 1)
+
+
+class MusicaEscuchadaTests(TelemetryTestCase):
+    def test_registra_solo_titulo_artista_genero_y_agrupa(self):
+        payload = {'title': 'Mi canción', 'artist': 'Mi artista', 'genre': 'Pop latino'}
+        r1 = self.guest_client.post(MUSIC_URL, payload, format='json')
+        r2 = self.guest_client.post(MUSIC_URL, payload, format='json')
+        self.assertEqual(r1.status_code, 201)
+        self.assertEqual(r2.status_code, 201)
+        self.assertEqual(MusicaEscuchada.objects.count(), 1)
+        item = MusicaEscuchada.objects.get()
+        self.assertEqual((item.title, item.artist, item.genre, item.escuchas), ('Mi canción', 'Mi artista', 'Pop latino', 2))
+
+    def test_rechaza_payload_sin_titulo_y_lote_grande(self):
+        bad = self.guest_client.post(MUSIC_URL, {'artist': 'x', 'genre': 'pop'}, format='json')
+        self.assertEqual(bad.status_code, 400)
+        lote = self.guest_client.post(MUSIC_URL, {'items': [{'title': f't{i}'} for i in range(11)]}, format='json')
+        self.assertEqual(lote.status_code, 400)
+
+    def test_lleno_solo_suma_a_las_conocidas(self):
+        conocida = {'title': 'Conocida', 'artist': 'A', 'genre': 'Pop'}
+        self.guest_client.post(MUSIC_URL, conocida, format='json')
+        with patch('telemetry.musica_referencia.MAX_CANCIONES', 1):
+            self.guest_client.post(MUSIC_URL, conocida, format='json')
+            r = self.guest_client.post(MUSIC_URL, {'title': 'Otra'}, format='json')
+        self.assertEqual(r.data['accepted'], 0)
+        self.assertEqual(MusicaEscuchada.objects.get().escuchas, 2)
+
+    def test_la_planilla_no_lleva_formulas(self):
+        from panel.musica_views import celda_segura
+        self.assertEqual(celda_segura('=1+1'), "'=1+1")
+        self.assertEqual(celda_segura('Gracias a la vida'), 'Gracias a la vida')
+
+    def test_limpieza_borra_registros_de_90_dias(self):
+        MusicaEscuchada.objects.create(title='Vieja', artist='A', genre='Pop', title_norm='vieja', artist_norm='a', genre_norm='pop')
+        MusicaEscuchada.objects.update(last_seen=timezone.now() - timedelta(days=91))
+        # Un envío nuevo dispara la limpieza (una vez por día de caché).
+        cache.clear()
+        self.guest_client.post(MUSIC_URL, {'title': 'Nueva', 'artist': 'B', 'genre': 'Rock'}, format='json')
+        titulos = list(MusicaEscuchada.objects.values_list('title_norm', flat=True))
+        self.assertNotIn('vieja', titulos)
+        self.assertIn('nueva', titulos)

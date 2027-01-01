@@ -1,332 +1,323 @@
 {
   "id": "cafe_once",
   "nombre": "Café La Once",
-  "anchoPx": 512,
-  "altoPx": 384,
+  "anchoPx": 608,
+  "altoPx": 416,
   "fondo": "Interiores/cafe_once_fondo",
-  "entradaX": 256,
-  "entradaY": 34,
+  "entradaX": 304,
+  "entradaY": 44,
   "salida": {
-    "x": 230,
+    "x": 282,
     "y": 0,
-    "ancho": 52,
+    "ancho": 44,
     "alto": 14
   },
   "muros": [
     {
       "x": 0,
-      "y": 278,
-      "ancho": 512,
-      "alto": 106
+      "y": 243,
+      "ancho": 608,
+      "alto": 173
     },
     {
       "x": 0,
       "y": 0,
       "ancho": 8,
-      "alto": 384
+      "alto": 416
     },
     {
-      "x": 504,
+      "x": 600,
       "y": 0,
       "ancho": 8,
-      "alto": 384
+      "alto": 416
     },
     {
       "x": 0,
       "y": 0,
-      "ancho": 228,
+      "ancho": 282,
       "alto": 18
     },
     {
-      "x": 284,
+      "x": 326,
       "y": 0,
-      "ancho": 228,
+      "ancho": 282,
       "alto": 18
     }
   ],
   "muebles": [
     {
-      "sprite": "Interiores/cafe_once_vitrina",
-      "x": 112,
-      "pieY": 178,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 3,
-        "y": 0,
-        "ancho": 290,
-        "alto": 28
-      }
-    },
-    {
-      "sprite": "Interiores/cafe_once_mesa0",
-      "x": 54,
-      "pieY": 100,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 5,
-        "y": 0,
-        "ancho": 52,
-        "alto": 24
-      }
-    },
-    {
-      "sprite": "Interiores/cafe_once_silla_este",
-      "x": 28,
-      "pieY": 100,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/cafe_once_silla_oeste",
-      "x": 112,
-      "pieY": 100,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/cafe_once_mesa1",
-      "x": 178,
-      "pieY": 116,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 5,
-        "y": 0,
-        "ancho": 52,
-        "alto": 24
-      }
-    },
-    {
-      "sprite": "Interiores/cafe_once_silla_este",
-      "x": 152,
-      "pieY": 116,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/cafe_once_silla_oeste",
-      "x": 236,
-      "pieY": 116,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/cafe_once_mesa0",
-      "x": 300,
-      "pieY": 100,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 5,
-        "y": 0,
-        "ancho": 52,
-        "alto": 24
-      }
-    },
-    {
-      "sprite": "Interiores/cafe_once_silla_este",
-      "x": 274,
-      "pieY": 100,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/cafe_once_silla_oeste",
-      "x": 358,
-      "pieY": 100,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/cafe_once_mesa1",
-      "x": 408,
-      "pieY": 116,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 5,
-        "y": 0,
-        "ancho": 52,
-        "alto": 24
-      }
-    },
-    {
-      "sprite": "Interiores/cafe_once_silla_este",
-      "x": 382,
-      "pieY": 116,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/cafe_once_silla_oeste",
-      "x": 466,
-      "pieY": 116,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/cafe_once_mesa0",
-      "x": 60,
-      "pieY": 26,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 5,
-        "y": 0,
-        "ancho": 52,
-        "alto": 24
-      }
-    },
-    {
-      "sprite": "Interiores/cafe_once_silla_este",
+      "sprite": "Interiores/cafe_once_collage",
       "x": 34,
-      "pieY": 26,
-      "desdePieSprite": 4,
+      "pieY": 228,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 6,
         "y": 0,
-        "ancho": 22,
-        "alto": 14
+        "ancho": 41,
+        "alto": 10
       }
     },
     {
-      "sprite": "Interiores/cafe_once_silla_oeste",
-      "x": 118,
-      "pieY": 26,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/cafe_once_mesa1",
-      "x": 390,
-      "pieY": 34,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/cafe_once_meson",
+      "x": 456,
+      "pieY": 170,
+      "desdePieSprite": 6,
       "colisionador": {
         "x": 5,
         "y": 0,
-        "ancho": 52,
-        "alto": 24
-      }
-    },
-    {
-      "sprite": "Interiores/cafe_once_silla_este",
-      "x": 364,
-      "pieY": 34,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/cafe_once_silla_oeste",
-      "x": 448,
-      "pieY": 34,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/cafe_once_estante",
-      "x": 14,
-      "pieY": 214,
-      "desdePieSprite": 6,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 70,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/cafe_once_estante",
-      "x": 420,
-      "pieY": 214,
-      "desdePieSprite": 6,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 70,
-        "alto": 14
+        "ancho": 137,
+        "alto": 30
       }
     },
     {
       "sprite": "Interiores/cafe_once_verde",
-      "x": 326,
-      "pieY": 18,
-      "desdePieSprite": 4,
+      "x": 8,
+      "pieY": 20,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 34,
+        "y": 0,
+        "ancho": 24,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/cafe_once_m0",
+      "x": 88,
+      "pieY": 136,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 59,
+        "alto": 20
+      }
+    },
+    {
+      "sprite": "Interiores/cafe_once_este",
+      "x": 56,
+      "pieY": 134,
+      "desdePieSprite": 6,
       "colisionador": {
         "x": 8,
         "y": 0,
-        "ancho": 25,
-        "alto": 12
+        "ancho": 29,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cafe_once_oeste",
+      "x": 152,
+      "pieY": 134,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 29,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cafe_once_sur",
+      "x": 104,
+      "pieY": 170,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 29,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cafe_once_m1",
+      "x": 262,
+      "pieY": 152,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 59,
+        "alto": 20
+      }
+    },
+    {
+      "sprite": "Interiores/cafe_once_este",
+      "x": 230,
+      "pieY": 150,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 29,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cafe_once_oeste",
+      "x": 326,
+      "pieY": 150,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 29,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cafe_once_sur",
+      "x": 278,
+      "pieY": 186,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 29,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cafe_once_m0",
+      "x": 112,
+      "pieY": 42,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 59,
+        "alto": 20
+      }
+    },
+    {
+      "sprite": "Interiores/cafe_once_este",
+      "x": 80,
+      "pieY": 40,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 29,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cafe_once_oeste",
+      "x": 176,
+      "pieY": 40,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 29,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cafe_once_sur",
+      "x": 128,
+      "pieY": 76,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 29,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cafe_once_m1",
+      "x": 436,
+      "pieY": 58,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 59,
+        "alto": 20
+      }
+    },
+    {
+      "sprite": "Interiores/cafe_once_este",
+      "x": 404,
+      "pieY": 56,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 29,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cafe_once_oeste",
+      "x": 500,
+      "pieY": 56,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 29,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cafe_once_sur",
+      "x": 452,
+      "pieY": 92,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 29,
+        "alto": 14
       }
     }
   ],
   "personas": [
     {
       "personaje": "garzona",
-      "x": 330,
-      "pieY": 212,
+      "x": 446,
+      "pieY": 176,
       "mirada": "abajo"
     }
   ],
   "puntos": [
     {
       "id": "caja",
-      "x": 374,
-      "y": 164,
-      "radio": 30,
+      "x": 452,
+      "y": 150,
+      "radio": 40,
       "texto": "Hablar",
       "accion": "decir",
       "dice": "La once es sagrada, joven. ¿Le sirvo un tecito?"
+    },
+    {
+      "id": "radio",
+      "x": 262,
+      "y": 234,
+      "radio": 34,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Suena un bolero. El parlante izquierdo se la sabe mejor que el derecho."
+    },
+    {
+      "id": "patentes",
+      "x": 330,
+      "y": 234,
+      "radio": 26,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Té 1735. Dicen que era la patente de un camión que repartía leche."
+    },
+    {
+      "id": "fotos",
+      "x": 56,
+      "y": 214,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Viajes de clientes. Ninguno pagó la foto con café, pero la dejaron."
     }
   ]
 }

@@ -1,0 +1,5 @@
+(node:11784) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[codex] Starting Codex task thread.
+[codex] Thread ready (01a2b884-a4f5-7b53-9fa4-8efc3b27035f).
+[codex] Turn started (01a2b884-a7e0-7d40-b0ec-5ba7a4924dd2).

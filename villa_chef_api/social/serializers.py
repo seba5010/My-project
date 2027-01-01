@@ -41,6 +41,21 @@ def serialize_profile(
     return data
 
 
+def serialize_transferencia(transferencia, from_name='', to_name=''):
+    return {
+        'id': transferencia.pk,
+        'from_user_id': transferencia.from_user_id,
+        'to_user_id': transferencia.to_user_id,
+        'from_name': from_name or f'Chef-{transferencia.from_user_id:04d}',
+        'to_name': to_name or f'Chef-{transferencia.to_user_id:04d}',
+        'amount': transferencia.amount,
+        'estado': transferencia.estado,
+        'client_id': transferencia.client_id,
+        'created_at': transferencia.created_at.isoformat(),
+        'resolved_at': transferencia.resolved_at.isoformat() if transferencia.resolved_at is not None else None,
+    }
+
+
 def serialize_request(friend_request, other_profile, other_user_id):
     return {
         'id': friend_request.pk,

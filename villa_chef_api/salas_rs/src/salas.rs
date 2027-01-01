@@ -7,7 +7,7 @@ use serde_json::{json, Value};
 /// Sin 0 O 1 I L, que se confunden al dictarlos. Son 31 signos.
 const SIGNOS: &[u8] = b"23456789ABCDEFGHJKMNPQRSTUVWXYZ";
 const LARGO_CODIGO: usize = 6;
-const MODOS: [&str; 3] = ["Coop", "ChefVsChef", "RecipeTrading"];
+const MODOS: [&str; 4] = ["Coop", "ChefVsChef", "RecipeTrading", "Pool"];
 const VERSION: i64 = 1;
 const MAX_BYTES: usize = 70_000;
 const MAX_POR_SEGUNDO: u32 = 60;
@@ -16,6 +16,7 @@ const MAX_SALAS: usize = 5_000;
 const TTL_ESPERA: f64 = 600.0;
 const TTL_INACTIVA: f64 = 1_800.0;
 const INTERVALO_LIMPIEZA: f64 = 30.0;
+const INTERVALO_LLENO: f64 = 1.0;
 const MAX_VENTAS: i64 = 100_000_000;
 /// Dos rondas de tablero de 90 s; un resultado mucho antes no salió de jugarlas.
 const MIN_PARTIDA: f64 = 150.0;
@@ -171,7 +172,10 @@ impl Salas {
 
     pub fn recibir(&mut self, yo: &str, texto: &str, ahora: f64) -> Envios {
         let avisos = match self.ultima_limpieza {
-            Some(u) if ahora - u >= INTERVALO_LIMPIEZA || self.salas.len() >= self.max_salas => {
+            // Con el servidor lleno se limpia más seguido, pero nunca en cada mensaje.
+            Some(u) if ahora - u >= INTERVALO_LIMPIEZA
+                || (self.salas.len() >= self.max_salas && ahora - u >= INTERVALO_LLENO) =>
+            {
                 self.limpiar(ahora)
             }
             Some(_) => Vec::new(),

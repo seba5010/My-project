@@ -279,15 +279,19 @@
    "texto": "Mirar",
    "accion": "decir",
    "dice": "TESORERÍA. Cerrado por colación."
-  },
+  }
+ ],
+ "pasos": [
   {
-   "id": "alcaldia",
+   "id": "escala",
    "x": 368,
-   "y": 300,
+   "y": 302,
    "radio": 30,
-   "texto": "Mirar",
-   "accion": "decir",
-   "dice": "La alcaldía. Solo con hora pedida."
+   "destino": "municipalidad_p2",
+   "destinoPaso": "escala",
+   "texto": "Subir al salón del concejo",
+   "llegadaX": 368,
+   "llegadaY": 270
   }
  ]
 }

@@ -20,6 +20,8 @@ from rest_framework.response import Response
 from rest_framework.throttling import UserRateThrottle
 from rest_framework.views import APIView
 
+from stats.models import PlayerStats
+
 from .models import Progress
 
 MAX_TOP = 100
@@ -135,9 +137,56 @@ class CharactersView(APIView):
                 'count': row['count'],
                 'percentage': percentage,
             })
+
+        stats_qs = PlayerStats.objects.all()
+        total_stats = stats_qs.count()
+        helper_rows = (
+            stats_qs.exclude(helper_character_id='')
+            .values('helper_character_id')
+            .annotate(count=Count('id'))
+            .order_by('-count', 'helper_character_id')
+        )
+        helper_entries = []
+        for row in helper_rows:
+            percentage = round(row['count'] * 100.0 / total_stats, 2) if total_stats else 0.0
+            helper_entries.append({
+                'character_id': row['helper_character_id'],
+                'count': row['count'],
+                'percentage': percentage,
+            })
+
+        outfit_rows = stats_qs.exclude(chef_outfit='').values('chef_outfit').annotate(count=Count('id'))
+        outfit_map = {row['chef_outfit']: row['count'] for row in outfit_rows}
+        outfit_counts = {
+            'black': outfit_map.get('ChefBlack', 0),
+            'white': outfit_map.get('ChefWhite', 0),
+        }
+
+        def _top_con_uniforme(uniforme):
+            fila = (
+                stats_qs.filter(chef_outfit=uniforme)
+                .exclude(character_id='')
+                .values('character_id')
+                .annotate(count=Count('id'))
+                .order_by('-count', 'character_id')
+                .first()
+            )
+            if not fila:
+                return {'character_id': '', 'count': 0, 'percentage': 0.0}
+            porcentaje = round(fila['count'] * 100.0 / total_stats, 2) if total_stats else 0.0
+            return {'character_id': fila['character_id'], 'count': fila['count'], 'percentage': porcentaje}
+
+        outfit_top = {
+            'black': _top_con_uniforme('ChefBlack'),
+            'white': _top_con_uniforme('ChefWhite'),
+        }
+
         return Response({
             'total_users': total_users,
             'entries': entries,
+            'helper_entries': helper_entries,
+            'outfit_counts': outfit_counts,
+            'outfit_top': outfit_top,
         })
 
 

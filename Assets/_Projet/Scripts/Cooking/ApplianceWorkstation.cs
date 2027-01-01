@@ -82,6 +82,7 @@ namespace VillaDelChef.Cooking
         }
         public void Interact()
         {
+            if (Economy.CuentasDelMes.SinLuz) return;
             if(State==StationState.Idle){ if (CookStationUI.Instance is var cookStationUIRef && cookStationUIRef != null) cookStationUIRef.OpenForAppliance(this); }
             else if(State==StationState.DishReady)CollectResult();
             else if(State==StationState.Burnt){ if (KitchenActor.DefaultActor is var kitchenActorRef && kitchenActorRef != null) kitchenActorRef.RequestApplianceClean(this); }
@@ -302,6 +303,7 @@ namespace VillaDelChef.Cooking
         public bool RequestStart(ApplianceOperation op)=>KitchenActor.DefaultActor!=null&&KitchenActor.DefaultActor.RequestAppliance(this,op);
         public bool Reserve(KitchenActor actor,ApplianceOperation op)
         {
+            if (Economy.CuentasDelMes.SinLuz) return false;
             if(actor==null||TaskOwner!=null||!CheckForActor(op,out _,true,actor))return false;
             pending=op;TaskOwner=actor;state=StationState.Preparing;PreparationStep=0;IsPreparingAtStation=false;return true;
         }
@@ -326,14 +328,22 @@ namespace VillaDelChef.Cooking
             else ok=InventoryManager.Instance!=null&&InventoryManager.Instance.ConsumeIngredients(op.requirements);
             if(!ok){state=StationState.Preparing;return false;}
             KitchenEquipment.RecordUse(op.craft!=null?op.craft.requiredToolIDs:null,op.action);
+            bool usaBidon = false;
             if(op.action==ProductionAction.Wash)
             {
+                usaBidon = Economy.CuentasDelMes.SinAgua;
+                if (usaBidon)
+                    Economy.CuentasDelMes.PagarBidonLavado();
                 WashStation wash = Object.GetComponent<WashStation>();
                 if (wash != null) wash.PlayWashEffect();
             }
             IsPreparingAtStation=false;TaskOwner=null;
             if(op.kind==ApplianceOperationKind.StoreIngredient||op.kind==ApplianceOperationKind.RetrieveIngredient||op.kind==ApplianceOperationKind.StoreDish||op.kind==ApplianceOperationKind.ThawDish)Reset();
-            else if(Craft==null){elapsed=0;duration=CookingRules.EffectiveCookTime(op.seconds,op.kind==ApplianceOperationKind.Craft?Stars(op):0);}
+            else if(Craft==null){
+                elapsed=0;
+                duration=CookingRules.EffectiveCookTime(op.seconds,op.kind==ApplianceOperationKind.Craft?Stars(op):0);
+                if (usaBidon) duration *= 2f;
+            }
             if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();return true;
         }
         public void CollectResult(){if(KitchenActor.DefaultActor==null||!KitchenActor.DefaultActor.RequestApplianceCollect(this)){ if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.ShowWarning("Personaje ocupado, ruta bloqueada o mesón lleno",transform.position+Vector3.up); }}

@@ -402,8 +402,8 @@ namespace VillaDelChef.Social
                 _fuenteVoz.playOnAwake = false;
                 _fuenteVoz.loop = true;
                 _fuenteVoz.spatialBlend = 0f;
-                _fuenteVoz.volume = 1f;
             }
+            _fuenteVoz.volume = ObtenerVolumenEfectos();
 
             if (_clipSalida != null)
             {
@@ -551,7 +551,7 @@ namespace VillaDelChef.Social
             if (am != null && am.musicSource != null)
             {
                 _musicaAtenuada = am.musicSource;
-                _volumenMusicaAntes = _musicaAtenuada.volume;
+                _volumenMusicaAntes = ObtenerVolumenMusicaActual(am);
                 _musicaAtenuada.volume = _volumenMusicaAntes * FactorMusicaEnLlamada;
             }
 
@@ -562,7 +562,7 @@ namespace VillaDelChef.Social
                 if (src != null)
                 {
                     _radioAtenuada = src;
-                    _volumenRadioAntes = src.volume;
+                    _volumenRadioAntes = ObtenerVolumenRadioActual(radio);
                     src.volume = _volumenRadioAntes * FactorMusicaEnLlamada;
                 }
             }
@@ -575,14 +575,39 @@ namespace VillaDelChef.Social
 
             if (_musicaAtenuada != null)
             {
-                _musicaAtenuada.volume = _volumenMusicaAntes;
+                // Si el jugador movió el volumen durante la llamada, manda el suyo.
+                if (Mathf.Approximately(_musicaAtenuada.volume, _volumenMusicaAntes * FactorMusicaEnLlamada))
+                    _musicaAtenuada.volume = _volumenMusicaAntes;
                 _musicaAtenuada = null;
             }
             if (_radioAtenuada != null)
             {
-                _radioAtenuada.volume = _volumenRadioAntes;
+                CustomRadioManager radio = CustomRadioManager.Instance;
+                _radioAtenuada.volume = ObtenerVolumenRadioActual(radio);
                 _radioAtenuada = null;
             }
+        }
+
+        private static float ObtenerVolumenEfectos()
+        {
+            AudioManager am = AudioManager.ExistingInstance;
+            if (am != null && am.sfxSource != null)
+                return Mathf.Clamp01(am.sfxSource.volume);
+            return Mathf.Clamp01(PlayerPrefs.GetFloat("VDC_SfxVolume", 1f));
+        }
+
+        private static float ObtenerVolumenMusicaActual(AudioManager am)
+        {
+            if (am != null && am.musicSource != null)
+                return Mathf.Clamp01(am.musicSource.volume);
+            return Mathf.Clamp01(PlayerPrefs.GetFloat("VDC_MusicVolume", 1f));
+        }
+
+        private static float ObtenerVolumenRadioActual(CustomRadioManager radio)
+        {
+            if (radio != null)
+                return Mathf.Clamp01(radio.Volume);
+            return Mathf.Clamp01(PlayerPrefs.GetFloat("VDC_RadioVolume", 0.85f));
         }
     }
 }

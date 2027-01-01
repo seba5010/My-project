@@ -71,6 +71,16 @@ namespace VillaDelChef.UI.Multiplayer
         /// <summary>
         /// Muestra el lobby multijugador, asegurando su existencia procedural y anidado en el Canvas de pantalla adecuado.
         /// </summary>
+        public static bool Visible => Instance != null && Instance.lobbyRoot != null && Instance.lobbyRoot.activeInHierarchy;
+
+        /// <summary>Bajo el nivel 5 la pantalla explica por qué y no abre ni busca salas.</summary>
+        private bool Cerrado()
+        {
+            if (VillaDelChef.Core.MultijugadorAcceso.PermitidoConPrueba(out string motivo)) return false;
+            UpdateStatus($"<color=#8A3F00>{motivo}</color>");
+            return true;
+        }
+
         public static MultiplayerLobbyUI ShowLobby()
         {
             MultiplayerLobbyUI ui = Instance;
@@ -138,6 +148,7 @@ namespace VillaDelChef.UI.Multiplayer
                 if (lobbyRoot != null && lobbyRoot.activeSelf) Hide(); // empezó la partida
                 return;
             }
+            if (AmigosPanelUI.Abierto || DialogoSocial.Abierto) return; // ellos atienden Atrás
             if (lobbyRoot != null && lobbyRoot.activeSelf && EscapeRouter.TryConsume(EscapePriority.Panel))
             {
                 Hide();
@@ -269,6 +280,7 @@ namespace VillaDelChef.UI.Multiplayer
             qaVsToggleButton = Junta3UI.Boton("QaVsToggleBtn", windowTransform, "", "secondary", new Vector2(-440f, -374f), new Vector2(260f, 56f), OnToggleQaVsClicked);
             _qaVsToggleText = qaVsToggleButton.GetComponentInChildren<Text>();
 
+            Junta3UI.Boton("AmigosBtn", windowTransform, "AMIGOS", "primary", new Vector2(-574f, 420f), new Vector2(184f, 72f), () => AmigosPanelUI.Abrir(windowTransform));
             closeButton.transform.SetAsLastSibling();
             RefreshVsLockPresentation();
             RegisterListeners();
@@ -493,6 +505,7 @@ namespace VillaDelChef.UI.Multiplayer
             if (lobbyRoot != null) lobbyRoot.SetActive(true);
             EscapeRouter.Register(this, Hide);
             SelectMode(_selectedMode == MultiplayerGameMode.SinglePlayer ? MultiplayerGameMode.Coop : _selectedMode);
+            RefreshVsLockPresentation();
             PintarChefs();
             if (PlayerPrefs.GetInt("VDC_OnlineActivityNoticeShown", 0) == 0)
             {
@@ -500,11 +513,13 @@ namespace VillaDelChef.UI.Multiplayer
                 PlayerPrefs.Save();
                 UpdateStatus("Quien administra el juego ve tu nivel, tu tiempo jugado y tus resultados (se apaga en Ajustes).");
             }
+            Cerrado();
         }
 
         public void Hide()
         {
             EscapeRouter.Unregister(this);
+            if (AmigosPanelUI.Abierto) AmigosPanelUI.Activo.Cerrar();
             QuitarChefs();
             if (lobbyRoot != null) lobbyRoot.SetActive(false);
             if (LanDiscoveryBeacon.Instance is var lanDiscoveryBeaconRef && lanDiscoveryBeaconRef != null) lanDiscoveryBeaconRef.StopListening();
@@ -539,6 +554,7 @@ namespace VillaDelChef.UI.Multiplayer
 
         private void OnCreateRoomClicked()
         {
+            if (Cerrado()) return;
             if (_selectedMode == MultiplayerGameMode.ChefVsChef)
             {
                 if (!ChefVsChefController.IsVsModeUnlocked)
@@ -579,12 +595,14 @@ namespace VillaDelChef.UI.Multiplayer
 
         private void OnSearchLanClicked()
         {
+            if (Cerrado()) return;
             UpdateStatus("Buscando salas en tu Wi-Fi...");
             if (LanDiscoveryBeacon.Instance is var lanDiscoveryBeaconRef && lanDiscoveryBeaconRef != null) lanDiscoveryBeaconRef.StartListening();
         }
 
         private void OnCreateOnlineClicked()
         {
+            if (Cerrado()) return;
             if (_selectedMode == MultiplayerGameMode.ChefVsChef)
             {
                 if (!ChefVsChefController.IsVsModeUnlocked)
@@ -612,6 +630,7 @@ namespace VillaDelChef.UI.Multiplayer
 
         private void OnJoinOnlineClicked()
         {
+            if (Cerrado()) return;
             if (MultiplayerManager.Instance == null)
             {
                 UpdateStatus("<color=#A32018>El servicio de red no está disponible.</color>");
@@ -631,6 +650,13 @@ namespace VillaDelChef.UI.Multiplayer
             });
         }
 
+        /// <summary>Entra con el código de una invitación, igual que si se escribiera a mano.</summary>
+        public void EntrarConCodigo(string codigo)
+        {
+            if (onlineCodeInput != null) onlineCodeInput.text = codigo;
+            OnJoinOnlineClicked();
+        }
+
         private void HandleOnlineRoom(string codigo)
         {
             _codigo = codigo;
@@ -642,6 +668,7 @@ namespace VillaDelChef.UI.Multiplayer
 
         private void OnManualConnectClicked()
         {
+            if (Cerrado()) return;
             if (MultiplayerManager.Instance == null)
             {
                 UpdateStatus("<color=#A32018>El servicio de red no está disponible.</color>");
@@ -703,6 +730,7 @@ namespace VillaDelChef.UI.Multiplayer
                 string hostModeRaw = host.gameMode;
                 Junta3UI.Boton("JoinBtn", fila.rectTransform, "UNIRSE", "success", new Vector2(168f, 0f), new Vector2(140f, 50f), () =>
                 {
+                    if (Cerrado()) return;
                     if (MultiplayerManager.Instance == null)
                     {
                         UpdateStatus("<color=#A32018>El servicio de red no está disponible.</color>");
@@ -745,6 +773,7 @@ namespace VillaDelChef.UI.Multiplayer
 
         private void OnOpenModeViewClicked()
         {
+            if (Cerrado()) return;
             if (_selectedMode == MultiplayerGameMode.ChefVsChef &&
                 !VillaDelChef.Network.Modes.ChefVsChefController.IsVsModeUnlocked)
             {
@@ -789,8 +818,13 @@ namespace VillaDelChef.UI.Multiplayer
                 Text lbl = chefVsChefModeButton.GetComponentInChildren<Text>();
                 if (lbl != null)
                 {
-                    lbl.text = unlocked ? "CHEF VS CHEF" : "VS (PRONTO)";
+                    lbl.text = unlocked ? "CHEF VS CHEF" : "VS (NIVEL 5)";
                 }
+            }
+            if (qaVsToggleButton != null)
+            {
+                qaVsToggleButton.gameObject.SetActive(VillaDelChef.Network.Modes.ChefVsChefController.CanPlaytestVs &&
+                    !VillaDelChef.Core.MultijugadorAcceso.Permitido(out _));
             }
             if (_qaVsToggleText != null)
             {

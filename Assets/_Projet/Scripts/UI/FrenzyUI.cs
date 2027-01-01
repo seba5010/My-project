@@ -190,6 +190,7 @@ namespace VillaDelChef.UI
 
                 progressBarFill = barFillObj.GetComponent<Image>();
                 progressBarFill.color = new Color(1.0f, 0.75f, 0.15f); // Oro ámbar
+                progressBarFill.sprite = VillaDelChef.UI.Casino.CasinoUICommon.Liso; // sin sprite, Filled se ve siempre lleno
                 progressBarFill.type = Image.Type.Filled;
                 progressBarFill.fillMethod = Image.FillMethod.Horizontal;
                 progressBarFill.fillOrigin = (int)Image.OriginHorizontal.Left;

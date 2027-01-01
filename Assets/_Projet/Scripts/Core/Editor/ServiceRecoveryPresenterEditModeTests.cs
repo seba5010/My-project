@@ -437,6 +437,8 @@ namespace VillaDelChef.EditorTests
         public void RecoveryPresenter_BuyFromSupplier_OpensPhoneUI()
         {
             // Arrange
+            foreach (var anterior in Object.FindObjectsByType<PhoneUIController>(FindObjectsInactive.Include))
+                Object.DestroyImmediate(anterior.gameObject);
             var phoneController = Track(new GameObject("PhoneUIController_Test")).AddComponent<PhoneUIController>();
             InvokeLifecycle(phoneController, "Awake");
             // PhoneUIController se inicializa en Awake con SceneManager.sceneLoaded hook

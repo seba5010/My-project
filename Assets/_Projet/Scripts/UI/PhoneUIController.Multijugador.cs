@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using VillaDelChef.Core;
 using VillaDelChef.Network;
 using VillaDelChef.Network.Modes;
 using VillaDelChef.Network.Transport;
@@ -26,13 +27,19 @@ namespace VillaDelChef.UI
                     EmeraldGreen, ShowAmigos);
             }
 
+            if (!MultijugadorAcceso.Permitido(out string motivo))
+            {
+                ShowMultijugadorCerrado(motivo);
+                return;
+            }
+
             MultiplayerManager mgr = MultiplayerManager.Instance;
             bool connected = mgr != null && mgr.IsConnected;
             string roleLabel = mgr != null ? GetMultiplayerRoleLabel(mgr.Role) : "Sin sesión";
             string modeLabel = mgr != null ? GetMultiplayerModeLabel(mgr.ActiveMode) : "Individual";
 
             // 1. Estado de conexión actual
-            RectTransform statusCard = AddCard("MpStatusCard", 108, ScreenCreamColor);
+            RectTransform statusCard = AddCard("MpStatusCard", 84, ScreenCreamColor);
             VerticalLayoutGroup svlg = statusCard.gameObject.AddComponent<VerticalLayoutGroup>();
             svlg.padding = new RectOffset(14, 14, 10, 10);
             svlg.spacing = 4;
@@ -44,8 +51,6 @@ namespace VillaDelChef.UI
             string connState = connected ? "<color=#2E7D32><b>jugando con otro chef</b></color>" : "<color=#7A5533>sin sala abierta</color>";
             AddLabel(statusCard, $"Estado: {connState}", 17, TextAnchor.MiddleLeft, DarkText, true, 24);
             AddLabel(statusCard, $"{roleLabel}  |  Modo: {modeLabel}", 14, TextAnchor.MiddleLeft, MutedText, false, 22);
-            AddLabel(statusCard, $"Modo Chef VS Chef: {(ChefVsChefController.IsVsModeUnlocked ? "Disponible (prueba)" : "Próximamente")}",
-                14, TextAnchor.MiddleLeft, GoldenTitle, true, 22);
 
             // 2. Botón principal para abrir el Lobby P2P completo
             AddMultiplayerActionCard("LobbyCard", "Jugar con otro chef",
@@ -73,28 +78,41 @@ namespace VillaDelChef.UI
                     RecipeTradingUI.ShowTradingModal();
                 });
 
-            if (!ChefVsChefController.CanPlaytestVs)
-            {
-                AddMultiplayerActionCard("VsCard", "Chef VS Chef",
-                    "Próximamente", null, default, null);
-                return;
-            }
+            AddVsCard();
+        }
 
+        private void AddVsCard()
+        {
             AddMultiplayerActionCard("VsCard", "Chef VS Chef",
-                ChefVsChefController.IsVsModeUnlocked
-                    ? "Junta 3 platillos y vende más que tu rival. Si empatan, ¡a los puños!"
-                    : "Se habilitará en una actualización futura.",
-                ChefVsChefController.IsVsModeUnlocked ? "PRACTICAR" : "ACTIVAR PRUEBA VS",
-                new Color(0.62f, 0.24f, 0.22f), () =>
+                "Junta 3 platillos y vende más que tu rival. Si empatan, ¡a los puños!",
+                "PRACTICAR", new Color(0.62f, 0.24f, 0.22f), () =>
                 {
-                    if (!ChefVsChefController.IsVsModeUnlocked)
-                    {
-                        ChefVsChefController.QaPlaytestUnlockEnabled = true;
-                        ShowMultijugador();
-                        return;
-                    }
                     ClosePhone();
                     ElegirModoVsUI.Abrir("¿CÓMO QUIERES JUGAR?", modo => Junta3UI.Practicar(modo));
+                });
+        }
+
+        private void ShowMultijugadorCerrado(string motivo)
+        {
+            int nivel = CityAccessConfig.GetCurrentPlayerLevel();
+            int faltan = MultijugadorAcceso.NivelRequerido - nivel;
+            string detalle = faltan > 0
+                ? $"{motivo} Vas en el nivel {nivel}: te {(faltan == 1 ? "falta 1 nivel" : $"faltan {faltan} niveles")}."
+                : motivo;
+            AddMultiplayerActionCard("MpBloqueadoCard", "Multijugador", detalle, null, default, null);
+
+            // Prueba antes del nivel 5: solo en desarrollo.
+            if (!ChefVsChefController.CanPlaytestVs) return;
+            if (ChefVsChefController.QaPlaytestUnlockEnabled)
+            {
+                AddVsCard();
+                return;
+            }
+            AddMultiplayerActionCard("VsCard", "Prueba de desarrollo", "Abre el VS antes del nivel 5.",
+                "ACTIVAR PRUEBA VS", new Color(0.62f, 0.24f, 0.22f), () =>
+                {
+                    ChefVsChefController.QaPlaytestUnlockEnabled = true;
+                    ShowMultijugador();
                 });
         }
 

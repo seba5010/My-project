@@ -1,0 +1,29 @@
+{
+  "id": "gimnasio",
+  "nombre": "Gimnasio",
+  "anchoPx": 800,
+  "altoPx": 380,
+  "fondo": "UI/VS/fondo_ring",
+  "entradaX": 400,
+  "entradaY": 48,
+  "salida": {
+    "x": 365,
+    "y": 0,
+    "ancho": 70,
+    "alto": 20
+  },
+  "muros": [],
+  "muebles": [],
+  "puntos": [
+    {
+      "id": "ring",
+      "x": 400,
+      "y": 136,
+      "radio": 40,
+      "texto": "Pelear o entrenar",
+      "accion": "gimnasio"
+    }
+  ],
+  "personas": [],
+  "pasos": []
+}

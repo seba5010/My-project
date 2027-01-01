@@ -73,6 +73,8 @@ namespace VillaDelChef.Narrative.V8
                    (!string.IsNullOrEmpty(helper) && string.Equals(normalized, helper, StringComparison.OrdinalIgnoreCase));
         }
 
+        public static void VaciarCache() => CharacterCache.Clear();
+
         public static CharacterSO GetCharacter(string id)
         {
             string normalized = NormalizeId(id);
@@ -87,10 +89,13 @@ namespace VillaDelChef.Narrative.V8
 
         public static string GetDisplayName(string id)
         {
+            string normalized = NormalizeId(id);
+            string displayOverride = GetDisplayNameOverride(normalized);
+            if (!string.IsNullOrEmpty(displayOverride)) return displayOverride;
+
             CharacterSO character = GetCharacter(id);
             if (character != null && !string.IsNullOrWhiteSpace(character.displayName))
                 return character.displayName;
-            string normalized = NormalizeId(id);
             if (string.IsNullOrEmpty(normalized)) return "Comensal";
             string[] parts = normalized.Replace('-', '_').Split('_');
             for (int i = 0; i < parts.Length; i++)
@@ -99,6 +104,17 @@ namespace VillaDelChef.Narrative.V8
                 parts[i] = char.ToUpperInvariant(parts[i][0]) + parts[i].Substring(1);
             }
             return string.Join(" ", parts);
+        }
+
+        private static string GetDisplayNameOverride(string normalizedId)
+        {
+            switch (normalizedId)
+            {
+                case "benja_bacaba":
+                    return "Benja Caba";
+                default:
+                    return null;
+            }
         }
 
         public static Sprite GetPortrait(string id)

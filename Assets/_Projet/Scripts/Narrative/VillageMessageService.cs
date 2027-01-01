@@ -294,11 +294,15 @@ namespace VillaDelChef.Narrative
         {
             var result = new List<VillageMessage>(_messages);
 
-            // Ordenar: no leídos primero, luego por día descendente
+            // Ordenar: no leídos primero, luego por día descendente y desempate estable por posición original
+            var indices = new Dictionary<VillageMessage, int>(result.Count);
+            for (int i = 0; i < result.Count; i++) indices[result[i]] = i;
             result.Sort((a, b) =>
             {
                 if (a.isRead != b.isRead) return a.isRead ? 1 : -1;
-                return b.dayGenerated.CompareTo(a.dayGenerated);
+                int dayCmp = b.dayGenerated.CompareTo(a.dayGenerated);
+                if (dayCmp != 0) return dayCmp;
+                return indices[a].CompareTo(indices[b]);
             });
 
             int count = Mathf.Min(result.Count, MAX_MESSAGES);

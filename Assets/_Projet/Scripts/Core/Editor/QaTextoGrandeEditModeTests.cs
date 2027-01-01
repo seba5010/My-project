@@ -190,7 +190,8 @@ namespace VillaDelChef.EditorTests
             Assert.IsNotNull(cardTr, "Debe existir SettingsTextScaleCard.");
             LayoutElement cardLe = cardTr.GetComponent<LayoutElement>();
             Assert.IsNotNull(cardLe);
-            Assert.GreaterOrEqual(cardLe.preferredHeight, 160f,
+            Assert.AreEqual(-1f, cardLe.preferredHeight, "La tarjeta debe crecer con el contenido.");
+            Assert.GreaterOrEqual(cardLe.minHeight, 188f,
                 "En Texto Grande la tarjeta SettingsTextScaleCard debe ampliar su altura para evitar cortes.");
 
             Transform statusTr = cardTr.Find("TextScaleStatusLabel");

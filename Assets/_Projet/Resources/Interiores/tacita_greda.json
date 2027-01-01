@@ -1,416 +1,311 @@
 {
   "id": "tacita_greda",
-  "nombre": "Cafetería Tacita de Greda",
-  "anchoPx": 512,
-  "altoPx": 384,
+  "nombre": "Tacita de Greda",
+  "anchoPx": 640,
+  "altoPx": 416,
   "fondo": "Interiores/tacita_greda_fondo",
-  "entradaX": 256,
-  "entradaY": 34,
+  "entradaX": 320,
+  "entradaY": 44,
   "salida": {
-    "x": 230,
+    "x": 298,
     "y": 0,
-    "ancho": 52,
+    "ancho": 44,
     "alto": 14
   },
   "muros": [
     {
       "x": 0,
-      "y": 278,
-      "ancho": 512,
-      "alto": 106
+      "y": 244,
+      "ancho": 640,
+      "alto": 172
     },
     {
       "x": 0,
       "y": 0,
       "ancho": 8,
-      "alto": 384
+      "alto": 416
     },
     {
-      "x": 504,
+      "x": 632,
       "y": 0,
       "ancho": 8,
-      "alto": 384
+      "alto": 416
     },
     {
       "x": 0,
       "y": 0,
-      "ancho": 228,
+      "ancho": 298,
       "alto": 18
     },
     {
-      "x": 284,
+      "x": 342,
       "y": 0,
-      "ancho": 228,
+      "ancho": 298,
       "alto": 18
     }
   ],
   "muebles": [
     {
-      "sprite": "Interiores/tacita_greda_vitrina",
-      "x": 118,
-      "pieY": 180,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/tacita_greda_meson",
+      "x": 506,
+      "pieY": 164,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 3,
+        "x": 5,
         "y": 0,
-        "ancho": 270,
+        "ancho": 109,
         "alto": 28
       }
     },
     {
-      "sprite": "Interiores/tacita_greda_mesa0",
-      "x": 42,
-      "pieY": 152,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/tacita_greda_potus",
+      "x": 12,
+      "pieY": 214,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 5,
+        "x": 22,
         "y": 0,
-        "ancho": 52,
-        "alto": 24
+        "ancho": 21,
+        "alto": 8
       }
     },
     {
-      "sprite": "Interiores/tacita_greda_silla_este",
-      "x": 16,
-      "pieY": 152,
-      "desdePieSprite": 4,
+      "sprite": "Interiores/tacita_greda_t0",
+      "x": 62,
+      "pieY": 144,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 7,
         "y": 0,
-        "ancho": 22,
+        "ancho": 82,
+        "alto": 30
+      }
+    },
+    {
+      "sprite": "Interiores/tacita_greda_este",
+      "x": 34,
+      "pieY": 143,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 7,
+        "y": 0,
+        "ancho": 29,
         "alto": 14
       }
     },
     {
-      "sprite": "Interiores/tacita_greda_silla_oeste",
-      "x": 100,
-      "pieY": 152,
-      "desdePieSprite": 4,
+      "sprite": "Interiores/tacita_greda_oeste",
+      "x": 144,
+      "pieY": 143,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 7,
         "y": 0,
-        "ancho": 22,
+        "ancho": 29,
         "alto": 14
       }
     },
     {
-      "sprite": "Interiores/tacita_greda_mesa1",
-      "x": 420,
-      "pieY": 152,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/tacita_greda_surf",
+      "x": 88,
+      "pieY": 186,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 5,
+        "x": 7,
         "y": 0,
-        "ancho": 52,
-        "alto": 24
-      }
-    },
-    {
-      "sprite": "Interiores/tacita_greda_silla_este",
-      "x": 394,
-      "pieY": 152,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
+        "ancho": 29,
         "alto": 14
       }
     },
     {
-      "sprite": "Interiores/tacita_greda_silla_oeste",
-      "x": 478,
-      "pieY": 152,
-      "desdePieSprite": 4,
+      "sprite": "Interiores/tacita_greda_t1",
+      "x": 232,
+      "pieY": 126,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 7,
         "y": 0,
-        "ancho": 22,
+        "ancho": 82,
+        "alto": 30
+      }
+    },
+    {
+      "sprite": "Interiores/tacita_greda_este",
+      "x": 204,
+      "pieY": 125,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 7,
+        "y": 0,
+        "ancho": 29,
         "alto": 14
       }
     },
     {
-      "sprite": "Interiores/tacita_greda_mesa0",
-      "x": 52,
-      "pieY": 84,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/tacita_greda_oeste",
+      "x": 314,
+      "pieY": 125,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 5,
+        "x": 7,
         "y": 0,
-        "ancho": 52,
-        "alto": 24
-      }
-    },
-    {
-      "sprite": "Interiores/tacita_greda_silla_este",
-      "x": 26,
-      "pieY": 84,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
+        "ancho": 29,
         "alto": 14
       }
     },
     {
-      "sprite": "Interiores/tacita_greda_silla_oeste",
-      "x": 110,
-      "pieY": 84,
-      "desdePieSprite": 4,
+      "sprite": "Interiores/tacita_greda_surf",
+      "x": 258,
+      "pieY": 168,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 7,
         "y": 0,
-        "ancho": 22,
+        "ancho": 29,
         "alto": 14
       }
     },
     {
-      "sprite": "Interiores/tacita_greda_mesa1",
-      "x": 176,
-      "pieY": 100,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/tacita_greda_t0",
+      "x": 62,
+      "pieY": 34,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 5,
+        "x": 7,
         "y": 0,
-        "ancho": 52,
-        "alto": 24
+        "ancho": 82,
+        "alto": 30
       }
     },
     {
-      "sprite": "Interiores/tacita_greda_silla_este",
-      "x": 150,
-      "pieY": 100,
-      "desdePieSprite": 4,
+      "sprite": "Interiores/tacita_greda_este",
+      "x": 34,
+      "pieY": 33,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 7,
         "y": 0,
-        "ancho": 22,
+        "ancho": 29,
         "alto": 14
       }
     },
     {
-      "sprite": "Interiores/tacita_greda_silla_oeste",
-      "x": 234,
-      "pieY": 100,
-      "desdePieSprite": 4,
+      "sprite": "Interiores/tacita_greda_oeste",
+      "x": 144,
+      "pieY": 33,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 7,
         "y": 0,
-        "ancho": 22,
+        "ancho": 29,
         "alto": 14
       }
     },
     {
-      "sprite": "Interiores/tacita_greda_mesa0",
-      "x": 300,
-      "pieY": 100,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/tacita_greda_surf",
+      "x": 88,
+      "pieY": 76,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 5,
+        "x": 7,
         "y": 0,
-        "ancho": 52,
-        "alto": 24
-      }
-    },
-    {
-      "sprite": "Interiores/tacita_greda_silla_este",
-      "x": 274,
-      "pieY": 100,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
+        "ancho": 29,
         "alto": 14
       }
     },
     {
-      "sprite": "Interiores/tacita_greda_silla_oeste",
-      "x": 358,
-      "pieY": 100,
-      "desdePieSprite": 4,
+      "sprite": "Interiores/tacita_greda_t1",
+      "x": 432,
+      "pieY": 34,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 7,
         "y": 0,
-        "ancho": 22,
+        "ancho": 82,
+        "alto": 30
+      }
+    },
+    {
+      "sprite": "Interiores/tacita_greda_este",
+      "x": 404,
+      "pieY": 33,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 7,
+        "y": 0,
+        "ancho": 29,
         "alto": 14
       }
     },
     {
-      "sprite": "Interiores/tacita_greda_mesa1",
-      "x": 410,
-      "pieY": 84,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/tacita_greda_oeste",
+      "x": 514,
+      "pieY": 33,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 5,
+        "x": 7,
         "y": 0,
-        "ancho": 52,
-        "alto": 24
-      }
-    },
-    {
-      "sprite": "Interiores/tacita_greda_silla_este",
-      "x": 384,
-      "pieY": 84,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
+        "ancho": 29,
         "alto": 14
       }
     },
     {
-      "sprite": "Interiores/tacita_greda_silla_oeste",
-      "x": 468,
-      "pieY": 84,
-      "desdePieSprite": 4,
+      "sprite": "Interiores/tacita_greda_surf",
+      "x": 458,
+      "pieY": 76,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 7,
         "y": 0,
-        "ancho": 22,
+        "ancho": 29,
         "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/tacita_greda_mesa0",
-      "x": 90,
-      "pieY": 22,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 5,
-        "y": 0,
-        "ancho": 52,
-        "alto": 24
-      }
-    },
-    {
-      "sprite": "Interiores/tacita_greda_silla_este",
-      "x": 64,
-      "pieY": 22,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/tacita_greda_silla_oeste",
-      "x": 148,
-      "pieY": 22,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/tacita_greda_mesa1",
-      "x": 372,
-      "pieY": 22,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 5,
-        "y": 0,
-        "ancho": 52,
-        "alto": 24
-      }
-    },
-    {
-      "sprite": "Interiores/tacita_greda_silla_este",
-      "x": 346,
-      "pieY": 22,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/tacita_greda_silla_oeste",
-      "x": 430,
-      "pieY": 22,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/tacita_greda_verde",
-      "x": 14,
-      "pieY": 234,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 8,
-        "y": 0,
-        "ancho": 25,
-        "alto": 12
-      }
-    },
-    {
-      "sprite": "Interiores/tacita_greda_verde",
-      "x": 460,
-      "pieY": 234,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 8,
-        "y": 0,
-        "ancho": 25,
-        "alto": 12
-      }
-    },
-    {
-      "sprite": "Interiores/tacita_greda_verde",
-      "x": 14,
-      "pieY": 18,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 8,
-        "y": 0,
-        "ancho": 25,
-        "alto": 12
-      }
-    },
-    {
-      "sprite": "Interiores/tacita_greda_verde",
-      "x": 460,
-      "pieY": 18,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 8,
-        "y": 0,
-        "ancho": 25,
-        "alto": 12
       }
     }
   ],
   "personas": [
     {
       "personaje": "garzona",
-      "x": 330,
-      "pieY": 214,
+      "x": 490,
+      "pieY": 172,
       "mirada": "abajo"
     }
   ],
   "puntos": [
     {
       "id": "caja",
-      "x": 368,
-      "y": 166,
-      "radio": 30,
+      "x": 494,
+      "y": 148,
+      "radio": 38,
       "texto": "Hablar",
       "accion": "decir",
       "dice": "El café en taza de greda guarda el calor. Cuidado con la lengua."
+    },
+    {
+      "id": "tazas",
+      "x": 100,
+      "y": 236,
+      "radio": 34,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Cada cliente fiel tiene su taza colgada. La suya todavía no."
+    },
+    {
+      "id": "frases",
+      "x": 250,
+      "y": 236,
+      "radio": 34,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Las frases las escriben los clientes. La ortografía la corrige la dueña."
+    },
+    {
+      "id": "fotos",
+      "x": 462,
+      "y": 234,
+      "radio": 28,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "El pueblo en catorce fotos. En once sale el mismo perro."
     }
   ]
 }

@@ -1,185 +1,254 @@
 {
  "id": "panaderia_porfiada",
  "nombre": "Panadería La Marraqueta Porfiada",
- "anchoPx": 512,
- "altoPx": 384,
+ "anchoPx": 640,
+ "altoPx": 424,
  "fondo": "Interiores/panaderia_porfiada_fondo",
- "entradaX": 256,
- "entradaY": 34,
+ "entradaX": 320,
+ "entradaY": 44,
  "salida": {
-  "x": 230,
+  "x": 298,
   "y": 0,
-  "ancho": 52,
+  "ancho": 44,
   "alto": 14
  },
  "muros": [
   {
    "x": 0,
-   "y": 278,
-   "ancho": 512,
-   "alto": 106
+   "y": 244,
+   "ancho": 640,
+   "alto": 180
   },
   {
    "x": 0,
    "y": 0,
    "ancho": 8,
-   "alto": 384
+   "alto": 424
   },
   {
-   "x": 504,
+   "x": 632,
    "y": 0,
    "ancho": 8,
-   "alto": 384
+   "alto": 424
   },
   {
    "x": 0,
    "y": 0,
-   "ancho": 228,
+   "ancho": 298,
    "alto": 18
   },
   {
-   "x": 284,
+   "x": 342,
    "y": 0,
-   "ancho": 228,
+   "ancho": 298,
    "alto": 18
   }
  ],
  "muebles": [
   {
-   "sprite": "Interiores/panaderia_porfiada_vitrina",
-   "x": 150,
-   "pieY": 178,
-   "desdePieSprite": 5,
+   "sprite": "Interiores/panaderia_porfiada_meson",
+   "x": 256,
+   "pieY": 160,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 3,
+    "x": 5,
     "y": 0,
-    "ancho": 286,
-    "alto": 28
-   }
-  },
-  {
-   "sprite": "Interiores/panaderia_porfiada_mesa_pan",
-   "x": 36,
-   "pieY": 94,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 96,
+    "ancho": 241,
     "alto": 30
    }
   },
   {
-   "sprite": "Interiores/panaderia_porfiada_mesa_dulce",
-   "x": 160,
-   "pieY": 94,
-   "desdePieSprite": 5,
+   "sprite": "Interiores/panaderia_porfiada_amasa",
+   "x": 22,
+   "pieY": 158,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 4,
+    "x": 8,
     "y": 0,
-    "ancho": 96,
-    "alto": 30
-   }
-  },
-  {
-   "sprite": "Interiores/panaderia_porfiada_mesa_pan",
-   "x": 284,
-   "pieY": 94,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 96,
-    "alto": 30
-   }
-  },
-  {
-   "sprite": "Interiores/panaderia_porfiada_mesa_dulce",
-   "x": 384,
-   "pieY": 38,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 96,
-    "alto": 30
+    "ancho": 135,
+    "alto": 26
    }
   },
   {
    "sprite": "Interiores/panaderia_porfiada_sacos",
-   "x": 18,
-   "pieY": 188,
-   "desdePieSprite": 5,
+   "x": 16,
+   "pieY": 76,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 5,
+    "x": 8,
     "y": 0,
-    "ancho": 84,
+    "ancho": 89,
     "alto": 20
    }
   },
   {
-   "sprite": "Interiores/panaderia_porfiada_sacos",
-   "x": 20,
-   "pieY": 22,
-   "desdePieSprite": 5,
+   "sprite": "Interiores/panaderia_porfiada_carro",
+   "x": 536,
+   "pieY": 176,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 5,
+    "x": 8,
     "y": 0,
-    "ancho": 84,
+    "ancho": 57,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/panaderia_porfiada_mesa",
+   "x": 398,
+   "pieY": 80,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 49,
     "alto": 20
    }
   },
   {
-   "sprite": "Interiores/panaderia_porfiada_verde",
-   "x": 458,
-   "pieY": 188,
-   "desdePieSprite": 4,
+   "sprite": "Interiores/panaderia_porfiada_este",
+   "x": 370,
+   "pieY": 78,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 8,
+    "x": 7,
     "y": 0,
-    "ancho": 25,
-    "alto": 12
+    "ancho": 29,
+    "alto": 14
    }
   },
   {
-   "sprite": "Interiores/panaderia_porfiada_verde",
-   "x": 150,
-   "pieY": 20,
-   "desdePieSprite": 4,
+   "sprite": "Interiores/panaderia_porfiada_oeste",
+   "x": 452,
+   "pieY": 78,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 8,
+    "x": 7,
     "y": 0,
-    "ancho": 25,
-    "alto": 12
+    "ancho": 29,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/panaderia_porfiada_mesa",
+   "x": 536,
+   "pieY": 36,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 49,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/panaderia_porfiada_este",
+   "x": 508,
+   "pieY": 34,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 29,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/panaderia_porfiada_oeste",
+   "x": 590,
+   "pieY": 34,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 29,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/panaderia_porfiada_mesa",
+   "x": 166,
+   "pieY": 36,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 49,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/panaderia_porfiada_este",
+   "x": 138,
+   "pieY": 34,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 29,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/panaderia_porfiada_oeste",
+   "x": 220,
+   "pieY": 34,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 29,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/panaderia_porfiada_potus",
+   "x": 26,
+   "pieY": 24,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 22,
+    "y": 0,
+    "ancho": 21,
+    "alto": 8
    }
   }
  ],
  "personas": [
   {
    "personaje": "garzon_joven",
-   "x": 360,
-   "pieY": 212,
+   "x": 210,
+   "pieY": 164,
    "mirada": "abajo"
   }
  ],
  "puntos": [
   {
    "id": "caja",
-   "x": 398,
-   "y": 164,
-   "radio": 30,
+   "x": 222,
+   "y": 138,
+   "radio": 38,
    "texto": "Hablar",
    "accion": "decir",
    "dice": "La marraqueta no se corta, se parte con la mano."
   },
   {
    "id": "horno",
-   "x": 70,
-   "y": 170,
+   "x": 196,
+   "y": 232,
    "radio": 30,
    "texto": "Mirar",
    "accion": "decir",
    "dice": "El horno no se apaga desde las cuatro de la mañana."
+  },
+  {
+   "id": "carro",
+   "x": 574,
+   "y": 162,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Bandeja recién salida. Quema, pero nadie espera."
   }
  ]
 }

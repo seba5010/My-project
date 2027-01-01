@@ -1,209 +1,215 @@
 {
   "id": "correo_pueblo",
   "nombre": "Correo del Pueblo",
-  "anchoPx": 512,
-  "altoPx": 384,
+  "anchoPx": 640,
+  "altoPx": 416,
   "fondo": "Interiores/correo_pueblo_fondo",
-  "entradaX": 256,
-  "entradaY": 34,
+  "entradaX": 320,
+  "entradaY": 44,
   "salida": {
-    "x": 230,
+    "x": 298,
     "y": 0,
-    "ancho": 52,
+    "ancho": 44,
     "alto": 14
   },
   "muros": [
     {
       "x": 0,
-      "y": 278,
-      "ancho": 512,
-      "alto": 106
+      "y": 240,
+      "ancho": 640,
+      "alto": 176
     },
     {
       "x": 0,
       "y": 0,
       "ancho": 8,
-      "alto": 384
+      "alto": 416
     },
     {
-      "x": 504,
+      "x": 632,
       "y": 0,
       "ancho": 8,
-      "alto": 384
+      "alto": 416
     },
     {
       "x": 0,
       "y": 0,
-      "ancho": 228,
+      "ancho": 298,
       "alto": 18
     },
     {
-      "x": 284,
+      "x": 342,
       "y": 0,
-      "ancho": 228,
+      "ancho": 298,
       "alto": 18
     }
   ],
   "muebles": [
     {
-      "sprite": "Interiores/correo_pueblo_meson",
-      "x": 116,
-      "pieY": 178,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/correo_pueblo_buzon",
+      "x": 20,
+      "pieY": 198,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 3,
+        "x": 8,
         "y": 0,
-        "ancho": 280,
-        "alto": 28
+        "ancho": 29,
+        "alto": 12
       }
     },
     {
-      "sprite": "Interiores/correo_pueblo_buzon",
-      "x": 14,
-      "pieY": 188,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/correo_pueblo_escr_a",
+      "x": 60,
+      "pieY": 100,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 80,
+        "alto": 22
+      }
+    },
+    {
+      "sprite": "Interiores/correo_pueblo_norte",
+      "x": 86,
+      "pieY": 68,
+      "desdePieSprite": 6,
       "colisionador": {
         "x": 7,
         "y": 0,
-        "ancho": 31,
+        "ancho": 29,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/correo_pueblo_escr_b",
+      "x": 178,
+      "pieY": 68,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 80,
+        "alto": 22
+      }
+    },
+    {
+      "sprite": "Interiores/correo_pueblo_norte",
+      "x": 204,
+      "pieY": 36,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 7,
+        "y": 0,
+        "ancho": 29,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/correo_pueblo_sacas",
+      "x": 536,
+      "pieY": 174,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 73,
+        "alto": 18
+      }
+    },
+    {
+      "sprite": "Interiores/correo_pueblo_romana",
+      "x": 462,
+      "pieY": 182,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 49,
         "alto": 16
       }
     },
     {
-      "sprite": "Interiores/correo_pueblo_estante",
-      "x": 404,
-      "pieY": 168,
+      "sprite": "Interiores/correo_pueblo_bici",
+      "x": 474,
+      "pieY": 54,
       "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 10,
         "y": 0,
-        "ancho": 90,
+        "ancho": 89,
         "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/correo_pueblo_escritorio",
-      "x": 70,
-      "pieY": 100,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 5,
-        "y": 0,
-        "ancho": 70,
-        "alto": 24
-      }
-    },
-    {
-      "sprite": "Interiores/correo_pueblo_silla",
-      "x": 92,
-      "pieY": 80,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/correo_pueblo_escritorio",
-      "x": 350,
-      "pieY": 100,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 5,
-        "y": 0,
-        "ancho": 70,
-        "alto": 24
-      }
-    },
-    {
-      "sprite": "Interiores/correo_pueblo_silla",
-      "x": 372,
-      "pieY": 80,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/correo_pueblo_pila",
-      "x": 14,
-      "pieY": 20,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 5,
-        "y": 0,
-        "ancho": 71,
-        "alto": 18
-      }
-    },
-    {
-      "sprite": "Interiores/correo_pueblo_banca",
-      "x": 206,
-      "pieY": 106,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 74,
-        "alto": 18
-      }
-    },
-    {
-      "sprite": "Interiores/correo_pueblo_pila",
-      "x": 412,
-      "pieY": 20,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 5,
-        "y": 0,
-        "ancho": 71,
-        "alto": 18
       }
     },
     {
       "sprite": "Interiores/correo_pueblo_verde",
-      "x": 340,
-      "pieY": 18,
-      "desdePieSprite": 4,
+      "x": 10,
+      "pieY": 22,
+      "desdePieSprite": 8,
       "colisionador": {
-        "x": 8,
+        "x": 40,
         "y": 0,
         "ancho": 25,
-        "alto": 12
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/correo_pueblo_potus",
+      "x": 584,
+      "pieY": 26,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
       }
     }
   ],
   "personas": [
     {
       "personaje": "guia_museo",
-      "x": 326,
-      "pieY": 212,
+      "x": 434,
+      "pieY": 188,
       "mirada": "abajo"
     }
   ],
   "puntos": [
     {
       "id": "caja",
-      "x": 366,
-      "y": 164,
-      "radio": 30,
+      "x": 420,
+      "y": 162,
+      "radio": 36,
       "texto": "Hablar",
       "accion": "decir",
       "dice": "¿Carta de amor o encomienda? Las de amor van primero."
     },
     {
       "id": "buzon",
-      "x": 36,
-      "y": 172,
-      "radio": 30,
+      "x": 42,
+      "y": 182,
+      "radio": 28,
       "texto": "Mirar",
       "accion": "decir",
       "dice": "Un buzón rojo, recién pintado."
+    },
+    {
+      "id": "casillas",
+      "x": 130,
+      "y": 230,
+      "radio": 34,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "La casilla 27 está llena. Nadie sabe de quién es."
+    },
+    {
+      "id": "mapa",
+      "x": 486,
+      "y": 230,
+      "radio": 28,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "La ruta del cartero. Hay un perro marcado en cada esquina."
     }
   ]
 }

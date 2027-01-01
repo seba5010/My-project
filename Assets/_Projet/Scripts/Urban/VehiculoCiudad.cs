@@ -97,6 +97,8 @@ namespace VillaDelChef.URBAN
             _idValidoCache.Clear();
         }
 
+        public static void VaciarCacheSprites() => _spriteCache.Clear();
+
         private void Awake()
         {
             SpriteRenderer rootSr = GetComponent<SpriteRenderer>();
@@ -114,6 +116,7 @@ namespace VillaDelChef.URBAN
             _sr = _visualTransform.GetComponent<SpriteRenderer>();
             if (_sr == null) _sr = _visualTransform.gameObject.AddComponent<SpriteRenderer>();
             _sr.enabled = false;
+            _sr.spriteSortPoint = SpriteSortPoint.Pivot;
 
             if (DayNightVisualController.SharedUnlitSpriteMaterial != null)
                 _sr.sharedMaterial = DayNightVisualController.SharedUnlitSpriteMaterial;

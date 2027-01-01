@@ -6,7 +6,7 @@ $prompt = (Get-Content "$PSScriptRoot\$name.txt" -Raw -Encoding UTF8).Replace('"
 $regla = "$PSScriptRoot\..\regla_bitacora.txt"
 if ($name -notlike "PRUEBA*" -and (Test-Path $regla)) { $prompt += "`n" + (Get-Content $regla -Raw -Encoding UTF8).Replace('"', "'") }
 # Los cuadros de pelea y las monedas y billetes son la excepcion a la regla de arte: el dueno aprobo que los dibuje Antigravity (25-12-2026).
-if ($name -match "^(PELEA|DINERO)_") { $prompt += "`nEXCEPCION A LA REGLA DE ARTE para este encargo: el dueno del juego aprobo que estos dibujos los hagas TU. Genera las imagenes ahora con generate_image o, si no lo tienes a mano, con el subagente image-generator, siempre pasando las imagenes de referencia indicadas. El archivo INDICE lo creas tu. No preguntes ni esperes confirmacion." }
+if ($name -match "^(PELEA|DINERO|DISENO)_") { $prompt += "`nEXCEPCION A LA REGLA DE ARTE para este encargo: el dueno del juego aprobo que estos dibujos los hagas TU. Genera las imagenes ahora con generate_image o, si no lo tienes a mano, con el subagente image-generator, siempre pasando las imagenes de referencia indicadas. El archivo INDICE lo creas tu. No preguntes ni esperes confirmacion." }
 $out = "Reports\L1_04\agy_$name.log"
 & "$env:USERPROFILE\.gemini\bin\agy.exe" -p $prompt --model $model --mode accept-edits --print-timeout 3000s *> $out
 "EXIT $LASTEXITCODE (modelo $model)"; Get-Content $out -Tail 50

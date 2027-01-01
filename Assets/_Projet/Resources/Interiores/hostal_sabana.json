@@ -264,6 +264,39 @@
       "texto": "Mirar",
       "accion": "decir",
       "dice": "Una sábana que no alcanza a tapar los pies."
+    },
+    {
+      "id": "pieza2",
+      "x": 513,
+      "y": 274,
+      "radio": 22,
+      "texto": "Tocar la puerta",
+      "accion": "decir",
+      "dice": "Ocupada. Se asoman dos pies por debajo de la sábana."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "pieza",
+      "x": 213,
+      "y": 276,
+      "radio": 22,
+      "destino": "hostal_sabana_pieza",
+      "destinoPaso": "puerta",
+      "texto": "Entrar a la pieza",
+      "llegadaX": 213,
+      "llegadaY": 254
+    },
+    {
+      "id": "cocina",
+      "x": 363,
+      "y": 276,
+      "radio": 22,
+      "destino": "hostal_sabana_cocina",
+      "destinoPaso": "puerta",
+      "texto": "Entrar a la cocina",
+      "llegadaX": 363,
+      "llegadaY": 254
     }
   ]
 }

@@ -55,7 +55,7 @@ def todo(n,mod,col,let=None,ej=None,**kw):
 todo('taxi',A.SED,'amarillo','TAXI','TAXI'); todo('coli',A.SED,'amarillo','COLECTIVO','COL'); todo('col',A.SED,'negro','COLECTIVO','L1'); todo('sed',A.SED,'blanco'); todo('gris',A.SED,'gris'); todo('hat',A.HAT,'rojo',W=34); todo('cam',A.CAM,'azul')
 def bus(n,a,b,dos,nom,let,L=136):
     spr(n,lambda g:A.bus_lado(a,b,g,dos,nom,L),GL4); spr(n+'_i',lambda g:A.bus_lado(a,b,g,dos,nom,L,izq=1),GL4); spr(n+'_f',lambda g:A.bus_eje(a,b,1,dos,let,giro=g),(0,1)); spr(n+'_a',lambda g:A.bus_eje(a,b,0,dos,'',giro=g),(0,1))
-bus('micro','rojo','blanco',0,'MICRO CENTRO','CENTRO'); bus('bus','lila','azul',1,'ULTIMO ASIENTO','LA COSTA',156); bus('bus2','verde','blanco',1,'EL NORTE','EL NORTE',156)
+bus('micro','rojo','blanco',0,'MICRO CENTRO','CENTRO'); bus('bus','lila','azul',1,'ULTIMO ASIENTO','LA SERENA',156); bus('bus2','verde','blanco',1,'EL NORTE','EL NORTE',156)
 print('autos listos')
 def esc(g,k): return g.resize((g.width*k,g.height*k),0)
 GR={}

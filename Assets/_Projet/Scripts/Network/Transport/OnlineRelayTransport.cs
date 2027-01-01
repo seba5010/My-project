@@ -36,6 +36,7 @@ namespace VillaDelChef.Network.Transport
             public int losses;
             public int draws;
             public int v = 1;
+            public long peer_id;     // lo agrega Django para agregar o bloquear al rival
         }
 
         [Serializable] private sealed class PaseInvitado { public string device_id; }
@@ -53,6 +54,7 @@ namespace VillaDelChef.Network.Transport
 
         public string Codigo { get; private set; } = "";
         public bool HayRival { get; private set; }
+        public long RivalUserId { get; private set; }
 
         private const int MaxMensaje = 70000;
         private readonly SemaphoreSlim _turnoEnvio = new SemaphoreSlim(1, 1);
@@ -113,18 +115,19 @@ namespace VillaDelChef.Network.Transport
                     return;
                 }
 
+                EsperaServidor.Forzar(); // crear o entrar a una sala lo pide el jugador
                 string token = await PedirPaseAsync(url);
                 if (_cerrado) return;
                 if (string.IsNullOrEmpty(token))
                 {
-                    AvisarFallo("No se pudo hablar con el servidor. Revisa tu internet e inténtalo de nuevo.");
+                    AvisarFallo(EsperaServidor.Mensaje + ". Revisa tu internet e inténtalo de nuevo.");
                     return;
                 }
 
                 _socket = new ClientWebSocket();
                 using (var limite = CancellationTokenSource.CreateLinkedTokenSource(_cancelar.Token))
                 {
-                    limite.CancelAfter(10000);
+                    limite.CancelAfter(EsperaServidor.PlazoPantallaMs);
                     await _socket.ConnectAsync(new Uri(BackendConfig.UrlPartidas(url, token)), limite.Token).ConfigureAwait(false);
                 }
                 await EnviarAsync(primero).ConfigureAwait(false);
@@ -132,6 +135,7 @@ namespace VillaDelChef.Network.Transport
             }
             catch (Exception ex)
             {
+                OlvidarPase();
                 if (_cerrado) return;
                 EnPrincipal(() => Debug.LogWarning($"[OnlineRelayTransport] Conexión interrumpida: {ex.GetType().Name}"));
                 AvisarFallo("Se perdió la conexión con el servidor.");
@@ -144,20 +148,53 @@ namespace VillaDelChef.Network.Transport
             }
         }
 
-        public static async Task<string> PedirPaseAsync(string url)
+        // El pase dura 15 minutos en el servidor: se comparte 12 para no pedir uno en cada envío.
+        private const double VidaPaseSegundos = 12.0 * 60.0;
+        private static string _paseGuardado = "";
+        private static string _paseDe = "";
+        private static DateTime _paseEmitidoUtc = DateTime.MinValue;
+
+        internal static void GuardarPase(string url, string pase, DateTime ahoraUtc)
         {
+            _paseGuardado = pase ?? "";
+            _paseDe = url + "|" + BackendConfig.IdEquipo;
+            _paseEmitidoUtc = ahoraUtc;
+        }
+
+        internal static string PaseGuardado(string url, DateTime ahoraUtc)
+        {
+            double edad = (ahoraUtc - _paseEmitidoUtc).TotalSeconds;
+            bool sirve = _paseGuardado.Length > 0 && edad >= 0 && edad < VidaPaseSegundos
+                && _paseDe == url + "|" + BackendConfig.IdEquipo;
+            return sirve ? _paseGuardado : null;
+        }
+
+        /// <summary>El servidor rechazó el pase o cambió la cuenta: el próximo pedido trae uno nuevo.</summary>
+        public static void OlvidarPase() => _paseGuardado = "";
+
+        public static async Task<string> PedirPaseAsync(string url, bool nuevo = false)
+        {
+            string vigente = nuevo ? null : PaseGuardado(url, DateTime.UtcNow);
+            if (vigente != null) return vigente;
+            if (!EsperaServidor.PuedeIntentar) return null;
             string cuerpo = JsonUtility.ToJson(new PaseInvitado { device_id = BackendConfig.IdEquipo });
             using (var pedido = new UnityWebRequest(url + "/api/v1/auth/guest", UnityWebRequest.kHttpVerbPOST))
             {
                 pedido.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(cuerpo));
                 pedido.downloadHandler = new DownloadHandlerBuffer();
                 pedido.SetRequestHeader("Content-Type", "application/json");
-                pedido.timeout = 10;
+                pedido.timeout = 8;
                 var espera = new TaskCompletionSource<bool>();
                 pedido.SendWebRequest().completed += _ => espera.TrySetResult(true);
                 await espera.Task;
+                EsperaServidor.Registrar(pedido.responseCode);
                 if (pedido.result != UnityWebRequest.Result.Success) return null;
-                try { return JsonUtility.FromJson<Pase>(pedido.downloadHandler.text)?.access; }
+                try
+                {
+                    string pase = JsonUtility.FromJson<Pase>(pedido.downloadHandler.text)?.access;
+                    if (!string.IsNullOrEmpty(pase)) GuardarPase(url, pase, DateTime.UtcNow);
+                    return pase;
+                }
                 catch (ArgumentException) { return null; }
             }
         }
@@ -220,10 +257,12 @@ namespace VillaDelChef.Network.Transport
                 case "joined":
                     Codigo = m.code;
                     HayRival = true;
+                    RivalUserId = m.peer_id;
                     Unido?.Invoke(m.mode, m.peer);
                     break;
                 case "peer_joined":
                     HayRival = true;
+                    RivalUserId = m.peer_id;
                     RivalEntro?.Invoke(m.peer);
                     break;
                 case "peer_left":

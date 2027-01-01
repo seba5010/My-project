@@ -1,0 +1,14 @@
+TAREA W6_RECORRIDO: agregar un recorrido automatico de prueba con argumento "-qaNuevos 1" en Scripts/Core/QaLaunchOptions.cs. Trabaja solo en tu copia. Es herramienta de prueba: NO cambies reglas, precios ni comportamiento del juego. Mira como funcionan Tour() y el argumento "-qaTour" y haz lo mismo en un archivo nuevo parcial si la clase ya es partial, o en una clase nueva Scripts/Core/QaNuevos.cs llamada desde QaLaunchOptions (preferible: toca lo minimo de QaLaunchOptions.cs).
+
+Cada paso saca una captura con QaCaptura.Guardar y escribe en el registro una linea "[QA nuevos] PASO nombre OK|FALLA detalle" comparando un estado real (no solo que no exploto). Si algo falla, sigue con el paso siguiente. Al final escribe "[QA nuevos] COMPLETO ok=N falla=M". Usar solo la partida de prueba que ya usa -qaDir.
+
+Pasos:
+1. Cocina: mover al jugador (con su mismo sistema de choques, Rigidbody2D, no con transform.position) hacia cada CookingStation activa desde el pasillo; OK si no la atraviesa y si puede volver al pasillo en 3 segundos. Anotar el nombre de la que falle.
+2. Clientes: abrir el restaurante, esperar un cliente, tomar su pedido, servirle, y esperar que pida la cuenta; captura del globo; no atenderlo, comprobar que va a la caja y que la plata aumenta UNA sola vez.
+3. Mision: tomar una mision activa sencilla de QuestManager, cumplirla con los metodos publicos normales, cobrarla y comprobar que la plata sube una sola vez, que no se puede cobrar dos veces y que queda completada tras guardar y volver a leer la partida de prueba.
+4. Luz: con el tutorial terminado, generar una boleta impaga y avanzar dias con las funciones reales (mira CuentasDelMes, EscenaCorteLuz, RestaurantPayments); captura del aviso, del corte (3 cuadros de la escena del electricista), del restaurante a oscuras, del Banco con las opciones, pagar, y de la escena en que vuelve la luz. OK si SinLuz pasa de falso a verdadero y vuelve a falso.
+5. Luz sin plata: repetir con la caja en 0 y comprobar que hay salida (generador o prorroga).
+6. Gimnasio: abrir el entrenamiento (busca GimnasioUI y EntrenamientoReglas), captura de cada pantalla y jugar una sesion con entradas simuladas; OK si paga lo que dicen las reglas.
+7. Bicicleta y scooter: comprar cada uno con BicicletaCiudad.Comprar en la partida de prueba, y si hay escena de ciudad cargada subir, moverse 3 segundos y bajar; captura arriba y abajo. Si no hay ciudad, anotar "omitido".
+8. Sonido: poner Musica, Radio y Efectos en 0 con las funciones de PhoneUIController y comprobar que ningun AudioSource que este sonando tiene volumen mayor que 0 sin silencio (volumen efectivo: mute, volume). Anotar el nombre del que siga sonando. Dejar los valores como estaban.
+Compila mentalmente con cuidado: namespaces completos, C# 9, Unity 6. No uses metodos que no existan: confirma cada nombre leyendo el archivo. Escribe INFORME.md al terminar.

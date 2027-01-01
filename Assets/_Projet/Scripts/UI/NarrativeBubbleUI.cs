@@ -32,7 +32,7 @@ namespace VillaDelChef.UI
         public float maxHeight = 2.6f;              // Alto máximo para no tapar la cocina
         public float lineSpacing = 1.15f;
         public int baseFontSize = 28;
-        public const float MaxBubbleTextScale = 1.20f;
+        public const float MaxBubbleTextScale = 1.35f;
         public const int MaxWorldFontSize = 36;
         public const int MaxQueueSize = 12;
         public Color textColor = new Color(0.12f, 0.08f, 0.04f, 1f);

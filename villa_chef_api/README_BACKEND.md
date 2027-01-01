@@ -6,6 +6,7 @@ Backend de Villa del Chef (`villa_chef_api/`) con Django 5.2, DRF, SimpleJWT, Ch
 |--------------|---------|-------------------|
 | `accounts` | Pase de invitado, Google OAuth y refresh JWT | `POST /api/v1/auth/guest`, `auth/google`, `auth/refresh`; `DELETE /api/v1/account` borra la cuenta |
 | `remote_config` | Flags públicos de arranque | `GET /api/v1/config` |
+| `contenido` | Escenarios y novedades publicados desde el panel ([guía](CONTENIDO.md)) | `GET /api/v1/contenido/manifiesto`, `/panel/contenido/` |
 | `saves` | Guardado en la nube (hasta 2 MB, 5 revisiones) | `GET/PUT/POST /api/v1/save`, `save/meta`, `save/history` |
 | `telemetry` | Eventos (JWT) y errores agrupados (público con límite) | `POST /api/v1/telemetry/events`, `telemetry/errors` |
 | `progress` | Ranking público y WebSocket de ranking en vivo | `GET /api/v1/public/leaderboard`, `characters`, `summary`; `POST /api/v1/progress/level`; `ws/ranking/` |
@@ -47,6 +48,14 @@ Backend de Villa del Chef (`villa_chef_api/`) con Django 5.2, DRF, SimpleJWT, Ch
 Límites: si alguien se va antes de terminar, la partida no se guarda. Dos equipos modificados que se pongan de acuerdo todavía pueden inventar un resultado.
 
 ---
+
+### Registro de errores de celulares y PC
+- El juego compilado manda a `POST /api/v1/telemetry/errors` los errores, los cierres de golpe y los avisos de poca memoria. No corre en el editor.
+- Panel: `/panel/errores/` (filtros, detalle, estado y nota, botón "Descargar para reparar"). El menú muestra cuántos hay nuevos.
+- Un error "arreglado" que vuelve a llegar desde esa versión o una mayor pasa a "nuevo" y queda marcado "volvió".
+- La huella del grupo ignora números, ids y direcciones.
+- Por grupo se guardan las últimas 20 apariciones, a lo más 90 días. Se borran solas al entrar informes (una vez al día) o con `python manage.py limpiar_registros`.
+- Al actualizar el servidor hay que correr `python manage.py migrate` (migración `telemetry/0002`).
 
 ## 1. Iniciarlo en Windows (PowerShell)
 
@@ -104,6 +113,8 @@ Con el `.venv` activo (y `salas_rs` ya compilado con `maturin develop`):
 | `DJANGO_DB_USER` | `villa_chef` | Usuario de PostgreSQL |
 | `DJANGO_DB_PASSWORD` | `""` | Contraseña de PostgreSQL |
 | `DJANGO_DB_ENGINE` | `django.db.backends.postgresql` | Motor de base de datos cuando se usa Postgres |
+| `MEDIA_ROOT` | `villa_chef_api/media` | Carpeta de las imágenes subidas desde el panel |
+| `MEDIA_URL` | `/media/` | Dirección pública de esas imágenes (con `DEBUG=False` las sirve el servidor web) |
 | `PANEL_PROXIES_CONFIABLES` | `0` | Proxies confiables delante del panel para `X-Forwarded-For` (`0` = solo `REMOTE_ADDR`) |
 
 ---

@@ -190,11 +190,11 @@ namespace VillaDelChef.URBAN
                 Transform playerTransform = ResolverTransformJugador();
                 if (playerTransform != null)
                 {
-                    playerTransform.position = new Vector3(llegada.x, llegada.y, playerTransform.position.z);
-                    Rigidbody2D rb = playerTransform.GetComponent<Rigidbody2D>();
-                    if (rb != null)
-                        rb.linearVelocity = Vector2.zero;
+                    CiudadSeccionLoader.MoverCuerpo(playerTransform, llegada);
                 }
+
+                if (VillaDelChef.PlayerInput.CameraController2D.Instance != null && playerTransform != null)
+                    VillaDelChef.PlayerInput.CameraController2D.Instance.SetTarget(playerTransform, snapImmediately: true);
 
                 VicunaChunkCuller culler = FindAnyObjectByType<VicunaChunkCuller>();
                 if (culler != null)

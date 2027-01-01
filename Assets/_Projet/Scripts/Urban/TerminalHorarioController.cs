@@ -114,9 +114,7 @@ namespace VillaDelChef.URBAN
                 PlayerController player = PlayerController.Instance;
                 if (player != null && areaInterior.Contains((Vector2)player.transform.position))
                 {
-                    player.transform.position = new Vector3(veredaSalidaPrat.x, veredaSalidaPrat.y, player.transform.position.z);
-                    Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
-                    if (rb != null) rb.linearVelocity = Vector2.zero;
+                    CiudadSeccionLoader.MoverCuerpo(player.transform, veredaSalidaPrat);
 
                     if (notificarSiDesaloja)
                     {

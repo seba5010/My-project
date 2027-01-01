@@ -1,0 +1,210 @@
+{
+ "id": "zapateria_callo_p2",
+ "nombre": "Zapatería El Callo: bodega y taller",
+ "anchoPx": 576,
+ "altoPx": 416,
+ "fondo": "Interiores/zapateria_callo_p2_fondo",
+ "entradaX": 56,
+ "entradaY": 224,
+ "salida": {
+  "x": 0,
+  "y": 416,
+  "ancho": 0,
+  "alto": 0
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 260,
+   "ancho": 576,
+   "alto": 156
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 416
+  },
+  {
+   "x": 568,
+   "y": 0,
+   "ancho": 8,
+   "alto": 416
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 576,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/zapateria_callo_p2_banco",
+   "x": 326,
+   "pieY": 172,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 179,
+    "alto": 30
+   }
+  },
+  {
+   "sprite": "Interiores/zapateria_callo_p2_banquillo",
+   "x": 394,
+   "pieY": 140,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 26,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/zapateria_callo_p2_rack_a",
+   "x": 14,
+   "pieY": 88,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 125,
+    "alto": 18
+   }
+  },
+  {
+   "sprite": "Interiores/zapateria_callo_p2_rack_b",
+   "x": 152,
+   "pieY": 88,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 125,
+    "alto": 18
+   }
+  },
+  {
+   "sprite": "Interiores/zapateria_callo_p2_gigante",
+   "x": 392,
+   "pieY": 34,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 10,
+    "y": 0,
+    "ancho": 131,
+    "alto": 26
+   }
+  },
+  {
+   "sprite": "Interiores/zapateria_callo_p2_torre_a",
+   "x": 528,
+   "pieY": 194,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 23,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/zapateria_callo_p2_torre_b",
+   "x": 290,
+   "pieY": 90,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 23,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/zapateria_callo_p2_torre_b",
+   "x": 290,
+   "pieY": 220,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 23,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/zapateria_callo_p2_cinta",
+   "x": 116,
+   "pieY": 230,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 22,
+    "y": 0,
+    "ancho": 21,
+    "alto": 8
+   }
+  }
+ ],
+ "personas": [
+  {
+   "personaje": "maestro_zapatero",
+   "x": 420,
+   "pieY": 212,
+   "mirada": "abajo"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "maestro",
+   "x": 372,
+   "y": 146,
+   "radio": 40,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "Media suela, tapilla y un consejo: no baile cumbia con zapato nuevo."
+  },
+  {
+   "id": "gigante",
+   "x": 470,
+   "y": 24,
+   "radio": 44,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "El zapato del primer letrero. Talla 412. Nunca ha vuelto nadie a buscar el otro."
+  },
+  {
+   "id": "cajas",
+   "x": 146,
+   "y": 74,
+   "radio": 44,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Todas las tallas menos la que piden."
+  },
+  {
+   "id": "hormas",
+   "x": 300,
+   "y": 244,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Desde aquí arriba se ve toda la esquina."
+  }
+ ],
+ "pasos": [
+  {
+   "id": "escala",
+   "x": 56,
+   "y": 252,
+   "radio": 28,
+   "destino": "zapateria_callo",
+   "destinoPaso": "escala",
+   "texto": "Bajar a la tienda",
+   "llegadaX": 56,
+   "llegadaY": 226
+  }
+ ]
+}

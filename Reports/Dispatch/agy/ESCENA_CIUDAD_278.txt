@@ -1,0 +1,31 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres archivos, no instales nada. Solo lee y edita archivos con tus herramientas. No toques arte (.png ni .meta), archivos .json de Resources, escenas .unity, QuestSO.cs, SaveData.cs ni formulas de economia. En SaveManager.cs SOLO puedes cambiar el metodo indicado abajo. Ningun .cs puede quedar sin compilar (revisa los using).
+
+PROBLEMA: la ciudad se juega ahora por secciones en la escena Ciudad_Base (CiudadSecciones.EscenaBase), pero varias partes del juego todavia comparan solo con 05_Vicuna. Efecto real medido en el juego compilado: en Ciudad_Base el jugador queda limitado a x hasta 73.5 e y hasta 41.5 (limites viejos), no usa la velocidad de la calle, podrian aparecer clientes en la ciudad y el guardado podria tomar la ciudad como si fuera el restaurante.
+
+REGLA GENERAL: para PREGUNTAR si estamos en la ciudad se usa siempre CiudadSecciones.EsEscenaCiudad(nombre). Para CARGAR la ciudad se usa un solo metodo nuevo.
+
+CAMBIOS (rutas dentro de Assets/_Projet/Scripts):
+1. Characters/PlayerController.cs: VelocidadParaEscena y enVicuna (en Start) usan EsEscenaCiudad. Los limites se toman de CameraController2D.TryGetCityBounds como ahora. Si en la ciudad TryGetCityBounds falla en Start (el cargador CiudadSeccionLoader arma WorldBounds_Vicuna2026 en su propio Start, el orden no esta garantizado), usa CiudadSecciones.LimitesCentro con el mismo margen de 0.5. Nunca deben quedar los limites viejos en Ciudad_Base. Respeta limitesPropios como hoy.
+   Revisa tambien Input/CameraController2D.cs Start (linea 134): mismo respaldo con LimitesCentro si TryGetCityBounds falla.
+2. Managers/CustomerManager.cs linea 85: EsEscenaCiudad.
+3. Save/SaveManager.cs, SOLO IsNonRestaurantGameplayScene: agregar EsEscenaCiudad. Nada mas en ese archivo.
+4. Discovery/RecipeDiscoveryWorldBootstrap.cs (GetSpotSpecs), NPC/ChefMatiasWorldBootstrap.cs y Urban/CityPropColliderBootstrap.cs: EsEscenaCiudad. Ojo con las secciones: se cargan de forma aditiva como Ciudad_S01... y sceneLoaded se dispara por cada una. Chef Matias se crea una sola vez y al cargar Ciudad_Base, en la escena base (que no quede dentro de una seccion que se descarga). CityPropColliderBootstrap debe funcionar para los objetos que llegan con cada seccion, revisando SOLO los objetos de la escena recien cargada (scene.GetRootGameObjects y sus hijos), no todo el mundo, para no frenar el juego. Los escondites de recetas de la ciudad se crean una sola vez.
+5. NPC/ShopTransitionManager.cs:
+   - metodo nuevo public static string EscenaCiudadParaCargar(): devuelve CiudadSecciones.EscenaBase si SceneAvailability.CanLoad de esa escena, y si no CitySceneName. Es la unica fuente para cargar la ciudad.
+   - ExitRestaurantToVicuna, el respaldo de ExitShop y el respaldo de ResolverEscenaRetorno cargan esa escena. ExitRestaurantToVicuna devuelve false si ya estamos en cualquiera de las dos escenas de ciudad.
+   - si ReturnSceneName guardado es 05_Vicuna pero la que se puede cargar es Ciudad_Base, al cargar se usa EscenaCiudadParaCargar.
+   - SyncCurrentSceneToSave: acepta EsEscenaCiudad y guarda SIEMPRE el texto 05_Vicuna (CitySceneName) para la ciudad, asi las partidas viejas y nuevas tienen un solo valor.
+   - PrepareTransitionToCity: ReturnSceneName pasa a ser EscenaCiudadParaCargar() y la partida guarda 05_Vicuna.
+6. NPC/RestaurantExitDoorTrigger.cs linea 125: CanLoad de EscenaCiudadParaCargar().
+7. Busca en todo Assets/_Projet/Scripts (fuera de Editor) cualquier otra comparacion con 05_Vicuna o CitySceneName, tambien en SceneManager.LoadScene, en la carga de partida (quien lee SaveData.currentSceneName, SaveManager linea 1468, MainMenu, PauseMenuUI) y arreglala con la misma regla. En SaveManager no toques mas que lo indicado: si hace falta algo ahi, escribelo en el informe con la linea exacta.
+8. NO cambies el bloqueo de la ciudad (CityAccessConfig): la ciudad sigue cerrada para el publico. NO cambies lo que hace el juego de lanzamiento (solo restaurante), donde ninguna escena de ciudad esta en la lista de escenas.
+
+PRUEBAS EditMode nuevas en Core/Editor/EscenaCiudadBaseEditModeTests.cs:
+ - VelocidadParaEscena devuelve la velocidad exterior en Ciudad_Base y en 05_Vicuna.
+ - el jugador que inicia en una escena llamada Ciudad_Base (si no se puede crear una con ese nombre, separa el calculo de limites en un metodo estatico puro que reciba el nombre de escena y pruebalo) queda con limites que incluyen (-94,181), (190,100) y (88,14).
+ - IsNonRestaurantGameplayScene es true para Ciudad_Base.
+ - EscenaCiudadParaCargar con SceneAvailability.CanLoadForTests: con Ciudad_Base disponible devuelve Ciudad_Base; sin ella devuelve 05_Vicuna. Limpia CanLoadForTests en TearDown.
+ - SyncCurrentSceneToSave con Ciudad_Base guarda 05_Vicuna (usa el mock de SaveManager que usan las pruebas vecinas, nunca la partida real).
+ Revisa las pruebas existentes que comparan con 05_Vicuna (SceneCycleAuditD20, SceneSplitR1, GuardadoIdaVuelta, EntrarLocales, AndroidSoloRestaurante, Lanz2, LanzSoloRestaurante, CiudadBloqueada, TransporteCiudad) y ajusta solo las que dependan del nombre de la escena a cargar, sin debilitar lo que comprueban.
+
+ENTREGA: informe corto en Reports/L4_12/ESCENA_CIUDAD_278.md con archivos y lineas cambiadas, lo que quedo sin tocar y por que. Agrega al final de Assets/_Projet/Documentation/AI_SESSION_LOG.md una entrada breve. No digas que probaste nada que no hayas podido ejecutar.

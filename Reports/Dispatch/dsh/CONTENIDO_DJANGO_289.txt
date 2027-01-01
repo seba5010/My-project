@@ -1,0 +1,16 @@
+TAREA: preparar el servidor Django (carpeta villa_chef_api) para que el dueno publique escenarios de pelea nuevos y novedades desde el panel web, sin sacar otra version del juego. El dueno no es programador: el panel tiene que explicarse solo, en espanol simple.
+
+LEE PRIMERO: Reports/Dispatch/dsh/CONTRATO_CONTENIDO.md (contrato obligatorio), villa_chef_api/README_BACKEND.md, y las apps remote_config, panel (vistas, plantillas, estilos, decoradores de permiso) y sus pruebas. Sigue ese estilo.
+
+HACER:
+1. App nueva `contenido` con modelos Escenario, Novedad, Publicacion (historial: quien, cuando, que cambio, revision) y sus migraciones. Estados: borrador, publicado, retirado. Campos segun el contrato, mas version_min y version_max opcionales del juego.
+2. Archivos en MEDIA_ROOT (agrega MEDIA_URL y MEDIA_ROOT configurables por variable de entorno; en desarrollo se sirven, en produccion los sirve el servidor web). Nombre de archivo con su sha256. Validacion real de la imagen con Pillow (formato leido del contenido, medidas exactas, peso, proteccion contra imagenes gigantes); se vuelve a guardar limpia, sin metadatos. No aceptar SVG ni archivos que no sean imagen.
+3. GET /api/v1/contenido/manifiesto segun el contrato, con ETag, Cache-Control corto, limite de peticiones como las otras vistas publicas y pocas consultas a la base.
+4. remote_config: agrega ciudad_activa (por defecto True) y pasa vs_mode_enabled a True por defecto, con migracion de esquema. El endpoint /api/v1/config sigue igual y suma el campo nuevo. Actualiza sus pruebas.
+5. Panel: seccion CONTENIDO con listas de escenarios y novedades, crear, editar, vista previa grande, PUBLICAR, RETIRAR y VOLVER A PUBLICAR, historial, e interruptores de ciudad, multijugador y mensaje de mantenimiento. Solo personal autorizado, CSRF en todo, acciones que cambian datos solo por POST. Confirmacion antes de publicar o retirar. Debe verse bien en telefono. Texto de ayuda visible: que se puede cambiar desde aqui (escenarios de pelea, novedades, interruptores) y que necesita una version nueva del juego (mecanicas, mapas y personajes nuevos).
+6. Pruebas completas en contenido/tests.py: permisos, CSRF, imagen mala, medidas malas, borrador que no sale, fechas, versiones, ETag 304, revision que sube, interruptores.
+7. villa_chef_api/CONTENIDO.md: guia corta para el dueno, paso a paso.
+
+ENTORNO: Python del servidor en villa_chef_api/.venv/Scripts/python.exe. Puedes correr SOLO: manage.py makemigrations, manage.py check, manage.py test. NO corras migrate sobre db.sqlite3 real ni levantes el servidor. No instales paquetes: si falta Pillow en el .venv, dilo y deja requirements.txt listo. No uses git. No borres archivos. No toques salas_rs, carpetas pip-* ni nada fuera de villa_chef_api, salvo tu informe.
+
+ENTREGA: codigo y Reports/L4_12/CONTENIDO_DJANGO_289.md con archivos, resultado real de las pruebas y dudas.

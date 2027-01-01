@@ -1,0 +1,20 @@
+Eres disenador de juegos con experiencia en juegos pequenos. Solo escribe un archivo, maximo una pagina, en espanol simple, sin adornos. Se franco: si algo sobra o es riesgoso, dilo. No asumas datos que no estan en la ficha; si te falta uno, anotalo. Responde estas 8 preguntas, con ese mismo numero:
+1. Que es este juego hoy, en una frase para la tienda, y que genero principal le pondrias.
+2. Cual deberia ser el centro que une todo, y como se conecta cada minijuego y la parte de inversiones con ese centro. Nombra lo que hoy queda suelto.
+3. Voto sobre cuando abrir cada cosa, eligiendo entre despues del tutorial, nivel 2, 3, 4 o 5: ciudad, minijuegos, banco e inversiones, multijugador, apuestas y casino. Una razon corta por cada una.
+4. Los 3 riesgos mas grandes (economia que se rompe, edad y tiendas por casino y apuestas, tamano, servidor casero, una sola persona manteniendo todo).
+5. Que dejar para la primera version publica y que guardar para actualizaciones, en dos listas.
+6. Que mover o cambiar en los primeros 15 minutos para que nadie se quede pegado.
+7. Mantener, cambiar o achicar: di una palabra para cada bloque A, B, C, D, E y F, y por que.
+8. Si pudieras hacer una sola mejora este mes, cual.
+FICHA DEL PROYECTO (28 de diciembre de 2026)
+Villa del Chef: juego GRATIS en pixel art, en espanol de Chile, para PC y Android (iPhone despues). Lo hace una sola persona con ayuda de varias IA. No se vende y la plata del juego nunca se podra comprar con dinero real. Todavia no se publica. Tiene servidor propio en un mini PC de casa y ya paso una primera prueba con pocos jugadores.
+Partio como un restaurante con huerto. Hoy tiene:
+A) Restaurante: pedidos, cocina con varias estaciones, recetas y maestria, mesas, ayudantes, huerto, 4 ampliaciones, misiones y tutorial. Se parte con 250.000.
+B) Plata: ventas en efectivo y tarjeta, banco con ahorro, plazo fijo (3, 7 y 14 dias) y prestamos, tarjeta de credito en cuotas, cuentas de luz, agua y gas (se corta la luz si no paga), presupuesto y transferencias entre amigos.
+C) Ciudad: pueblo chileno en 16 secciones, unos 75 locales con interior, taxis, colectivos y terminal. Vienen bicicleta y scooter.
+D) Minijuegos: conecta 3, pelea estilo arcade con 34 personajes, pool, casino con tragamonedas y maquina de bolita, y vienen un gimnasio con ring y entrenamiento y una maquina de punetazos.
+E) En linea: duelos con apuestas de plata del juego (tope 20 por ciento del mas pobre), amigos, mensajes, llamadas de voz, ranking, y viene la ciudad compartida con otros jugadores.
+F) Historias y romance entre personajes, y radio con musica libre.
+Reglas vigentes: la ciudad y el multijugador se abren en el nivel 5, cada uno con su tutorial. Experiencia que pide cada nivel: 180, 415, 720, 1095 y 1540. El dueno conto que en la prueba la gente se quedaba pegada en el tutorial del primer plato y que varios preguntaron si hace falta llegar al nivel 5.
+Escribe tu respuesta completa en el archivo informe/voto.md y termina.

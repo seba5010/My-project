@@ -1,0 +1,12 @@
+SOLO LECTURA: no edites ni crees ningun archivo salvo el informe Reports/L4_12/REVISA_POOL_CASINO.md. Prohibido git, borrar, instalar, correr Unity o cualquier comando que no sea leer.
+
+Eres revisor de codigo C# de Unity. Busca errores REALES (no estilo) en estos archivos del juego Villa del Chef:
+- Assets/_Projet/Scripts/Pool/*.cs
+- Assets/_Projet/Scripts/UI/Pool/*.cs
+- Assets/_Projet/Scripts/Casino/*.cs
+- Assets/_Projet/Scripts/UI/Casino/*.cs
+- Assets/_Projet/Scripts/Network/Modes/ApuestaVs.cs
+
+Fijate sobre todo en: plata cobrada dos veces, plata que no se devuelve o se paga dos veces, apuestas que quedan abiertas al cerrar la pantalla, limites diarios que se pueden saltar, botones que quedan apretables dos veces, corrutinas que siguen despues de cerrar, eventos sin desuscribir, turnos del pool que se traban en red, textos con el jugador equivocado, y estados que no se reinician en la segunda partida.
+
+Para cada hallazgo escribe: archivo y linea, que hace el jugador paso a paso, que pasa mal, y el arreglo propuesto en pocas lineas. Comprueba cada uno leyendo el codigo que lo rodea antes de anotarlo; si no estas seguro, ponlo en una lista aparte llamada Dudas. Ordena de mas grave a menos grave. Escribe en espanol simple.

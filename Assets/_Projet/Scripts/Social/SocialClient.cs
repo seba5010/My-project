@@ -27,7 +27,7 @@ namespace VillaDelChef.Social
     /// Cliente HTTP y WebSocket para amigos, mensajes y llamadas de voz (villa_chef_api/SOCIAL.md).
     /// Se crea solo cuando alguien lo pide. Sin servidor configurado no abre conexiones ni escribe errores.
     /// </summary>
-    public sealed class SocialClient : MonoBehaviour
+    public sealed partial class SocialClient : MonoBehaviour
     {
         private static SocialClient _instance;
 
@@ -96,7 +96,7 @@ namespace VillaDelChef.Social
         private const int MaxAudioBytes = 2048;
         private const double RenovacionPaseSegundos = 12.0 * 60.0;
         private const float IntervaloPingSegundos = 25f;
-        private static readonly int[] EsperaReconexionSegundos = { 2, 5, 15, 30 };
+        private static readonly int[] EsperaReconexionSegundos = { 2, 5, 30, 60, 120, 300, 600 };
 
         private readonly SemaphoreSlim _turnoEnvio = new SemaphoreSlim(1, 1);
         private CancellationTokenSource _cicloCts;
@@ -214,6 +214,15 @@ namespace VillaDelChef.Social
             _ = BucleWebSocketAsync(_cicloCts.Token);
         }
 
+        /// <summary>El jugador pidió reintentar: salta la espera y abre la conexión otra vez.</summary>
+        public void Reintentar()
+        {
+            EsperaServidor.Forzar();
+            if (EstaConectado) return;
+            Desconectar();
+            Conectar();
+        }
+
         public void Desconectar()
         {
             _activo = false;
@@ -237,6 +246,9 @@ namespace VillaDelChef.Social
             try { ws.Abort(); } catch (ObjectDisposedException) { } catch (Exception) { }
             try { ws.Dispose(); } catch (Exception) { }
         }
+
+        /// <summary>El pase que ya se tiene, o vacío. Nunca pide uno nuevo.</summary>
+        public string PaseVigente => PasePorVencer() ? "" : _token;
 
         private bool PasePorVencer() =>
             string.IsNullOrEmpty(_token) || (DateTime.UtcNow - _tokenEmitidoUtc).TotalSeconds >= RenovacionPaseSegundos;
@@ -263,7 +275,7 @@ namespace VillaDelChef.Social
 
         private async Task<string> PedirNuevoPaseAsync(string url)
         {
-            string nuevo = await OnlineRelayTransport.PedirPaseAsync(url);
+            string nuevo = await OnlineRelayTransport.PedirPaseAsync(url, true);
             if (!string.IsNullOrEmpty(nuevo))
             {
                 _token = nuevo;
@@ -282,6 +294,15 @@ namespace VillaDelChef.Social
                 {
                     _activo = false;
                     return;
+                }
+
+                try
+                {
+                    while (!EsperaServidor.PuedeIntentar) await Task.Delay(1000, ct);
+                }
+                catch (OperationCanceledException)
+                {
+                    break;
                 }
 
                 EstaConectando = true;
@@ -305,7 +326,7 @@ namespace VillaDelChef.Social
                         _socket = ws;
                         using (var limite = CancellationTokenSource.CreateLinkedTokenSource(ct))
                         {
-                            limite.CancelAfter(10000);
+                            limite.CancelAfter(EsperaServidor.PlazoPantallaMs);
                             await ws.ConnectAsync(new Uri(UrlSocialWs(url, token)), limite.Token);
                         }
 
@@ -315,6 +336,7 @@ namespace VillaDelChef.Social
                             return;
                         }
 
+                        EsperaServidor.Reiniciar();
                         intento = 0;
                         EstaConectando = false;
                         EstaConectado = true;
@@ -566,6 +588,12 @@ namespace VillaDelChef.Social
                     SolicitudesPendientes = Mathf.Max(0, m.requests);
                     EmitirNoLeidos();
                     InvocarSeguro(HelloRecibido, nameof(HelloRecibido));
+                    // Hay transferencias esperando cobro: se cobran al conectarse.
+                    if (m.transfers > 0) _ = SincronizarTransferenciasAsync();
+                    break;
+
+                case "transfer":
+                    ProcesarAvisoTransferencia(m.transfer);
                     break;
 
                 case "message":
@@ -706,6 +734,10 @@ namespace VillaDelChef.Social
                     break;
 
                 case "pong":
+                    break;
+
+                case "invite":
+                    ProcesarInvitacion(m);
                     break;
 
                 case "error":
@@ -996,6 +1028,7 @@ namespace VillaDelChef.Social
                 SolicitudesSalientes.RemoveAll(r => r.user_id == userId);
                 SolicitudesPendientes = SolicitudesEntrantes.Count;
                 EmitirNoLeidos();
+                OlvidarBloqueado(userId);
                 InvocarSeguro(AmistadCambio, nameof(AmistadCambio));
             }
             return res;
@@ -1054,6 +1087,7 @@ namespace VillaDelChef.Social
                 CuentaBorradaEnSesion = true;
                 Desconectar();
                 _token = "";
+                OnlineRelayTransport.OlvidarPase();
                 _tokenEmitidoUtc = DateTime.MinValue;
                 _perfilSincronizado = false;
                 if (LlamadaActual.State != SocialCallState.Inactiva)
@@ -1066,6 +1100,9 @@ namespace VillaDelChef.Social
                 SolicitudesEntrantes.Clear();
                 SolicitudesSalientes.Clear();
                 Bloqueados.Clear();
+                Recientes.Clear();
+                LimpiarTransferenciasLocales();
+                DescartarInvitacion();
                 NoLeidosMensajes = 0;
                 SolicitudesPendientes = 0;
                 ConversacionAbiertaUserId = 0;
@@ -1147,6 +1184,10 @@ namespace VillaDelChef.Social
             string url = !string.IsNullOrEmpty(ruta) && ruta.StartsWith("/", StringComparison.Ordinal)
                 ? urlBase + ruta
                 : urlBase + "/api/v1/social/" + ruta;
+            if (!EsperaServidor.PuedeIntentar)
+            {
+                return new SocialHttpResult<string> { Ok = false, ErrorCode = "sin_conexion", ErrorDetail = EsperaServidor.Mensaje + "." };
+            }
             using (var pedido = new UnityWebRequest(url, metodo))
             {
                 if (cuerpoJson != null)
@@ -1161,6 +1202,7 @@ namespace VillaDelChef.Social
                 var espera = new TaskCompletionSource<bool>();
                 pedido.SendWebRequest().completed += _ => espera.TrySetResult(true);
                 await espera.Task;
+                EsperaServidor.Registrar(pedido.responseCode);
 
                 string texto = pedido.downloadHandler != null ? pedido.downloadHandler.text : "";
                 if (pedido.result == UnityWebRequest.Result.Success && pedido.responseCode >= 200 && pedido.responseCode < 300)

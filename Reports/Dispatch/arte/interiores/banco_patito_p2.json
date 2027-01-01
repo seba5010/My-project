@@ -1,0 +1,433 @@
+{
+ "id": "banco_patito_p2",
+ "nombre": "Banco Patito: segundo piso",
+ "anchoPx": 704,
+ "altoPx": 448,
+ "fondo": "Interiores/banco_patito_p2_fondo",
+ "entradaX": 58,
+ "entradaY": 268,
+ "salida": {
+  "x": 0,
+  "y": 448,
+  "ancho": 0,
+  "alto": 0
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 304,
+   "ancho": 704,
+   "alto": 144
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 448
+  },
+  {
+   "x": 696,
+   "y": 0,
+   "ancho": 8,
+   "alto": 448
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 704,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/banco_patito_p2_escritorio0",
+   "x": 116,
+   "pieY": 220,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 119,
+    "alto": 30
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_visita",
+   "x": 130,
+   "pieY": 184,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_visita",
+   "x": 192,
+   "pieY": 184,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_escritorio1",
+   "x": 276,
+   "pieY": 220,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 119,
+    "alto": 30
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_visita",
+   "x": 290,
+   "pieY": 184,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_visita",
+   "x": 352,
+   "pieY": 184,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_escritorio2",
+   "x": 436,
+   "pieY": 220,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 119,
+    "alto": 30
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_visita",
+   "x": 450,
+   "pieY": 184,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_visita",
+   "x": 512,
+   "pieY": 184,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_biombo",
+   "x": 262,
+   "pieY": 222,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 10,
+    "alto": 40
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_biombo",
+   "x": 422,
+   "pieY": 222,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 10,
+    "alto": 40
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_estante",
+   "x": 578,
+   "pieY": 294,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 107,
+    "alto": 18
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_mesa",
+   "x": 500,
+   "pieY": 64,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 22,
+    "y": 0,
+    "ancho": 107,
+    "alto": 26
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_visita_sur",
+   "x": 520,
+   "pieY": 122,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_visita_sur",
+   "x": 556,
+   "pieY": 122,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_visita_sur",
+   "x": 592,
+   "pieY": 122,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_visita",
+   "x": 520,
+   "pieY": 28,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_visita",
+   "x": 556,
+   "pieY": 28,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_visita",
+   "x": 592,
+   "pieY": 28,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_estatua",
+   "x": 322,
+   "pieY": 26,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 10,
+    "y": 0,
+    "ancho": 41,
+    "alto": 18
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_agua",
+   "x": 108,
+   "pieY": 294,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 23,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_sofa",
+   "x": 112,
+   "pieY": 100,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 84,
+    "alto": 18
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_monstera",
+   "x": 10,
+   "pieY": 96,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 39,
+    "y": 0,
+    "ancho": 26,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_gomero",
+   "x": 592,
+   "pieY": 208,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 40,
+    "y": 0,
+    "ancho": 25,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_cinta",
+   "x": 14,
+   "pieY": 24,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 22,
+    "y": 0,
+    "ancho": 21,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/banco_patito_p2_cinta",
+   "x": 446,
+   "pieY": 24,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 22,
+    "y": 0,
+    "ancho": 21,
+    "alto": 8
+   }
+  }
+ ],
+ "personas": [
+  {
+   "personaje": "ejecutiva_plazos",
+   "x": 183,
+   "pieY": 264,
+   "mirada": "abajo"
+  },
+  {
+   "personaje": "ejecutivo_prestamos",
+   "x": 343,
+   "pieY": 264,
+   "mirada": "abajo"
+  },
+  {
+   "personaje": "gerente_banco",
+   "x": 503,
+   "pieY": 264,
+   "mirada": "abajo"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "plazos",
+   "x": 198,
+   "y": 182,
+   "radio": 34,
+   "texto": "Hablar de ahorro a plazo",
+   "accion": "abrir_ejecutivos"
+  },
+  {
+   "id": "prestamos",
+   "x": 358,
+   "y": 182,
+   "radio": 34,
+   "texto": "Hablar de un préstamo",
+   "accion": "abrir_ejecutivos"
+  },
+  {
+   "id": "gerente",
+   "x": 518,
+   "y": 182,
+   "radio": 34,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "Reviso su caso personalmente. Está en el cerro de papeles, abajito."
+  },
+  {
+   "id": "estatua",
+   "x": 352,
+   "y": 60,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "El pato fundador, en oro. Bueno... pintado de oro."
+  },
+  {
+   "id": "retrato",
+   "x": 430,
+   "y": 290,
+   "radio": 24,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "El fundador empezó con una moneda y un par de lentes de sol."
+  }
+ ],
+ "pasos": [
+  {
+   "id": "escala",
+   "x": 58,
+   "y": 296,
+   "radio": 28,
+   "destino": "banco_patito",
+   "destinoPaso": "escala",
+   "texto": "Bajar a las cajas",
+   "llegadaX": 58,
+   "llegadaY": 270
+  }
+ ]
+}

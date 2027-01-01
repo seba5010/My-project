@@ -1,0 +1,275 @@
+{
+ "id": "escuela_trabalenguas",
+ "nombre": "Escuela de Lenguaje El Trabalenguas",
+ "anchoPx": 672,
+ "altoPx": 448,
+ "fondo": "Interiores/escuela_trabalenguas_fondo",
+ "entradaX": 336,
+ "entradaY": 34,
+ "salida": {
+  "x": 310,
+  "y": 0,
+  "ancho": 52,
+  "alto": 14
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 294,
+   "ancho": 672,
+   "alto": 154
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 448
+  },
+  {
+   "x": 664,
+   "y": 0,
+   "ancho": 8,
+   "alto": 448
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 308,
+   "alto": 18
+  },
+  {
+   "x": 364,
+   "y": 0,
+   "ancho": 308,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/escuela_trabalenguas_juguetero",
+   "x": 18,
+   "pieY": 260,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 138,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/escuela_trabalenguas_teatrillo",
+   "x": 554,
+   "pieY": 236,
+   "desdePieSprite": 7,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 90,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/escuela_trabalenguas_mesa_a",
+   "x": 388,
+   "pieY": 180,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 77,
+    "alto": 24
+   }
+  },
+  {
+   "sprite": "Interiores/escuela_trabalenguas_silla_rosa",
+   "x": 392,
+   "pieY": 214,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 19,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/escuela_trabalenguas_silla_cel",
+   "x": 446,
+   "pieY": 214,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 19,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/escuela_trabalenguas_atras_lil",
+   "x": 398,
+   "pieY": 150,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 19,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/escuela_trabalenguas_atras_men",
+   "x": 440,
+   "pieY": 150,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 19,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/escuela_trabalenguas_mesa_b",
+   "x": 500,
+   "pieY": 84,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 77,
+    "alto": 24
+   }
+  },
+  {
+   "sprite": "Interiores/escuela_trabalenguas_silla_lil",
+   "x": 504,
+   "pieY": 118,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 19,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/escuela_trabalenguas_silla_men",
+   "x": 558,
+   "pieY": 118,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 19,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/escuela_trabalenguas_atras_rosa",
+   "x": 510,
+   "pieY": 52,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 19,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/escuela_trabalenguas_atras_cel",
+   "x": 552,
+   "pieY": 52,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 19,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/escuela_trabalenguas_bloques",
+   "x": 256,
+   "pieY": 222,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 55,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/escuela_trabalenguas_monstera",
+   "x": 8,
+   "pieY": 24,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 34,
+    "y": 0,
+    "ancho": 24,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/escuela_trabalenguas_cinta",
+   "x": 604,
+   "pieY": 26,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 22,
+    "y": 0,
+    "ancho": 21,
+    "alto": 8
+   }
+  }
+ ],
+ "personas": [
+  {
+   "personaje": "profesora_basica",
+   "x": 340,
+   "pieY": 250,
+   "mirada": "abajo"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "profesora",
+   "x": 340,
+   "y": 232,
+   "radio": 34,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "A ver, todos juntos: erre con erre, guitarra. El que se enreda, se ríe primero."
+  },
+  {
+   "id": "pizarra",
+   "x": 214,
+   "y": 280,
+   "radio": 28,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "TRES TRISTES TIGRES TRAGABAN TRIGO. Al tercer intento ya no era trigo."
+  },
+  {
+   "id": "teatro",
+   "x": 606,
+   "y": 218,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "El león y el ratón ensayan. Ninguno se sabe el texto."
+  },
+  {
+   "id": "alfombra",
+   "x": 214,
+   "y": 122,
+   "radio": 34,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Hay que saltar a la sílaba correcta. MA... PA... ¡PAPA!"
+  }
+ ]
+}

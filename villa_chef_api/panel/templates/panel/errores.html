@@ -1,0 +1,57 @@
+{% extends "panel/base.html" %}
+{% block title %}Errores — Panel Villa del Chef{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="table-toolbar">
+    <h2>Errores de celulares y PC ({{ pagina.paginator.count }})</h2>
+    <a class="btn btn-primary" href="{% url 'panel:errores_descargar' %}">Descargar para reparar</a>
+  </div>
+  <form method="get" class="search-form filtros-errores">
+    <select name="estado" aria-label="Estado">
+      <option value="">Todos los estados</option>
+      {% for valor, nombre in estados %}<option value="{{ valor }}"{% if f.estado == valor %} selected{% endif %}>{{ nombre }}</option>{% endfor %}
+    </select>
+    <select name="plataforma" aria-label="Plataforma">
+      <option value="">PC y Android</option>
+      {% for valor, nombre in plataformas %}<option value="{{ valor }}"{% if f.plataforma == valor %} selected{% endif %}>{{ nombre }}</option>{% endfor %}
+    </select>
+    <select name="version" aria-label="Versión">
+      <option value="">Todas las versiones</option>
+      {% for v in versiones %}<option value="{{ v }}"{% if f.version == v %} selected{% endif %}>{{ v }}</option>{% endfor %}
+    </select>
+    <input type="search" name="q" value="{{ f.q }}" placeholder="Buscar en el error">
+    <button type="submit" class="btn">Filtrar</button>
+  </form>
+  <div class="table-scroll">
+    <table class="tabla-errores">
+      <thead>
+        <tr><th>Error</th><th>Estado</th><th>Veces</th><th>Equipos</th><th>Última vez</th><th>Versión</th><th>Escena</th><th>Dónde</th></tr>
+      </thead>
+      <tbody>
+        {% for fila in filas %}
+        <tr>
+          <td class="detalle"><a href="{% url 'panel:error' fila.e.id %}">{{ fila.titulo }}</a></td>
+          <td>{{ fila.e.get_estado_display }}{% if fila.e.volvio %} <strong>(volvió)</strong>{% endif %}</td>
+          <td>{{ fila.e.count }}</td>
+          <td>{{ fila.e.equipos }}</td>
+          <td>{{ fila.ultima }}</td>
+          <td>{{ fila.e.client_version|default:"—" }}</td>
+          <td>{{ fila.e.scene|default:"—" }}</td>
+          <td>{{ fila.plataforma }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8">No hay errores con esos filtros.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if pagina.has_other_pages %}
+  <div class="acciones">
+    {% if pagina.has_previous %}<a class="btn btn-secondary" href="?{% if filtros %}{{ filtros }}&amp;{% endif %}pagina={{ pagina.previous_page_number }}">← Anterior</a>{% endif %}
+    <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+    {% if pagina.has_next %}<a class="btn btn-secondary" href="?{% if filtros %}{{ filtros }}&amp;{% endif %}pagina={{ pagina.next_page_number }}">Siguiente →</a>{% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

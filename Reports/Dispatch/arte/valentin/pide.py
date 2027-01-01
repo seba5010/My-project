@@ -15,7 +15,7 @@ EXT=['SITTING on an INVISIBLE chair (never draw the chair). Row 1: facing the vi
 def encargo(r):
     b=EXT if r=='extra' else MOV; g='ext' if r=='extra' else 'mov'; ropa=ROPA['normal' if r=='extra' else r]
     im4='' if r in('normal','extra') else f'\n- IMAGE 4: {O}/retrato_{r}.png (his chef uniform; SILVER chain as in IMAGE 1)'
-    ya=next((q for q in('negro','blanco','normal') if q!=r and os.path.exists(f'{S}/{q}_1.png')),None)
+    ya=next((q for q in('normal','negro','blanco') if q!=r and os.path.exists(f'{S}/{q}_1.png')),None)
     if not ya: prev=''
     else: prev=f'\n- IMAGE 5: {S}/{ya}_1.png (sheet already drawn of this same character: copy head, hair, face, skin, proportions, line and size from it so all sheets look like the same person)'
     pasos='\n'.join(f'   BLOQUE {i+1} -> {S}/{r}_{i+1}.png , guia de poses {O}/guia_{g}_{i+1}.png : {t}' for i,t in enumerate(b))

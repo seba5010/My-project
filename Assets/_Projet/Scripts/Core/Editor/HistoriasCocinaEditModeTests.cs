@@ -22,7 +22,7 @@ namespace VillaDelChef.EditorTests
         [SetUp]
         public void SetUp()
         {
-            // Asegurar modo Bloqueada (default) sin override de pruebas
+            // Configuración real (PorNivel 5) sin override de pruebas
             CityAccessConfig.ClearOverrideForTests();
             CityAccessConfig.InvalidateCache();
 
@@ -110,7 +110,7 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void NingunaEsCityBoundDailyQuestMientrasCiudadBloqueada()
         {
-            // Verificar que la ciudad está bloqueada por defecto (modo Bloqueada)
+            // Sin llegar al nivel 5 la ciudad sigue cerrada
             string reason;
             Assert.IsFalse(CityAccessConfig.IsCityAccessAllowed(out reason),
                 "La ciudad debería estar bloqueada por defecto para esta prueba");

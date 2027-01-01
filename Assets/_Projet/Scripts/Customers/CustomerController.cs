@@ -92,6 +92,7 @@ namespace VillaDelChef.Customers
         public void ReducePatienceSecondsWithFloor(float seconds, float minRemainingSeconds)
         {
             if (seconds <= 0f) return;
+            if (VillaDelChef.Managers.TutorialManager.IsTutorialInProgress) return;
             float reduced = currentPatience - seconds;
             currentPatience = currentPatience <= minRemainingSeconds
                 ? currentPatience
@@ -180,7 +181,7 @@ namespace VillaDelChef.Customers
         // la boleta tarda unos segundos en escribirse, paga y se retira. Durante toda la espera
         // sigue en estado Eating, así cierre, mesa y grupo se comportan como siempre.
 
-        public enum BillStage { None, Waiting, Writing, Paid }
+        public enum BillStage { None, Waiting, Writing, Paid, EnCaja }
 
         /// <summary>Si nadie le lleva la cuenta, deja el pago en la caja y se va sin molestarse.</summary>
         public const float BillWaitSeconds = 20f;
@@ -236,7 +237,8 @@ namespace VillaDelChef.Customers
                 if (BillRequested)
                 {
                     if (!HasActiveDialogue && !VillaDelChef.Managers.TutorialManager.IsTutorialInProgress) BillWaited += Time.deltaTime;
-                    bool calls = BillParty == null || BillParty.MembersWaitingForBill()[0] == this;
+                    var pendientes = BillParty?.MembersWaitingForBill();
+                    bool calls = pendientes == null || (pendientes.Count > 0 && pendientes[0] == this);
                     if (calls && !announced)
                     {
                         announced = true;
@@ -247,6 +249,21 @@ namespace VillaDelChef.Customers
                 yield return null;
             }
 
+            if (BillRequested && BillWaited >= BillWaitSeconds && IsAssignedSeatValid())
+            {
+                // Un representante por mesa. Todos conservan el mismo ciclo de pago.
+                var mesa = BillParty?.MembersWaitingForBill() ?? new List<CustomerController> { this };
+                foreach (var cliente in mesa)
+                {
+                    cliente.Bill = BillStage.EnCaja;
+                    cliente.HideBillBubble();
+                }
+                yield return IrALaCaja();
+                foreach (var cliente in mesa)
+                    if (cliente != null && cliente.Bill == BillStage.EnCaja) cliente.Bill = BillStage.Paid;
+            }
+            float limiteCaja = Time.time + 18f;
+            while (Bill == BillStage.EnCaja && Time.time < limiteCaja) yield return null;
             while (Bill == BillStage.Writing && Time.time - billStartedAt < billSeconds && IsAssignedSeatValid())
             {
                 if (BillParty == null || orderBubble != null && orderBubble.activeSelf)
@@ -298,6 +315,39 @@ namespace VillaDelChef.Customers
             if (orderIconRenderer != null) orderIconRenderer.transform.localRotation = Quaternion.identity;
             if (orderBubble != null) orderBubble.SetActive(false);
             if (patienceBar != null) patienceBar.SetActive(false);
+        }
+
+        private IEnumerator IrALaCaja()
+        {
+            var caja = RestaurantPayments.Instance;
+            var grid = GridManager.Instance;
+            if (caja == null || grid == null) yield break;
+            var destino = grid.WorldToGrid(caja.transform.position);
+            var origen = grid.WorldToGrid(transform.position);
+            foreach (var lado in ExitOffsets)
+            {
+                var celda = destino + lado;
+                if (!grid.IsWalkable(celda.x, celda.y) || !IsCustomerNavigableCell(grid, celda.x, celda.y)) continue;
+                if (GridPathfinding.FindPath(origen, celda, 1, 1, (x, y) => IsCustomerNavigableCell(grid, x, y)) == null) continue;
+                ExitSeatedPose();
+                bool llego = false;
+                float limite = Time.time + 12f;
+                yield return WalkToRoutineCore(celda, ok => llego = ok,
+                    () => Time.time < limite && caja != null && Bill == BillStage.EnCaja);
+                if (!llego || caja == null) yield break;
+                try
+                {
+                    limite = Time.time + 4f;
+                    while (caja != null && Time.time < limite && caja.TomarTurno(this) > 0)
+                        yield return null;
+                    if (caja != null && Time.time < limite) yield return new WaitForSeconds(0.8f);
+                }
+                finally
+                {
+                    if (caja != null) caja.DejarTurno(this);
+                }
+                yield break;
+            }
         }
 
         private void ResetBill()
@@ -772,6 +822,26 @@ namespace VillaDelChef.Customers
             {
                 musicFloatingText.Show(reaction, transform.position + Vector3.up * 1.5f, new Color(0.95f, 0.45f, 0.95f));
             }
+        }
+
+        private bool TryApplyMusicAffinityOnArrival()
+        {
+            musicArrivalPatienceMultiplier = 1f;
+            string characterId = characterAppearance != null ? characterAppearance.characterID : string.Empty;
+            if (string.IsNullOrEmpty(characterId)) return false;
+            if (!VillaDelChef.Characters.AfinidadMusical.TryGetReaccionLlegada(characterId, out float mult, out string comment))
+                return false;
+
+            musicArrivalPatienceMultiplier = Mathf.Clamp(mult, 1f, 1f + VillaDelChef.Characters.AfinidadMusical.BonusPacienciaMaximo);
+            maxPatience = Mathf.Max(1f, maxPatience * musicArrivalPatienceMultiplier);
+            currentPatience = Mathf.Max(0f, maxPatience);
+
+            if (!string.IsNullOrEmpty(comment))
+            {
+                StartCoroutine(ShowNarrativeDialogue(comment, 2.5f));
+                return true;
+            }
+            return false;
         }
 
         private static Sprite cachedOrderBubbleSprite;
@@ -1367,7 +1437,9 @@ namespace VillaDelChef.Customers
             }
             if (recipeNameText != null)
             {
-                recipeNameText.text = (currentState == CustomerState.WaitingForOrderTaking)
+                recipeNameText.text = Bill == BillStage.Waiting ? "La cuenta"
+                    : Bill == BillStage.Writing ? "Boleta"
+                    : (currentState == CustomerState.WaitingForOrderTaking)
                     ? "¡Tomar\npedido!"
                     : currentState == CustomerState.DecidingOrder ? "¿Qué\npido?"
                     : (orderedDish != null ? orderedDish.recipeName : string.Empty);
@@ -1794,6 +1866,7 @@ namespace VillaDelChef.Customers
             moveSpeed = customerData != null ? customerData.movementSpeed : 2.5f;
             maxPatience = customerData != null ? customerData.basePatienceSeconds : 60f;
             currentPatience = maxPatience;
+            musicArrivalPatienceMultiplier = 1f;
             patienceTimeoutHandled = false;
             orderEventPublished = false;
             paymentCommitted = false;
@@ -1992,6 +2065,7 @@ namespace VillaDelChef.Customers
                 if (patienceBar != null) patienceBar.SetActive(false);
                 UpdateBubbleContentVisibility();
             }
+            TryApplyMusicAffinityOnArrival();
             yield return Wait2000ms;
 
             if (!isParty && !VillaDelChef.Managers.TutorialManager.IsTutorialInProgress && TryPresentContextualDialogue(CustomerDialogueEvent.Arrival, null, out string arrivalDialogue))
@@ -3238,6 +3312,7 @@ namespace VillaDelChef.Customers
 
         private bool orderTaken = false;
         private bool manualOrderBonus = false;
+        private float musicArrivalPatienceMultiplier = 1f;
 
         public bool ConfirmOrderTaken(VillaDelChef.Workers.WorkerController worker = null, bool isAutoTimeout = false)
         {
@@ -3257,6 +3332,8 @@ namespace VillaDelChef.Customers
             maxPatience = ComputeServicePatience(
                 customerData != null ? customerData.basePatienceSeconds : 60f,
                 work.seconds, work.stages, PendingWorkSeconds(this), serviceBufferSeconds);
+            if (musicArrivalPatienceMultiplier > 1f)
+                maxPatience = Mathf.Max(1f, maxPatience * musicArrivalPatienceMultiplier);
             currentPatience = Mathf.Max(0f, maxPatience);
             patienceTimeoutHandled = false;
             currentState = CustomerState.WaitingForFood;

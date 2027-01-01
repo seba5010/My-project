@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using NUnit.Framework;
+using VillaDelChef.EditorTools;
 using UnityEngine;
 using VillaDelChef.Building;
 using VillaDelChef.Network.Modes;
@@ -62,18 +63,23 @@ namespace VillaDelChef.Core.Editor
         }
 
         [Test]
-        public void ChefVsChef_IsLockedAndConditionedToCoherentGameplay_DirectiveEnforced()
+        public void ChefVsChef_CerradoEnNivel4_AbiertoEnNivel5()
         {
-            // Directiva del usuario: el modo VS no se puede implementar hasta certificar 100% de coherencia en la jugabilidad base
-            Assert.IsFalse(ChefVsChefController.IsVsModeUnlocked);
-            Assert.IsTrue(ChefVsChefController.VsLockedReason.Contains("requiere certificación 100%"));
+            // Decisión del dueño 2026-12-27: el VS se abre con el multijugador al nivel 5.
+            using (var nivel = new NivelDePrueba(4))
+            {
+                Assert.IsFalse(ChefVsChefController.IsVsModeUnlocked);
+                Assert.AreEqual(MultijugadorAcceso.MensajeNivel, ChefVsChefController.VsLockedReason);
 
-            var controller = _holder.AddComponent<ChefVsChefController>();
-            bool started = controller.TryStartMatch(out string reason);
+                var controller = _holder.AddComponent<ChefVsChefController>();
+                Assert.IsFalse(controller.TryStartMatch(out string reason));
+                Assert.IsNotEmpty(reason);
+                Assert.AreEqual(ChefVsChefState.Idle, controller.State);
 
-            Assert.IsFalse(started);
-            Assert.IsNotEmpty(reason);
-            Assert.AreEqual(ChefVsChefState.Idle, controller.State);
+                nivel.Nivel = 5;
+                Assert.IsTrue(controller.TryStartMatch(out _));
+                Assert.AreEqual(ChefVsChefState.InMatch, controller.State);
+            }
         }
 
         [Test]

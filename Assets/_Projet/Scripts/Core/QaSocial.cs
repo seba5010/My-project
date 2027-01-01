@@ -5,6 +5,8 @@ using System.IO;
 using System.Threading.Tasks;
 using UnityEngine;
 using VillaDelChef.Managers;
+using VillaDelChef.Network;
+using VillaDelChef.UI.Multiplayer;
 using VillaDelChef.Social;
 using VillaDelChef.UI;
 
@@ -38,7 +40,7 @@ namespace VillaDelChef.Core
                 try
                 {
                     Directory.CreateDirectory(dir);
-                    ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"social_{papel}_{fotoIdx++:00}_{nombre}.png"));
+                    QaCaptura.Guardar(Path.Combine(dir, $"social_{papel}_{fotoIdx++:00}_{nombre}.png"));
                 }
                 catch (Exception ex)
                 {
@@ -82,10 +84,12 @@ namespace VillaDelChef.Core
                 if (papel == "crear")
                 {
                     yield return FlujoCrear(phone, aviso, cliente, archivo, Capturar);
+                    yield return SalasCrear(cliente, archivo, Capturar);
                 }
                 else if (papel == "entrar")
                 {
                     yield return FlujoEntrar(phone, cliente, archivo, Capturar);
+                    yield return SalasEntrar(phone, aviso, cliente, archivo, Capturar);
                 }
                 else
                 {
@@ -449,6 +453,123 @@ namespace VillaDelChef.Core
             {
                 cliente.MensajeRecibido -= AlMensaje;
             }
+        }
+
+        // ---------- Amigos desde el multijugador ----------
+
+        private static IEnumerator EsperarArchivo(string ruta, Action<string> resultado)
+        {
+            string texto = null;
+            yield return EsperarHasta(() => File.Exists(ruta) && (texto = File.ReadAllText(ruta).Trim()).Length > 0, TimeoutLargo, _ => { });
+            resultado(texto ?? "");
+        }
+
+        private static IEnumerator AbrirSala(string archivoSala)
+        {
+            MultiplayerManager red = MultiplayerManager.Instance;
+            red.DisconnectSession();
+            red.HostOnline(MultiplayerGameMode.Coop);
+            bool lista = false;
+            yield return EsperarHasta(() => !string.IsNullOrEmpty(red.OnlineCode), TimeoutMedio, ok => lista = ok);
+            if (lista && archivoSala != null) File.WriteAllText(archivoSala, red.OnlineCode);
+            Paso("crear_sala", lista);
+        }
+
+        private static IEnumerator SalasCrear(SocialClient cliente, string archivo, Func<string, float, IEnumerator> capturar)
+        {
+            if (string.IsNullOrEmpty(archivo)) yield break;
+            foreach (string sufijo in new[] { ".sala", ".sala2", ".rechazado" }) File.Delete(archivo + sufijo);
+            Network.Modes.ChefVsChefController.QaPlaytestUnlockEnabled = true;
+            MultiplayerManager red = MultiplayerManager.Instance;
+
+            yield return EsperarArchivo(archivo + ".desbloqueado", _ => { });
+            File.Delete(archivo + ".desbloqueado");
+
+            // Sala compartida: desde aquí los dos quedan en Recientes.
+            yield return AbrirSala(archivo + ".sala");
+            yield return EsperarHasta(() => red.UltimoRivalId > 0, TimeoutLargo, ok => Paso("compartir_sala", ok));
+            long rival = red.UltimoRivalId;
+            yield return EsperarHasta(() => !red.IsConnected, TimeoutMedio, _ => { });
+
+            float refresco = 0f;
+            yield return EsperarHasta(() =>
+            {
+                if (Time.realtimeSinceStartup >= refresco) { refresco = Time.realtimeSinceStartup + 3f; _ = cliente.CargarAmigosAsync(); }
+                return cliente.SolicitudesEntrantes.Count > 0;
+            }, TimeoutLargo, ok => Paso("solicitud_desde_recientes", ok));
+            if (cliente.SolicitudesEntrantes.Count > 0)
+                yield return EsperarTarea(cliente.AceptarSolicitudAsync(cliente.SolicitudesEntrantes[0].id), TimeoutCorto, (done, res) => Paso("aceptar_reciente", done && res.Ok));
+
+            yield return AbrirSala(null);
+            yield return new WaitForSecondsRealtime(1f);
+            Paso("invitar", cliente.Invitar(rival, red.OnlineCode, red.ActiveMode.ToString()));
+            yield return EsperarHasta(() => red.IsConnected, TimeoutLargo, ok => Paso("invitado_entra", ok));
+            yield return new WaitForSecondsRealtime(1f);
+            red.DisconnectSession();
+
+            yield return EsperarTarea(cliente.EliminarAmigoAsync(rival), TimeoutCorto, (done, res) => Paso("eliminar_amigo", done && res.Ok));
+            yield return EsperarTarea(cliente.BloquearUsuarioAsync(rival), TimeoutCorto, (done, res) => Paso("bloquear_reciente", done && res.Ok));
+            yield return AbrirSala(archivo + ".sala2");
+            yield return EsperarArchivo(archivo + ".rechazado", _ => { });
+            red.DisconnectSession();
+
+            var lobby = MultiplayerLobbyUI.ShowLobby();
+            var panel = AmigosPanelUI.Abrir(lobby.windowTransform);
+            yield return new WaitForSecondsRealtime(2f);
+            panel.Elegir(AmigosPanelUI.Pestana.Bloqueados);
+            yield return capturar("panel_bloqueados", 0.5f);
+            yield return EsperarTarea(cliente.DesbloquearUsuarioAsync(rival), TimeoutCorto, (done, res) => Paso("desbloquear", done && res.Ok));
+            lobby.Hide();
+        }
+
+        private static IEnumerator SalasEntrar(
+            PhoneUIController phone,
+            AvisoSocialUI aviso,
+            SocialClient cliente,
+            string archivo,
+            Func<string, float, IEnumerator> capturar)
+        {
+            if (string.IsNullOrEmpty(archivo)) yield break;
+            Network.Modes.ChefVsChefController.QaPlaytestUnlockEnabled = true;
+            MultiplayerManager red = MultiplayerManager.Instance;
+            phone.ForceClosePhone();
+
+            yield return EsperarTarea(cliente.CargarBloqueadosAsync(), TimeoutCorto, (_, __) => { });
+            if (cliente.Bloqueados.Count > 0)
+                yield return EsperarTarea(cliente.DesbloquearUsuarioAsync(cliente.Bloqueados[0].user_id), TimeoutCorto, (done, res) => Paso("desbloquear_previo", done && res.Ok));
+            File.WriteAllText(archivo + ".desbloqueado", "1");
+
+            string sala = "";
+            yield return EsperarArchivo(archivo + ".sala", t => sala = t);
+            red.JoinOnline(sala);
+            yield return EsperarHasta(() => red.UltimoRivalId > 0, TimeoutMedio, ok => Paso("entrar_a_sala", ok));
+            long rival = red.UltimoRivalId;
+            yield return new WaitForSecondsRealtime(1f);
+            red.DisconnectSession();
+
+            var lobby = MultiplayerLobbyUI.ShowLobby();
+            var panel = AmigosPanelUI.Abrir(lobby.windowTransform);
+            yield return new WaitForSecondsRealtime(2f);
+            panel.Elegir(AmigosPanelUI.Pestana.Recientes);
+            yield return capturar("panel_recientes", 0.5f);
+            yield return EsperarTarea(cliente.AgregarPorIdAsync(rival), TimeoutCorto, (done, res) => Paso("agregar_desde_recientes", done && res.Ok));
+            lobby.Hide();
+
+            yield return EsperarHasta(() => aviso.InvitacionVisible, TimeoutLargo, ok => Paso("ver_invitacion", ok));
+            yield return capturar("invitacion", 0.3f);
+            aviso.AceptarInvitacion();
+            yield return EsperarHasta(() => red.IsConnected, TimeoutMedio, ok => Paso("unirse_por_invitacion", ok));
+            yield return EsperarHasta(() => !red.IsConnected, TimeoutMedio, _ => { });
+
+            bool rechazada = false;
+            void AlError(string _) => rechazada = true;
+            yield return EsperarArchivo(archivo + ".sala2", t => sala = t);
+            red.OnOnlineError += AlError;
+            red.JoinOnline(sala);
+            yield return EsperarHasta(() => rechazada, TimeoutMedio, ok => Paso("sala_rechazada", ok));
+            red.OnOnlineError -= AlError;
+            yield return capturar("sala_rechazada", 0.5f);
+            File.WriteAllText(archivo + ".rechazado", "1");
         }
 
         private static IEnumerator EsperarPerfilYConexion(SocialClient cliente, bool exigirCodigo, float limiteSegundos, Action<bool> resultado)

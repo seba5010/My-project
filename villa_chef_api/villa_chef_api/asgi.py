@@ -14,7 +14,12 @@ from matches.routing import websocket_urlpatterns as partidas  # noqa: E402
 from progress.routing import websocket_urlpatterns as ranking  # noqa: E402
 from social.routing import websocket_urlpatterns as social  # noqa: E402
 
+from django.urls import path
+from ciudad.consumers import CiudadConsumer
+
+ciudad = [path('ws/ciudad/', CiudadConsumer.as_asgi())]
+
 application = ProtocolTypeRouter({
     'http': django_asgi_app,
-    'websocket': URLRouter(ranking + partidas + social),
+    'websocket': URLRouter(ranking + partidas + social + ciudad),
 })

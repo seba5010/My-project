@@ -91,7 +91,7 @@ namespace VillaDelChef.Workers
         private float nextAutonomousProductionTime;
         private const float ThinkInterval = 0.4f;
         private float thinkDelay = ThinkInterval;
-        public bool IsAvailableForKitchenCommand => !kitchenControlled && currentState == WorkerState.Idle && activeTaskRoutine == null && carryingDish == null;
+        public bool IsAvailableForKitchenCommand => !aburridoPorSueldo && !kitchenControlled && currentState == WorkerState.Idle && activeTaskRoutine == null && carryingDish == null;
         public void SetKitchenControl(bool controlled) => kitchenControlled = controlled;
 
         /// <summary>
@@ -249,6 +249,7 @@ namespace VillaDelChef.Workers
 
         public void ReleaseReservations()
         {
+            DetenerAsientoAburrido();
             // StopCoroutine no garantiza Dispose. Invalidar primero para que el finally
             // de la tarea detenida no vuelva a liberar las mismas reservas.
             var task = activeTaskRoutine;
@@ -344,6 +345,307 @@ namespace VillaDelChef.Workers
             currentlyReservedTable = null;
         }
 
+        // ------------------------------------------------------------- sueldo: aburrido, sentado, sin tareas
+
+        private bool aburridoPorSueldo;
+        private Coroutine rutinaAburrido;
+        private IEnumerator rutinaAburridoEnum;
+        private Coroutine rutinaExtAburrido;
+        private VillaDelChef.Characters.CharacterExtendedAnimationPlayer extAburrido;
+        private Chair sillaAburrido;
+        private Vector3 posicionPreSentada;
+        private bool tienePosicionPreSentada;
+        private int indiceFraseAburrido;
+        private float proximaFraseAburrido;
+
+        public bool EstaAburrido => aburridoPorSueldo;
+
+        private static readonly string[] FrasesAburrido =
+        {
+            "Aquí nomás, esperando mi sueldo.",
+            "Sin mi paga no trabajo, jefe.",
+            "¿Cuándo me paga, chef?",
+            "Estoy aburrido esperando mi sueldo."
+        };
+
+        /// <summary>Al quedar aburrido deja lo que hacía de forma limpia y va a sentarse.</summary>
+        public void SetAburridoPorSueldo(bool aburrido)
+        {
+            if (aburridoPorSueldo == aburrido) return;
+            aburridoPorSueldo = aburrido;
+            if (aburrido)
+            {
+                ReleaseReservations();
+                if (Application.isPlaying && isActiveAndEnabled) IniciarRutinaAburrido();
+            }
+            else
+            {
+                DetenerAsientoAburrido();
+                MostrarGloboSueldo("¡Gracias, jefe! A trabajar.");
+            }
+        }
+
+        private void IniciarRutinaAburrido()
+        {
+            if (rutinaAburrido != null || activeTaskRoutine != null) return;
+            rutinaAburridoEnum = RutinaAburrido();
+            activeTaskRoutine = rutinaAburridoEnum;
+            rutinaAburrido = StartCoroutine(rutinaAburridoEnum);
+        }
+
+        private void DetenerAsientoAburrido()
+        {
+            if (rutinaAburrido != null)
+            {
+                StopCoroutine(rutinaAburrido);
+                rutinaAburrido = null;
+            }
+            if (rutinaExtAburrido != null)
+            {
+                StopCoroutine(rutinaExtAburrido);
+                rutinaExtAburrido = null;
+            }
+            if (activeTaskRoutine != null && activeTaskRoutine == rutinaAburridoEnum) activeTaskRoutine = null;
+            rutinaAburridoEnum = null;
+            LevantarseAburrido();
+        }
+
+        private IEnumerator RutinaAburrido()
+        {
+            while (aburridoPorSueldo)
+            {
+                yield return SentarseAburridoRoutine();
+                if (!aburridoPorSueldo) yield break;
+                proximaFraseAburrido = Time.time + 18f;
+                MostrarFraseAburrido();
+                while (aburridoPorSueldo && !SillaNecesitadaPorCliente())
+                {
+                    yield return Wait1000ms;
+                    if (Time.time >= proximaFraseAburrido)
+                    {
+                        MostrarFraseAburrido();
+                        proximaFraseAburrido = Time.time + 18f;
+                    }
+                }
+                LevantarseAburrido();
+            }
+        }
+
+        private IEnumerator SentarseAburridoRoutine()
+        {
+            bool seSentó = false;
+            Chair silla = BuscarSillaLibre();
+            if (silla != null && TryCeldaJuntoA(silla, out Vector2Int juntoA))
+            {
+                bool llego = false;
+                yield return WalkToRoutine(juntoA, r => llego = r);
+                if (llego && aburridoPorSueldo)
+                {
+                    SentarEnSilla(silla);
+                    seSentó = true;
+                }
+            }
+            if (!seSentó && aburridoPorSueldo && BuscarRinconLibre(out Vector2Int rincon))
+            {
+                bool llego = false;
+                yield return WalkToRoutine(rincon, r => llego = r);
+                if (llego && aburridoPorSueldo) SentarEnRincon();
+            }
+        }
+
+        private void SentarEnSilla(Chair silla)
+        {
+            sillaAburrido = silla;
+            posicionPreSentada = transform.position;
+            tienePosicionPreSentada = true;
+            Vector3 destino = silla.GetSitPosition();
+            MoverA(destino);
+            ReproducirSentado(VillaDelChef.Characters.CharacterExtendedAnimationPlayer.DirectionFromChairRotation(silla.rotationDegrees));
+        }
+
+        private void SentarEnRincon()
+        {
+            sillaAburrido = null;
+            tienePosicionPreSentada = false;
+            ReproducirSentado(CharacterDirection.Down);
+        }
+
+        private void MoverA(Vector3 destino)
+        {
+            var rb = GetComponent<Rigidbody2D>();
+            if (rb != null)
+            {
+                rb.linearVelocity = Vector2.zero;
+                rb.position = new Vector2(destino.x, destino.y);
+            }
+            transform.position = new Vector3(destino.x, destino.y, transform.position.z);
+            SetWalkVisual(0f);
+        }
+
+        private void LevantarseAburrido()
+        {
+            if (rutinaExtAburrido != null)
+            {
+                StopCoroutine(rutinaExtAburrido);
+                rutinaExtAburrido = null;
+            }
+            if (extAburrido != null)
+            {
+                extAburrido.StopAndRestoreAnimator();
+                extAburrido = null;
+            }
+            sillaAburrido = null;
+            if (tienePosicionPreSentada)
+            {
+                MoverA(posicionPreSentada);
+                tienePosicionPreSentada = false;
+            }
+            else
+            {
+                SetWalkVisual(0f);
+            }
+        }
+
+        private void ReproducirSentado(CharacterDirection direccion)
+        {
+            var player = GetComponent<VillaDelChef.Characters.CharacterExtendedAnimationPlayer>();
+            if (player == null) player = gameObject.AddComponent<VillaDelChef.Characters.CharacterExtendedAnimationPlayer>();
+            extAburrido = player;
+
+            var appearance = GetComponent<VillaDelChef.Characters.CharacterAppearanceController>();
+            string id = appearance != null && appearance.CurrentCharacter != null
+                ? appearance.CurrentCharacter.characterID : "";
+            if (string.IsNullOrEmpty(id) && workerData != null && !string.IsNullOrEmpty(workerData.workerID))
+                id = workerData.workerID.StartsWith("worker_") ? workerData.workerID.Substring(7) : workerData.workerID;
+
+            var renderer = characterRenderer != null ? characterRenderer : GetComponentInChildren<SpriteRenderer>(true);
+            var anim = animator != null ? animator : GetComponent<Animator>();
+            player.Bind(id, renderer, anim);
+            if (player.IsAvailable && Application.isPlaying)
+                rutinaExtAburrido = StartCoroutine(player.PlayOneShot(CharacterExtendedAction.Sit, direccion, true));
+            else if (anim != null && anim.enabled && anim.runtimeAnimatorController != null)
+                anim.SetFloat("Speed", 0f);
+        }
+
+        private Chair BuscarSillaLibre()
+        {
+            if (GridManager.Instance == null) return null;
+            Chair mejor = null;
+            float mejorPuntaje = float.MaxValue;
+            foreach (var silla in FindObjectsByType<Chair>(FindObjectsInactive.Exclude))
+            {
+                if (silla == null || !silla.isActiveAndEnabled || silla.isOccupied) continue;
+                var mesa = silla.attachedTable;
+                float puntaje = Vector3.Distance(transform.position, silla.GetSitPosition());
+                if (mesa == null) puntaje -= 1000f;
+                else if (mesa.tableState == TableState.Available && !mesa.isReserved && mesa.currentCustomer == null) puntaje -= 100f;
+                else continue;
+                if (!TryCeldaJuntoA(silla, out _)) continue;
+                if (puntaje < mejorPuntaje)
+                {
+                    mejorPuntaje = puntaje;
+                    mejor = silla;
+                }
+            }
+            return mejor;
+        }
+
+        private bool TryCeldaJuntoA(Chair silla, out Vector2Int celda)
+        {
+            celda = Vector2Int.zero;
+            if (silla == null || GridManager.Instance == null) return false;
+            Vector2Int origen = GridManager.Instance.WorldToGrid(transform.position);
+            bool encontrada = false;
+            float mejorDistancia = float.MaxValue;
+            for (int dx = -1; dx <= 1; dx++)
+            for (int dy = -1; dy <= 1; dy++)
+            {
+                if (dx == 0 && dy == 0) continue;
+                var candidata = silla.gridPosition + new Vector2Int(dx, dy);
+                if (!GridManager.Instance.IsWalkable(candidata.x, candidata.y)) continue;
+                if (GridPathfinding.FindPath(origen, candidata) == null) continue;
+                float distancia = Vector2.Distance(origen, candidata);
+                if (distancia < mejorDistancia)
+                {
+                    mejorDistancia = distancia;
+                    celda = candidata;
+                    encontrada = true;
+                }
+            }
+            return encontrada;
+        }
+
+        private bool BuscarRinconLibre(out Vector2Int celda)
+        {
+            celda = Vector2Int.zero;
+            if (GridManager.Instance == null) return false;
+            Vector2Int origen = GridManager.Instance.WorldToGrid(transform.position);
+            RectInt bounds = GridManager.Instance.kitchenBounds;
+            var esquinas = new[]
+            {
+                new Vector2Int(bounds.xMin, bounds.yMin),
+                new Vector2Int(bounds.xMax, bounds.yMin),
+                new Vector2Int(bounds.xMin, bounds.yMax),
+                new Vector2Int(bounds.xMax, bounds.yMax)
+            };
+            foreach (var esquina in esquinas)
+                if (EsRinconLibre(esquina, origen)) { celda = esquina; return true; }
+            for (int y = bounds.yMin; y <= bounds.yMax; y++)
+            for (int x = bounds.xMin; x <= bounds.xMax; x++)
+            {
+                var candidata = new Vector2Int(x, y);
+                if (EsRinconLibre(candidata, origen)) { celda = candidata; return true; }
+            }
+            return false;
+        }
+
+        private bool EsRinconLibre(Vector2Int celdaPos, Vector2Int origen)
+        {
+            var cell = GridManager.Instance.GetCell(celdaPos.x, celdaPos.y);
+            if (cell == null || !cell.isWalkable || cell.occupyingObject != null) return false;
+            if (!GridManager.Instance.IsWalkable(celdaPos.x, celdaPos.y)) return false;
+            return GridPathfinding.FindPath(origen, celdaPos) != null;
+        }
+
+        private bool SillaNecesitadaPorCliente()
+        {
+            if (sillaAburrido == null) return false;
+            if (sillaAburrido.isOccupied) return true;
+            foreach (var cliente in FindObjectsByType<CustomerController>(FindObjectsInactive.Exclude))
+                if (cliente != null && cliente.assignedChair == sillaAburrido) return true;
+            return false;
+        }
+
+        /// <summary>Frase corta en su globo (burbuja narrativa; si no está, texto flotante).</summary>
+        public void MostrarGloboSueldo(string frase)
+        {
+            if (!Application.isPlaying || string.IsNullOrWhiteSpace(frase)) return;
+            var burbuja = VillaDelChef.UI.NarrativeBubbleUI.Instance;
+            if (burbuja != null)
+            {
+                burbuja.ShowNarrativeAtPosition(transform.position + Vector3.up * 1.2f, frase, 4f);
+                return;
+            }
+            var flotante = VillaDelChef.UI.FloatingTextManager.Instance;
+            if (flotante != null) flotante.Show(frase, transform.position + Vector3.up * 1.2f, Color.white);
+        }
+
+        public void MostrarFraseAburrido()
+        {
+            string frase = FrasesAburrido[indiceFraseAburrido % FrasesAburrido.Length];
+            indiceFraseAburrido++;
+            MostrarGloboSueldo(frase);
+        }
+
+        /// <summary>Reclamo diario mientras el sueldo está en gracia.</summary>
+        public void MostrarReclamoSueldo()
+        {
+            int dias = VillaDelChef.Economy.SueldoAyudante.DiasAtraso;
+            MostrarGloboSueldo(dias >= 2
+                ? "Chef, van dos días. Mi sueldo, porfa."
+                : "Jefe, ¿me paga hoy? Es mi sueldo.");
+        }
+
         public static void RefundDishIngredients(RecipeSO recipe, InventoryManager inventory)
         {
             if (recipe == null || recipe.requiredIngredients == null || inventory == null) return;
@@ -385,6 +687,7 @@ namespace VillaDelChef.Workers
             }
 
             IgnoreStaffCollisions(GetComponent<CircleCollider2D>());
+            VillaDelChef.Economy.SueldoAyudante.AplicarEstadoAyudante();
         }
 
         /// <summary>
@@ -484,6 +787,9 @@ namespace VillaDelChef.Workers
             thinkDelay -= deltaTime;
             if (thinkDelay > 0f) return;
             thinkDelay = ThinkInterval;
+            bool debeAburrirse = VillaDelChef.Economy.SueldoAyudante.EstaAburrido;
+            if (debeAburrirse != aburridoPorSueldo) SetAburridoPorSueldo(debeAburrirse);
+            else if (debeAburrirse && rutinaAburrido == null && Application.isPlaying && isActiveAndEnabled) IniciarRutinaAburrido();
             if (kitchenControlled || activeTaskRoutine != null) return;
             if (carryingDish != null) StartTask(ReturnDishRoutine());
             else if (currentState == WorkerState.Idle) CheckForWork();
@@ -536,6 +842,9 @@ namespace VillaDelChef.Workers
         {
             // Durante el tutorial el ayudante no quita el pedido, el plato ni la cuenta al jugador.
             if (TutorialManager.IsTutorialInProgress) return;
+
+            // Sin sueldo pagado se aburre: no toma ninguna tarea hasta que le paguen.
+            if (aburridoPorSueldo) return;
 
             // Reset block reason at start of each check
             ReportBlockReason(BlockReason.None);

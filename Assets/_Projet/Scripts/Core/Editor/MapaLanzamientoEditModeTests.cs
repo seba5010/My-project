@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+﻿#if UNITY_EDITOR
 using System;
 using System.Reflection;
 using System.Text;
@@ -66,8 +66,10 @@ namespace VillaDelChef.EditorTests
 
             // Modo vista previa: muestra el mapa completo, pero la ciudad sigue bloqueada para entrar.
             Assert.IsFalse(CityAccessConfig.IsCityAccessAllowed(out _), "La ciudad debe seguir bloqueada para entrar.");
-            Assert.GreaterOrEqual(phone.MapRenderedRoadSegmentCount, 400, "En vista previa debe renderizar las calles del mapa.");
-            Assert.AreEqual(47, phone.MapRenderedPoiCount, "En vista previa debe renderizar los 47 POIs del centro.");
+            Assert.IsTrue(System.Array.Exists(UnityEngine.GameObject.Find("PhoneCanvas_Root").GetComponentsInChildren<UnityEngine.UI.RawImage>(true),
+                img => img.name == "MapPhoto" && img.texture != null), "Falta la foto del mapa.");
+            Assert.AreEqual(0, phone.MapRenderedRoadSegmentCount, "El mapa nuevo no dibuja calles vectoriales de documento; solo la ruta activa.");
+            Assert.AreEqual(49, phone.MapRenderedPoiCount, "En vista previa debe renderizar los 49 POIs del centro.");
 
             string allText = CollectAllText(phoneGo);
             StringAssert.Contains("La ciudad se abrirá más adelante", allText);
@@ -143,10 +145,12 @@ namespace VillaDelChef.EditorTests
 
             phone.ShowMapa();
 
-            Assert.GreaterOrEqual(phone.MapRenderedRoadSegmentCount, 400,
-                $"Con ciudad habilitada el mapa debe renderizar calles (actual={phone.MapRenderedRoadSegmentCount}).");
-            Assert.AreEqual(47, phone.MapRenderedPoiCount,
-                $"Con ciudad habilitada el mapa debe renderizar los 47 POIs (actual={phone.MapRenderedPoiCount}).");
+            Assert.IsTrue(System.Array.Exists(UnityEngine.GameObject.Find("PhoneCanvas_Root").GetComponentsInChildren<UnityEngine.UI.RawImage>(true),
+                img => img.name == "MapPhoto" && img.texture != null), "Falta la foto del mapa.");
+            Assert.AreEqual(0, phone.MapRenderedRoadSegmentCount,
+                $"El mapa nuevo no dibuja calles vectoriales de documento (actual={phone.MapRenderedRoadSegmentCount}).");
+            Assert.AreEqual(49, phone.MapRenderedPoiCount,
+                $"Con ciudad habilitada el mapa debe renderizar los 49 POIs (actual={phone.MapRenderedPoiCount}).");
 
             string allText = CollectAllText(phoneGo);
             StringAssert.DoesNotContain("OSM", allText, "El mapa no debe mostrar texto técnico OSM.");

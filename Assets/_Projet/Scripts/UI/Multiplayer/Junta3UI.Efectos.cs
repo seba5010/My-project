@@ -25,6 +25,8 @@ namespace VillaDelChef.UI.Multiplayer
         private readonly string _rivalPersonaje;
         private readonly EscenarioVs _escenario;
         private readonly bool _esDeDia;
+        private readonly Sprite _fondoExtra;
+        private readonly bool _conPublico;
         private readonly List<Hincha> _publico = new List<Hincha>();
         private CieloCerro _cieloCerro;
         private float _euforia;
@@ -38,13 +40,16 @@ namespace VillaDelChef.UI.Multiplayer
             public float Ritmo;
         }
 
-        public ArenaPelea(MonoBehaviour host, int semilla, string miPersonaje, string rivalPersonaje, EscenarioVs escenario = EscenarioVs.Cocina, bool? esDeDia = null)
+        public ArenaPelea(MonoBehaviour host, int semilla, string miPersonaje, string rivalPersonaje, EscenarioVs escenario = EscenarioVs.Cocina, bool? esDeDia = null,
+            Sprite fondoExtra = null, bool conPublico = true)
         {
             _host = host;
             _semilla = semilla;
             _miPersonaje = miPersonaje;
             _rivalPersonaje = rivalPersonaje;
             _escenario = escenario;
+            _fondoExtra = fondoExtra;
+            _conPublico = conPublico;
             _esDeDia = esDeDia ?? EscenarioPelea.EsDeDia(semilla);
         }
 
@@ -62,15 +67,21 @@ namespace VillaDelChef.UI.Multiplayer
             _cieloCerro = _escenario == EscenarioVs.Cerro ? CieloCerro.IntentarCrear(mundo, _semilla, _esDeDia, ronda) : null;
             if (_cieloCerro == null)
             {
-                var spriteFondo = Junta3UI.SpriteEscenario(_escenario);
+                var spriteFondo = _fondoExtra != null ? _fondoExtra : Junta3UI.SpriteEscenario(_escenario);
                 var fondo = Junta3UI.Imagen("Cocina", mundo, spriteFondo, spriteFondo != null ? Color.white : Color.clear, new Vector2(0f, -40f), new Vector2(3200f, 1520f));
                 if (spriteFondo == null) fondo.enabled = false;
             }
-            if (_escenario == EscenarioVs.Cocina)
+            if (_escenario == EscenarioVs.Cocina && _fondoExtra == null)
                 Junta3UI.Imagen("Brasas", mundo, VsEfectos.Brillo, new Color(1f, 0.60f, 0.22f, 0.20f), new Vector2(0f, 40f), new Vector2(620f, 460f));
             else if (_escenario == EscenarioVs.Comedor)
                 Junta3UI.Imagen("Brasas", mundo, VsEfectos.Brillo, new Color(1f, 0.72f, 0.36f, 0.10f), new Vector2(0f, 40f), new Vector2(620f, 460f));
-            Publico(mundo);
+            else if (_escenario == EscenarioVs.Casino)
+                Junta3UI.Imagen("Brasas", mundo, VsEfectos.Brillo, new Color(1f, 0.84f, 0.42f, 0.14f), new Vector2(0f, 40f), new Vector2(620f, 460f));
+            else if (_escenario == EscenarioVs.Terminal)
+                Junta3UI.Imagen("Brasas", mundo, VsEfectos.Brillo, new Color(0.82f, 0.90f, 1f, 0.09f), new Vector2(0f, 40f), new Vector2(620f, 460f));
+            else if (_escenario == EscenarioVs.Rio)
+                Junta3UI.Imagen("Brasas", mundo, VsEfectos.Brillo, new Color(1f, 0.56f, 0.24f, 0.18f), new Vector2(0f, 40f), new Vector2(620f, 460f));
+            if (_conPublico) Publico(mundo);
             _penumbra = Junta3UI.Imagen("Penumbra", mundo, null, Color.clear, new Vector2(0f, -40f), new Vector2(3600f, 1900f));
         }
 
@@ -83,6 +94,9 @@ namespace VillaDelChef.UI.Multiplayer
                 case EscenarioVs.Plaza: return new Color(0.86f, 0.86f, 0.88f);
                 case EscenarioVs.Cerro: return esDeDia ? new Color(0.84f, 0.84f, 0.86f) : new Color(0.70f, 0.60f, 0.72f);
                 case EscenarioVs.Comedor: return new Color(0.74f, 0.64f, 0.58f);
+                case EscenarioVs.Casino: return new Color(0.80f, 0.68f, 0.70f);
+                case EscenarioVs.Rio: return new Color(0.86f, 0.70f, 0.66f);
+                case EscenarioVs.Terminal: return new Color(0.66f, 0.68f, 0.80f);
                 default: return new Color(0.66f, 0.58f, 0.62f);
             }
         }
@@ -104,7 +118,8 @@ namespace VillaDelChef.UI.Multiplayer
                 if (Mathf.Abs(x) < 720f) dibujo.Mirar(Vector2.down);
                 dibujo.Quieto();
                 dibujo.Rect.anchoredPosition = lugar;
-                dibujo.Imagen.color = TintePublico(_escenario, _esDeDia);
+                dibujo.Imagen.color = _fondoExtra == null ? TintePublico(_escenario, _esDeDia)
+                    : _esDeDia ? new Color(0.86f, 0.86f, 0.88f) : new Color(0.66f, 0.68f, 0.80f);
                 _publico.Add(new Hincha { Dibujo = dibujo, Lugar = lugar, Ritmo = 5f + (float)azar.NextDouble() * 3f });
                 ids.RemoveAt(cual);
             }

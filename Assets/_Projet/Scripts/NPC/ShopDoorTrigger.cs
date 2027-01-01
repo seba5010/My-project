@@ -22,6 +22,7 @@ namespace VillaDelChef.NPC
         public SpriteRenderer openDoorVisual;
         [Min(0f)] public float openDoorLeadTime = 0.25f;
         [Min(0.01f)] public float openDoorScaleTime = 0.14f;
+        [Min(0f)] public float entryGraceSeconds = 0.6f;
 
         [Header("Return Position")]
         [Tooltip("Desplazamiento desde la puerta hacia la calle. Debe quedar fuera del trigger.")]
@@ -41,6 +42,13 @@ namespace VillaDelChef.NPC
         private bool isTransitioning;
         private Vector3 closedDoorScale;
         private Coroutine entryRoutine;
+        private Vector3? regresoFrente;
+        private float enabledAtTime;
+
+        private void OnEnable()
+        {
+            enabledAtTime = Time.time;
+        }
 
         private void Awake()
         {
@@ -69,8 +77,18 @@ namespace VillaDelChef.NPC
             BeginEntry();
         }
 
+        /// <summary>Entrar por la puerta dibujada en la fachada: al salir se vuelve a ese mismo lugar.</summary>
+        public void EnterFromFront(Vector3 regresoMundo)
+        {
+            if (entryRoutine != null || isTransitioning) return;
+            regresoFrente = regresoMundo;
+            BeginEntry();
+            if (entryRoutine == null) regresoFrente = null;
+        }
+
         private void OnTriggerEnter2D(Collider2D collision)
         {
+            if (Time.time - enabledAtTime < entryGraceSeconds) return;
             if (collision != null && collision.CompareTag("Player"))
             {
                 BeginEntry();
@@ -104,6 +122,8 @@ namespace VillaDelChef.NPC
             Vector3 returnPosition = transform.parent != null
                 ? transform.parent.position + returnOffset
                 : transform.position + returnOffset;
+            if (regresoFrente.HasValue) returnPosition = regresoFrente.Value;
+            regresoFrente = null;
             bool started = ShopTransitionManager.EnterShop(shopID, shopName, npcID, returnPosition);
             if (!started)
             {

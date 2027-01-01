@@ -1,0 +1,258 @@
+{
+ "id": "municipalidad_alcaldia",
+ "nombre": "Municipalidad: oficina de la alcaldía",
+ "anchoPx": 616,
+ "altoPx": 416,
+ "fondo": "Interiores/municipalidad_alcaldia_fondo",
+ "entradaX": 52,
+ "entradaY": 230,
+ "salida": {
+  "x": 0,
+  "y": 416,
+  "ancho": 0,
+  "alto": 0
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 266,
+   "ancho": 616,
+   "alto": 150
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 416
+  },
+  {
+   "x": 608,
+   "y": 0,
+   "ancho": 8,
+   "alto": 416
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 616,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/municipalidad_alcaldia_sillon",
+   "x": 283,
+   "pieY": 218,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 33,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_alcaldia_escritorio",
+   "x": 206,
+   "pieY": 164,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 189,
+    "alto": 34
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_alcaldia_visita",
+   "x": 246,
+   "pieY": 124,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_alcaldia_visita",
+   "x": 334,
+   "pieY": 124,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_alcaldia_chile",
+   "x": 168,
+   "pieY": 252,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 10,
+    "y": 0,
+    "ancho": 27,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_alcaldia_comuna",
+   "x": 400,
+   "pieY": 252,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 10,
+    "y": 0,
+    "ancho": 27,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_alcaldia_librero",
+   "x": 516,
+   "pieY": 254,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 89,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_alcaldia_maqueta",
+   "x": 474,
+   "pieY": 96,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 109,
+    "alto": 22
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_alcaldia_sofa",
+   "x": 20,
+   "pieY": 112,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 92,
+    "alto": 18
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_alcaldia_gomero",
+   "x": 6,
+   "pieY": 176,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 40,
+    "y": 0,
+    "ancho": 25,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_alcaldia_monstera",
+   "x": 496,
+   "pieY": 22,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 41,
+    "y": 0,
+    "ancho": 28,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_alcaldia_cinta",
+   "x": 14,
+   "pieY": 24,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 22,
+    "y": 0,
+    "ancho": 21,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_alcaldia_cinta",
+   "x": 556,
+   "pieY": 176,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 22,
+    "y": 0,
+    "ancho": 21,
+    "alto": 8
+   }
+  }
+ ],
+ "personas": [
+  {
+   "personaje": "funcionaria",
+   "x": 308,
+   "pieY": 220,
+   "mirada": "abajo"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "alcaldesa",
+   "x": 308,
+   "y": 114,
+   "radio": 40,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "Alcaldesa: cuénteme rapidito, que en cinco minutos me toca otra reunión sobre las reuniones."
+  },
+  {
+   "id": "maqueta",
+   "x": 536,
+   "y": 74,
+   "radio": 36,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "La maqueta de la plaza. El gato de la oficina ya se sentó encima dos veces."
+  },
+  {
+   "id": "llave",
+   "x": 128,
+   "y": 252,
+   "radio": 26,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "La llave de la ciudad. No abre ninguna puerta, ya probaron."
+  },
+  {
+   "id": "plano",
+   "x": 481,
+   "y": 252,
+   "radio": 24,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "El plano del centro. Un alfiler rojo marca el mejor pan amasado."
+  }
+ ],
+ "pasos": [
+  {
+   "id": "salida",
+   "x": 52,
+   "y": 258,
+   "radio": 26,
+   "destino": "municipalidad_p2",
+   "destinoPaso": "puerta",
+   "texto": "Volver al salón",
+   "llegadaX": 52,
+   "llegadaY": 232
+  }
+ ]
+}

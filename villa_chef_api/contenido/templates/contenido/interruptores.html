@@ -1,0 +1,17 @@
+{% extends "panel/base.html" %}
+{% block title %}Interruptores — Panel Villa del Chef{% endblock %}
+
+{% block content %}
+<section class="card formulario">
+  <h1>Interruptores</h1>
+  <p class="muted">Cambian lo que ven todos los jugadores, sin sacar otra versión del juego.</p>
+  <form method="post" class="campos">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <div class="acciones">
+      <button type="submit" class="btn btn-primary">Aplicar</button>
+      <a class="btn btn-secondary" href="{% url 'panel:contenido:inicio' %}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

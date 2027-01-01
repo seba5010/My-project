@@ -1,0 +1,252 @@
+{
+  "id": "hotel_viento_p2",
+  "nombre": "Hotel Viento Tibio: segundo piso",
+  "anchoPx": 832,
+  "altoPx": 512,
+  "fondo": "Interiores/hotel_viento_p2_fondo",
+  "entradaX": 73,
+  "entradaY": 302,
+  "salida": {
+    "x": 0,
+    "y": 512,
+    "ancho": 0,
+    "alto": 0
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 338,
+      "ancho": 832,
+      "alto": 174
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 512
+    },
+    {
+      "x": 824,
+      "y": 0,
+      "ancho": 8,
+      "alto": 512
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 832,
+      "alto": 192
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/hotel_viento_p2_baranda",
+      "x": 0,
+      "pieY": 182,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 208,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_p2_baranda",
+      "x": 208,
+      "pieY": 182,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 208,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_p2_baranda",
+      "x": 416,
+      "pieY": 182,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 208,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_p2_baranda",
+      "x": 624,
+      "pieY": 182,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 208,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_p2_monstera",
+      "x": 126,
+      "pieY": 300,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 34,
+        "y": 0,
+        "ancho": 24,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_p2_butaca",
+      "x": 340,
+      "pieY": 196,
+      "desdePieSprite": 7,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 51,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_p2_mesita",
+      "x": 402,
+      "pieY": 194,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 12,
+        "y": 0,
+        "ancho": 31,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_p2_butaca",
+      "x": 462,
+      "pieY": 196,
+      "desdePieSprite": 7,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 51,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_p2_carrito",
+      "x": 716,
+      "pieY": 280,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 61,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_p2_maleta",
+      "x": 306,
+      "pieY": 308,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 45,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_p2_cinta",
+      "x": 14,
+      "pieY": 196,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_p2_cinta",
+      "x": 762,
+      "pieY": 196,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    }
+  ],
+  "personas": [],
+  "puntos": [
+    {
+      "id": "jardin",
+      "x": 600,
+      "y": 208,
+      "radio": 34,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Abajo está el jardín, con sus farolitos blancos. De noche parece pista de aterrizaje."
+    },
+    {
+      "id": "pieza203",
+      "x": 690,
+      "y": 330,
+      "radio": 24,
+      "texto": "Tocar la puerta",
+      "accion": "decir",
+      "dice": "No molestar. Y se escucha un ronquido con eco."
+    },
+    {
+      "id": "maleta",
+      "x": 334,
+      "y": 292,
+      "radio": 26,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Una maleta sin dueño. Mejor no preguntar."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "ascensor",
+      "x": 73,
+      "y": 330,
+      "radio": 24,
+      "destino": "hotel_viento",
+      "destinoPaso": "ascensor",
+      "texto": "Subir a la terraza",
+      "llegadaX": 73,
+      "llegadaY": 306
+    },
+    {
+      "id": "pieza201",
+      "x": 276,
+      "y": 330,
+      "radio": 22,
+      "destino": "hotel_viento_pieza201",
+      "destinoPaso": "puerta",
+      "texto": "Entrar a la pieza 201",
+      "llegadaX": 276,
+      "llegadaY": 308
+    },
+    {
+      "id": "pieza202",
+      "x": 476,
+      "y": 330,
+      "radio": 22,
+      "destino": "hotel_viento_pieza202",
+      "destinoPaso": "puerta",
+      "texto": "Entrar a la pieza 202",
+      "llegadaX": 476,
+      "llegadaY": 308
+    }
+  ]
+}

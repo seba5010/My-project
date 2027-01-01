@@ -74,6 +74,8 @@ namespace VillaDelChef.EditorTests
             SetStaticPropertyOrField(typeof(QuestManager), "Instance", questMgr);
 
             cityConfig = ScriptableObject.CreateInstance<CityAccessConfig>();
+            cityConfig.mode = CityAccessMode.Bloqueada; // la partida de prueba está en nivel 5
+            CityAccessConfig.SetOverrideForTests(cityConfig);
         }
 
         [TearDown]

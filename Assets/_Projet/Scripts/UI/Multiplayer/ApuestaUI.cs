@@ -13,6 +13,7 @@ namespace VillaDelChef.UI.Multiplayer
     /// <summary>
     /// Pantalla para acordar la apuesta antes del VS. Los dos ven el mismo monto; la partida parte cuando los dos aceptan.
     /// </summary>
+    [DefaultExecutionOrder(-50)] // está sobre la sala y el teléfono: Atrás es suyo antes que de ellos
     public sealed class ApuestaUI : MonoBehaviour
     {
         private static readonly Color Crema = new Color(1f, 0.95f, 0.82f);
@@ -148,7 +149,7 @@ namespace VillaDelChef.UI.Multiplayer
             _rotuloListo = listo.GetComponentInChildren<Text>();
             _aviso = Junta3UI.Texto("Aviso", raiz, "El que gana se lleva todo el pozo. Si te sales de la partida, pierdes tu apuesta.", 28, Dorado, new Vector2(0f, -360f), new Vector2(1300f, 44f));
             Junta3UI.Contorno(_aviso, 3f);
-            Junta3UI.Boton("Salir", raiz, "SALIR", "danger", new Vector2(0f, -446f), new Vector2(240f, 76f), () => _red.DisconnectSession());
+            Junta3UI.Boton("Salir", raiz, "SALIR", "danger", new Vector2(0f, -446f), new Vector2(240f, 76f), Salir);
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(listo.gameObject);
         }
 
@@ -211,8 +212,16 @@ namespace VillaDelChef.UI.Multiplayer
             _pozoAntes = _trato.Monto;
         }
 
+        private void Salir() => _red.DisconnectSession();
+
+        /// <summary>Atrás es lo mismo que SALIR, salvo que la escuela de pelea esté encima.</summary>
         private void Update()
         {
+            if (!EscuelaPelea.Abierta && !EscuelaPelea.PreguntaAbierta && UIInputFocusGuard.TomarAtras())
+            {
+                Salir();
+                return;
+            }
             _cartel.localScale = Vector3.MoveTowards(_cartel.localScale, Vector3.one, Time.unscaledDeltaTime * 0.8f);
             if (Automatica < 0) return;
             float t = Time.unscaledTime - _desde;

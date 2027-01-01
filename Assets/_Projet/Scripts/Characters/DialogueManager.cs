@@ -34,6 +34,8 @@ namespace VillaDelChef.Characters
         /// </summary>
         private static bool attitudeRestoredFromSave = false;
 
+        public static void VaciarCache() => MerchantSOCache.Clear();
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {

@@ -1,0 +1,176 @@
+{
+ "id": "hostal_cachurero_pieza",
+ "nombre": "Hostal El Cachurero: pieza 1",
+ "anchoPx": 512,
+ "altoPx": 400,
+ "fondo": "Interiores/hostal_cachurero_pieza_fondo",
+ "entradaX": 256,
+ "entradaY": 46,
+ "salida": {
+  "x": 0,
+  "y": 400,
+  "ancho": 0,
+  "alto": 0
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 262,
+   "ancho": 512,
+   "alto": 138
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 400
+  },
+  {
+   "x": 504,
+   "y": 0,
+   "ancho": 8,
+   "alto": 400
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 228,
+   "alto": 18
+  },
+  {
+   "x": 284,
+   "y": 0,
+   "ancho": 228,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/hostal_cachurero_pieza_cama",
+   "x": 186,
+   "pieY": 130,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 137,
+    "alto": 120
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cachurero_pieza_velador",
+   "x": 142,
+   "pieY": 228,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 35,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cachurero_pieza_ropero",
+   "x": 346,
+   "pieY": 250,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 79,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cachurero_pieza_mesita",
+   "x": 424,
+   "pieY": 200,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 70,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cachurero_pieza_mochila",
+   "x": 24,
+   "pieY": 142,
+   "desdePieSprite": 7,
+   "colisionador": {
+    "x": 14,
+    "y": 0,
+    "ancho": 43,
+    "alto": 18
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cachurero_pieza_mochila2",
+   "x": 408,
+   "pieY": 60,
+   "desdePieSprite": 7,
+   "colisionador": {
+    "x": 14,
+    "y": 0,
+    "ancho": 43,
+    "alto": 18
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cachurero_pieza_botas",
+   "x": 368,
+   "pieY": 40,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 35,
+    "alto": 8
+   }
+  }
+ ],
+ "personas": [],
+ "puntos": [
+  {
+   "id": "espejo",
+   "x": 462,
+   "y": 174,
+   "radio": 26,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "El espejo ovalado. Te ves bien, pero un poco apretado."
+  },
+  {
+   "id": "mochila",
+   "x": 60,
+   "y": 126,
+   "radio": 26,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Una mochila enorme. Parece que alguien se trajo la casa completa."
+  },
+  {
+   "id": "cama",
+   "x": 168,
+   "y": 176,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "La cama es grande y blanda. La ropa encima viene incluida."
+  }
+ ],
+ "pasos": [
+  {
+   "id": "puerta",
+   "x": 256,
+   "y": 24,
+   "radio": 26,
+   "destino": "hostal_cachurero",
+   "destinoPaso": "pieza",
+   "texto": "Salir al patio",
+   "llegadaX": 256,
+   "llegadaY": 52
+  }
+ ]
+}

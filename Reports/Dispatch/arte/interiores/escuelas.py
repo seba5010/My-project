@@ -35,7 +35,14 @@ def colegio():
     for x in range(8,W-8): [f.px(x,YM-8+j,ramp(AMA,.50+.05*j+r(.03))) for j in range(8)]; f.px(x,YM-9,AMA[0]); f.px(x,96,AMA[0]); f.px(x,97,AMA[3])
     V=[CX+8+i*98 for i in range(5)]
     for i,x in enumerate(V): ventanal(f,x+12,40,80,38,i)
-    for i,x in enumerate(V[:4]): ventanal(f,x+12,104,80,36,i+5)
+    for i,x in enumerate(V[1:4]): ventanal(f,x+12,104,80,36,i+6)
+    ex,ez=V[0]+12,V[0]+90                                       # escala al segundo piso: hueco con peldanos que suben
+    for y in range(102,YM):
+        for x in range(ex,ez+1): f.px(x,y,ramp(['8a7462','5e4c40','3a2e28','201917'],.70-.5*(y-102)/70+.18*abs((x-ex)/(ez-ex)-.5)+r(.04)))
+    f.R(ex-3,99,ez+3,101,GRI[1]); f.R(ex-3,99,ex-1,YM-1,GRI[2]); f.R(ez+1,99,ez+3,YM-1,GRI[4])
+    for q in range(8): y=YM-7-q*8; a=ex+3+q*3; b=ez-3-q*3; f.G(a,y,b,y+2,CEM,.02+.09*q,.1,.2); f.R(a,y,b,y,ORO[2]); f.G(a,y+3,b,y+6,CEM,.45+.06*q,.1,.1)
+    for s_,x0 in ((1,ex+2),(-1,ez-2)): linea(f,x0,YM-30,x0+s_*22,YM-66,GRI[0],2); [linea(f,x0+s_*q*5,YM-28-q*8,x0+s_*q*5,YM-3-q*8,GRI[2]) for q in range(5)]
+    f.R(ex+17,86,ez-17,97,BUR[4]); f.G(ex+18,87,ez-18,96,BUR,.2,.2,.3); f.txt('SUBIDA',(ex+ez)//2-f.ancho('SUBIDA',L3)//2,89,'fff2d0',None,L3)
     # puerta de sala abierta al final
     x=V[4]+30; f.R(x-4,100,x+42,YM-1,GRI[4]); f.G(x,104,x+38,YM-1,['5a4a38','3c3024','241c14'],.1,.3,.5); f.G(x+4,116,x+34,136,['3a7a5a','24583e','143826'],.1,.3,.3); f.txt('2+2',x+12,120,'f4fff4',None,L3) if '+' in L3 else f.txt('HOLA',x+19-f.ancho('HOLA',L3)//2,122,'f4fff4',None,L3)
     for q in range(3): f.R(x+3+q*12,150,x+12+q*12,152,PINO[1]); f.R(x+4+q*12,153,x+5+q*12,162,GRI[3]); f.R(x+10+q*12,153,x+11+q*12,162,GRI[4])
@@ -103,7 +110,8 @@ def colegio():
     S.pieza('columna',columna()); S.pieza('banca',banca()); S.pieza('aro',aro()); S.pieza('pelota',pelota()); S.pieza('kiosco',kiosco()); S.pieza('papel',basurero('azul')); S.pieza('resto',basurero('verde')); S.pieza('asta',asta()); S.pieza('arbol',arbol(VER,('ffd75a','f0a020'),4,1.0,112)); S.pieza('flor',maceta(AMA,['ff9ac0','e0508a','9a2a5a'],1.0,12))
     for y in (290,412): S.pon('columna',CX-17,y)
     S.pon('kiosco',18,276); S.pon('banca',20,392); S.pon('papel',94,390); S.pon('resto',118,390)
-    S.pon('banca',CX+96,YM+30); S.pon('banca',CX+194,YM+30); S.pon('arbol',CX+280,YM+38); S.pon('aro',W-78,342); S.pon('pelota',mx-60,my+30); S.pon('asta',CX+8,YM+36); S.pon('flor',V[4]+2,YM+14); S.pon('flor',W-36,YM+14)
+    S.pon('banca',CX+116,YM+30); S.pon('banca',CX+200,YM+30); S.pon('arbol',CX+280,YM+38); S.pon('aro',W-78,342); S.pon('pelota',mx-60,my+30); S.pon('asta',CX+78,YM+36); S.pon('flor',V[4]+2,YM+14); S.pon('flor',W-36,YM+14)
+    S.escalera((ex+ez)//2,YM+12,'aplicados_p2','Subir al segundo piso',((ex+ez)//2,YM+36),30,'escala','escala'); S.escalera(V[4]+49,YM+12,'aplicados_sala','Entrar a la sala 1',(V[4]+49,YM+38),26,'sala1','puerta')
     S.gente('profesora',446,262); S.punto('profe',446,262,'¡Recreo! Diez minutos para jugar al luche y ninguno para correr en el corredor.','Hablar'); S.gente('inspector',128,250); S.punto('inspector',128,250,'Toco el pito y se acabó el recreo. Bueno... un ratito más y lo toco.','Hablar')
     S.punto('kiosco',64,290,'Kiosco cerrado: la tía fue a buscar sopaipillas.','Mirar'); S.punto('mural',62,186,'Diario mural: CAMPEONATO DE LUCHE. Van ganando las de tercero.','Mirar'); S.guarda(Q+'33_colegio_aplicados.png')
 # ================================================================== CUERPO DE BOMBEROS: sala de maquinas

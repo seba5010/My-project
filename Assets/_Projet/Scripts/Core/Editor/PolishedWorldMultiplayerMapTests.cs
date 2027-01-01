@@ -1,9 +1,10 @@
-#if UNITY_EDITOR
+﻿#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
+using VillaDelChef.EditorTools;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEditor.U2D;
@@ -295,11 +296,16 @@ namespace VillaDelChef.EditorTests
             var root = new GameObject("MP_Test_Root");
             try
             {
-                // 1. Guard R35 + QA override
-                ChefVsChefController.QaPlaytestUnlockEnabled = false;
-                Assert.IsFalse(ChefVsChefController.IsVsModeUnlocked, "R35 exige VS bloqueado por defecto.");
-                ChefVsChefController.QaPlaytestUnlockEnabled = true;
-                Assert.IsTrue(ChefVsChefController.IsVsModeUnlocked, "QA toggle debe habilitar VS para revisión sin tocar el guardado.");
+                // 1. Acceso por nivel + QA override
+                using (var nivel = new NivelDePrueba(4))
+                {
+                    Assert.IsFalse(ChefVsChefController.IsVsModeUnlocked, "En nivel 4 el VS sigue cerrado.");
+                    nivel.Nivel = 5;
+                    Assert.IsTrue(ChefVsChefController.IsVsModeUnlocked, "En nivel 5 el VS queda abierto.");
+                    nivel.Nivel = 4;
+                    ChefVsChefController.QaPlaytestUnlockEnabled = true;
+                    Assert.IsTrue(ChefVsChefController.IsVsModeUnlocked, "QA toggle debe habilitar VS para revisión sin tocar el guardado.");
+                }
 
                 // 2. Sandbox IDs reales sin emojis
                 Assert.IsNotNull(Resources.Load<FurnitureSO>("Furniture/counter_delivery"), "counter_delivery debe existir en Resources.");
@@ -355,7 +361,8 @@ namespace VillaDelChef.EditorTests
                     Assert.IsFalse(HasEmojiSurrogate(t.text), $"Texto con emoji en LobbyUI ({t.name}): {t.text}");
                 }
 
-                // 6. Arena aislada bloquea SaveGame
+                // 6. Arena aislada bloquea SaveGame (la arena pide nivel 5)
+                using var nivelArena = new NivelDePrueba(5);
                 ArenaVsRuntimeZone arena = ArenaVsRuntimeZone.LaunchIsolatedArena();
                 Assert.IsNotNull(arena);
                 Assert.IsTrue(ArenaVsRuntimeZone.IsArenaMatchActive);
@@ -380,7 +387,7 @@ namespace VillaDelChef.EditorTests
         public void PhoneInteractiveMap_Renders132Roads_And_45POIs()
         {
             // Esta prueba valida el mapa cuando la ciudad está habilitada.
-            // El lanzamiento la bloquea por defecto (CityAccessConfig.Bloqueada), así que se habilita solo para esta prueba.
+            // Por defecto pide nivel 5, así que se abre solo para esta prueba.
             CityAccessConfig config = ScriptableObject.CreateInstance<CityAccessConfig>();
             config.mode = CityAccessMode.Abierta;
             CityAccessConfig.SetOverrideForTests(config);
@@ -393,14 +400,16 @@ namespace VillaDelChef.EditorTests
                 var phone = phoneGo.AddComponent<PhoneUIController>();
                 phone.ShowMapa();
 
-                Assert.GreaterOrEqual(phone.MapRenderedRoadSegmentCount, 400,
-                    $"Mapa debe renderizar >=400 segmentos viales OSM (actual={phone.MapRenderedRoadSegmentCount}).");
-                Assert.AreEqual(47, phone.MapRenderedPoiCount,
-                    $"Mapa debe renderizar los 47 POIs oficiales (actual={phone.MapRenderedPoiCount}).");
+                Assert.IsTrue(System.Array.Exists(UnityEngine.GameObject.Find("PhoneCanvas_Root").GetComponentsInChildren<UnityEngine.UI.RawImage>(true),
+                    img => img.name == "MapPhoto" && img.texture != null), "Falta la foto del mapa.");
+                Assert.AreEqual(0, phone.MapRenderedRoadSegmentCount,
+                    $"El mapa nuevo usa foto de fondo y no dibuja calles OSM como segmentos base (actual={phone.MapRenderedRoadSegmentCount}).");
+                Assert.AreEqual(49, phone.MapRenderedPoiCount,
+                    $"Mapa debe renderizar los 49 POIs oficiales (actual={phone.MapRenderedPoiCount}).");
                 Assert.IsNotNull(phone.GetComponentInChildren<VicunaRoadVectorGraphic>(true) != null
                     ? phone.GetComponentInChildren<VicunaRoadVectorGraphic>(true)
                     : Object.FindAnyObjectByType<VicunaRoadVectorGraphic>(FindObjectsInactive.Include),
-                    "Debe crearse VicunaRoadVectorGraphic para dibujar las calles.");
+                    "Debe crearse VicunaRoadVectorGraphic para dibujar la ruta.");
             }
             finally
             {

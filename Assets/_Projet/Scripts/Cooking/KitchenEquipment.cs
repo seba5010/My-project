@@ -8,7 +8,14 @@ namespace VillaDelChef.Cooking
     {
         private static KitchenToolSO[] tools;
         public static KitchenToolSO[] Tools=>tools??(tools=Resources.LoadAll<KitchenToolSO>("KitchenTools"));
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]private static void Reset()=>tools=null;
+        private static readonly Dictionary<string, KitchenToolSO> porId = new Dictionary<string, KitchenToolSO>();
+        // El equipo de partida por nombre: entregarlo no necesita cargar las 15 imágenes.
+        public static readonly string[] EquipoInicial =
+        {
+            "baking_set", "chef_knife", "colander", "cutting_board", "frying_pan", "grater_peeler", "hand_whisk",
+            "kitchen_scale", "ladle", "lidded_pot", "measuring_set", "mixing_bowls", "rolling_pin", "spatula_spoon", "tongs"
+        };
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]public static void VaciarCache(){tools=null;porId.Clear();}
         public static List<string> Required(List<string> authored,ProductionAction action)
         {
             if(authored!=null&&authored.Count>0)return authored;
@@ -44,13 +51,22 @@ namespace VillaDelChef.Cooking
             var save=(SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);if(save==null)return;
             if(save.kitchenToolsOwned==null)save.kitchenToolsOwned=new List<string>();
             // Reusable baseline equipment, granted once per pack tool. No ingredient is created here.
-            foreach(var tool in Tools)if(tool!=null&&tool.Complete&&!save.kitchenToolsOwned.Contains(tool.toolID))save.kitchenToolsOwned.Add(tool.toolID);
+            foreach(var id in EquipoInicial)if(!save.kitchenToolsOwned.Contains(id))save.kitchenToolsOwned.Add(id);
         }
         public static KitchenToolSO Find(string id)
         {
-            foreach (var tool in Tools)
-                if (tool != null && tool.toolID == id) return tool;
-            return null;
+            if (string.IsNullOrEmpty(id)) return null;
+            if (tools != null)
+            {
+                foreach (var tool in tools)
+                    if (tool != null && tool.toolID == id) return tool;
+                return null;
+            }
+            // Cada asset se llama como su toolID: se carga solo el pedido.
+            if (porId.TryGetValue(id, out var cargado) && cargado != null) return cargado;
+            var pedido = Resources.Load<KitchenToolSO>("KitchenTools/" + id);
+            if (pedido != null) porId[id] = pedido;
+            return pedido;
         }
         public static bool Check(List<string> authored,ProductionAction action,out string reason)
         {

@@ -41,8 +41,17 @@ namespace VillaDelChef.UI
         {
             get
             {
-                if (PauseMenuUI.IsPaused || AlbumUI.IsVisible || Multiplayer.Junta3UI.Abierta ||
-                    Casino.TragamonedasUI.Abierta || Casino.JuntaYGanaUI.Abierta) return true;
+                if (PauseMenuUI.IsPaused || MisControlesUI.Abierta || AlbumUI.IsVisible || Multiplayer.Junta3UI.Abierta ||
+                    Casino.TragamonedasUI.Abierta || Casino.JuntaYGanaUI.Abierta ||
+                    Casino.SuperPichangaUI.Abierta || Pool.PoolUI.Abierta || Pool.TiendaTacosUI.Abierta ||
+                    EjecutivosBancoUI.Abierta || Multiplayer.ApuestaUI.Activa != null) return true;
+
+                var trueque = Multiplayer.RecipeTradingUI.Instance;
+                if (trueque != null && trueque.Abierto) return true;
+                var paraderos = VillaDelChef.URBAN.ParaderosCiudad.Instance;
+                if (paraderos != null && paraderos.MenuTaxiAbierto) return true;
+                var trafico = VillaDelChef.URBAN.TraficoCiudad.Instance;
+                if (trafico != null && trafico.MenuColectivoAbierto) return true;
 
                 InventoryUI inventory = GetExistingSingleton<InventoryUI>(ref inventoryInstanceField, "_instance");
                 if (inventory != null && inventory.IsOpen()) return true;
@@ -71,6 +80,19 @@ namespace VillaDelChef.UI
                 CraftingUI crafting = GetExistingSingleton<CraftingUI>(ref craftingInstanceField, "_instance");
                 return crafting != null && crafting.IsOpen();
             }
+        }
+
+        /// <summary>
+        /// Para la ventana de arriba: true si en este cuadro se apretó Atrás y le toca a ella cerrarse. Lo consume,
+        /// así que nadie más cierra ni abre la pausa. Con un campo de texto enfocado solo suelta el campo.
+        /// </summary>
+        public static bool TomarAtras(bool? pulsado = null)
+        {
+            if (PauseMenuUI.IsPaused || EscapeRouter.WasConsumedThisFrame) return false;
+            if (!(pulsado ?? EscapeRouter.IsBackOrEscapePressedThisFrame())) return false;
+            if (HandleEscapeForTextFocus()) return false;
+            EscapeRouter.ConsumeEscape();
+            return true;
         }
 
         public static bool BlocksWorldMovementAndCamera =>

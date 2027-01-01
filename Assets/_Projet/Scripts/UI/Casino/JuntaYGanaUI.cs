@@ -91,16 +91,28 @@ namespace VillaDelChef.UI.Casino
             fondo.raycastTarget = true;
 
             // Barra superior
-            var barra = CasinoUICommon.CrearPanel("BarraSuperior", _safeRoot, "UI/Panels/ui_wood_panel_9slice",
-                UIDesignTheme.ColorWoodDark, new Vector2(0f, 468f), new Vector2(1480f, 84f));
+            var barra = CasinoUICommon.CrearMarco("BarraSuperior", _safeRoot, "UI/Casino/barra_superior_9slice",
+                "UI/Panels/ui_wood_panel_9slice", UIDesignTheme.ColorWoodDark, new Vector2(0f, 468f), new Vector2(1480f, 84f));
+            if (!CasinoUICommon.Usa(barra, "UI/Casino/barra_superior_9slice")) barra.pixelsPerUnitMultiplier = 5f;
             _txtPlata = Junta3UI.Texto("Plata", barra.rectTransform, "", 28, UIDesignTheme.ColorTextLight, new Vector2(-420f, 0f), new Vector2(420f, 52f));
             _txtHoy = Junta3UI.Texto("Hoy", barra.rectTransform, "", 26, UIDesignTheme.ColorTextLight, new Vector2(60f, 0f), new Vector2(440f, 52f));
 
             // Tablero a la izquierda
             float ladoMesa = Lado * Paso + 48f;
+
+            // El tallado va en una imagen aparte, más grande, para que las casillas no lo tapen.
+            var marcoTallado = CasinoUICommon.CargarOpcional("UI/Casino/marco_tablero_9slice") != null
+                ? CasinoUICommon.CrearMarco("MarcoTablero", _safeRoot, "UI/Casino/marco_tablero_9slice", null,
+                    UIDesignTheme.ColorWoodBase, new Vector2(-280f, -34f), new Vector2(828f, 828f))
+                : null;
+            if (marcoTallado != null)
+                CasinoUICommon.PonerRemate(marcoTallado, "UI/Casino/remate_tablero", 6f);
+
             var marco = CasinoUICommon.CrearPanel("Mesa", _safeRoot, "UI/Panels/ui_wood_panel_9slice",
                 UIDesignTheme.ColorWoodBase, new Vector2(-280f, -34f), new Vector2(ladoMesa, ladoMesa));
             _mesa = marco.rectTransform;
+            marco.enabled = marcoTallado == null; // con el marco nuevo, "Mesa" solo ordena las casillas
+            var dibujoCasilla = CasinoUICommon.CargarOpcional("UI/Casino/casilla_junta");
 
             for (int x = 0; x < Lado; x++)
             {
@@ -108,7 +120,9 @@ namespace VillaDelChef.UI.Casino
                 {
                     var c = new Celda(x, y);
                     var colorCasilla = (x + y) % 2 == 0 ? new Color(1f, 0.92f, 0.74f) : new Color(0.95f, 0.79f, 0.56f);
-                    var fondoCasilla = Junta3UI.Placa("Casilla", _mesa, colorCasilla, Lugar(c), Vector2.one * (Paso - 6f));
+                    var fondoCasilla = dibujoCasilla != null
+                        ? Junta3UI.Imagen("Casilla", _mesa, dibujoCasilla, colorCasilla, Lugar(c), Vector2.one * (Paso - 6f))
+                        : Junta3UI.Placa("Casilla", _mesa, colorCasilla, Lugar(c), Vector2.one * (Paso - 6f));
                     fondoCasilla.raycastTarget = true;
                     var casilla = fondoCasilla.gameObject.AddComponent<Junta3Casilla>();
                     casilla.Celda = c;
@@ -143,16 +157,22 @@ namespace VillaDelChef.UI.Casino
             _marca.gameObject.SetActive(false);
 
             // Panel derecho: marcador, metas y botones
-            var panelDer = CasinoUICommon.CrearPanel("PanelInfo", _safeRoot, "UI/Panels/ui_parchment_9slice",
-                UIDesignTheme.ColorParchment, new Vector2(460f, -34f), new Vector2(620f, 730f));
+            bool marcoInfo = CasinoUICommon.CargarOpcional("UI/Casino/panel_casino_9slice") != null;
+            var panelDer = CasinoUICommon.CrearMarco("PanelInfo", _safeRoot, "UI/Casino/panel_casino_9slice",
+                "UI/Panels/ui_parchment_9slice", UIDesignTheme.ColorParchment,
+                new Vector2(460f, marcoInfo ? -46f : -34f), marcoInfo ? new Vector2(640f, 800f) : new Vector2(620f, 730f));
+            float sube = marcoInfo ? 12f : 0f; // el centro bajó 12: textos y botones quedan donde estaban
+            if (marcoInfo) CasinoUICommon.PonerRemate(panelDer, "UI/Casino/remate_panel_casino", 15f);
 
-            Junta3UI.Texto("Titulo", panelDer.rectTransform, "JUNTA Y GANA", 38, UIDesignTheme.ColorTextDark, new Vector2(0f, 305f), new Vector2(540f, 56f));
-            _txtPuntaje = Junta3UI.Texto("Puntaje", panelDer.rectTransform, "Puntos: 0", 36, UIDesignTheme.ColorWoodBase, new Vector2(0f, 235f), new Vector2(540f, 50f));
-            _txtJugadas = Junta3UI.Texto("Jugadas", panelDer.rectTransform, "Jugadas: 20", 28, UIDesignTheme.ColorTextDark, new Vector2(0f, 185f), new Vector2(540f, 44f));
+            Junta3UI.Texto("Titulo", panelDer.rectTransform, "JUNTA Y GANA", 38, UIDesignTheme.ColorTextDark, new Vector2(0f, 305f + sube), new Vector2(540f, 56f));
+            _txtPuntaje = Junta3UI.Texto("Puntaje", panelDer.rectTransform, "Puntos: 0", 36, UIDesignTheme.ColorWoodBase, new Vector2(0f, 235f + sube), new Vector2(540f, 50f));
+            _txtJugadas = Junta3UI.Texto("Jugadas", panelDer.rectTransform, "Jugadas: 20", 28, UIDesignTheme.ColorTextDark, new Vector2(0f, 185f + sube), new Vector2(540f, 44f));
 
             // Barra de metas
-            var marcoBarra = CasinoUICommon.CrearPanel("MarcoBarra", panelDer.rectTransform, null, UIDesignTheme.ColorWoodDark, new Vector2(0f, 115f), new Vector2(520f, 36f));
-            _barraMetas = Junta3UI.Imagen("RellenoBarra", marcoBarra.rectTransform, CasinoUICommon.CirculoSuave, new Color(0.28f, 0.68f, 0.25f), Vector2.zero, new Vector2(508f, 24f));
+            var marcoBarra = CasinoUICommon.CrearMarco("MarcoBarra", panelDer.rectTransform, "UI/Casino/surco_9slice", "UI/ui_slider_trough",
+                UIDesignTheme.ColorWoodDark, new Vector2(0f, 115f + sube), new Vector2(520f, 42f), new Vector2(520f, 36f));
+            if (!CasinoUICommon.Usa(marcoBarra, "UI/Casino/surco_9slice")) marcoBarra.pixelsPerUnitMultiplier = 3f;
+            _barraMetas = Junta3UI.Imagen("RellenoBarra", marcoBarra.rectTransform, CasinoUICommon.Liso, new Color(0.28f, 0.68f, 0.25f), Vector2.zero, new Vector2(500f, 16f));
             _barraMetas.type = Image.Type.Filled;
             _barraMetas.fillMethod = Image.FillMethod.Horizontal;
             _barraMetas.fillAmount = 0f;
@@ -161,18 +181,18 @@ namespace VillaDelChef.UI.Casino
             {
                 int pts = JuntaYGanaMetas.MetasPuntos[i];
                 int premio = JuntaYGanaMetas.PremiosPesos[i];
-                float y = 48f - i * 42f;
+                float y = 48f + sube - i * 42f;
                 Junta3UI.Texto("Meta_" + i, panelDer.rectTransform,
                     $"{pts} pts  ->  {ChileanCurrency.Format(premio)}",
                     24, UIDesignTheme.ColorTextDark, new Vector2(0f, y), new Vector2(500f, 38f));
             }
 
-            _txtAviso = Junta3UI.Texto("Aviso", panelDer.rectTransform, "Elige JUGAR o PRACTICAR GRATIS.", 22, UIDesignTheme.ColorDanger, new Vector2(0f, -135f), new Vector2(540f, 56f));
+            _txtAviso = Junta3UI.Texto("Aviso", panelDer.rectTransform, "Elige JUGAR o PRACTICAR GRATIS.", 22, UIDesignTheme.ColorDanger, new Vector2(0f, -135f + sube), new Vector2(540f, 56f));
             _txtAviso.horizontalOverflow = HorizontalWrapMode.Wrap;
 
-            _btnJugar = Junta3UI.Boton("BtnJugar", panelDer.rectTransform, "", "success", new Vector2(0f, -225f), new Vector2(420f, 74f), IniciarPagada);
+            _btnJugar = Junta3UI.Boton("BtnJugar", panelDer.rectTransform, "", "success", new Vector2(0f, -225f + sube), new Vector2(420f, 74f), IniciarPagada);
             _txtBtnJugar = _btnJugar.GetComponentInChildren<Text>();
-            _btnPracticar = Junta3UI.Boton("BtnPracticar", panelDer.rectTransform, "PRACTICAR GRATIS", "primary", new Vector2(0f, -310f), new Vector2(420f, 68f), IniciarPractica);
+            _btnPracticar = Junta3UI.Boton("BtnPracticar", panelDer.rectTransform, "PRACTICAR GRATIS", "primary", new Vector2(0f, -310f + sube), new Vector2(420f, 68f), IniciarPractica);
 
             _btnCerrar = CasinoUICommon.CrearBotonCerrar(_safeRoot, Cerrar);
             if (EventSystem.current != null)
@@ -404,7 +424,7 @@ namespace VillaDelChef.UI.Casino
                 foreach (var f in quitadas)
                     f.rectTransform.localScale = Vector3.one * (t < 0.3f ? 1f + t * 0.5f : 1.15f * (1f - t));
             });
-            foreach (var f in quitadas) Destroy(f.gameObject);
+            foreach (var f in quitadas) CasinoUICommon.Quitar(f.gameObject);
         }
 
         private IEnumerator Caer()
@@ -451,7 +471,7 @@ namespace VillaDelChef.UI.Casino
                 t.rectTransform.anchoredPosition = lugar + Vector2.up * (60f * k);
                 t.color = new Color(1f, 0.88f, 0.30f, 1f - k * k);
             });
-            if (t != null) Destroy(t.gameObject);
+            if (t != null) CasinoUICommon.Quitar(t.gameObject);
         }
 
         private void FinalizarPartida()
@@ -534,8 +554,8 @@ namespace VillaDelChef.UI.Casino
             AcreditarPremioPendiente();
             CasinoUICommon.MostrarResumenAlCerrarSiJugo();
 
-            if (_canvas != null) Destroy(_canvas.gameObject);
-            else Destroy(gameObject);
+            if (_canvas != null) CasinoUICommon.Quitar(_canvas.gameObject);
+            else CasinoUICommon.Quitar(gameObject);
         }
 
         private void OnApplicationPause(bool paused)

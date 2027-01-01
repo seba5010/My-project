@@ -1,0 +1,30 @@
+SERVIDOR DE VILLA DEL CHEF EN EL MINI PC (WINDOWS)
+
+1. Instala Python desde https://www.python.org/downloads/
+   Marca la casilla "Add python.exe to PATH".
+2. Copia esta carpeta completa al mini PC, por ejemplo en C:\ServidorVilla
+3. Abre 1_INSTALAR.bat. Al final te pide usuario y clave de administrador.
+4. Abre 2_INICIAR_SERVIDOR.bat y deja esa ventana abierta.
+5. En el mini PC entra a http://127.0.0.1:8000/panel/
+   Hasta aqui funciona dentro de tu casa.
+
+PARA QUE FUNCIONE POR INTERNET
+6. En el router abre los puertos 80 y 443 hacia el mini PC.
+   NO abras el 8000: por ahi las claves viajarian sin proteccion.
+7. Abre 5_ACTIVAR_INTERNET.bat (si lo abres otra vez, lo apaga).
+8. Cierra la ventana del servidor y abre de nuevo 2_INICIAR_SERVIDOR.bat
+   Si Windows pregunta por el cortafuegos, permite el acceso a caddy.
+   Caddy pone solo el candado (https). La primera vez tarda un minuto.
+9. Con los datos del celular (sin wifi) entra a https://TU-DIRECCION/panel/
+   Si no abre, puede que tu compania de internet no permita abrir puertos:
+   pideles una "IP publica".
+
+PARA DEJARLO SIEMPRE PRENDIDO
+- 4_ENCENDER_CON_WINDOWS.bat lo hace partir solo al entrar a Windows.
+- En Configuracion > Energia, pon la suspension en "Nunca".
+
+RESPALDOS
+- Se hace uno al partir y uno cada dia en la carpeta respaldos (guarda 14).
+- 3_RESPALDAR.bat hace uno en el momento.
+
+El archivo .env tiene la clave secreta del servidor. No lo compartas.

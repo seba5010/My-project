@@ -1,0 +1,1003 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="117" result="Failed(Child)" total="117" passed="111" failed="6" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-27 18:21:25Z" end-time="2026-12-27 18:25:36Z" duration="251,386358">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="3565" result="Failed" site="Child" start-time="2026-12-27 18:21:25Z" end-time="2026-12-27 18:25:36Z" duration="251.386358" total="117" passed="111" failed="6" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="5201" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/juego creado/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="3565" result="Failed" site="Child" start-time="2026-12-27 18:21:25Z" end-time="2026-12-27 18:25:36Z" duration="251.280722" total="117" passed="111" failed="6" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="15868" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="5202" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="3565" result="Failed" site="Child" start-time="2026-12-27 18:21:25Z" end-time="2026-12-27 18:25:36Z" duration="251.210428" total="117" passed="111" failed="6" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="5206" name="Core" fullname="VillaDelChef.Core" runstate="Runnable" testcasecount="559" result="Passed" start-time="2026-12-27 18:21:26Z" end-time="2026-12-27 18:21:39Z" duration="13.415843" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="5209" name="Editor" fullname="VillaDelChef.Core.Editor" runstate="Runnable" testcasecount="545" result="Passed" start-time="2026-12-27 18:21:26Z" end-time="2026-12-27 18:21:39Z" duration="13.333504" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1248" name="CharacterAndRestaurantVisualRegressionTests" fullname="VillaDelChef.Core.Editor.CharacterAndRestaurantVisualRegressionTests" classname="VillaDelChef.Core.Editor.CharacterAndRestaurantVisualRegressionTests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-12-27 18:21:27Z" end-time="2026-12-27 18:21:27Z" duration="0.076369" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1259" name="SavedStreetClothesOutfit_IsNotReplacedByChefBlack" fullname="VillaDelChef.Core.Editor.CharacterAndRestaurantVisualRegressionTests.SavedStreetClothesOutfit_IsNotReplacedByChefBlack" methodname="SavedStreetClothesOutfit_IsNotReplacedByChefBlack" classname="VillaDelChef.Core.Editor.CharacterAndRestaurantVisualRegressionTests" runstate="Runnable" seed="90548100" result="Passed" start-time="2026-12-27 18:21:27Z" end-time="2026-12-27 18:21:27Z" duration="0.014465" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1345" name="FichasChefEditModeTests" fullname="VillaDelChef.Core.Editor.FichasChefEditModeTests" classname="VillaDelChef.Core.Editor.FichasChefEditModeTests" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-27 18:21:27Z" end-time="2026-12-27 18:21:27Z" duration="0.462952" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1366" name="WorldAppearanceDoesNotKeepStreetClothesWhenChefPreviewIsMissing" fullname="VillaDelChef.Core.Editor.FichasChefEditModeTests.WorldAppearanceDoesNotKeepStreetClothesWhenChefPreviewIsMissing" methodname="WorldAppearanceDoesNotKeepStreetClothesWhenChefPreviewIsMissing" classname="VillaDelChef.Core.Editor.FichasChefEditModeTests" runstate="Runnable" seed="1757603441" result="Passed" start-time="2026-12-27 18:21:27Z" end-time="2026-12-27 18:21:27Z" duration="0.423456" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1603" name="StreetClothesPlayerSelectionTests" fullname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests" classname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-27 18:21:27Z" end-time="2026-12-27 18:21:39Z" duration="11.941160" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1604" name="AllFriends_AreSelectableAsPlayer" fullname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests.AllFriends_AreSelectableAsPlayer" methodname="AllFriends_AreSelectableAsPlayer" classname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests" runstate="Runnable" seed="1965118509" result="Passed" start-time="2026-12-27 18:21:27Z" end-time="2026-12-27 18:21:39Z" duration="11.835414" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1605" name="CharactersWithoutChefAnimator_CanEnterUsingStreetClothes" fullname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests.CharactersWithoutChefAnimator_CanEnterUsingStreetClothes" methodname="CharactersWithoutChefAnimator_CanEnterUsingStreetClothes" classname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests" runstate="Runnable" seed="472861621" result="Passed" start-time="2026-12-27 18:21:39Z" end-time="2026-12-27 18:21:39Z" duration="0.002351" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1620" name="CharacterWithChefOutfit_KeepsStandardConfirmation" fullname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests.CharacterWithChefOutfit_KeepsStandardConfirmation" classname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-27 18:21:39Z" end-time="2026-12-27 18:21:39Z" duration="0.100331" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1606" name="CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;alex&quot;)" fullname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests.CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;alex&quot;)" methodname="CharacterWithChefOutfit_KeepsStandardConfirmation" classname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests" runstate="Runnable" seed="2010180966" result="Passed" start-time="2026-12-27 18:21:39Z" end-time="2026-12-27 18:21:39Z" duration="0.001038" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1607" name="CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;nico&quot;)" fullname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests.CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;nico&quot;)" methodname="CharacterWithChefOutfit_KeepsStandardConfirmation" classname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests" runstate="Runnable" seed="249055431" result="Passed" start-time="2026-12-27 18:21:39Z" end-time="2026-12-27 18:21:39Z" duration="0.000148" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1608" name="CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;nikol&quot;)" fullname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests.CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;nikol&quot;)" methodname="CharacterWithChefOutfit_KeepsStandardConfirmation" classname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests" runstate="Runnable" seed="1089090264" result="Passed" start-time="2026-12-27 18:21:39Z" end-time="2026-12-27 18:21:39Z" duration="0.000087" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1609" name="CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;rafa&quot;)" fullname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests.CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;rafa&quot;)" methodname="CharacterWithChefOutfit_KeepsStandardConfirmation" classname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests" runstate="Runnable" seed="1057027817" result="Passed" start-time="2026-12-27 18:21:39Z" end-time="2026-12-27 18:21:39Z" duration="0.000071" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1610" name="CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;millaray&quot;)" fullname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests.CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;millaray&quot;)" methodname="CharacterWithChefOutfit_KeepsStandardConfirmation" classname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests" runstate="Runnable" seed="1881473311" result="Passed" start-time="2026-12-27 18:21:39Z" end-time="2026-12-27 18:21:39Z" duration="0.000067" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1611" name="CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;gabriel&quot;)" fullname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests.CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;gabriel&quot;)" methodname="CharacterWithChefOutfit_KeepsStandardConfirmation" classname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests" runstate="Runnable" seed="601590769" result="Passed" start-time="2026-12-27 18:21:39Z" end-time="2026-12-27 18:21:39Z" duration="0.000068" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1612" name="CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;jerry&quot;)" fullname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests.CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;jerry&quot;)" methodname="CharacterWithChefOutfit_KeepsStandardConfirmation" classname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests" runstate="Runnable" seed="739764852" result="Passed" start-time="2026-12-27 18:21:39Z" end-time="2026-12-27 18:21:39Z" duration="0.000067" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1613" name="CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;luis&quot;)" fullname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests.CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;luis&quot;)" methodname="CharacterWithChefOutfit_KeepsStandardConfirmation" classname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests" runstate="Runnable" seed="781330106" result="Passed" start-time="2026-12-27 18:21:39Z" end-time="2026-12-27 18:21:39Z" duration="0.000071" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1614" name="CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;luis_oscar&quot;)" fullname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests.CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;luis_oscar&quot;)" methodname="CharacterWithChefOutfit_KeepsStandardConfirmation" classname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests" runstate="Runnable" seed="1185849712" result="Passed" start-time="2026-12-27 18:21:39Z" end-time="2026-12-27 18:21:39Z" duration="0.000147" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1615" name="CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;camilo&quot;)" fullname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests.CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;camilo&quot;)" methodname="CharacterWithChefOutfit_KeepsStandardConfirmation" classname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests" runstate="Runnable" seed="601049755" result="Passed" start-time="2026-12-27 18:21:39Z" end-time="2026-12-27 18:21:39Z" duration="0.000117" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1616" name="CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;seba&quot;)" fullname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests.CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;seba&quot;)" methodname="CharacterWithChefOutfit_KeepsStandardConfirmation" classname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests" runstate="Runnable" seed="1583628752" result="Passed" start-time="2026-12-27 18:21:39Z" end-time="2026-12-27 18:21:39Z" duration="0.000117" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1617" name="CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;sebas&quot;)" fullname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests.CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;sebas&quot;)" methodname="CharacterWithChefOutfit_KeepsStandardConfirmation" classname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests" runstate="Runnable" seed="1272310110" result="Passed" start-time="2026-12-27 18:21:39Z" end-time="2026-12-27 18:21:39Z" duration="0.000119" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1618" name="CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;tori&quot;)" fullname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests.CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;tori&quot;)" methodname="CharacterWithChefOutfit_KeepsStandardConfirmation" classname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests" runstate="Runnable" seed="1003312706" result="Passed" start-time="2026-12-27 18:21:39Z" end-time="2026-12-27 18:21:39Z" duration="0.000084" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1619" name="CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;reinaldo&quot;)" fullname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests.CharacterWithChefOutfit_KeepsStandardConfirmation(&quot;reinaldo&quot;)" methodname="CharacterWithChefOutfit_KeepsStandardConfirmation" classname="VillaDelChef.Core.Editor.StreetClothesPlayerSelectionTests" runstate="Runnable" seed="1586390028" result="Passed" start-time="2026-12-27 18:21:39Z" end-time="2026-12-27 18:21:39Z" duration="0.000129" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+        <test-suite type="TestSuite" id="5211" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="2665" result="Failed" site="Child" start-time="2026-12-27 18:21:39Z" end-time="2026-12-27 18:25:36Z" duration="236.802552" total="98" passed="93" failed="5" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1958" name="AvisosFlotantesEditModeTests" fullname="VillaDelChef.EditorTests.AvisosFlotantesEditModeTests" classname="VillaDelChef.EditorTests.AvisosFlotantesEditModeTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-27 18:21:44Z" end-time="2026-12-27 18:21:44Z" duration="0.178906" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1964" name="NarrativeBubble_WritesTextBeforeActivatingPooledObject" fullname="VillaDelChef.EditorTests.AvisosFlotantesEditModeTests.NarrativeBubble_WritesTextBeforeActivatingPooledObject" methodname="NarrativeBubble_WritesTextBeforeActivatingPooledObject" classname="VillaDelChef.EditorTests.AvisosFlotantesEditModeTests" runstate="Runnable" seed="2034409148" result="Passed" start-time="2026-12-27 18:21:44Z" end-time="2026-12-27 18:21:44Z" duration="0.161481" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1968" name="AyudanteIaEditModeTests" fullname="VillaDelChef.EditorTests.AyudanteIaEditModeTests" classname="VillaDelChef.EditorTests.AyudanteIaEditModeTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-27 18:21:44Z" end-time="2026-12-27 18:21:44Z" duration="0.040824" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1971" name="AyudanteYJugadorSalenDelPoolDeClientes_YAlCambiarAyudanteElAnteriorVuelveASerCliente" fullname="VillaDelChef.EditorTests.AyudanteIaEditModeTests.AyudanteYJugadorSalenDelPoolDeClientes_YAlCambiarAyudanteElAnteriorVuelveASerCliente" methodname="AyudanteYJugadorSalenDelPoolDeClientes_YAlCambiarAyudanteElAnteriorVuelveASerCliente" classname="VillaDelChef.EditorTests.AyudanteIaEditModeTests" runstate="Runnable" seed="1085004873" result="Passed" start-time="2026-12-27 18:21:44Z" end-time="2026-12-27 18:21:44Z" duration="0.027813" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2129" name="CasinoEditModeTests" fullname="VillaDelChef.EditorTests.CasinoEditModeTests" classname="VillaDelChef.EditorTests.CasinoEditModeTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-27 18:21:44Z" end-time="2026-12-27 18:21:49Z" duration="4.884609" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_CASINO" />
+            </properties>
+            <test-case id="2141" name="AccionesInterior_AbrenLaPantallaCorrecta" fullname="VillaDelChef.EditorTests.CasinoEditModeTests.AccionesInterior_AbrenLaPantallaCorrecta" methodname="AccionesInterior_AbrenLaPantallaCorrecta" classname="VillaDelChef.EditorTests.CasinoEditModeTests" runstate="Runnable" seed="426819701" result="Passed" start-time="2026-12-27 18:21:44Z" end-time="2026-12-27 18:21:45Z" duration="0.843409" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2138" name="CasinoLimites_ArchivoRoto_EmpiezaDeCeroSinCaerse" fullname="VillaDelChef.EditorTests.CasinoEditModeTests.CasinoLimites_ArchivoRoto_EmpiezaDeCeroSinCaerse" methodname="CasinoLimites_ArchivoRoto_EmpiezaDeCeroSinCaerse" classname="VillaDelChef.EditorTests.CasinoEditModeTests" runstate="Runnable" seed="599920464" result="Passed" start-time="2026-12-27 18:21:45Z" end-time="2026-12-27 18:21:45Z" duration="0.008913" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2137" name="CasinoLimites_CajaMinimaIntocable" fullname="VillaDelChef.EditorTests.CasinoEditModeTests.CasinoLimites_CajaMinimaIntocable" methodname="CasinoLimites_CajaMinimaIntocable" classname="VillaDelChef.EditorTests.CasinoEditModeTests" runstate="Runnable" seed="1482391040" result="Passed" start-time="2026-12-27 18:21:45Z" end-time="2026-12-27 18:21:45Z" duration="0.001536" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2136" name="CasinoLimites_Limite20000_Y_CambioDeDia" fullname="VillaDelChef.EditorTests.CasinoEditModeTests.CasinoLimites_Limite20000_Y_CambioDeDia" methodname="CasinoLimites_Limite20000_Y_CambioDeDia" classname="VillaDelChef.EditorTests.CasinoEditModeTests" runstate="Runnable" seed="1057417339" result="Passed" start-time="2026-12-27 18:21:45Z" end-time="2026-12-27 18:21:45Z" duration="0.009671" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2140" name="JuntaYGana_JugadaInvalidaNoGasta_Y_TablaDeMetas" fullname="VillaDelChef.EditorTests.CasinoEditModeTests.JuntaYGana_JugadaInvalidaNoGasta_Y_TablaDeMetas" methodname="JuntaYGana_JugadaInvalidaNoGasta_Y_TablaDeMetas" classname="VillaDelChef.EditorTests.CasinoEditModeTests" runstate="Runnable" seed="1515173342" result="Passed" start-time="2026-12-27 18:21:45Z" end-time="2026-12-27 18:21:45Z" duration="0.002181" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2142" name="JuntaYGana_Simulacion400Partidas_AzarYGoloso_Percentiles" fullname="VillaDelChef.EditorTests.CasinoEditModeTests.JuntaYGana_Simulacion400Partidas_AzarYGoloso_Percentiles" methodname="JuntaYGana_Simulacion400Partidas_AzarYGoloso_Percentiles" classname="VillaDelChef.EditorTests.CasinoEditModeTests" runstate="Runnable" seed="364335981" result="Passed" start-time="2026-12-27 18:21:45Z" end-time="2026-12-27 18:21:49Z" duration="3.752135" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[JuntaYGana Simulación 400] AZAR   -> P10=1660, P25=2040, P50=2680, P75=3560, P90=4400, P97=5170
+[JuntaYGana Simulación 400] AZAR   -> P10=1660, P25=2040, P50=2680, P75=3560, P90=4400, P97=5170
+[JuntaYGana Simulación 400] GOLOSO -> P10=3160, P25=3680, P50=4570, P75=5580, P90=6580, P97=7510
+[JuntaYGana Simulación 400] GOLOSO -> P10=3160, P25=3680, P50=4570, P75=5580, P90=6580, P97=7510
+]]></output>
+            </test-case>
+            <test-case id="2139" name="PremioCasino_NoCuentaComoVentaNiAvanzaMisiones" fullname="VillaDelChef.EditorTests.CasinoEditModeTests.PremioCasino_NoCuentaComoVentaNiAvanzaMisiones" methodname="PremioCasino_NoCuentaComoVentaNiAvanzaMisiones" classname="VillaDelChef.EditorTests.CasinoEditModeTests" runstate="Runnable" seed="226493067" result="Passed" start-time="2026-12-27 18:21:49Z" end-time="2026-12-27 18:21:49Z" duration="0.007383" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2134" name="Tragamonedas_BonoOllas_Con3_4_Y_5Completos" fullname="VillaDelChef.EditorTests.CasinoEditModeTests.Tragamonedas_BonoOllas_Con3_4_Y_5Completos" methodname="Tragamonedas_BonoOllas_Con3_4_Y_5Completos" classname="VillaDelChef.EditorTests.CasinoEditModeTests" runstate="Runnable" seed="1846465804" result="Passed" start-time="2026-12-27 18:21:49Z" end-time="2026-12-27 18:21:49Z" duration="0.002901" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2133" name="Tragamonedas_LineasYDiagonales_BienPagadas" fullname="VillaDelChef.EditorTests.CasinoEditModeTests.Tragamonedas_LineasYDiagonales_BienPagadas" methodname="Tragamonedas_LineasYDiagonales_BienPagadas" classname="VillaDelChef.EditorTests.CasinoEditModeTests" runstate="Runnable" seed="746663442" result="Passed" start-time="2026-12-27 18:21:49Z" end-time="2026-12-27 18:21:49Z" duration="0.001458" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2135" name="Tragamonedas_PremioAcreditadoUnaSolaVez_SiCierraAMitadDeGiro" fullname="VillaDelChef.EditorTests.CasinoEditModeTests.Tragamonedas_PremioAcreditadoUnaSolaVez_SiCierraAMitadDeGiro" methodname="Tragamonedas_PremioAcreditadoUnaSolaVez_SiCierraAMitadDeGiro" classname="VillaDelChef.EditorTests.CasinoEditModeTests" runstate="Runnable" seed="1581963421" result="Passed" start-time="2026-12-27 18:21:49Z" end-time="2026-12-27 18:21:49Z" duration="0.019978" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2131" name="Tragamonedas_RetornoTeorico_Entre093Y096" fullname="VillaDelChef.EditorTests.CasinoEditModeTests.Tragamonedas_RetornoTeorico_Entre093Y096" methodname="Tragamonedas_RetornoTeorico_Entre093Y096" classname="VillaDelChef.EditorTests.CasinoEditModeTests" runstate="Runnable" seed="124719747" result="Passed" start-time="2026-12-27 18:21:49Z" end-time="2026-12-27 18:21:49Z" duration="0.003499" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2130" name="Tragamonedas_SimbolosExistenEnResourcesRecipes" fullname="VillaDelChef.EditorTests.CasinoEditModeTests.Tragamonedas_SimbolosExistenEnResourcesRecipes" methodname="Tragamonedas_SimbolosExistenEnResourcesRecipes" classname="VillaDelChef.EditorTests.CasinoEditModeTests" runstate="Runnable" seed="813478894" result="Passed" start-time="2026-12-27 18:21:49Z" end-time="2026-12-27 18:21:49Z" duration="0.001499" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2132" name="Tragamonedas_Simulacion200000Giros_CercaDelTeorico" fullname="VillaDelChef.EditorTests.CasinoEditModeTests.Tragamonedas_Simulacion200000Giros_CercaDelTeorico" methodname="Tragamonedas_Simulacion200000Giros_CercaDelTeorico" classname="VillaDelChef.EditorTests.CasinoEditModeTests" runstate="Runnable" seed="79709439" result="Passed" start-time="2026-12-27 18:21:49Z" end-time="2026-12-27 18:21:49Z" duration="0.224314" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2159" name="CharacterCatalogEditModeTests" fullname="VillaDelChef.EditorTests.CharacterCatalogEditModeTests" classname="VillaDelChef.EditorTests.CharacterCatalogEditModeTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-27 18:21:49Z" end-time="2026-12-27 18:21:50Z" duration="0.945635" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_CHARACTER_CATALOG" />
+            </properties>
+            <test-case id="2160" name="CharacterIndexJson_MatchesAllCharacterSOsAndFlagsExactly" fullname="VillaDelChef.EditorTests.CharacterCatalogEditModeTests.CharacterIndexJson_MatchesAllCharacterSOsAndFlagsExactly" methodname="CharacterIndexJson_MatchesAllCharacterSOsAndFlagsExactly" classname="VillaDelChef.EditorTests.CharacterCatalogEditModeTests" runstate="Runnable" seed="272721798" result="Passed" start-time="2026-12-27 18:21:49Z" end-time="2026-12-27 18:21:50Z" duration="0.913743" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2166" name="CharacterExtendedAnimationEditModeTests" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-27 18:21:50Z" end-time="2026-12-27 18:21:55Z" duration="4.351706" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2170" name="AllExtendedSets_Expose64FramesAnd16FourFrameClips" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests.AllExtendedSets_Expose64FramesAnd16FourFrameClips" methodname="AllExtendedSets_Expose64FramesAnd16FourFrameClips" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" seed="909169801" result="Passed" start-time="2026-12-27 18:21:50Z" end-time="2026-12-27 18:21:54Z" duration="3.870503" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2169" name="AllExtendedSheets_HaveCanonicalImportSettingsAnd64Sprites" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests.AllExtendedSheets_HaveCanonicalImportSettingsAnd64Sprites" methodname="AllExtendedSheets_HaveCanonicalImportSettingsAnd64Sprites" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" seed="1354641242" result="Passed" start-time="2026-12-27 18:21:54Z" end-time="2026-12-27 18:21:55Z" duration="0.476614" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2168" name="ChairRotations_MapToVisibleCharacterDirections" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests.ChairRotations_MapToVisibleCharacterDirections" methodname="ChairRotations_MapToVisibleCharacterDirections" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" seed="7655330" result="Passed" start-time="2026-12-27 18:21:55Z" end-time="2026-12-27 18:21:55Z" duration="0.000691" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2167" name="Resolver_MapsFourActionsAndDirectionsToCanonicalRows" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests.Resolver_MapsFourActionsAndDirectionsToCanonicalRows" methodname="Resolver_MapsFourActionsAndDirectionsToCanonicalRows" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" seed="475094871" result="Passed" start-time="2026-12-27 18:21:55Z" end-time="2026-12-27 18:21:55Z" duration="0.000471" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2171" name="SitAndJumpAreOneShot_EatAndTalkLoop" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests.SitAndJumpAreOneShot_EatAndTalkLoop" methodname="SitAndJumpAreOneShot_EatAndTalkLoop" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" seed="824396535" result="Passed" start-time="2026-12-27 18:21:55Z" end-time="2026-12-27 18:21:55Z" duration="0.000723" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2201" name="CierreClientesAtascadosEditModeTests" fullname="VillaDelChef.EditorTests.CierreClientesAtascadosEditModeTests" classname="VillaDelChef.EditorTests.CierreClientesAtascadosEditModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-27 18:21:55Z" end-time="2026-12-27 18:21:55Z" duration="0.060272" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="CIERRE_SIN_CLIENTES_ATASCADOS" />
+            </properties>
+            <test-case id="2202" name="EsperaSinCobro_LiberaComandaMesaYSilla_YVuelveAlPoolSiNoCamina" fullname="VillaDelChef.EditorTests.CierreClientesAtascadosEditModeTests.EsperaSinCobro_LiberaComandaMesaYSilla_YVuelveAlPoolSiNoCamina" methodname="EsperaSinCobro_LiberaComandaMesaYSilla_YVuelveAlPoolSiNoCamina" classname="VillaDelChef.EditorTests.CierreClientesAtascadosEditModeTests" runstate="Runnable" seed="2080291774" result="Passed" start-time="2026-12-27 18:21:55Z" end-time="2026-12-27 18:21:55Z" duration="0.046815" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[RestaurantOperatingManager] <color=green>¡El restaurante ahora está ABIERTO!</color>
+[RestaurantOperatingManager] <color=green>¡El restaurante ahora está ABIERTO!</color>
+[RestaurantOperatingManager] <color=yellow>El restaurante dejó de admitir clientes. Los comensales actuales completarán su ciclo.</color>
+[RestaurantOperatingManager] <color=yellow>El restaurante dejó de admitir clientes. Los comensales actuales completarán su ciclo.</color>
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2273" name="ClientesCacheFixEditModeTests" fullname="VillaDelChef.EditorTests.ClientesCacheFixEditModeTests" classname="VillaDelChef.EditorTests.ClientesCacheFixEditModeTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-27 18:21:55Z" end-time="2026-12-27 18:21:55Z" duration="0.074018" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="L4_12_CLIENTES_CACHE" />
+            </properties>
+            <test-case id="2277" name="PoolSpawn_ResetsPatiencePresentationCache" fullname="VillaDelChef.EditorTests.ClientesCacheFixEditModeTests.PoolSpawn_ResetsPatiencePresentationCache" methodname="PoolSpawn_ResetsPatiencePresentationCache" classname="VillaDelChef.EditorTests.ClientesCacheFixEditModeTests" runstate="Runnable" seed="162503326" result="Passed" start-time="2026-12-27 18:21:55Z" end-time="2026-12-27 18:21:55Z" duration="0.005755" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2276" name="SeatedSorting_InvalidatesCachedDepthOrder_AndPoolResetsIt" fullname="VillaDelChef.EditorTests.ClientesCacheFixEditModeTests.SeatedSorting_InvalidatesCachedDepthOrder_AndPoolResetsIt" methodname="SeatedSorting_InvalidatesCachedDepthOrder_AndPoolResetsIt" classname="VillaDelChef.EditorTests.ClientesCacheFixEditModeTests" runstate="Runnable" seed="464377111" result="Passed" start-time="2026-12-27 18:21:55Z" end-time="2026-12-27 18:21:55Z" duration="0.002332" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2381" name="ContratarAyudanteEditModeTests" fullname="VillaDelChef.EditorTests.ContratarAyudanteEditModeTests" classname="VillaDelChef.EditorTests.ContratarAyudanteEditModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-27 18:21:55Z" end-time="2026-12-27 18:21:55Z" duration="0.137917" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="L4_12_QA_CONTRATAR_AYUDANTE" />
+            </properties>
+            <test-case id="2385" name="CustomerPool_ExcludesPlayerAndActiveHelper_AndReplacementRestoresPreviousHelper" fullname="VillaDelChef.EditorTests.ContratarAyudanteEditModeTests.CustomerPool_ExcludesPlayerAndActiveHelper_AndReplacementRestoresPreviousHelper" methodname="CustomerPool_ExcludesPlayerAndActiveHelper_AndReplacementRestoresPreviousHelper" classname="VillaDelChef.EditorTests.ContratarAyudanteEditModeTests" runstate="Runnable" seed="1766081928" result="Passed" start-time="2026-12-27 18:21:55Z" end-time="2026-12-27 18:21:55Z" duration="0.117223" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2706" name="ExtendedPorPersonajeEditModeTests" fullname="VillaDelChef.EditorTests.ExtendedPorPersonajeEditModeTests" classname="VillaDelChef.EditorTests.ExtendedPorPersonajeEditModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-27 18:21:55Z" end-time="2026-12-27 18:21:56Z" duration="1.218603" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2707" name="SelectableCharacters_HaveExtendedAnimationSetWith64NonNullFrames" fullname="VillaDelChef.EditorTests.ExtendedPorPersonajeEditModeTests.SelectableCharacters_HaveExtendedAnimationSetWith64NonNullFrames" methodname="SelectableCharacters_HaveExtendedAnimationSetWith64NonNullFrames" classname="VillaDelChef.EditorTests.ExtendedPorPersonajeEditModeTests" runstate="Runnable" seed="794438722" result="Passed" start-time="2026-12-27 18:21:55Z" end-time="2026-12-27 18:21:56Z" duration="1.215496" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2732" name="FirstHelperEditModeTests" fullname="VillaDelChef.EditorTests.FirstHelperEditModeTests" classname="VillaDelChef.EditorTests.FirstHelperEditModeTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.045536" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_L4_11_HELPER_INTRO" />
+            </properties>
+            <test-case id="2736" name="ReconcileHelper_ReloadAndReplacement_UpdateIdentityAndCustomerPool" fullname="VillaDelChef.EditorTests.FirstHelperEditModeTests.ReconcileHelper_ReloadAndReplacement_UpdateIdentityAndCustomerPool" methodname="ReconcileHelper_ReloadAndReplacement_UpdateIdentityAndCustomerPool" classname="VillaDelChef.EditorTests.FirstHelperEditModeTests" runstate="Runnable" seed="2089442306" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.015859" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[WorkerController] Política aplicada a worker_amaro: Equilibrado
+[WorkerController] Política aplicada a worker_amaro: Equilibrado
+[WorkerController] Política limpiada para worker_amaro
+[WorkerController] Política limpiada para worker_amaro
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2803" name="FixPoolFlotantesEditModeTests" fullname="VillaDelChef.EditorTests.FixPoolFlotantesEditModeTests" classname="VillaDelChef.EditorTests.FixPoolFlotantesEditModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.046678" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2808" name="ApplianceWorkstation_IconoDeSalida_SeReutilizaTrasReset" fullname="VillaDelChef.EditorTests.FixPoolFlotantesEditModeTests.ApplianceWorkstation_IconoDeSalida_SeReutilizaTrasReset" methodname="ApplianceWorkstation_IconoDeSalida_SeReutilizaTrasReset" classname="VillaDelChef.EditorTests.FixPoolFlotantesEditModeTests" runstate="Runnable" seed="905655096" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.004206" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2805" name="FoodMotionAnimator_Vapor_DescartaPuffDestruidoYLoReemplaza" fullname="VillaDelChef.EditorTests.FixPoolFlotantesEditModeTests.FoodMotionAnimator_Vapor_DescartaPuffDestruidoYLoReemplaza" methodname="FoodMotionAnimator_Vapor_DescartaPuffDestruidoYLoReemplaza" classname="VillaDelChef.EditorTests.FixPoolFlotantesEditModeTests" runstate="Runnable" seed="664378270" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.003690" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2804" name="FoodMotionAnimator_Vapor_ReutilizaLosMismosPuffs" fullname="VillaDelChef.EditorTests.FixPoolFlotantesEditModeTests.FoodMotionAnimator_Vapor_ReutilizaLosMismosPuffs" methodname="FoodMotionAnimator_Vapor_ReutilizaLosMismosPuffs" classname="VillaDelChef.EditorTests.FixPoolFlotantesEditModeTests" runstate="Runnable" seed="89579777" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.001541" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2806" name="KitchenActor_IngredienteSostenido_ReutilizaElObjeto" fullname="VillaDelChef.EditorTests.FixPoolFlotantesEditModeTests.KitchenActor_IngredienteSostenido_ReutilizaElObjeto" methodname="KitchenActor_IngredienteSostenido_ReutilizaElObjeto" classname="VillaDelChef.EditorTests.FixPoolFlotantesEditModeTests" runstate="Runnable" seed="844987713" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.002918" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2807" name="KitchenActor_Utensilio_ReutilizaElObjetoAlCambiarLaVista" fullname="VillaDelChef.EditorTests.FixPoolFlotantesEditModeTests.KitchenActor_Utensilio_ReutilizaElObjetoAlCambiarLaVista" methodname="KitchenActor_Utensilio_ReutilizaElObjetoAlCambiarLaVista" classname="VillaDelChef.EditorTests.FixPoolFlotantesEditModeTests" runstate="Runnable" seed="1456666020" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.002528" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3385" name="NarrativeBubbleUIEditModeTests" fullname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests" classname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.013427" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_NARRATIVE_UI" />
+            </properties>
+            <test-case id="3386" name="T1_InitialPool_HasConfiguredUniqueBubble" fullname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests.T1_InitialPool_HasConfiguredUniqueBubble" methodname="T1_InitialPool_HasConfiguredUniqueBubble" classname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests" runstate="Runnable" seed="822328774" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.002221" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3387" name="T2_ExhaustedPool_CreatesDistinctBubbleNotStillQueued" fullname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests.T2_ExhaustedPool_CreatesDistinctBubbleNotStillQueued" methodname="T2_ExhaustedPool_CreatesDistinctBubbleNotStillQueued" classname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests" runstate="Runnable" seed="543506399" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.000940" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3388" name="T3_ReturnToPool_IsIdempotent" fullname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests.T3_ReturnToPool_IsIdempotent" methodname="T3_ReturnToPool_IsIdempotent" classname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests" runstate="Runnable" seed="323161370" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.000507" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3427" name="OrderBoardServiceEditModeTests" fullname="VillaDelChef.EditorTests.OrderBoardServiceEditModeTests" classname="VillaDelChef.EditorTests.OrderBoardServiceEditModeTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.035680" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_ORD_003_OC" />
+              <property name="Category" value="VDC_ORD_009_OC" />
+            </properties>
+            <test-case id="3433" name="T6_CustomerLeftThenPoolReuse_CreatesANewNonCollidingOrder" fullname="VillaDelChef.EditorTests.OrderBoardServiceEditModeTests.T6_CustomerLeftThenPoolReuse_CreatesANewNonCollidingOrder" methodname="T6_CustomerLeftThenPoolReuse_CreatesANewNonCollidingOrder" classname="VillaDelChef.EditorTests.OrderBoardServiceEditModeTests" runstate="Runnable" seed="1378231701" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.003304" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3442" name="OrderLifecycleEditModeTests" fullname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests" classname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.034973" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_ORD_002_OC" />
+            </properties>
+            <test-case id="3452" name="T10_PoolReuse_ResetsPrivateOrderAndIdentityState" fullname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T10_PoolReuse_ResetsPrivateOrderAndIdentityState" methodname="T10_PoolReuse_ResetsPrivateOrderAndIdentityState" classname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests" runstate="Runnable" seed="399077687" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.003547" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3453" name="T11_ObjectPool_PrewarmAndDoubleReturnAreIdempotent" fullname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T11_ObjectPool_PrewarmAndDoubleReturnAreIdempotent" methodname="T11_ObjectPool_PrewarmAndDoubleReturnAreIdempotent" classname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests" runstate="Runnable" seed="1335942481" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.005322" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3444" name="T2_OrderEvent_IsPublishedOnlyOncePerPoolAppearance" fullname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T2_OrderEvent_IsPublishedOnlyOncePerPoolAppearance" methodname="T2_OrderEvent_IsPublishedOnlyOncePerPoolAppearance" classname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests" runstate="Runnable" seed="458932814" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.001355" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3450" name="T8_PoolReuse_RemovesOldTicketAndResetsTransientOrderState" fullname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T8_PoolReuse_RemovesOldTicketAndResetsTransientOrderState" methodname="T8_PoolReuse_RemovesOldTicketAndResetsTransientOrderState" classname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests" runstate="Runnable" seed="369591605" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.001608" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3454" name="OrderPresentationEditModeTests" fullname="VillaDelChef.EditorTests.OrderPresentationEditModeTests" classname="VillaDelChef.EditorTests.OrderPresentationEditModeTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.035484" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_ORD_005_010_UI" />
+            </properties>
+            <test-case id="3461" name="T3_CustomerPoolLifecycle_HidesCountdownWithPatienceRoot" fullname="VillaDelChef.EditorTests.OrderPresentationEditModeTests.T3_CustomerPoolLifecycle_HidesCountdownWithPatienceRoot" methodname="T3_CustomerPoolLifecycle_HidesCountdownWithPatienceRoot" classname="VillaDelChef.EditorTests.OrderPresentationEditModeTests" runstate="Runnable" seed="1859067622" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:56Z" duration="0.001364" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3645" name="PersonajesRecursosEditModeTests" fullname="VillaDelChef.EditorTests.PersonajesRecursosEditModeTests" classname="VillaDelChef.EditorTests.PersonajesRecursosEditModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:57Z" duration="0.301007" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="QA_PERSONAJES_RECURSOS" />
+            </properties>
+            <test-case id="3647" name="CharactersWithoutChefOutfit_NeverAppearAsHelper_AndUseStreetClothesOnlyAsPlayer" fullname="VillaDelChef.EditorTests.PersonajesRecursosEditModeTests.CharactersWithoutChefOutfit_NeverAppearAsHelper_AndUseStreetClothesOnlyAsPlayer" methodname="CharactersWithoutChefOutfit_NeverAppearAsHelper_AndUseStreetClothesOnlyAsPlayer" classname="VillaDelChef.EditorTests.PersonajesRecursosEditModeTests" runstate="Runnable" seed="1018399586" result="Passed" start-time="2026-12-27 18:21:56Z" end-time="2026-12-27 18:21:57Z" duration="0.278631" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3726" name="PichangaEditModeTests" fullname="VillaDelChef.EditorTests.PichangaEditModeTests" classname="VillaDelChef.EditorTests.PichangaEditModeTests" runstate="Runnable" testcasecount="11" result="Failed" site="Child" start-time="2026-12-27 18:21:57Z" end-time="2026-12-27 18:21:59Z" duration="1.925711" total="11" passed="10" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_CASINO" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="3737" name="AccionPichanga_AbreSuperPichangaUI" fullname="VillaDelChef.EditorTests.PichangaEditModeTests.AccionPichanga_AbreSuperPichangaUI" methodname="AccionPichanga_AbreSuperPichangaUI" classname="VillaDelChef.EditorTests.PichangaEditModeTests" runstate="Runnable" seed="2016251773" result="Passed" start-time="2026-12-27 18:21:57Z" end-time="2026-12-27 18:21:57Z" duration="0.041084" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3727" name="Anillo_OrdenDeLas20Casillas" fullname="VillaDelChef.EditorTests.PichangaEditModeTests.Anillo_OrdenDeLas20Casillas" methodname="Anillo_OrdenDeLas20Casillas" classname="VillaDelChef.EditorTests.PichangaEditModeTests" runstate="Runnable" seed="1831965766" result="Passed" start-time="2026-12-27 18:21:57Z" end-time="2026-12-27 18:21:57Z" duration="0.001692" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3731" name="ArchivoViejoSinPozo_ParteEn2000YNoSeCae" fullname="VillaDelChef.EditorTests.PichangaEditModeTests.ArchivoViejoSinPozo_ParteEn2000YNoSeCae" methodname="ArchivoViejoSinPozo_ParteEn2000YNoSeCae" classname="VillaDelChef.EditorTests.PichangaEditModeTests" runstate="Runnable" seed="979081485" result="Passed" start-time="2026-12-27 18:21:57Z" end-time="2026-12-27 18:21:57Z" duration="0.007185" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3732" name="CobroYPremioUnaSolaVez_AlCerrarAMitad" fullname="VillaDelChef.EditorTests.PichangaEditModeTests.CobroYPremioUnaSolaVez_AlCerrarAMitad" methodname="CobroYPremioUnaSolaVez_AlCerrarAMitad" classname="VillaDelChef.EditorTests.PichangaEditModeTests" runstate="Runnable" seed="1001348943" result="Passed" start-time="2026-12-27 18:21:57Z" end-time="2026-12-27 18:21:57Z" duration="0.028952" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3734" name="Fisica_300Lanzamientos_TodosEnHoyoEnMenosDe30s_Y_AlMenos14HoyosDistintos" fullname="VillaDelChef.EditorTests.PichangaEditModeTests.Fisica_300Lanzamientos_TodosEnHoyoEnMenosDe30s_Y_AlMenos14HoyosDistintos" methodname="Fisica_300Lanzamientos_TodosEnHoyoEnMenosDe30s_Y_AlMenos14HoyosDistintos" classname="VillaDelChef.EditorTests.PichangaEditModeTests" runstate="Runnable" seed="1311881734" result="Failed" start-time="2026-12-27 18:21:57Z" end-time="2026-12-27 18:21:58Z" duration="1.757683" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Lanzamiento 120 (carga 0,72s) no terminó en hoyo antes de 30s.
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at VillaDelChef.EditorTests.PichangaEditModeTests.Fisica_300Lanzamientos_TodosEnHoyoEnMenosDe30s_Y_AlMenos14HoyosDistintos () [0x00133] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\PichangaEditModeTests.cs:225
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="3735" name="Fisica_CargaMinima_VuelveASalida" fullname="VillaDelChef.EditorTests.PichangaEditModeTests.Fisica_CargaMinima_VuelveASalida" methodname="Fisica_CargaMinima_VuelveASalida" classname="VillaDelChef.EditorTests.PichangaEditModeTests" runstate="Runnable" seed="832947253" result="Passed" start-time="2026-12-27 18:21:58Z" end-time="2026-12-27 18:21:58Z" duration="0.003580" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3736" name="Fisica_Compuerta_NoDejaVolverAlCarril" fullname="VillaDelChef.EditorTests.PichangaEditModeTests.Fisica_Compuerta_NoDejaVolverAlCarril" methodname="Fisica_Compuerta_NoDejaVolverAlCarril" classname="VillaDelChef.EditorTests.PichangaEditModeTests" runstate="Runnable" seed="1808594590" result="Passed" start-time="2026-12-27 18:21:58Z" end-time="2026-12-27 18:21:58Z" duration="0.003125" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3733" name="LimiteDiario_Tope20000YMinimoCaja" fullname="VillaDelChef.EditorTests.PichangaEditModeTests.LimiteDiario_Tope20000YMinimoCaja" methodname="LimiteDiario_Tope20000YMinimoCaja" classname="VillaDelChef.EditorTests.PichangaEditModeTests" runstate="Runnable" seed="210280657" result="Passed" start-time="2026-12-27 18:21:58Z" end-time="2026-12-27 18:21:58Z" duration="0.001903" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3730" name="Pozo_SubeSeGuardaYVuelveA2000" fullname="VillaDelChef.EditorTests.PichangaEditModeTests.Pozo_SubeSeGuardaYVuelveA2000" methodname="Pozo_SubeSeGuardaYVuelveA2000" classname="VillaDelChef.EditorTests.PichangaEditModeTests" runstate="Runnable" seed="686259303" result="Passed" start-time="2026-12-27 18:21:58Z" end-time="2026-12-27 18:21:59Z" duration="0.020555" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3728" name="RetornoTeorico_Apuesta500Pozo2000_Exacto" fullname="VillaDelChef.EditorTests.PichangaEditModeTests.RetornoTeorico_Apuesta500Pozo2000_Exacto" methodname="RetornoTeorico_Apuesta500Pozo2000_Exacto" classname="VillaDelChef.EditorTests.PichangaEditModeTests" runstate="Runnable" seed="1373422878" result="Passed" start-time="2026-12-27 18:21:59Z" end-time="2026-12-27 18:21:59Z" duration="0.002731" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3729" name="Simulacion200000JugadasAzar_CercaDelTeorico" fullname="VillaDelChef.EditorTests.PichangaEditModeTests.Simulacion200000JugadasAzar_CercaDelTeorico" methodname="Simulacion200000JugadasAzar_CercaDelTeorico" classname="VillaDelChef.EditorTests.PichangaEditModeTests" runstate="Runnable" seed="622118085" result="Passed" start-time="2026-12-27 18:21:59Z" end-time="2026-12-27 18:21:59Z" duration="0.052314" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3788" name="PoolClientesFaltantesEditModeTests" fullname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests" classname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-27 18:21:59Z" end-time="2026-12-27 18:21:59Z" duration="0.464262" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="PRUEBAS_POOL_CLIENTES" />
+            </properties>
+            <test-case id="3799" name="CargaPerezosa_AvailableFriendsVacio_DevuelveNullSiNoHayElegibles" fullname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests.CargaPerezosa_AvailableFriendsVacio_DevuelveNullSiNoHayElegibles" methodname="CargaPerezosa_AvailableFriendsVacio_DevuelveNullSiNoHayElegibles" classname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests" runstate="Runnable" seed="993252041" result="Passed" start-time="2026-12-27 18:21:59Z" end-time="2026-12-27 18:21:59Z" duration="0.029618" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3798" name="CargaPerezosa_AvailableFriendsVacio_NoDevuelvePersonajeQueYaEstaComiendo" fullname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests.CargaPerezosa_AvailableFriendsVacio_NoDevuelvePersonajeQueYaEstaComiendo" methodname="CargaPerezosa_AvailableFriendsVacio_NoDevuelvePersonajeQueYaEstaComiendo" classname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests" runstate="Runnable" seed="1292846763" result="Passed" start-time="2026-12-27 18:21:59Z" end-time="2026-12-27 18:21:59Z" duration="0.006197" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3797" name="CargaPerezosa_AvailableFriendsVacio_NuncaDevuelveJugadorNiAyudanteContratado" fullname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests.CargaPerezosa_AvailableFriendsVacio_NuncaDevuelveJugadorNiAyudanteContratado" methodname="CargaPerezosa_AvailableFriendsVacio_NuncaDevuelveJugadorNiAyudanteContratado" classname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests" runstate="Runnable" seed="590078722" result="Passed" start-time="2026-12-27 18:21:59Z" end-time="2026-12-27 18:21:59Z" duration="0.003491" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3789" name="F1_Personaje_SinWalkAndIdleValido_NoEsElegibleComoComensal" fullname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests.F1_Personaje_SinWalkAndIdleValido_NoEsElegibleComoComensal" methodname="F1_Personaje_SinWalkAndIdleValido_NoEsElegibleComoComensal" classname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests" runstate="Runnable" seed="1986682402" result="Passed" start-time="2026-12-27 18:21:59Z" end-time="2026-12-27 18:21:59Z" duration="0.001283" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3790" name="F2_Personaje_SinAnimatorNormal_NoEsElegibleComoComensal" fullname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests.F2_Personaje_SinAnimatorNormal_NoEsElegibleComoComensal" methodname="F2_Personaje_SinAnimatorNormal_NoEsElegibleComoComensal" classname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests" runstate="Runnable" seed="180100205" result="Passed" start-time="2026-12-27 18:21:59Z" end-time="2026-12-27 18:21:59Z" duration="0.001542" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3791" name="F3_Helper_SinOutfitChefCompleto_ResolveHelperDevuelveNull_Y_NoSeExcluyeDelPool" fullname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests.F3_Helper_SinOutfitChefCompleto_ResolveHelperDevuelveNull_Y_NoSeExcluyeDelPool" methodname="F3_Helper_SinOutfitChefCompleto_ResolveHelperDevuelveNull_Y_NoSeExcluyeDelPool" classname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests" runstate="Runnable" seed="236688574" result="Passed" start-time="2026-12-27 18:21:59Z" end-time="2026-12-27 18:21:59Z" duration="0.001001" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3792" name="F4_GetExcludedDinerIdentities_SaveNulo_DevuelveHashSetVacio_SinExcepcion" fullname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests.F4_GetExcludedDinerIdentities_SaveNulo_DevuelveHashSetVacio_SinExcepcion" methodname="F4_GetExcludedDinerIdentities_SaveNulo_DevuelveHashSetVacio_SinExcepcion" classname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests" runstate="Runnable" seed="710601345" result="Passed" start-time="2026-12-27 18:21:59Z" end-time="2026-12-27 18:21:59Z" duration="0.001551" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3793" name="F5_IsFriendCurrentlyCustomer_ActiveCustomersVacio_Nulo_DevuelveFalse_SinNRE" fullname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests.F5_IsFriendCurrentlyCustomer_ActiveCustomersVacio_Nulo_DevuelveFalse_SinNRE" methodname="F5_IsFriendCurrentlyCustomer_ActiveCustomersVacio_Nulo_DevuelveFalse_SinNRE" classname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests" runstate="Runnable" seed="408067345" result="Passed" start-time="2026-12-27 18:21:59Z" end-time="2026-12-27 18:21:59Z" duration="0.000498" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3794" name="F6_Personaje_ConCharacterIDVacio_NoEsElegibleComoComensal" fullname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests.F6_Personaje_ConCharacterIDVacio_NoEsElegibleComoComensal" methodname="F6_Personaje_ConCharacterIDVacio_NoEsElegibleComoComensal" classname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests" runstate="Runnable" seed="2030071981" result="Passed" start-time="2026-12-27 18:21:59Z" end-time="2026-12-27 18:21:59Z" duration="0.001255" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3795" name="F7_AvailableFriends_MezclaElegiblesYNoElegibles_FiltraSoloElegibles" fullname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests.F7_AvailableFriends_MezclaElegiblesYNoElegibles_FiltraSoloElegibles" methodname="F7_AvailableFriends_MezclaElegiblesYNoElegibles_FiltraSoloElegibles" classname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests" runstate="Runnable" seed="193077519" result="Passed" start-time="2026-12-27 18:21:59Z" end-time="2026-12-27 18:21:59Z" duration="0.387150" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3796" name="F8_AvailableFriends_DuplicadosPorCharacterID_SeDeduplican" fullname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests.F8_AvailableFriends_DuplicadosPorCharacterID_SeDeduplican" methodname="F8_AvailableFriends_DuplicadosPorCharacterID_SeDeduplican" classname="VillaDelChef.EditorTests.PoolClientesFaltantesEditModeTests" runstate="Runnable" seed="1863401733" result="Passed" start-time="2026-12-27 18:21:59Z" end-time="2026-12-27 18:21:59Z" duration="0.004189" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3800" name="PoolEditModeTests" fullname="VillaDelChef.EditorTests.PoolEditModeTests" classname="VillaDelChef.EditorTests.PoolEditModeTests" runstate="Runnable" testcasecount="18" result="Failed" site="Child" start-time="2026-12-27 18:21:59Z" end-time="2026-12-27 18:25:35Z" duration="215.943662" total="18" passed="14" failed="4" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_POOL" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="3818" name="AccionPool_AbrePantalla" fullname="VillaDelChef.EditorTests.PoolEditModeTests.AccionPool_AbrePantalla" methodname="AccionPool_AbrePantalla" classname="VillaDelChef.EditorTests.PoolEditModeTests" runstate="Runnable" seed="1957070743" result="Passed" start-time="2026-12-27 18:21:59Z" end-time="2026-12-27 18:21:59Z" duration="0.055124" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3814" name="AccionTiendaTacos_AbrePantalla" fullname="VillaDelChef.EditorTests.PoolEditModeTests.AccionTiendaTacos_AbrePantalla" methodname="AccionTiendaTacos_AbrePantalla" classname="VillaDelChef.EditorTests.PoolEditModeTests" runstate="Runnable" seed="699835521" result="Passed" start-time="2026-12-27 18:21:59Z" end-time="2026-12-27 18:21:59Z" duration="0.011886" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3807" name="Bot_Medicion300Posiciones_FijoYLog" fullname="VillaDelChef.EditorTests.PoolEditModeTests.Bot_Medicion300Posiciones_FijoYLog" methodname="Bot_Medicion300Posiciones_FijoYLog" classname="VillaDelChef.EditorTests.PoolEditModeTests" runstate="Runnable" seed="1597571605" result="Failed" start-time="2026-12-27 18:21:59Z" end-time="2026-12-27 18:22:00Z" duration="0.841537" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Normal debe acertar la mayoría de tiros fáciles.
+  Expected: greater than or equal to 0.550000012f
+  But was:  0.0500000007f
+]]></message>
+                <stack-trace><![CDATA[at VillaDelChef.EditorTests.PoolEditModeTests.Bot_Medicion300Posiciones_FijoYLog () [0x00089] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\PoolEditModeTests.cs:273
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[Pool Bot QA 300 tiros] Fácil(fácil)=2,0 % | Normal(fácil)=5,0 % | Normal(difícil)=1,7 % | Difícil(fácil)=10,0 %
+[Pool Bot QA 300 tiros] Fácil(fácil)=2,0 % | Normal(fácil)=5,0 % | Normal(difícil)=1,7 % | Difícil(fácil)=10,0 %
+]]></output>
+            </test-case>
+            <test-case id="3806" name="Bot_SiempreDevuelveTiroValidoYSinDemoraInfinita" fullname="VillaDelChef.EditorTests.PoolEditModeTests.Bot_SiempreDevuelveTiroValidoYSinDemoraInfinita" methodname="Bot_SiempreDevuelveTiroValidoYSinDemoraInfinita" classname="VillaDelChef.EditorTests.PoolEditModeTests" runstate="Runnable" seed="1880807927" result="Passed" start-time="2026-12-27 18:22:00Z" end-time="2026-12-27 18:22:00Z" duration="0.004121" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3801" name="ChoqueFrontal_TraspasaVelocidad" fullname="VillaDelChef.EditorTests.PoolEditModeTests.ChoqueFrontal_TraspasaVelocidad" methodname="ChoqueFrontal_TraspasaVelocidad" classname="VillaDelChef.EditorTests.PoolEditModeTests" runstate="Runnable" seed="1762910050" result="Passed" start-time="2026-12-27 18:22:00Z" end-time="2026-12-27 18:22:00Z" duration="0.001758" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3813" name="Ciudad_ExtPoolEnVeredaNorteYungay_CercaDeHotelViento_Y_Alcanzable" fullname="VillaDelChef.EditorTests.PoolEditModeTests.Ciudad_ExtPoolEnVeredaNorteYungay_CercaDeHotelViento_Y_Alcanzable" methodname="Ciudad_ExtPoolEnVeredaNorteYungay_CercaDeHotelViento_Y_Alcanzable" classname="VillaDelChef.EditorTests.PoolEditModeTests" runstate="Runnable" seed="774473450" result="Failed" start-time="2026-12-27 18:22:00Z" end-time="2026-12-27 18:25:34Z" duration="213.830830" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  La puerta de EXT-POOL en (14, 102) debe ser alcanzable caminando.
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at VillaDelChef.EditorTests.PoolEditModeTests.Ciudad_ExtPoolEnVeredaNorteYungay_CercaDeHotelViento_Y_Alcanzable () [0x00505] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\PoolEditModeTests.cs:632
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[PlazaCompositionBuilder] Trama cargada desde Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/OSM/vicuna_trama.json: calles=395 (con nombre=250), manzanas=442 (anillos: center=90, transition=20, outer=332), POIs=56, bordes=24.
+[PlazaCompositionBuilder] Trama cargada desde Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/OSM/vicuna_trama.json: calles=395 (con nombre=250), manzanas=442 (anillos: center=90, transition=20, outer=332), POIs=56, bordes=24.
+Sprite Tiling might not appear correctly because the Sprite used is not generated with Full Rect. To fix this, change the Mesh Type in the Sprite's import setting to Full Rect
+Sprite Tiling might not appear correctly because the Sprite used is not generated with Full Rect. To fix this, change the Mesh Type in the Sprite's import setting to Full Rect
+[PlazaCompositionBuilder] CALLES1 Tilemaps: segmentos_limpios=212, asfalto=39068, veredas=26673, senderos=1843, agua=8748.
+[PlazaCompositionBuilder] CALLES1 Tilemaps: segmentos_limpios=212, asfalto=39068, veredas=26673, senderos=1843, agua=8748.
+Sprite Tiling might not appear correctly because the Sprite used is not generated with Full Rect. To fix this, change the Mesh Type in the Sprite's import setting to Full Rect
+Sprite Tiling might not appear correctly because the Sprite used is not generated with Full Rect. To fix this, change the Mesh Type in the Sprite's import setting to Full Rect
+[PlazaCompositionBuilder] Plaza V3 (sección 11) construida en ''.
+[PlazaCompositionBuilder] Plaza V3 (sección 11) construida en ''.
+[AFUERAS1] casas=240, hileras=1364, sectores=269
+[AFUERAS1] casas=240, hileras=1364, sectores=269
+MANZANAS5: 1218 fachadas, 36 manzanas, 1033 solares con fondo.
+MANZANAS5: 1218 fachadas, 36 manzanas, 1033 solares con fondo.
+Sprite Tiling might not appear correctly because the Sprite used is not generated with Full Rect. To fix this, change the Mesh Type in the Sprite's import setting to Full Rect
+Sprite Tiling might not appear correctly because the Sprite used is not generated with Full Rect. To fix this, change the Mesh Type in the Sprite's import setting to Full Rect
+Sprite Tiling might not appear correctly because the Sprite used is not generated with Full Rect. To fix this, change the Mesh Type in the Sprite's import setting to Full Rect
+Sprite Tiling might not appear correctly because the Sprite used is not generated with Full Rect. To fix this, change the Mesh Type in the Sprite's import setting to Full Rect
+]]></output>
+            </test-case>
+            <test-case id="3802" name="DoscientosSaques_NingunaBolaSeSaleDeLaMesa" fullname="VillaDelChef.EditorTests.PoolEditModeTests.DoscientosSaques_NingunaBolaSeSaleDeLaMesa" methodname="DoscientosSaques_NingunaBolaSeSaleDeLaMesa" classname="VillaDelChef.EditorTests.PoolEditModeTests" runstate="Runnable" seed="1038270099" result="Passed" start-time="2026-12-27 18:25:34Z" end-time="2026-12-27 18:25:34Z" duration="0.230367" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3805" name="FaltasYFinalesBola8_Completos" fullname="VillaDelChef.EditorTests.PoolEditModeTests.FaltasYFinalesBola8_Completos" methodname="FaltasYFinalesBola8_Completos" classname="VillaDelChef.EditorTests.PoolEditModeTests" runstate="Runnable" seed="845357794" result="Passed" start-time="2026-12-27 18:25:34Z" end-time="2026-12-27 18:25:34Z" duration="0.011057" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3803" name="MismoTiro_MismoResultadoDeterminista" fullname="VillaDelChef.EditorTests.PoolEditModeTests.MismoTiro_MismoResultadoDeterminista" methodname="MismoTiro_MismoResultadoDeterminista" classname="VillaDelChef.EditorTests.PoolEditModeTests" runstate="Runnable" seed="1910100958" result="Passed" start-time="2026-12-27 18:25:34Z" end-time="2026-12-27 18:25:34Z" duration="0.003257" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3809" name="PagoIngreso_PrimerDia_SegundoIngresoGratis_Y_DiaSiguiente" fullname="VillaDelChef.EditorTests.PoolEditModeTests.PagoIngreso_PrimerDia_SegundoIngresoGratis_Y_DiaSiguiente" methodname="PagoIngreso_PrimerDia_SegundoIngresoGratis_Y_DiaSiguiente" classname="VillaDelChef.EditorTests.PoolEditModeTests" runstate="Runnable" seed="1033974976" result="Passed" start-time="2026-12-27 18:25:34Z" end-time="2026-12-27 18:25:34Z" duration="0.008812" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3810" name="PagoIngreso_TacoPropio_PlataInsuficiente_SinPartida_Y_JsonViejo" fullname="VillaDelChef.EditorTests.PoolEditModeTests.PagoIngreso_TacoPropio_PlataInsuficiente_SinPartida_Y_JsonViejo" methodname="PagoIngreso_TacoPropio_PlataInsuficiente_SinPartida_Y_JsonViejo" classname="VillaDelChef.EditorTests.PoolEditModeTests" runstate="Runnable" seed="1898468445" result="Passed" start-time="2026-12-27 18:25:34Z" end-time="2026-12-27 18:25:34Z" duration="0.015761" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3808" name="PartidaCompleta_DificilContraFacil_TerminaEnMenosDe200Tiros" fullname="VillaDelChef.EditorTests.PoolEditModeTests.PartidaCompleta_DificilContraFacil_TerminaEnMenosDe200Tiros" methodname="PartidaCompleta_DificilContraFacil_TerminaEnMenosDe200Tiros" classname="VillaDelChef.EditorTests.PoolEditModeTests" runstate="Runnable" seed="9992297" result="Failed" start-time="2026-12-27 18:25:34Z" end-time="2026-12-27 18:25:34Z" duration="0.440489" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  La partida debe terminar antes de 200 tiros.
+  Expected: Terminada
+  But was:  Jugando
+]]></message>
+                <stack-trace><![CDATA[at VillaDelChef.EditorTests.PoolEditModeTests.PartidaCompleta_DificilContraFacil_TerminaEnMenosDe200Tiros () [0x00087] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\PoolEditModeTests.cs:342
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="3812" name="PoolRed_EstadoAMitadDeTiro_AntesDelTiro_YNuncaTimeout6s" fullname="VillaDelChef.EditorTests.PoolEditModeTests.PoolRed_EstadoAMitadDeTiro_AntesDelTiro_YNuncaTimeout6s" methodname="PoolRed_EstadoAMitadDeTiro_AntesDelTiro_YNuncaTimeout6s" classname="VillaDelChef.EditorTests.PoolEditModeTests" runstate="Runnable" seed="1748181867" result="Passed" start-time="2026-12-27 18:25:34Z" end-time="2026-12-27 18:25:34Z" duration="0.006939" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3815" name="PoolRegistro_ArchivoRoto_ParteDeCero" fullname="VillaDelChef.EditorTests.PoolEditModeTests.PoolRegistro_ArchivoRoto_ParteDeCero" methodname="PoolRegistro_ArchivoRoto_ParteDeCero" classname="VillaDelChef.EditorTests.PoolEditModeTests" runstate="Runnable" seed="1687565507" result="Passed" start-time="2026-12-27 18:25:34Z" end-time="2026-12-27 18:25:35Z" duration="0.009848" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3816" name="RedSimulada_PartidaCompletaQuedaIgualEnAmbosLados" fullname="VillaDelChef.EditorTests.PoolEditModeTests.RedSimulada_PartidaCompletaQuedaIgualEnAmbosLados" methodname="RedSimulada_PartidaCompletaQuedaIgualEnAmbosLados" classname="VillaDelChef.EditorTests.PoolEditModeTests" runstate="Runnable" seed="2095802139" result="Failed" start-time="2026-12-27 18:25:35Z" end-time="2026-12-27 18:25:35Z" duration="0.453194" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: Terminada
+  But was:  Jugando
+]]></message>
+                <stack-trace><![CDATA[at VillaDelChef.EditorTests.PoolEditModeTests.RedSimulada_PartidaCompletaQuedaIgualEnAmbosLados () [0x0012a] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\PoolEditModeTests.cs:689
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="3817" name="RedSimulada_TiroFueraDeTurnoSeIgnora_EstadoSeCorrige_YDesconexionSigueConBot" fullname="VillaDelChef.EditorTests.PoolEditModeTests.RedSimulada_TiroFueraDeTurnoSeIgnora_EstadoSeCorrige_YDesconexionSigueConBot" methodname="RedSimulada_TiroFueraDeTurnoSeIgnora_EstadoSeCorrige_YDesconexionSigueConBot" classname="VillaDelChef.EditorTests.PoolEditModeTests" runstate="Runnable" seed="1635362038" result="Passed" start-time="2026-12-27 18:25:35Z" end-time="2026-12-27 18:25:35Z" duration="0.004558" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3811" name="Sucesos_FormateadosDesdeAmbosLados_Y_SinFraseEnRed" fullname="VillaDelChef.EditorTests.PoolEditModeTests.Sucesos_FormateadosDesdeAmbosLados_Y_SinFraseEnRed" methodname="Sucesos_FormateadosDesdeAmbosLados_Y_SinFraseEnRed" classname="VillaDelChef.EditorTests.PoolEditModeTests" runstate="Runnable" seed="986655387" result="Passed" start-time="2026-12-27 18:25:35Z" end-time="2026-12-27 18:25:35Z" duration="0.004068" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3804" name="TiroRectoATronera_Entra" fullname="VillaDelChef.EditorTests.PoolEditModeTests.TiroRectoATronera_Entra" methodname="TiroRectoATronera_Entra" classname="VillaDelChef.EditorTests.PoolEditModeTests" runstate="Runnable" seed="372108304" result="Passed" start-time="2026-12-27 18:25:35Z" end-time="2026-12-27 18:25:35Z" duration="0.002310" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3872" name="PrologueCarruselEditModeTests" fullname="VillaDelChef.EditorTests.PrologueCarruselEditModeTests" classname="VillaDelChef.EditorTests.PrologueCarruselEditModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-27 18:25:35Z" end-time="2026-12-27 18:25:35Z" duration="0.048123" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_PROLOGUE_CAROUSEL" />
+            </properties>
+            <test-case id="3876" name="WrapCharacterIndex_EmptyOrInvalidCount_ReturnsZero" fullname="VillaDelChef.EditorTests.PrologueCarruselEditModeTests.WrapCharacterIndex_EmptyOrInvalidCount_ReturnsZero" methodname="WrapCharacterIndex_EmptyOrInvalidCount_ReturnsZero" classname="VillaDelChef.EditorTests.PrologueCarruselEditModeTests" runstate="Runnable" seed="323469148" result="Passed" start-time="2026-12-27 18:25:35Z" end-time="2026-12-27 18:25:35Z" duration="0.000361" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3875" name="WrapCharacterIndex_WrapsForwardAndBackward_With41Characters" fullname="VillaDelChef.EditorTests.PrologueCarruselEditModeTests.WrapCharacterIndex_WrapsForwardAndBackward_With41Characters" methodname="WrapCharacterIndex_WrapsForwardAndBackward_With41Characters" classname="VillaDelChef.EditorTests.PrologueCarruselEditModeTests" runstate="Runnable" seed="1283326394" result="Passed" start-time="2026-12-27 18:25:35Z" end-time="2026-12-27 18:25:35Z" duration="0.000365" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3901" name="QaAyudanteContratacionEditModeTests" fullname="VillaDelChef.EditorTests.QaAyudanteContratacionEditModeTests" classname="VillaDelChef.EditorTests.QaAyudanteContratacionEditModeTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-27 18:25:35Z" end-time="2026-12-27 18:25:36Z" duration="0.512736" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="L4_12_QA_AYUDANTE_CONTRATACION" />
+            </properties>
+            <test-case id="3903" name="ChangeHelperFromStaffMenu_ReplacesWorker_AndReturnsPreviousFriendToPool" fullname="VillaDelChef.EditorTests.QaAyudanteContratacionEditModeTests.ChangeHelperFromStaffMenu_ReplacesWorker_AndReturnsPreviousFriendToPool" methodname="ChangeHelperFromStaffMenu_ReplacesWorker_AndReturnsPreviousFriendToPool" classname="VillaDelChef.EditorTests.QaAyudanteContratacionEditModeTests" runstate="Runnable" seed="307705994" result="Passed" start-time="2026-12-27 18:25:35Z" end-time="2026-12-27 18:25:36Z" duration="0.491945" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[StaffMenuUI] ¡Relevo completado! Antiguo ayudante '' reincorporado a comensales. Nuevo ayudante: 'Alex' con uniforme ChefWhite.
+[StaffMenuUI] ¡Relevo completado! Antiguo ayudante '' reincorporado a comensales. Nuevo ayudante: 'Alex' con uniforme ChefWhite.
+[StaffMenuUI] ¡Relevo completado! Antiguo ayudante 'alex' reincorporado a comensales. Nuevo ayudante: 'Amaro' con uniforme ChefWhite.
+[StaffMenuUI] ¡Relevo completado! Antiguo ayudante 'alex' reincorporado a comensales. Nuevo ayudante: 'Amaro' con uniforme ChefWhite.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3962" name="QaDialogosFlotantesEditModeTests" fullname="VillaDelChef.EditorTests.QaDialogosFlotantesEditModeTests" classname="VillaDelChef.EditorTests.QaDialogosFlotantesEditModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.084114" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_QA_DIALOGOS_FLOTANTES" />
+            </properties>
+            <test-case id="3966" name="FloatingTextManager_PoolsAndRecycles_WithoutCreatingEndlessObjects" fullname="VillaDelChef.EditorTests.QaDialogosFlotantesEditModeTests.FloatingTextManager_PoolsAndRecycles_WithoutCreatingEndlessObjects" methodname="FloatingTextManager_PoolsAndRecycles_WithoutCreatingEndlessObjects" classname="VillaDelChef.EditorTests.QaDialogosFlotantesEditModeTests" runstate="Runnable" seed="1712230088" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.012567" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3993" name="QaGruposClientesEditModeTests" fullname="VillaDelChef.EditorTests.QaGruposClientesEditModeTests" classname="VillaDelChef.EditorTests.QaGruposClientesEditModeTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.080201" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_QA_GRUPOS_CLIENTES" />
+            </properties>
+            <test-case id="4003" name="DevolverAlPool_MiembroDeGrupo_RetiraPedidoYLiberaSilla" fullname="VillaDelChef.EditorTests.QaGruposClientesEditModeTests.DevolverAlPool_MiembroDeGrupo_RetiraPedidoYLiberaSilla" methodname="DevolverAlPool_MiembroDeGrupo_RetiraPedidoYLiberaSilla" classname="VillaDelChef.EditorTests.QaGruposClientesEditModeTests" runstate="Runnable" seed="245218041" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.008165" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="4000" name="DevolverAlPool_QuitaBurbujaVinculosYSolicitudV8" fullname="VillaDelChef.EditorTests.QaGruposClientesEditModeTests.DevolverAlPool_QuitaBurbujaVinculosYSolicitudV8" methodname="DevolverAlPool_QuitaBurbujaVinculosYSolicitudV8" classname="VillaDelChef.EditorTests.QaGruposClientesEditModeTests" runstate="Runnable" seed="1221894380" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.044418" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="4367" name="RestaurantServicePartyEditModeTests" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.034304" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_SERVICE_PARTY_001" />
+            </properties>
+            <test-case id="4375" name="T8_PaymentCommit_AllowsOneCommitPerPoolAppearance" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T8_PaymentCommit_AllowsOneCommitPerPoolAppearance" methodname="T8_PaymentCommit_AllowsOneCommitPerPoolAppearance" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="1122679037" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.002757" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="4391" name="RevContratarAyudanteEditModeTests" fullname="VillaDelChef.EditorTests.RevContratarAyudanteEditModeTests" classname="VillaDelChef.EditorTests.RevContratarAyudanteEditModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.060940" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_REV_CONTRATAR_AYUDANTE" />
+            </properties>
+            <test-case id="4395" name="ChangeHelper_DespawnsPrevious_AndReturnsPreviousToCustomerPool" fullname="VillaDelChef.EditorTests.RevContratarAyudanteEditModeTests.ChangeHelper_DespawnsPrevious_AndReturnsPreviousToCustomerPool" methodname="ChangeHelper_DespawnsPrevious_AndReturnsPreviousToCustomerPool" classname="VillaDelChef.EditorTests.RevContratarAyudanteEditModeTests" runstate="Runnable" seed="244772275" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.048409" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SaveManager] Partida guardada con éxito en D:/tmp_render_vdc/Seba5010/Villa del Chef\VDC_REV_CONTRATAR_AYUDANTE_test_save.json
+[SaveManager] Partida guardada con éxito en D:/tmp_render_vdc/Seba5010/Villa del Chef\VDC_REV_CONTRATAR_AYUDANTE_test_save.json
+[SaveManager] Partida guardada con éxito en D:/tmp_render_vdc/Seba5010/Villa del Chef\VDC_REV_CONTRATAR_AYUDANTE_test_save.json
+[SaveManager] Partida guardada con éxito en D:/tmp_render_vdc/Seba5010/Villa del Chef\VDC_REV_CONTRATAR_AYUDANTE_test_save.json
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="4464" name="RevTutorialHoyEditModeTests" fullname="VillaDelChef.EditorTests.RevTutorialHoyEditModeTests" classname="VillaDelChef.EditorTests.RevTutorialHoyEditModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.014659" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_REV_TUTORIAL_HOY" />
+            </properties>
+            <test-case id="4469" name="FoodMotionAnimator_SteamPool_TogglesWithoutErrors" fullname="VillaDelChef.EditorTests.RevTutorialHoyEditModeTests.FoodMotionAnimator_SteamPool_TogglesWithoutErrors" methodname="FoodMotionAnimator_SteamPool_TogglesWithoutErrors" classname="VillaDelChef.EditorTests.RevTutorialHoyEditModeTests" runstate="Runnable" seed="684367411" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.004686" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="4968" name="ServiceLoopEditModeTests" fullname="VillaDelChef.EditorTests.ServiceLoopEditModeTests" classname="VillaDelChef.EditorTests.ServiceLoopEditModeTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.029178" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="4976" name="MusicMatchChangesWithTrackAndPooledDinerPreferences" fullname="VillaDelChef.EditorTests.ServiceLoopEditModeTests.MusicMatchChangesWithTrackAndPooledDinerPreferences" methodname="MusicMatchChangesWithTrackAndPooledDinerPreferences" classname="VillaDelChef.EditorTests.ServiceLoopEditModeTests" runstate="Runnable" seed="1996250231" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.005753" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="4905" name="ValentinEditModeTests" fullname="VillaDelChef.EditorTests.ValentinEditModeTests" classname="VillaDelChef.EditorTests.ValentinEditModeTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.029759" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_VALENTIN" />
+            </properties>
+            <test-case id="4910" name="Valentin_EsElegibleComoJugadorAyudanteYCliente_YNoEstaDeshabilitado" fullname="VillaDelChef.EditorTests.ValentinEditModeTests.Valentin_EsElegibleComoJugadorAyudanteYCliente_YNoEstaDeshabilitado" methodname="Valentin_EsElegibleComoJugadorAyudanteYCliente_YNoEstaDeshabilitado" classname="VillaDelChef.EditorTests.ValentinEditModeTests" runstate="Runnable" seed="252535535" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.002176" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="4906" name="Valentin_ExisteConIdYNombreCorrectos" fullname="VillaDelChef.EditorTests.ValentinEditModeTests.Valentin_ExisteConIdYNombreCorrectos" methodname="Valentin_ExisteConIdYNombreCorrectos" classname="VillaDelChef.EditorTests.ValentinEditModeTests" runstate="Runnable" seed="549226433" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.000393" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="4911" name="Valentin_RespaldosSinPerfilV8NiLaminaPelea_NoRompen" fullname="VillaDelChef.EditorTests.ValentinEditModeTests.Valentin_RespaldosSinPerfilV8NiLaminaPelea_NoRompen" methodname="Valentin_RespaldosSinPerfilV8NiLaminaPelea_NoRompen" classname="VillaDelChef.EditorTests.ValentinEditModeTests" runstate="Runnable" seed="581413287" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.002992" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="4909" name="Valentin_TieneCuatroFamiliasExtendidasConCuatroDirecciones" fullname="VillaDelChef.EditorTests.ValentinEditModeTests.Valentin_TieneCuatroFamiliasExtendidasConCuatroDirecciones" methodname="Valentin_TieneCuatroFamiliasExtendidasConCuatroDirecciones" classname="VillaDelChef.EditorTests.ValentinEditModeTests" runstate="Runnable" seed="465038104" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.012816" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="4907" name="Valentin_TieneTresFotosTresAnimadoresY64Sprites" fullname="VillaDelChef.EditorTests.ValentinEditModeTests.Valentin_TieneTresFotosTresAnimadoresY64Sprites" methodname="Valentin_TieneTresFotosTresAnimadoresY64Sprites" classname="VillaDelChef.EditorTests.ValentinEditModeTests" runstate="Runnable" seed="607354818" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.000935" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="4908" name="ValentinYConny_CoincidenEnPpuTamanoDeCeldaYPivote" fullname="VillaDelChef.EditorTests.ValentinEditModeTests.ValentinYConny_CoincidenEnPpuTamanoDeCeldaYPivote" methodname="ValentinYConny_CoincidenEnPpuTamanoDeCeldaYPivote" classname="VillaDelChef.EditorTests.ValentinEditModeTests" runstate="Runnable" seed="787259987" result="Passed" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.007969" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+        </test-suite>
+        <test-suite type="TestSuite" id="5212" name="EditorTools" fullname="VillaDelChef.EditorTools" runstate="Runnable" testcasecount="151" result="Failed" site="Child" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.333897" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="5112" name="SceneCycleAuditD20EditModeTests" fullname="VillaDelChef.EditorTools.SceneCycleAuditD20EditModeTests" classname="VillaDelChef.EditorTools.SceneCycleAuditD20EditModeTests" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.031184" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_D20_SCENE_CYCLE" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="5114" name="D20_03_CustomerManager_ReleaseAllActiveCustomersToPool_PreventsCityGhosts" fullname="VillaDelChef.EditorTools.SceneCycleAuditD20EditModeTests.D20_03_CustomerManager_ReleaseAllActiveCustomersToPool_PreventsCityGhosts" methodname="D20_03_CustomerManager_ReleaseAllActiveCustomersToPool_PreventsCityGhosts" classname="VillaDelChef.EditorTools.SceneCycleAuditD20EditModeTests" runstate="Runnable" seed="695647888" result="Failed" label="Error" start-time="2026-12-27 18:25:36Z" end-time="2026-12-27 18:25:36Z" duration="0.011810" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[TearDown : System.ArgumentException : Cannot open scene with path "Temp/InitTestScene_CasinoEditModeTests_0.unity".]]></message>
+                <stack-trace><![CDATA[--TearDown
+  at (wrapper managed-to-native) UnityEditor.SceneManagement.EditorSceneManager.OpenScene_Injected(UnityEngine.Bindings.ManagedSpanWrapper&,UnityEditor.SceneManagement.OpenSceneMode,UnityEngine.SceneManagement.Scene&)
+  at UnityEditor.SceneManagement.EditorSceneManager.OpenScene (System.String scenePath, UnityEditor.SceneManagement.OpenSceneMode mode) [0x0002a] in <8cdd7d0792c04bfebb8b85be0af13f89>:0 
+  at VillaDelChef.EditorTools.SceneCycleAuditD20EditModeTests.TearDown () [0x000bb] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\SceneCycleAuditD20EditModeTests.cs:79 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 ]]></stack-trace>
+              </failure>
+              <output><![CDATA[Cannot open scene at path Temp/InitTestScene_CasinoEditModeTests_0.unity. Maybe the scene hasn't been imported. This can be done with an AssetDatabase.Refresh() call.
+Cannot open scene at path Temp/InitTestScene_CasinoEditModeTests_0.unity. Maybe the scene hasn't been imported. This can be done with an AssetDatabase.Refresh() call.
+Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

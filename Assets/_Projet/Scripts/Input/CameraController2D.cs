@@ -131,8 +131,7 @@ namespace VillaDelChef.PlayerInput
 
         private void Start()
         {
-            enVicuna = gameObject.scene.name == NPC.ShopTransitionManager.CitySceneName ||
-                       gameObject.scene.name == VillaDelChef.URBAN.CiudadSecciones.EscenaBase;
+            enVicuna = VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(gameObject.scene.name);
             if (enVicuna)
             {
                 isFollowing = true;
@@ -144,6 +143,15 @@ namespace VillaDelChef.PlayerInput
                     useCustomBounds = true;
                     minBounds = zona.min;
                     maxBounds = zona.max;
+                }
+                else
+                {
+                    // Si los bordes serializados aún no están listos, usar el rectángulo
+                    // canónico de Vicuña Centro para no caer en los límites del restaurante.
+                    RectInt limite = VillaDelChef.URBAN.CiudadSecciones.LimitesCentro;
+                    useCustomBounds = true;
+                    minBounds = new Vector2(limite.xMin, limite.yMin);
+                    maxBounds = new Vector2(limite.xMax, limite.yMax);
                 }
             }
             if (dynamicRoomBounds)

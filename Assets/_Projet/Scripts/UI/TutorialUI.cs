@@ -42,6 +42,7 @@ namespace VillaDelChef.UI
         public Button nextButton;
         public Button whereButton;
         public Button skipButton;
+        public Button helpButton;
 
         [Header("Capa y Visibilidad")]
         public Canvas tutorialCanvas;
@@ -68,6 +69,7 @@ namespace VillaDelChef.UI
         private float layoutWidth;
         private Text nextButtonText;
         private Text whereButtonText;
+        private Text helpButtonText;
 
         private RectTransform dotsContainer;
         private readonly Image[] dotImages = new Image[ProgressDotCount];
@@ -348,11 +350,13 @@ namespace VillaDelChef.UI
                 boundTutorialManager.OnTutorialStepChanged -= HandleStepChanged;
                 boundTutorialManager.OnStepCelebrated -= HandleStepCelebrated;
                 boundTutorialManager.OnTutorialFinished -= HandleTutorialFinished;
+                boundTutorialManager.OnTutorialHintChanged -= HandleHintChanged;
             }
             boundTutorialManager = manager;
             manager.OnTutorialStepChanged += HandleStepChanged;
             manager.OnStepCelebrated += HandleStepCelebrated;
             manager.OnTutorialFinished += HandleTutorialFinished;
+            manager.OnTutorialHintChanged += HandleHintChanged;
         }
 
         private static bool IsPhoneBlockingBanner =>
@@ -438,6 +442,7 @@ namespace VillaDelChef.UI
                 boundTutorialManager.OnTutorialStepChanged -= HandleStepChanged;
                 boundTutorialManager.OnStepCelebrated -= HandleStepCelebrated;
                 boundTutorialManager.OnTutorialFinished -= HandleTutorialFinished;
+                boundTutorialManager.OnTutorialHintChanged -= HandleHintChanged;
                 boundTutorialManager = null;
             }
         }
@@ -652,6 +657,15 @@ namespace VillaDelChef.UI
                 TutorialTargetIndicator.Instance?.PulseAndRefocus();
             });
 
+            // 7c. Botón "Ayúdame" (aparece a los 45 s sin avanzar)
+            helpButton = EnsureActionButton("HelpBtn", btnPrimarySprite, new Color(0.30f, 0.55f, 0.85f, 1f), "Ayúdame", out helpButtonText);
+            helpButton.onClick.RemoveAllListeners();
+            helpButton.onClick.AddListener(() =>
+            {
+                var tm = TutorialManager.Instance;
+                if (tm != null) tm.TryDoCurrentStepForPlayer();
+            });
+
             // 8. Botón Saltar / Ya sé jugar
             Sprite btnSecSprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice") is var spriteRef5 && spriteRef5 != null ? spriteRef5 : Resources.Load<Sprite>("UI/ui_button_secondary_9slice"));
 #if UNITY_EDITOR
@@ -823,10 +837,14 @@ namespace VillaDelChef.UI
             var next = (RectTransform)nextButton.transform;
             var where = (RectTransform)whereButton.transform;
             var skip = (RectTransform)skipButton.transform;
+            var help = helpButton != null ? (RectTransform)helpButton.transform : null;
             next.anchorMin = next.anchorMax = where.anchorMin = where.anchorMax = skip.anchorMin = skip.anchorMax = Vector2.one;
+            if (help != null) help.anchorMin = help.anchorMax = Vector2.one;
             float labelHeight = Mathf.Max(nextButtonText.preferredHeight, Mathf.Max(whereButtonText.preferredHeight, skipButtonText.preferredHeight));
+            if (helpButtonText != null) labelHeight = Mathf.Max(labelHeight, helpButtonText.preferredHeight);
             buttonHeight = Mathf.Max(buttonHeight, Mathf.Ceil(labelHeight) + 12f);
             next.sizeDelta = where.sizeDelta = skip.sizeDelta = new Vector2(buttonWidth, buttonHeight);
+            if (help != null) help.sizeDelta = new Vector2(buttonWidth, buttonHeight);
 
             // Botón Saltar más chico en pasos de acción
             float skipHeight = Mathf.Max(44f, buttonHeight * 0.78f);
@@ -864,19 +882,29 @@ namespace VillaDelChef.UI
                 }
             }
 
+            bool helpVisible = helpButton != null && helpButton.gameObject.activeSelf;
             float top = compact
                 ? Mathf.Max(114f, 18f + speakerHeight + 30f)
                 : Mathf.Max(48f, 12f + speakerHeight + 8f);
-            float bottom = compact ? buttonHeight + 24f : 16f;
+            float bottom = compact ? (helpVisible ? buttonHeight + skipHeight + 30f : buttonHeight + 24f) : (helpVisible ? buttonHeight + 8f : 16f);
             var body = instructionText.rectTransform;
             body.offsetMin = new Vector2(textLeft, bottom);
             body.offsetMax = new Vector2(compact ? -20f : -(buttonWidth + 32f), -top);
-            float height = Mathf.Max(buttonHeight + skipHeight + 36f, top + Mathf.Ceil(instructionText.preferredHeight) + bottom + 4f);
+            float minHeight = compact
+                ? (helpVisible ? buttonHeight + skipHeight + buttonHeight + 52f : buttonHeight + skipHeight + 36f)
+                : (helpVisible ? buttonHeight * 2f + 44f : buttonHeight + skipHeight + 36f);
+            float height = Mathf.Max(minHeight, top + Mathf.Ceil(instructionText.preferredHeight) + bottom + 4f);
             root.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
 
             avatarImage.rectTransform.anchoredPosition = new Vector2(avatarLeft, compact ? height / 2f - 58f : 0f);
             next.anchoredPosition = new Vector2(-18f, -(height - buttonHeight - 14f));
             where.anchoredPosition = next.anchoredPosition;
+            if (help != null)
+            {
+                help.anchoredPosition = compact
+                    ? new Vector2(-layoutWidth + 18f + buttonWidth, -(height - skipHeight - buttonHeight - 20f))
+                    : new Vector2(-18f, -(height - buttonHeight * 2f - 20f));
+            }
             skip.anchoredPosition = compact
                 ? new Vector2(-layoutWidth + 18f + buttonWidth, -(height - skipHeight - 14f))
                 : new Vector2(-18f, -12f);
@@ -1228,6 +1256,13 @@ namespace VillaDelChef.UI
                 whereButton.gameObject.SetActive(hasActionWhere);
             }
 
+            if (helpButton != null)
+            {
+                bool showHelp = boundTutorialManager != null && boundTutorialManager.HelpAvailable && hasActionWhere;
+                helpButton.gameObject.SetActive(showHelp);
+                if (helpButtonText != null) helpButtonText.text = "Ayúdame";
+            }
+
             if (skipButton != null)
             {
                 skipButton.gameObject.SetActive(step != TutorialStep.Completed);
@@ -1257,6 +1292,23 @@ namespace VillaDelChef.UI
                 TutorialTargetIndicator.Instance.UpdateTargetForStep(step);
             }
             RelocateIfOverlappingTarget();
+        }
+
+        private void HandleHintChanged()
+        {
+            if (boundTutorialManager == null) return;
+            bool hasActionWhere = boundTutorialManager.currentStep > TutorialStep.Bienvenida &&
+                boundTutorialManager.currentStep < TutorialStep.ExplainQuestsAndFinish;
+            if (helpButton != null)
+            {
+                helpButton.gameObject.SetActive(boundTutorialManager.HelpAvailable && hasActionWhere);
+                if (helpButtonText != null) helpButtonText.text = "Ayúdame";
+            }
+            if (boundTutorialManager.CurrentHintLevel >= 2 && TutorialTargetIndicator.Instance != null)
+            {
+                TutorialTargetIndicator.Instance.PulseAndRefocus();
+            }
+            LayoutPanel();
         }
 
         private void HandleTutorialFinished()

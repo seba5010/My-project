@@ -12,6 +12,12 @@ namespace VillaDelChef.UI.Multiplayer
         private static readonly Dictionary<string, Sprite> Sueltas = new Dictionary<string, Sprite>();
         private static readonly Dictionary<string, Sprite[]> Tiras = new Dictionary<string, Sprite[]>();
 
+        public static void VaciarCache()
+        {
+            Sueltas.Clear();
+            Tiras.Clear();
+        }
+
         public static Sprite Una(string nombre)
         {
             if (!Sueltas.TryGetValue(nombre, out var s) || s == null) Sueltas[nombre] = s = Resources.Load<Sprite>("UI/VS/" + nombre);

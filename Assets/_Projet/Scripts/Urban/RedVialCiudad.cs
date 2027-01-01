@@ -92,10 +92,71 @@ namespace VillaDelChef.URBAN
             new ReglaSentido(0)    // 192: Independencia
         };
 
+        /// <summary>Trozo de una calle que en la ciudad dibujada no tiene asfalto (hay sitios o casas).</summary>
+        private readonly struct TramoSinCalzada
+        {
+            public readonly bool EsVertical;
+            public readonly int EjeIdx;
+            public readonly float Desde;
+            public readonly float Hasta;
+
+            public TramoSinCalzada(bool esVertical, int ejeIdx, float desde, float hasta)
+            {
+                EsVertical = esVertical;
+                EjeIdx = ejeIdx;
+                Desde = desde;
+                Hasta = hasta;
+            }
+        }
+
+        // Medido sobre las fotos de las 16 secciones: estas calles terminan antes de cruzar todo el centro.
+        private static readonly TramoSinCalzada[] TramosSinCalzada =
+        {
+            new TramoSinCalzada(true, 2, 117f, float.PositiveInfinity),  // Infante, al norte de Yungay
+            new TramoSinCalzada(false, 5, -23f, 15f),                    // Carrera Pinto, entre Infante y San Martín
+            new TramoSinCalzada(false, 5, 101f, float.PositiveInfinity)  // Carrera Pinto, al oriente de Prat
+        };
+
         private static readonly Collider2D[] _overlapBuffer = new Collider2D[16];
 
         public static IReadOnlyList<float> EjesVerticalesOrdenados => VerticalCoordsOrdenadas;
         public static IReadOnlyList<float> EjesHorizontalesOrdenados => HorizontalCoordsOrdenadas;
+
+        /// <summary>Indica si la calle tiene asfalto a la altura de <paramref name="coordenada"/>.</summary>
+        public static bool HayCalzada(bool esVertical, int ejeIdx, float coordenada)
+        {
+            for (int i = 0; i < TramosSinCalzada.Length; i++)
+            {
+                TramoSinCalzada t = TramosSinCalzada[i];
+                if (t.EsVertical == esVertical && t.EjeIdx == ejeIdx && coordenada > t.Desde && coordenada < t.Hasta)
+                    return false;
+            }
+            return true;
+        }
+
+        private static bool TramoConCalzada(bool esVertical, int ejeIdx, float minC, float maxC)
+        {
+            for (int i = 0; i < TramosSinCalzada.Length; i++)
+            {
+                TramoSinCalzada t = TramosSinCalzada[i];
+                if (t.EsVertical == esVertical && t.EjeIdx == ejeIdx && maxC > t.Desde + 0.01f && minC < t.Hasta - 0.01f)
+                    return false;
+            }
+            return true;
+        }
+
+        /// <summary>Lleva la coordenada al trozo con asfalto más cercano de esa calle.</summary>
+        private static float AjustarACalzada(bool esVertical, int ejeIdx, float coordenada)
+        {
+            for (int i = 0; i < TramosSinCalzada.Length; i++)
+            {
+                TramoSinCalzada t = TramosSinCalzada[i];
+                if (t.EsVertical != esVertical || t.EjeIdx != ejeIdx || coordenada <= t.Desde || coordenada >= t.Hasta)
+                    continue;
+                return coordenada - t.Desde <= t.Hasta - coordenada ? t.Desde : t.Hasta;
+            }
+            return coordenada;
+        }
 
         /// <summary>
         /// Devuelve el sentido real de circulación en el eje indicado a la altura de <paramref name="coordenada"/>:
@@ -206,7 +267,8 @@ namespace VillaDelChef.URBAN
             {
                 for (int i = 0; i < VerticalCoordsOrdenadas.Length; i++)
                 {
-                    if (Mathf.Abs(posicion.x - VerticalCoordsOrdenadas[i]) <= RadioCalzadaCentro)
+                    if (Mathf.Abs(posicion.x - VerticalCoordsOrdenadas[i]) <= RadioCalzadaCentro &&
+                        HayCalzada(true, i, posicion.y))
                         return true;
                 }
             }
@@ -215,7 +277,8 @@ namespace VillaDelChef.URBAN
             {
                 for (int i = 0; i < HorizontalCoordsOrdenadas.Length; i++)
                 {
-                    if (Mathf.Abs(posicion.y - HorizontalCoordsOrdenadas[i]) <= RadioCalzadaCentro)
+                    if (Mathf.Abs(posicion.y - HorizontalCoordsOrdenadas[i]) <= RadioCalzadaCentro &&
+                        HayCalzada(false, i, posicion.x))
                         return true;
                 }
             }
@@ -241,8 +304,10 @@ namespace VillaDelChef.URBAN
             float minY = HorizontalCoordsOrdenadas[0];
             float maxY = HorizontalCoordsOrdenadas[HorizontalCoordsOrdenadas.Length - 1];
 
-            float clampedX = Mathf.Clamp(posicion.x, minX, maxX);
-            float clampedY = Mathf.Clamp(posicion.y, minY, maxY);
+            float limitadaX = Mathf.Clamp(posicion.x, minX, maxX);
+            float limitadaY = Mathf.Clamp(posicion.y, minY, maxY);
+            float clampedX = limitadaX;
+            float clampedY = limitadaY;
 
             float bestDistSq = float.MaxValue;
             bool bestEsVertical = false;
@@ -253,10 +318,12 @@ namespace VillaDelChef.URBAN
             {
                 float vx = VerticalCoordsOrdenadas[i];
                 float dx = posicion.x - vx;
-                float dy = posicion.y - clampedY;
+                float enCalle = AjustarACalzada(true, i, limitadaY);
+                float dy = posicion.y - enCalle;
                 float d2 = dx * dx + dy * dy;
                 if (d2 < bestDistSq)
                 {
+                    clampedY = enCalle;
                     bestDistSq = d2;
                     bestEsVertical = true;
                     bestIdx = i;
@@ -267,11 +334,13 @@ namespace VillaDelChef.URBAN
             for (int i = 0; i < HorizontalCoordsOrdenadas.Length; i++)
             {
                 float hy = HorizontalCoordsOrdenadas[i];
-                float dx = posicion.x - clampedX;
+                float enCalle = AjustarACalzada(false, i, limitadaX);
+                float dx = posicion.x - enCalle;
                 float dy = posicion.y - hy;
                 float d2 = dx * dx + dy * dy;
                 if (d2 < bestDistSq)
                 {
+                    clampedX = enCalle;
                     bestDistSq = d2;
                     bestEsVertical = false;
                     bestIdx = i;
@@ -337,14 +406,17 @@ namespace VillaDelChef.URBAN
             float bestD2 = float.MaxValue;
             bool bestV = false;
             int bestIdx = 0;
+            float bestEnCalle = cx;
 
             for (int i = 0; i < VerticalCoordsOrdenadas.Length; i++)
             {
+                float enCalle = AjustarACalzada(true, i, cy);
                 float dx = pos.x - VerticalCoordsOrdenadas[i];
-                float dy = pos.y - cy;
+                float dy = pos.y - enCalle;
                 float d2 = dx * dx + dy * dy;
                 if (d2 < bestD2)
                 {
+                    bestEnCalle = enCalle;
                     bestD2 = d2;
                     bestV = true;
                     bestIdx = i;
@@ -353,11 +425,13 @@ namespace VillaDelChef.URBAN
 
             for (int i = 0; i < HorizontalCoordsOrdenadas.Length; i++)
             {
-                float dx = pos.x - cx;
+                float enCalle = AjustarACalzada(false, i, cx);
+                float dx = pos.x - enCalle;
                 float dy = pos.y - HorizontalCoordsOrdenadas[i];
                 float d2 = dx * dx + dy * dy;
                 if (d2 < bestD2)
                 {
+                    bestEnCalle = enCalle;
                     bestD2 = d2;
                     bestV = false;
                     bestIdx = i;
@@ -365,8 +439,8 @@ namespace VillaDelChef.URBAN
             }
 
             Vector2 pt = bestV
-                ? new Vector2(VerticalCoordsOrdenadas[bestIdx], cy)
-                : new Vector2(cx, HorizontalCoordsOrdenadas[bestIdx]);
+                ? new Vector2(VerticalCoordsOrdenadas[bestIdx], bestEnCalle)
+                : new Vector2(bestEnCalle, HorizontalCoordsOrdenadas[bestIdx]);
             return new EjeSnap(bestV, bestIdx, pt);
         }
 
@@ -492,13 +566,13 @@ namespace VillaDelChef.URBAN
                 {
                     int ix = u % vCount;
                     int iy = u / vCount;
-                    if (ix > 0 && PermitePaso(false, iy, HorizontalCoordsOrdenadas[iy], 0.5f * (VerticalCoordsOrdenadas[ix] + VerticalCoordsOrdenadas[ix - 1]), -1))
+                    if (ix > 0 && TramoPermiteSentido(false, iy, VerticalCoordsOrdenadas[ix], VerticalCoordsOrdenadas[ix - 1]))
                         Relajar(u, iy * vCount + (ix - 1));
-                    if (ix < vCount - 1 && PermitePaso(false, iy, HorizontalCoordsOrdenadas[iy], 0.5f * (VerticalCoordsOrdenadas[ix] + VerticalCoordsOrdenadas[ix + 1]), +1))
+                    if (ix < vCount - 1 && TramoPermiteSentido(false, iy, VerticalCoordsOrdenadas[ix], VerticalCoordsOrdenadas[ix + 1]))
                         Relajar(u, iy * vCount + (ix + 1));
-                    if (iy > 0 && PermitePaso(true, ix, VerticalCoordsOrdenadas[ix], 0.5f * (HorizontalCoordsOrdenadas[iy] + HorizontalCoordsOrdenadas[iy - 1]), -1))
+                    if (iy > 0 && TramoPermiteSentido(true, ix, HorizontalCoordsOrdenadas[iy], HorizontalCoordsOrdenadas[iy - 1]))
                         Relajar(u, (iy - 1) * vCount + ix);
-                    if (iy < hCount - 1 && PermitePaso(true, ix, VerticalCoordsOrdenadas[ix], 0.5f * (HorizontalCoordsOrdenadas[iy] + HorizontalCoordsOrdenadas[iy + 1]), +1))
+                    if (iy < hCount - 1 && TramoPermiteSentido(true, ix, HorizontalCoordsOrdenadas[iy], HorizontalCoordsOrdenadas[iy + 1]))
                         Relajar(u, (iy + 1) * vCount + ix);
 
                     if (endFromA && u == endAdjA) Relajar(u, endNode);
@@ -568,12 +642,6 @@ namespace VillaDelChef.URBAN
             salida.Add(ejePuntos[ejePuntos.Count - 1] + NormalDerecha(dLast) * DesplazamientoPistaDerecha);
         }
 
-        private static bool PermitePaso(bool esVertical, int ejeIdx, float _, float coordMedia, int dirSign)
-        {
-            int sentido = SentidoEn(esVertical, ejeIdx, coordMedia);
-            return sentido == 0 || sentido == dirSign;
-        }
-
         private static bool TramoPermiteEntreNodos(bool esVertical, int ejeIdx, Vector2 desde, Vector2 hasta)
         {
             float c1 = esVertical ? desde.y : desde.x;
@@ -588,6 +656,7 @@ namespace VillaDelChef.URBAN
             int dirSign = diff > 0f ? 1 : -1;
             float minC = Mathf.Min(c1, c2);
             float maxC = Mathf.Max(c1, c2);
+            if (!TramoConCalzada(esVertical, ejeIdx, minC, maxC)) return false;
 
             float[] cruces = esVertical ? HorizontalCoordsOrdenadas : VerticalCoordsOrdenadas;
             float prev = minC;

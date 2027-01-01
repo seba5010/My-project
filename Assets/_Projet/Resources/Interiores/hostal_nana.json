@@ -1,13 +1,13 @@
 {
   "id": "hostal_nana",
   "nombre": "Hostal La Ñaña",
-  "anchoPx": 576,
-  "altoPx": 400,
+  "anchoPx": 832,
+  "altoPx": 592,
   "fondo": "Interiores/hostal_nana_fondo",
-  "entradaX": 288,
-  "entradaY": 34,
+  "entradaX": 300,
+  "entradaY": 40,
   "salida": {
-    "x": 262,
+    "x": 274,
     "y": 0,
     "ancho": 52,
     "alto": 14
@@ -15,231 +15,371 @@
   "muros": [
     {
       "x": 0,
-      "y": 270,
-      "ancho": 576,
-      "alto": 130
+      "y": 438,
+      "ancho": 832,
+      "alto": 154
+    },
+    {
+      "x": 544,
+      "y": 412,
+      "ancho": 288,
+      "alto": 180
     },
     {
       "x": 0,
       "y": 0,
       "ancho": 8,
-      "alto": 400
+      "alto": 592
     },
     {
-      "x": 568,
+      "x": 824,
       "y": 0,
       "ancho": 8,
-      "alto": 400
+      "alto": 592
     },
     {
       "x": 0,
       "y": 0,
-      "ancho": 260,
+      "ancho": 272,
       "alto": 18
     },
     {
-      "x": 316,
+      "x": 328,
       "y": 0,
-      "ancho": 260,
+      "ancho": 504,
       "alto": 18
+    },
+    {
+      "x": 646,
+      "y": 86,
+      "ancho": 140,
+      "alto": 138
+    },
+    {
+      "x": 596,
+      "y": 40,
+      "ancho": 104,
+      "alto": 100
     }
   ],
   "muebles": [
     {
-      "sprite": "Interiores/hostal_nana_recepcion",
-      "x": 22,
-      "pieY": 196,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 3,
-        "y": 0,
-        "ancho": 118,
-        "alto": 26
-      }
-    },
-    {
-      "sprite": "Interiores/hostal_nana_cama",
-      "x": 30,
-      "pieY": 44,
+      "sprite": "Interiores/hostal_nana_lengua",
+      "x": 34,
+      "pieY": 376,
       "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 14,
         "y": 0,
-        "ancho": 68,
-        "alto": 60
+        "ancho": 50,
+        "alto": 12
       }
     },
     {
-      "sprite": "Interiores/hostal_nana_velador",
+      "sprite": "Interiores/hostal_nana_lengua2",
       "x": 112,
-      "pieY": 90,
-      "desdePieSprite": 5,
+      "pieY": 384,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 5,
+        "x": 14,
         "y": 0,
-        "ancho": 24,
-        "alto": 14
+        "ancho": 32,
+        "alto": 12
       }
     },
     {
-      "sprite": "Interiores/hostal_nana_sofa",
-      "x": 216,
-      "pieY": 160,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/hostal_nana_lengua2",
+      "x": 182,
+      "pieY": 390,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 14,
         "y": 0,
-        "ancho": 74,
-        "alto": 18
+        "ancho": 32,
+        "alto": 12
       }
     },
     {
-      "sprite": "Interiores/hostal_nana_refri",
-      "x": 336,
-      "pieY": 234,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 40,
-        "alto": 22
-      }
-    },
-    {
-      "sprite": "Interiores/hostal_nana_mesa",
-      "x": 436,
-      "pieY": 150,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 5,
-        "y": 0,
-        "ancho": 74,
-        "alto": 26
-      }
-    },
-    {
-      "sprite": "Interiores/hostal_nana_silla_este",
-      "x": 412,
-      "pieY": 153,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/hostal_nana_silla_oeste",
-      "x": 516,
-      "pieY": 153,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/hostal_nana_silla_sur",
-      "x": 462,
+      "sprite": "Interiores/hostal_nana_gnomo1",
+      "x": 226,
       "pieY": 184,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/hostal_nana_silla_norte",
-      "x": 462,
-      "pieY": 132,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/hostal_nana_cama1",
-      "x": 400,
-      "pieY": 30,
-      "desdePieSprite": 6,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 46,
-        "alto": 60
-      }
-    },
-    {
-      "sprite": "Interiores/hostal_nana_velador",
-      "x": 462,
-      "pieY": 78,
       "desdePieSprite": 5,
       "colisionador": {
-        "x": 5,
+        "x": 9,
         "y": 0,
-        "ancho": 24,
-        "alto": 14
+        "ancho": 17,
+        "alto": 8
       }
     },
     {
-      "sprite": "Interiores/hostal_nana_cama1",
-      "x": 500,
-      "pieY": 30,
+      "sprite": "Interiores/hostal_nana_rosal",
+      "x": 150,
+      "pieY": 270,
       "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 18,
         "y": 0,
-        "ancho": 46,
-        "alto": 60
+        "ancho": 19,
+        "alto": 8
       }
     },
     {
-      "sprite": "Interiores/hostal_nana_planta",
-      "x": 176,
-      "pieY": 240,
-      "desdePieSprite": 4,
+      "sprite": "Interiores/hostal_nana_rosal2",
+      "x": 52,
+      "pieY": 270,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 18,
+        "y": 0,
+        "ancho": 19,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_arbolito",
+      "x": 60,
+      "pieY": 122,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 51,
+        "y": 0,
+        "ancho": 19,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_arbolito2",
+      "x": -14,
+      "pieY": 292,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 51,
+        "y": 0,
+        "ancho": 19,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_rosal",
+      "x": 416,
+      "pieY": 192,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 18,
+        "y": 0,
+        "ancho": 19,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_gnomo2",
+      "x": 340,
+      "pieY": 156,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 17,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_rosal2",
+      "x": 428,
+      "pieY": 28,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 18,
+        "y": 0,
+        "ancho": 19,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_banca",
+      "x": 70,
+      "pieY": 46,
+      "desdePieSprite": 6,
       "colisionador": {
         "x": 8,
         "y": 0,
-        "ancho": 25,
-        "alto": 12
+        "ancho": 100,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_maceton",
+      "x": 12,
+      "pieY": 66,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 34,
+        "y": 0,
+        "ancho": 24,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_seto",
+      "x": 446,
+      "pieY": 222,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 10,
+        "y": 0,
+        "ancho": 92,
+        "alto": 30
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_seto2",
+      "x": 452,
+      "pieY": 146,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 10,
+        "y": 0,
+        "ancho": 76,
+        "alto": 30
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_seto",
+      "x": 440,
+      "pieY": 68,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 10,
+        "y": 0,
+        "ancho": 92,
+        "alto": 30
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_reposera",
+      "x": 602,
+      "pieY": 320,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 27,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_reposera",
+      "x": 678,
+      "pieY": 320,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 27,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_reposera",
+      "x": 754,
+      "pieY": 320,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 27,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_palma",
+      "x": 664,
+      "pieY": 22,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 85,
+        "y": 0,
+        "ancho": 21,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_cactus_verde",
+      "x": 556,
+      "pieY": 256,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 16,
+        "y": 0,
+        "ancho": 29,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_arco",
+      "x": 225,
+      "pieY": 70,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 0,
+        "alto": 0
       }
     }
   ],
-  "personas": [
-    {
-      "personaje": "recepcionista",
-      "x": 66,
-      "pieY": 230,
-      "mirada": "abajo"
-    }
-  ],
+  "personas": [],
   "puntos": [
     {
-      "id": "recepcion",
-      "x": 84,
-      "y": 186,
-      "radio": 40,
-      "texto": "Hablar",
-      "accion": "decir",
-      "dice": "Pase, mijito. La cocina es de todos, pero la loza se lava sola nunca."
-    },
-    {
-      "id": "cocina",
-      "x": 470,
-      "y": 254,
+      "id": "piscina",
+      "x": 610,
+      "y": 192,
       "radio": 34,
       "texto": "Mirar",
       "accion": "decir",
-      "dice": "MANTENER LA COCINA LIMPIA. Si rompes algo, avisa."
+      "dice": "El agua está tibia. Un cartel dice: solo pasajeros, y sin bombitas."
+    },
+    {
+      "id": "gnomo",
+      "x": 243,
+      "y": 164,
+      "radio": 26,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "El gnomo te mira fijo. Dicen que de noche riega las plantas."
+    },
+    {
+      "id": "banca",
+      "x": 128,
+      "y": 34,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "La banca de colores. Cada listón lo pintó un nieto distinto."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "casa",
+      "x": 300,
+      "y": 430,
+      "radio": 24,
+      "destino": "hostal_nana_casa",
+      "destinoPaso": "puerta",
+      "texto": "Entrar a la casa",
+      "llegadaX": 300,
+      "llegadaY": 406
+    },
+    {
+      "id": "pieza",
+      "x": 452,
+      "y": 430,
+      "radio": 24,
+      "destino": "hostal_nana_pieza",
+      "destinoPaso": "puerta",
+      "texto": "Entrar a la pieza",
+      "llegadaX": 452,
+      "llegadaY": 406
     }
   ]
 }

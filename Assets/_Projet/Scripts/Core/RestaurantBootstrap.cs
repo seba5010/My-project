@@ -53,12 +53,17 @@ namespace VillaDelChef.Core
         /// <summary>
         /// Si el jugador quedo guardado o posicionado dentro de un muro/fachada solida en la ciudad,
         /// lo reubica en la posicion libre mas cercana sin colisionadores solidos.
+        /// Si se indica, tambien evita dejar al jugador sobre la calzada.
         /// </summary>
-        public static bool RelocatePlayerIfInsideSolidWall(GameObject playerObj, float playerRadius = 0.35f)
+        public static bool RelocatePlayerIfInsideSolidWall(GameObject playerObj, float playerRadius = 0.35f, bool evitarCalzada = false)
         {
             if (playerObj == null) return false;
             Vector2 origin = playerObj.transform.position;
-            if (!IsBlockedBySolidCollider(origin, playerRadius)) return false;
+            bool enCiudad = VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(
+                UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+            bool dentroDeMuro = IsBlockedBySolidCollider(origin, playerRadius);
+            bool sobreCalzada = evitarCalzada && enCiudad && VillaDelChef.URBAN.RedVialCiudad.EstaEnCalzada(origin);
+            if (!dentroDeMuro && !sobreCalzada) return false;
 
             const float step = 0.5f;
             const int maxSteps = 24;
@@ -70,12 +75,13 @@ namespace VillaDelChef.Core
                 {
                     float rad = angleIdx * (Mathf.PI * 2f / 16f);
                     Vector2 candidate = origin + new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * dist;
-                    if (string.Equals(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,
-                            VillaDelChef.URBAN.CiudadSecciones.EscenaBase, System.StringComparison.OrdinalIgnoreCase))
+                    if (enCiudad)
                     {
                         RectInt lim = VillaDelChef.URBAN.CiudadSecciones.LimitesCentro;
                         if (candidate.x < lim.xMin + 0.5f || candidate.x >= lim.xMax - 0.5f ||
                             candidate.y < lim.yMin + 0.5f || candidate.y >= lim.yMax - 0.5f)
+                            continue;
+                        if (VillaDelChef.URBAN.RedVialCiudad.EstaEnCalzada(candidate))
                             continue;
                     }
 
@@ -89,7 +95,7 @@ namespace VillaDelChef.Core
                             rb2d.position = candidate;
                             rb2d.linearVelocity = Vector2.zero;
                         }
-                        Debug.Log($"[RestaurantBootstrap] Jugador reubicado desde muro ({origin.x:F2}, {origin.y:F2}) a vereda libre ({candidate.x:F2}, {candidate.y:F2}).");
+                        Debug.Log($"[RestaurantBootstrap] Jugador reubicado desde punto invalido ({origin.x:F2}, {origin.y:F2}) a vereda libre ({candidate.x:F2}, {candidate.y:F2}).");
                         return true;
                     }
                 }
@@ -129,7 +135,7 @@ namespace VillaDelChef.Core
                 rb2d.position = targetPos;
                 rb2d.linearVelocity = Vector2.zero;
             }
-            RelocatePlayerIfInsideSolidWall(playerObj);
+            RelocatePlayerIfInsideSolidWall(playerObj, evitarCalzada: true);
             if (CameraController2D.Instance != null)
             {
                 CameraController2D.Instance.SetTarget(playerObj.transform, snapImmediately: true);
@@ -963,7 +969,7 @@ namespace VillaDelChef.Core
                 }
                 if (inCity)
                 {
-                    RelocatePlayerIfInsideSolidWall(playerObj);
+                    RelocatePlayerIfInsideSolidWall(playerObj, evitarCalzada: true);
                 }
             }
 

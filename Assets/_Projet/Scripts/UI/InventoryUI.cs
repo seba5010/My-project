@@ -43,6 +43,15 @@ namespace VillaDelChef.UI
         private Image backdropImage;
         private bool ownsBackdrop;
 
+        private static readonly Color TextoCafe = new Color(0.20f, 0.12f, 0.08f);
+        private static readonly Color Pergamino = new Color(0.96f, 0.92f, 0.82f, 0.98f);
+        private const string RutaPanelMadera = "UI/Panels/ui_wood_panel_9slice";
+        private const string RutaPergamino = "UI/Panels/ui_parchment_9slice";
+        private const string RutaBtnDanger = "UI/Buttons/ui_button_danger_9slice";
+        private const string RutaBtnDangerAlt = "UI/Buttons/ui_btn_kitchen_danger";
+        private const string RutaBtnPrimary = "UI/Buttons/ui_button_primary_9slice";
+        private const string RutaBtnSecondary = "UI/Buttons/ui_button_secondary_9slice";
+
         private void Awake()
         {
             if (_instance == null)
@@ -134,6 +143,7 @@ namespace VillaDelChef.UI
                 return;
             }
             Transform root = panelRoot.transform;
+            ApplyCozyPanelStyle(root);
 
             // 1. Close Button top-right anchor
             if (closeButton == null)
@@ -157,7 +167,7 @@ namespace VillaDelChef.UI
                     closeRt.anchorMin = new Vector2(1f, 1f);
                     closeRt.anchorMax = new Vector2(1f, 1f);
                     closeRt.pivot = new Vector2(1f, 1f);
-                    closeRt.sizeDelta = new Vector2(46f, 46f);
+                    closeRt.sizeDelta = new Vector2(56f, 56f);
                     closeRt.anchoredPosition = new Vector2(-14f, -14f);
                 }
 
@@ -166,12 +176,11 @@ namespace VillaDelChef.UI
                 {
                     if (img.sprite == null)
                     {
-                        img.sprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice") is var spriteRef && spriteRef != null ? spriteRef
-                                  : Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger"));
+                        img.sprite = (Resources.Load<Sprite>(RutaBtnDanger) is var spriteRef && spriteRef != null ? spriteRef
+                                  : Resources.Load<Sprite>(RutaBtnDangerAlt));
                     }
-                    if (img.sprite != null) img.type = Image.Type.Sliced;
-                    else img.enabled = false;
-                    img.color = new Color(0.92f, 0.25f, 0.25f, 1f);
+                    if (img.sprite != null) { img.type = Image.Type.Sliced; img.color = Color.white; }
+                    else { img.enabled = false; img.color = new Color(0.92f, 0.25f, 0.25f, 1f); }
                 }
 
                 Text txt = closeButton.GetComponentInChildren<Text>();
@@ -210,14 +219,14 @@ namespace VillaDelChef.UI
                     tRt.anchorMin = new Vector2(0.5f, 1f);
                     tRt.anchorMax = new Vector2(0.5f, 1f);
                     tRt.pivot = new Vector2(0.5f, 1f);
-                    tRt.sizeDelta = new Vector2(500f, 44f);
-                    tRt.anchoredPosition = new Vector2(0f, -36f);
+                    tRt.sizeDelta = new Vector2(700f, 52f);
+                    tRt.anchoredPosition = new Vector2(0f, -28f);
                 }
                 Text titleText = titleTr.GetComponent<Text>();
                 if (titleText != null)
                 {
                     titleText.alignment = TextAnchor.MiddleCenter;
-                    UIFontHelper.ApplyCozyStyle(titleText, 24, new Color(1f, 0.90f, 0.40f), true);
+                    UIFontHelper.ApplyCozyStyle(titleText, 30, TextoCafe, true);
                 }
             }
 
@@ -225,13 +234,17 @@ namespace VillaDelChef.UI
             if (emptyMessageText != null)
             {
                 RectTransform emRt = emptyMessageText.rectTransform;
-                emRt.anchorMin = new Vector2(0.5f, 0.5f);
-                emRt.anchorMax = new Vector2(0.5f, 0.5f);
+                emRt.anchorMin = new Vector2(0.08f, 0.2f);
+                emRt.anchorMax = new Vector2(0.92f, 0.72f);
                 emRt.pivot = new Vector2(0.5f, 0.5f);
+                emRt.offsetMin = Vector2.zero;
+                emRt.offsetMax = Vector2.zero;
                 emRt.anchoredPosition = Vector2.zero;
                 emptyMessageText.alignment = TextAnchor.MiddleCenter;
                 emptyMessageText.raycastTarget = false;
-                UIFontHelper.ApplyCozyStyle(emptyMessageText, 16, new Color(0.85f, 0.85f, 0.85f, 0.9f), true);
+                emptyMessageText.horizontalOverflow = HorizontalWrapMode.Wrap;
+                emptyMessageText.verticalOverflow = VerticalWrapMode.Overflow;
+                UIFontHelper.ApplyCozyStyle(emptyMessageText, 22, TextoCafe, true);
             }
 
             // 4. Inventory Tabs (Insumos vs Almacén)
@@ -244,8 +257,8 @@ namespace VillaDelChef.UI
                 RectTransform sRT = scrollTr.GetComponent<RectTransform>();
                 if (sRT != null)
                 {
-                    sRT.anchorMin = new Vector2(0.05f, 0.05f);
-                    sRT.anchorMax = new Vector2(0.95f, 0.76f);
+                    sRT.anchorMin = new Vector2(0.05f, 0.06f);
+                    sRT.anchorMax = new Vector2(0.95f, 0.74f);
                     sRT.offsetMin = Vector2.zero;
                     sRT.offsetMax = Vector2.zero;
                 }
@@ -254,7 +267,7 @@ namespace VillaDelChef.UI
             // 6. Ensure ScrollRect, Viewport, and ContentSizeFitter
             if (itemsContainer != null)
             {
-                ProductCardLayout.ConfigureGrid(itemsContainer, ProductCardLayout.InventorySize);
+                ConfigureInventoryGrid();
             }
 
             EnsureBackdrop(root);
@@ -263,6 +276,90 @@ namespace VillaDelChef.UI
             if (closeButton != null)
             {
                 closeButton.transform.SetAsLastSibling();
+            }
+        }
+
+        private void ApplyCozyPanelStyle(Transform root)
+        {
+            RectTransform panelRt = root as RectTransform;
+            if (panelRt != null)
+            {
+                panelRt.anchorMin = new Vector2(0.5f, 0.5f);
+                panelRt.anchorMax = new Vector2(0.5f, 0.5f);
+                panelRt.pivot = new Vector2(0.5f, 0.5f);
+                panelRt.sizeDelta = new Vector2(1024f, 590f);
+                panelRt.anchoredPosition = new Vector2(0f, -18f);
+            }
+
+            Image bg = root.GetComponent<Image>();
+            if (bg == null) bg = panelRoot.GetComponent<Image>();
+            Sprite wood = Resources.Load<Sprite>(RutaPanelMadera);
+            if (bg != null)
+            {
+                if (wood != null)
+                {
+                    bg.sprite = wood;
+                    bg.type = Image.Type.Sliced;
+                    bg.color = Color.white;
+                }
+                else
+                {
+                    bg.color = Pergamino;
+                }
+            }
+
+            Transform innerTr = root.Find("ParchmentInner");
+            GameObject innerGo = innerTr != null ? innerTr.gameObject : new GameObject("ParchmentInner", typeof(RectTransform), typeof(Image));
+            if (innerTr == null) innerGo.transform.SetParent(root, false);
+            innerGo.transform.SetAsFirstSibling();
+            RectTransform innerRt = innerGo.GetComponent<RectTransform>();
+            innerRt.anchorMin = Vector2.zero;
+            innerRt.anchorMax = Vector2.one;
+            innerRt.offsetMin = new Vector2(18f, 18f);
+            innerRt.offsetMax = new Vector2(-18f, -18f);
+            Image innerImg = innerGo.GetComponent<Image>();
+            Sprite parchment = Resources.Load<Sprite>(RutaPergamino);
+            if (parchment != null)
+            {
+                innerImg.sprite = parchment;
+                innerImg.type = Image.Type.Sliced;
+                innerImg.color = Color.white;
+            }
+            else
+            {
+                innerImg.color = Pergamino;
+            }
+            innerImg.raycastTarget = false;
+        }
+
+        private void ConfigureInventoryGrid()
+        {
+            if (itemsContainer == null) return;
+            ProductCardLayout.ConfigureGrid(itemsContainer, new Vector2(300f, 180f + AltoNombreInventario));
+            var grid = itemsContainer.GetComponent<GridLayoutGroup>();
+            if (grid != null)
+            {
+                grid.cellSize = new Vector2(300f, 180f + AltoNombreInventario);
+                grid.spacing = new Vector2(12f, 12f);
+                grid.childAlignment = TextAnchor.UpperCenter;
+            }
+            RectTransform contentRt = itemsContainer as RectTransform;
+            if (contentRt != null)
+            {
+                contentRt.anchorMin = new Vector2(0f, 1f);
+                contentRt.anchorMax = new Vector2(1f, 1f);
+                contentRt.pivot = new Vector2(0.5f, 1f);
+                contentRt.anchoredPosition = new Vector2(0f, contentRt.anchoredPosition.y);
+            }
+            var scroll = itemsContainer.GetComponentInParent<ScrollRect>(true);
+            if (scroll != null)
+            {
+                scroll.horizontal = false;
+                scroll.vertical = true;
+                scroll.movementType = ScrollRect.MovementType.Clamped;
+                scroll.scrollSensitivity = 35f;
+                if (scroll.viewport != null && scroll.viewport.GetComponent<RectMask2D>() == null)
+                    scroll.viewport.gameObject.AddComponent<RectMask2D>();
             }
         }
 
@@ -312,29 +409,40 @@ namespace VillaDelChef.UI
             if (existing != null)
             {
                 tabsContainer = existing;
-                return;
+            }
+            else
+            {
+                GameObject tabsGO = new GameObject("InventoryTabs");
+                tabsGO.transform.SetParent(root, false);
+                tabsContainer = tabsGO.transform;
+
+                RectTransform trt = tabsGO.AddComponent<RectTransform>();
+                trt.anchorMin = new Vector2(0.5f, 1f);
+                trt.anchorMax = new Vector2(0.5f, 1f);
+                trt.pivot = new Vector2(0.5f, 1f);
+                trt.sizeDelta = new Vector2(620f, 52f);
+                trt.anchoredPosition = new Vector2(0f, -86f);
+
+                HorizontalLayoutGroup hlg = tabsGO.AddComponent<HorizontalLayoutGroup>();
+                hlg.spacing = 10;
+                hlg.childControlWidth = true;
+                hlg.childControlHeight = true;
+                hlg.childForceExpandWidth = true;
+                hlg.childForceExpandHeight = true;
+
+                CreateInventoryTabButton("Tab_Insumos", "🍳 INSUMOS Y COMIDA", InventoryTab.Ingredientes);
+                CreateInventoryTabButton("Tab_Almacen", "📦 ALMACÉN DE OBJETOS", InventoryTab.AlmacenObjetos);
             }
 
-            GameObject tabsGO = new GameObject("InventoryTabs");
-            tabsGO.transform.SetParent(root, false);
-            tabsContainer = tabsGO.transform;
-
-            RectTransform trt = tabsGO.AddComponent<RectTransform>();
-            trt.anchorMin = new Vector2(0.5f, 1f);
-            trt.anchorMax = new Vector2(0.5f, 1f);
-            trt.pivot = new Vector2(0.5f, 1f);
-            trt.sizeDelta = new Vector2(440f, 36f);
-            trt.anchoredPosition = new Vector2(0f, -82f);
-
-            HorizontalLayoutGroup hlg = tabsGO.AddComponent<HorizontalLayoutGroup>();
-            hlg.spacing = 10;
-            hlg.childControlWidth = true;
-            hlg.childControlHeight = true;
-            hlg.childForceExpandWidth = true;
-            hlg.childForceExpandHeight = true;
-
-            CreateInventoryTabButton("Tab_Insumos", "🍳 INSUMOS Y COMIDA", InventoryTab.Ingredientes);
-            CreateInventoryTabButton("Tab_Almacen", "📦 ALMACÉN DE OBJETOS", InventoryTab.AlmacenObjetos);
+            RectTransform existingRt = tabsContainer as RectTransform;
+            if (existingRt != null)
+            {
+                existingRt.anchorMin = new Vector2(0.5f, 1f);
+                existingRt.anchorMax = new Vector2(0.5f, 1f);
+                existingRt.pivot = new Vector2(0.5f, 1f);
+                existingRt.sizeDelta = new Vector2(620f, 52f);
+                existingRt.anchoredPosition = new Vector2(0f, -86f);
+            }
         }
 
         private void CreateInventoryTabButton(string goName, string label, InventoryTab tab)
@@ -344,7 +452,9 @@ namespace VillaDelChef.UI
             btnGO.transform.SetParent(tabsContainer, false);
 
             Image img = btnGO.AddComponent<Image>();
-            img.color = (tab == currentTab) ? new Color(0.85f, 0.65f, 0.25f, 0.95f) : new Color(0.22f, 0.18f, 0.14f, 0.90f);
+            Sprite sprite = Resources.Load<Sprite>(tab == InventoryTab.Ingredientes ? RutaBtnPrimary : RutaBtnSecondary);
+            if (sprite != null) { img.sprite = sprite; img.type = Image.Type.Sliced; img.color = Color.white; }
+            else img.color = (tab == currentTab) ? new Color(0.85f, 0.65f, 0.25f, 0.95f) : new Color(0.50f, 0.38f, 0.24f, 0.95f);
 
             Button btn = btnGO.AddComponent<Button>();
             btn.targetGraphic = img;
@@ -355,14 +465,18 @@ namespace VillaDelChef.UI
             RectTransform trt = textGO.AddComponent<RectTransform>();
             trt.anchorMin = Vector2.zero;
             trt.anchorMax = Vector2.one;
-            trt.offsetMin = Vector2.zero;
-            trt.offsetMax = Vector2.zero;
+            trt.offsetMin = new Vector2(8f, 4f);
+            trt.offsetMax = new Vector2(-8f, -4f);
             Text t = textGO.AddComponent<Text>();
             t.text = label;
-            Color textColor = (tab == currentTab) ? new Color(0.12f, 0.08f, 0.02f) : Color.white;
-            UIFontHelper.ApplyCozyStyle(t, 14, textColor, true);
+            bool active = tab == currentTab;
+            Color textColor = active ? TextoCafe : new Color(0.95f, 0.92f, 0.86f, 1f);
+            UIFontHelper.ApplyCozyStyle(t, 20, textColor, true);
             t.alignment = TextAnchor.MiddleCenter;
             t.raycastTarget = false;
+            t.resizeTextForBestFit = true;
+            t.resizeTextMinSize = 16;
+            t.resizeTextMaxSize = UIFontHelper.ScaleFontSize(20);
 
             btn.onClick.AddListener(() =>
             {
@@ -381,8 +495,12 @@ namespace VillaDelChef.UI
                 Text txt = child.GetComponentInChildren<Text>();
                 bool active = (i == 0 && currentTab == InventoryTab.Ingredientes) || (i == 1 && currentTab == InventoryTab.AlmacenObjetos);
 
-                if (img != null) img.color = active ? new Color(0.85f, 0.65f, 0.25f, 0.95f) : new Color(0.22f, 0.18f, 0.14f, 0.90f);
-                if (txt != null) txt.color = active ? new Color(0.12f, 0.08f, 0.02f) : Color.white;
+                if (img != null)
+                {
+                    if (img.sprite != null) img.color = active ? Color.white : new Color(0.78f, 0.72f, 0.64f, 1f);
+                    else img.color = active ? new Color(0.85f, 0.65f, 0.25f, 0.95f) : new Color(0.50f, 0.38f, 0.24f, 0.95f);
+                }
+                if (txt != null) txt.color = active ? TextoCafe : new Color(0.95f, 0.92f, 0.86f, 1f);
             }
         }
 
@@ -521,23 +639,34 @@ namespace VillaDelChef.UI
             if (closeButton != null) closeButton.transform.SetAsLastSibling();
         }
 
+        private static float AltoNombreInventario => Mathf.Ceil(UIFontHelper.ScaleFontSize(22) * 2.6f);
+
         private void CreateFurnitureCard(FurnitureSO furn, int count)
         {
             GameObject cardGO = new GameObject($"Slot_Furn_{furn.furnitureID}");
             cardGO.transform.SetParent(itemsContainer, false);
 
             RectTransform rt = cardGO.AddComponent<RectTransform>();
-            rt.sizeDelta = ProductCardLayout.InventorySize;
+            rt.sizeDelta = new Vector2(300f, 180f + AltoNombreInventario);
 
             Image bg = cardGO.AddComponent<Image>();
-            bg.color = new Color(0.18f, 0.22f, 0.20f, 0.95f);
+            Sprite cardSprite = Resources.Load<Sprite>(RutaPergamino);
+            if (cardSprite != null) { bg.sprite = cardSprite; bg.type = Image.Type.Sliced; bg.color = new Color(1f, 0.98f, 0.93f, 1f); }
+            else bg.color = new Color(0.95f, 0.91f, 0.82f, 0.98f);
+
+            Outline outline = cardGO.AddComponent<Outline>();
+            outline.effectColor = new Color(0.45f, 0.30f, 0.16f, 0.35f);
+            outline.effectDistance = new Vector2(1f, -1f);
 
             // Icon
             GameObject iconGO = new GameObject("Icon");
             iconGO.transform.SetParent(cardGO.transform, false);
             RectTransform iconRT = iconGO.AddComponent<RectTransform>();
-            iconRT.sizeDelta = new Vector2(58, 58);
-            iconRT.anchoredPosition = new Vector2(0f, 58f);
+            iconRT.anchorMin = new Vector2(0.5f, 1f);
+            iconRT.anchorMax = new Vector2(0.5f, 1f);
+            iconRT.pivot = new Vector2(0.5f, 1f);
+            iconRT.sizeDelta = new Vector2(72f, 72f);
+            iconRT.anchoredPosition = new Vector2(0f, -10f);
             Image iconImg = iconGO.AddComponent<Image>();
             Sprite icon = furn.shopIcon != null ? furn.shopIcon : furn.spriteFront;
             iconImg.sprite = icon;
@@ -548,31 +677,53 @@ namespace VillaDelChef.UI
             // Name
             GameObject nameGO = new GameObject("Name", typeof(RectTransform));
             nameGO.transform.SetParent(cardGO.transform, false);
+            RectTransform nameRT = nameGO.GetComponent<RectTransform>();
+            nameRT.anchorMin = new Vector2(0.5f, 1f);
+            nameRT.anchorMax = new Vector2(0.5f, 1f);
+            nameRT.pivot = new Vector2(0.5f, 1f);
+            nameRT.sizeDelta = new Vector2(262f, AltoNombreInventario);
+            nameRT.anchoredPosition = new Vector2(0f, -86f);
             Text nameText = nameGO.AddComponent<Text>();
             nameText.text = furn.furnitureName;
-            UIFontHelper.ApplyCozyStyle(nameText, 14, Color.white, true);
-            ProductCardLayout.ConfigureName(nameText, 1f);
+            UIFontHelper.ApplyCozyStyle(nameText, 22, TextoCafe, true);
+            nameText.alignment = TextAnchor.MiddleCenter;
+            nameText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            nameText.verticalOverflow = VerticalWrapMode.Truncate;
+            nameText.resizeTextForBestFit = true;
+            nameText.resizeTextMinSize = 16;
+            nameText.resizeTextMaxSize = UIFontHelper.ScaleFontSize(22);
+            nameText.raycastTarget = false;
 
             // Count badge
             GameObject badgeGO = new GameObject("CountBadge");
             badgeGO.transform.SetParent(cardGO.transform, false);
             RectTransform badgeRT = badgeGO.AddComponent<RectTransform>();
-            badgeRT.sizeDelta = new Vector2(260, 24);
-            badgeRT.anchoredPosition = new Vector2(0f, -38f);
+            badgeRT.anchorMin = new Vector2(0.5f, 1f);
+            badgeRT.anchorMax = new Vector2(0.5f, 1f);
+            badgeRT.pivot = new Vector2(0.5f, 1f);
+            badgeRT.sizeDelta = new Vector2(262f, 36f);
+            badgeRT.anchoredPosition = new Vector2(0f, -90f - AltoNombreInventario);
             Text countText = badgeGO.AddComponent<Text>();
             countText.text = $"x{count} en almacén";
-            UIFontHelper.ApplyCozyStyle(countText, 14, new Color(0.35f, 0.95f, 0.55f), true);
+            UIFontHelper.ApplyCozyStyle(countText, 20, TextoCafe, true);
             countText.alignment = TextAnchor.MiddleCenter;
+            countText.raycastTarget = false;
 
             // Button Colocar
             GameObject btnGO = new GameObject("Btn_Colocar");
             btnGO.transform.SetParent(cardGO.transform, false);
             RectTransform btnRT = btnGO.AddComponent<RectTransform>();
-            btnRT.sizeDelta = new Vector2(140, 28);
-            btnRT.anchoredPosition = new Vector2(0f, -69f);
+            btnRT.anchorMin = new Vector2(0.5f, 0f);
+            btnRT.anchorMax = new Vector2(0.5f, 0f);
+            btnRT.pivot = new Vector2(0.5f, 0f);
+            btnRT.sizeDelta = new Vector2(170f, 40f);
+            btnRT.anchoredPosition = new Vector2(0f, 10f);
             Image btnImg = btnGO.AddComponent<Image>();
-            btnImg.color = new Color(0.85f, 0.65f, 0.20f, 0.95f);
+            Sprite btnSprite = Resources.Load<Sprite>(RutaBtnPrimary);
+            if (btnSprite != null) { btnImg.sprite = btnSprite; btnImg.type = Image.Type.Sliced; btnImg.color = Color.white; }
+            else btnImg.color = new Color(0.85f, 0.65f, 0.20f, 0.95f);
             Button btn = btnGO.AddComponent<Button>();
+            btn.targetGraphic = btnImg;
             UIFontHelper.SetupButton(btn, 1.05f, 0.95f);
 
             GameObject btnTxtGO = new GameObject("Text");
@@ -584,8 +735,9 @@ namespace VillaDelChef.UI
             btrt.offsetMax = Vector2.zero;
             Text btnTxt = btnTxtGO.AddComponent<Text>();
             btnTxt.text = "🔨 COLOCAR";
-            UIFontHelper.ApplyCozyStyle(btnTxt, 14, new Color(0.12f, 0.08f, 0.02f), true);
+            UIFontHelper.ApplyCozyStyle(btnTxt, 20, TextoCafe, true);
             btnTxt.alignment = TextAnchor.MiddleCenter;
+            btnTxt.raycastTarget = false;
 
             btn.onClick.AddListener(() =>
             {
@@ -601,17 +753,26 @@ namespace VillaDelChef.UI
             cardGO.transform.SetParent(itemsContainer, false);
 
             RectTransform rt = cardGO.AddComponent<RectTransform>();
-            rt.sizeDelta = ProductCardLayout.InventorySize;
+            rt.sizeDelta = new Vector2(300f, 180f + AltoNombreInventario);
 
             Image bg = cardGO.AddComponent<Image>();
-            bg.color = new Color(0.18f, 0.20f, 0.25f, 0.95f);
+            Sprite cardSprite = Resources.Load<Sprite>(RutaPergamino);
+            if (cardSprite != null) { bg.sprite = cardSprite; bg.type = Image.Type.Sliced; bg.color = new Color(1f, 0.98f, 0.93f, 1f); }
+            else bg.color = new Color(0.95f, 0.91f, 0.82f, 0.98f);
+
+            Outline outline = cardGO.AddComponent<Outline>();
+            outline.effectColor = new Color(0.45f, 0.30f, 0.16f, 0.35f);
+            outline.effectDistance = new Vector2(1f, -1f);
 
             // Icon
             GameObject iconGO = new GameObject("Icon");
             iconGO.transform.SetParent(cardGO.transform, false);
             RectTransform iconRT = iconGO.AddComponent<RectTransform>();
-            iconRT.sizeDelta = new Vector2(64, 64);
-            iconRT.anchoredPosition = new Vector2(0f, 58f);
+            iconRT.anchorMin = new Vector2(0.5f, 1f);
+            iconRT.anchorMax = new Vector2(0.5f, 1f);
+            iconRT.pivot = new Vector2(0.5f, 1f);
+            iconRT.sizeDelta = new Vector2(72f, 72f);
+            iconRT.anchoredPosition = new Vector2(0f, -14f);
             Image iconImg = iconGO.AddComponent<Image>();
             Sprite icon = ing.icon;
             if (icon == null && !string.IsNullOrEmpty(ing.ingredientID))
@@ -627,20 +788,45 @@ namespace VillaDelChef.UI
             // Name
             GameObject nameGO = new GameObject("Name", typeof(RectTransform));
             nameGO.transform.SetParent(cardGO.transform, false);
+            RectTransform nameRT = nameGO.GetComponent<RectTransform>();
+            nameRT.anchorMin = new Vector2(0.5f, 1f);
+            nameRT.anchorMax = new Vector2(0.5f, 1f);
+            nameRT.pivot = new Vector2(0.5f, 1f);
+            nameRT.sizeDelta = new Vector2(262f, AltoNombreInventario);
+            nameRT.anchoredPosition = new Vector2(0f, -92f);
             Text nameText = nameGO.AddComponent<Text>();
             nameText.text = ing.ingredientName;
-            UIFontHelper.ApplyCozyStyle(nameText, 15, Color.white, true);
-            ProductCardLayout.ConfigureName(nameText, 1f);
+            UIFontHelper.ApplyCozyStyle(nameText, 22, TextoCafe, true);
+            nameText.alignment = TextAnchor.MiddleCenter;
+            nameText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            nameText.verticalOverflow = VerticalWrapMode.Truncate;
+            nameText.resizeTextForBestFit = true;
+            nameText.resizeTextMinSize = 16;
+            nameText.resizeTextMaxSize = UIFontHelper.ScaleFontSize(22);
+            nameText.raycastTarget = false;
 
-            // Count badge
+            // Count badge (name + quantity together visually)
             GameObject badgeGO = new GameObject("CountBadge");
             badgeGO.transform.SetParent(cardGO.transform, false);
             RectTransform badgeRT = badgeGO.AddComponent<RectTransform>();
-            badgeRT.sizeDelta = new Vector2(260, 32);
-            badgeRT.anchoredPosition = new Vector2(0f, -54f);
-            Text countText = badgeGO.AddComponent<Text>();
+            badgeRT.anchorMin = new Vector2(0.5f, 0f);
+            badgeRT.anchorMax = new Vector2(0.5f, 0f);
+            badgeRT.pivot = new Vector2(0.5f, 0f);
+            badgeRT.sizeDelta = new Vector2(180f, 40f);
+            badgeRT.anchoredPosition = new Vector2(0f, 14f);
+            Image badgeBg = badgeGO.AddComponent<Image>();
+            badgeBg.color = new Color(0.92f, 0.84f, 0.66f, 0.95f);
+            badgeBg.raycastTarget = false;
+            // Un objeto admite un solo Graphic: el número va en un hijo, no junto al fondo.
+            GameObject countGO = new GameObject("Count", typeof(RectTransform));
+            countGO.transform.SetParent(badgeGO.transform, false);
+            RectTransform countRT = countGO.GetComponent<RectTransform>();
+            countRT.anchorMin = Vector2.zero;
+            countRT.anchorMax = Vector2.one;
+            countRT.offsetMin = countRT.offsetMax = Vector2.zero;
+            Text countText = countGO.AddComponent<Text>();
             countText.text = $"x{count}";
-            UIFontHelper.ApplyCozyStyle(countText, 18, new Color(1f, 0.88f, 0.25f), true);
+            UIFontHelper.ApplyCozyStyle(countText, 22, TextoCafe, true);
             countText.alignment = TextAnchor.MiddleCenter;
             countText.raycastTarget = false;
         }

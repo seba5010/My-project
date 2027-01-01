@@ -128,8 +128,8 @@ namespace VillaDelChef.EditorTests
             var badge = (RectTransform)card.Find(below);
             Assert.LessOrEqual(rect.localPosition.y + rect.rect.yMax, icon.localPosition.y + icon.rect.yMin);
             Assert.GreaterOrEqual(rect.localPosition.y + rect.rect.yMin, badge.localPosition.y + badge.rect.yMax);
-            // R1: el nombre debe caber en la banda de 48 px y, con un texto largo, saltar de línea en vez de truncarse.
-            Assert.LessOrEqual(label.preferredHeight, 48f, "El nombre debe caber en la banda de 48 px");
+            // Medir la banda real, que ahora crece con la escala del inventario.
+            Assert.LessOrEqual(label.preferredHeight, rect.rect.height, "El nombre debe caber sin truncarse");
             AssertWrapsLongName(label);
             // R1: el último elemento de la tarjeta (badge/precio) no debe salirse por abajo.
             Assert.GreaterOrEqual(badge.localPosition.y + badge.rect.yMin, ((RectTransform)card).rect.yMin - 0.01f,

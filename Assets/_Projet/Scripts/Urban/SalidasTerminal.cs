@@ -21,19 +21,19 @@ namespace VillaDelChef.URBAN
         public const string AvisoTerminalCerrado = "El terminal cerró. Abre a las 06:00.";
 
         public const string TextoBoleteraPrimera =
-            "Buenas. El bus sale a $3.500, pero hoy no hay salidas: el río creció y rompió el puente.";
+            "Buenas. El bus sale a $3.500, pero no hay salidas: el río cortó el puente de Pelícana y no se puede llegar a La Serena.";
         public const string TextoBoleteraSegunda =
-            "Todavía nada, el puente sigue cortado. Cuando lo arreglen le vendo su pasaje al tiro.";
+            "Todavía nada, el puente de Pelícana sigue cortado. Apenas habiliten la pasada a La Serena le vendo su pasaje al tiro.";
         public const string TextoChoferBus =
-            "Aquí estoy, con el bus parado. El río se llevó un pedazo del puente y no pasa nadie.";
+            "Aquí estoy, con el bus parado. El río se llevó un pedazo del puente de Pelícana y no pasa nadie hacia La Serena.";
         public const string TextoChoferColectivo =
-            "El colectivo sale a $5.000 por persona, pero con el puente roto no puedo ir a ninguna parte.";
+            "El colectivo a La Serena sale a $5.000 por persona, pero con el puente de Pelícana roto no podemos llegar para allá.";
         public const string TextoGuardia =
-            "El terminal está abierto, pero no hay viajes. El puente está cortado por la crecida del río.";
+            "El terminal está abierto, pero no hay viajes. El puente de Pelícana quedó cortado por la crecida del río y el camino a La Serena está cerrado.";
         public const string TextoPasajera =
-            "Llevo toda la mañana esperando. Dicen que van a demorar harto en arreglar el puente.";
+            "Llevo toda la mañana esperando. Dicen que van a demorar harto en arreglar el puente de Pelícana para poder ir a La Serena.";
         public const string TextoPasajero =
-            "Mejor me vuelvo caminando a la plaza y me tomo un cafecito.";
+            "Con el puente de Pelícana cortado no se llega a La Serena. Mejor me vuelvo caminando a la plaza y me tomo un cafecito.";
 
         public static bool EstaAbierto(float hora)
         {

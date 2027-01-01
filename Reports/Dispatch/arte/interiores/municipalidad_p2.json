@@ -1,0 +1,503 @@
+{
+ "id": "municipalidad_p2",
+ "nombre": "Municipalidad: salón del concejo",
+ "anchoPx": 736,
+ "altoPx": 480,
+ "fondo": "Interiores/municipalidad_p2_fondo",
+ "entradaX": 60,
+ "entradaY": 294,
+ "salida": {
+  "x": 0,
+  "y": 480,
+  "ancho": 0,
+  "alto": 0
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 330,
+   "ancho": 736,
+   "alto": 150
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 480
+  },
+  {
+   "x": 728,
+   "y": 0,
+   "ancho": 8,
+   "alto": 480
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 736,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/municipalidad_p2_mesa",
+   "x": 182,
+   "pieY": 199,
+   "desdePieSprite": 78,
+   "colisionador": {
+    "x": 46,
+    "y": 0,
+    "ancho": 281,
+    "alto": 46
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_mesa_i",
+   "x": 182,
+   "pieY": 135,
+   "desdePieSprite": 14,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 49,
+    "alto": 110
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_mesa_d",
+   "x": 182,
+   "pieY": 135,
+   "desdePieSprite": 14,
+   "colisionador": {
+    "x": 320,
+    "y": 0,
+    "ancho": 49,
+    "alto": 110
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_silla",
+   "x": 240,
+   "pieY": 251,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_silla",
+   "x": 286,
+   "pieY": 269,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_sillon",
+   "x": 344,
+   "pieY": 278,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 33,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_silla",
+   "x": 414,
+   "pieY": 269,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_silla",
+   "x": 460,
+   "pieY": 251,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_chile",
+   "x": 286,
+   "pieY": 318,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 10,
+    "y": 0,
+    "ancho": 27,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_comuna",
+   "x": 402,
+   "pieY": 318,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 10,
+    "y": 0,
+    "ancho": 27,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_atril",
+   "x": 341,
+   "pieY": 134,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 12,
+    "y": 0,
+    "ancho": 31,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_urna",
+   "x": 620,
+   "pieY": 242,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 37,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_publico",
+   "x": 118,
+   "pieY": 74,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_publico",
+   "x": 164,
+   "pieY": 74,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_publico",
+   "x": 210,
+   "pieY": 74,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_publico",
+   "x": 256,
+   "pieY": 74,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_publico",
+   "x": 438,
+   "pieY": 74,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_publico",
+   "x": 484,
+   "pieY": 74,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_publico",
+   "x": 530,
+   "pieY": 74,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_publico",
+   "x": 576,
+   "pieY": 74,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_publico",
+   "x": 118,
+   "pieY": 26,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_publico",
+   "x": 164,
+   "pieY": 26,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_publico",
+   "x": 210,
+   "pieY": 26,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_publico",
+   "x": 256,
+   "pieY": 26,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_publico",
+   "x": 438,
+   "pieY": 26,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_publico",
+   "x": 484,
+   "pieY": 26,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_publico",
+   "x": 530,
+   "pieY": 26,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_publico",
+   "x": 576,
+   "pieY": 26,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_gomero",
+   "x": 10,
+   "pieY": 120,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 40,
+    "y": 0,
+    "ancho": 25,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_monstera",
+   "x": 618,
+   "pieY": 34,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 44,
+    "y": 0,
+    "ancho": 29,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_cinta",
+   "x": 676,
+   "pieY": 150,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 22,
+    "y": 0,
+    "ancho": 21,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_p2_cinta",
+   "x": 14,
+   "pieY": 26,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 22,
+    "y": 0,
+    "ancho": 21,
+    "alto": 8
+   }
+  }
+ ],
+ "personas": [
+  {
+   "personaje": "funcionaria",
+   "x": 368,
+   "pieY": 270,
+   "mirada": "abajo"
+  },
+  {
+   "personaje": "funcionario",
+   "x": 150,
+   "pieY": 268,
+   "mirada": "abajo"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "atril",
+   "x": 368,
+   "y": 112,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "El micrófono está prendido. Usted dirá... o mejor no."
+  },
+  {
+   "id": "urna",
+   "x": 645,
+   "y": 224,
+   "radio": 34,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "La urna de la última votación: ganó el sí a la feria, y empatado el sí al asado."
+  },
+  {
+   "id": "retratos",
+   "x": 250,
+   "y": 316,
+   "radio": 26,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Alcaldes de antes. Todos con cara de llevar tres horas de reunión."
+  },
+  {
+   "id": "concejo",
+   "x": 368,
+   "y": 64,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "SESIÓN ABIERTA. Traiga paciencia y un sándwich."
+  }
+ ],
+ "pasos": [
+  {
+   "id": "escala",
+   "x": 60,
+   "y": 322,
+   "radio": 28,
+   "destino": "municipalidad",
+   "destinoPaso": "escala",
+   "texto": "Bajar al patio",
+   "llegadaX": 60,
+   "llegadaY": 296
+  },
+  {
+   "id": "puerta",
+   "x": 672,
+   "y": 322,
+   "radio": 24,
+   "destino": "municipalidad_alcaldia",
+   "destinoPaso": "salida",
+   "texto": "Entrar a la alcaldía",
+   "llegadaX": 672,
+   "llegadaY": 296
+  }
+ ]
+}

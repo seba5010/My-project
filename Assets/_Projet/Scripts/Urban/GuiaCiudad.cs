@@ -35,6 +35,8 @@ namespace VillaDelChef.URBAN
             public int HoraCierreMin;
             public string HorarioTexto;
             public bool EsLocalInterior;
+            /// <summary>Interior que abre su puerta; vacío si el lugar no se puede visitar por dentro.</summary>
+            public string InteriorId = string.Empty;
 
             public bool? EstaAbiertoAhora(int minutosDelDia)
             {
@@ -86,6 +88,38 @@ namespace VillaDelChef.URBAN
             public float y;
         }
 
+        [Serializable]
+        private class PuertasDto
+        {
+            public List<PuertaDto> puertas = new List<PuertaDto>();
+        }
+
+        [Serializable]
+        private class PuertaDto
+        {
+            public string id;
+            public string interior;
+            public float puertaX;
+            public float puertaY;
+            public float frenteX;
+            public float frenteY;
+        }
+
+        /// <summary>
+        /// Puertas reales de la ciudad ya armada (la escribe Reports/Dispatch/puertas_ciudad.py después de hornear).
+        /// Sin este archivo la guía usa la dirección aproximada de city_map.json.
+        /// </summary>
+        private static Dictionary<string, PuertaDto> CargarPuertasReales()
+        {
+            var porId = new Dictionary<string, PuertaDto>(StringComparer.OrdinalIgnoreCase);
+            TextAsset json = Resources.Load<TextAsset>("Urban/Vicuna2026/puertas_ciudad");
+            PuertasDto dto = json != null ? JsonUtility.FromJson<PuertasDto>(json.text) : null;
+            if (dto == null || dto.puertas == null) return porId;
+            foreach (PuertaDto p in dto.puertas)
+                if (p != null && !string.IsNullOrEmpty(p.id)) porId[p.id] = p;
+            return porId;
+        }
+
         public struct AristaGrafo
         {
             public int Destino;
@@ -126,14 +160,18 @@ namespace VillaDelChef.URBAN
         {
             // Plaza Gabriela Mistral (interior peatonal/jardines; se rodea por sus 4 veredas)
             new Rect(27.5f, 3.5f, 57f, 47f),
-            // Cuadra comercial Chacabuco oeste (de Supermercado a Museo Entomologico, dejando libre pasaje 48..50)
-            new Rect(26f, -11.5f, 21.5f, 4.5f),
-            // Cuadra comercial Chacabuco centro (de Restaurante a Banco Patito y Marina, dejando libre pasaje 84..86)
-            new Rect(51.5f, -11.5f, 32f, 4.5f),
+            // Cuadra comercial Chacabuco oeste (de Supermercado a Casa de la Cultura)
+            new Rect(26f, -11.5f, 26f, 4.5f),
+            // Cuadra comercial Chacabuco centro (de Restaurante a Banco Patito y Marina; pasajes libres en 52..53,4 y 84..86)
+            new Rect(53.4f, -11.5f, 30.1f, 4.5f),
             // Cuadra comercial Chacabuco oriente (Tomas, Bruno, Eliseo)
             new Rect(95f, -11.5f, 15f, 4.5f),
             // Locales costado oeste de San Martin (Sofia, Amelia)
-            new Rect(13.5f, 9f, 4.5f, 13f)
+            new Rect(13.5f, 9f, 4.5f, 13f),
+            // Hospital y patios privados. Dejar libres el corredor del paradero y la explanada.
+            new Rect(27f, 180f, 41f, 6.5f),
+            new Rect(72f, 180.5f, 14f, 6.5f),
+            new Rect(27f, 173.5f, 59f, 4.5f)
         };
 
         private static bool _inicializado;
@@ -281,7 +319,7 @@ namespace VillaDelChef.URBAN
                 TipoLegible = "Tu Restaurante",
                 PosicionMapaDoc = WorldToDoc(new Vector2(56f, -11f)),
                 PosicionMundo = new Vector2(56f, -11f),
-                PuertaMundo = new Vector2(56f, -5.6f),
+                PuertaMundo = new Vector2(56f, -13.4f),
                 SeccionId = CiudadSecciones.SeccionEn(new Vector2(56f, -11f))?.Id ?? "S14",
                 TieneHorario = false,
                 HorarioTexto = "Tu local",
@@ -310,7 +348,23 @@ namespace VillaDelChef.URBAN
                 });
             }
 
+            // Entradas peatonales de la manzana del hospital, dentro de S02.
+            void AccesoHospital(string id, string nombre, string calle, float x)
+            {
+                var frente = new Vector2(x, 179.5f);
+                AgregarDestino(new DestinoCiudad
+                {
+                    Id = id, Nombre = nombre, Categoria = "salud", TipoLegible = calle,
+                    PosicionMapaDoc = WorldToDoc(frente), PosicionMundo = frente, PuertaMundo = frente,
+                    SeccionId = CiudadSecciones.SeccionEn(frente)?.Id ?? "S02",
+                    TieneHorario = false, HorarioTexto = string.Empty, EsLocalInterior = false
+                });
+            }
+            AccesoHospital("EXT-01", "Hospital San Juan de Dios de Vicuña", "Arturo Prat 591", 77.5f);
+            AccesoHospital("hospital_urgencia", "Urgencias · Hospital San Juan de Dios de Vicuña", "San Martín con Independencia", 44f);
+
             // 3. POIs de city_map.json
+            Dictionary<string, PuertaDto> puertas = CargarPuertasReales();
             if (dto.pois != null)
             {
                 for (int i = 0; i < dto.pois.Count; i++)
@@ -321,6 +375,12 @@ namespace VillaDelChef.URBAN
                     Vector2 docPos = new Vector2(p.x, p.y);
                     Vector2 worldPos = ResolverPosicionMundoPoi(p.id, docPos);
                     Vector2 puertaPos = ResolverPuertaMundoPoi(p.id, worldPos);
+                    if (puertas.TryGetValue(p.id, out PuertaDto real))
+                    {
+                        worldPos = new Vector2(real.puertaX, real.puertaY);
+                        puertaPos = new Vector2(real.frenteX, real.frenteY);
+                        docPos = WorldToDoc(worldPos);
+                    }
 
                     AgregarDestino(new DestinoCiudad
                     {
@@ -334,7 +394,8 @@ namespace VillaDelChef.URBAN
                         SeccionId = CiudadSecciones.SeccionEn(worldPos)?.Id ?? string.Empty,
                         TieneHorario = false,
                         HorarioTexto = string.Empty,
-                        EsLocalInterior = false
+                        EsLocalInterior = false,
+                        InteriorId = real != null ? real.interior : string.Empty
                     });
                 }
             }
@@ -501,7 +562,7 @@ namespace VillaDelChef.URBAN
             }
 
             // 2. Red canonica de veredas y ejes viales de Vicuna Centro (esquinas y pasos de cebra)
-            float[] xs = { -92f, -20f, 19f, 25.5f, 49f, 56f, 85f, 92.5f, 129f, 169f, 198f, 245f };
+            float[] xs = { -92f, -20f, 19f, 25.5f, 52.7f, 56f, 85f, 92.5f, 129f, 169f, 198f, 245f };
             float[] ys = { -88f, -43f, -13.5f, -4.5f, 1.5f, 52.5f, 58.5f, 97f, 163f, 192f };
 
             // Ejes horizontales completos (evitando cruzar manzanas luego en filtro)
@@ -518,6 +579,11 @@ namespace VillaDelChef.URBAN
                 for (int iy = 0; iy < ys.Length - 1; iy++)
                     rawSegments.Add((new Vector2(x, ys[iy]), new Vector2(x, ys[iy + 1])));
             }
+
+            // La explanada conecta Prat y San Martín con el paradero de Independencia.
+            rawSegments.Add((new Vector2(25.5f,179.5f), new Vector2(86.5f,179.5f)));
+            rawSegments.Add((new Vector2(70.5f,179.5f), new Vector2(70.5f,192f)));
+            rawSegments.Add((new Vector2(86.5f,163f), new Vector2(86.5f,192f)));
 
             // 3. Partir CADA tramo en TODAS sus intersecciones reales con los demas tramos antes de crear nodos
             int rawCount = rawSegments.Count;

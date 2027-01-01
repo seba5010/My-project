@@ -147,7 +147,7 @@ namespace VillaDelChef.Phone.MusicProviders
         }
 
 #if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
-        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
         private struct OpenFileName
         {
             public int structSize;
@@ -157,9 +157,9 @@ namespace VillaDelChef.Phone.MusicProviders
             public string customFilter;
             public int maxCustomFilter;
             public int filterIndex;
-            public StringBuilder file;
+            public IntPtr file;
             public int maxFile;
-            public StringBuilder fileTitle;
+            public IntPtr fileTitle;
             public int maxFileTitle;
             public string initialDirectory;
             public string title;
@@ -175,26 +175,36 @@ namespace VillaDelChef.Phone.MusicProviders
             public int flagsEx;
         }
 
-        [DllImport("comdlg32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        [DllImport("comdlg32.dll", EntryPoint = "GetOpenFileNameW", CharSet = CharSet.Unicode, SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         private static extern bool GetOpenFileName(ref OpenFileName fileName);
 
         private static string WindowsOpenAudioFile()
         {
-            var path = new StringBuilder(4096);
-            var dialog = new OpenFileName
+            // La ruta va en memoria propia: el juego compilado no puede pasar un StringBuilder dentro de la estructura.
+            const int largoRuta = 4096;
+            IntPtr ruta = Marshal.AllocHGlobal(largoRuta * 2);
+            try
+            {
+                Marshal.WriteInt16(ruta, 0);
+                OpenFileName dialog = CrearDialogo(ruta, largoRuta);
+                return GetOpenFileName(ref dialog) ? Marshal.PtrToStringUni(ruta) : string.Empty;
+            }
+            finally { Marshal.FreeHGlobal(ruta); }
+        }
+
+        private static OpenFileName CrearDialogo(IntPtr ruta, int largoRuta)
+        {
+            return new OpenFileName
             {
                 structSize = Marshal.SizeOf(typeof(OpenFileName)),
                 filter = "Audio compatible (*.mp3;*.wav;*.ogg)\0*.mp3;*.wav;*.ogg\0Todos los archivos\0*.*\0",
                 filterIndex = 1,
-                file = path,
-                maxFile = path.Capacity,
-                fileTitle = new StringBuilder(512),
-                maxFileTitle = 512,
+                file = ruta,
+                maxFile = largoRuta,
                 title = "Importar música personal a Radio Elqui",
                 flags = 0x00001000 | 0x00000800 | 0x00000008
             };
-            return GetOpenFileName(ref dialog) ? path.ToString() : string.Empty;
         }
 #endif
     }

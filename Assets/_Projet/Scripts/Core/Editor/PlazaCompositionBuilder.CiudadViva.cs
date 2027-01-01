@@ -57,6 +57,8 @@ namespace VillaDelChef.EditorTools
         public const string HostalAspahayName = "Hostal Aspahay";
         public const string CasinoElPesoPerdidoId = "EXT-CASINO";
         public const string CasinoElPesoPerdidoName = "Casino El Peso Perdido";
+        public const string PoolTacoChuecoId = "EXT-POOL";
+        public const string PoolTacoChuecoName = "Pool El Taco Chueco";
 
         // Pasaje peatonal de 3 casillas de ancho (X: 58..60, Y: 176..189) junto a Independencia,
         // a menos de una cuadra del Hospital (EXT-01 en 72, 180).
@@ -64,6 +66,7 @@ namespace VillaDelChef.EditorTools
         private static readonly Vector2 CafeSeedPos = new Vector2(59f, 174f);
         private static readonly Vector2 AspahaySeedPos = new Vector2(-32f, 59f);
         private static readonly Vector2 CasinoSeedPos = new Vector2(97f, -14f);
+        private static readonly Vector2 PoolSeedPos = new Vector2(10.5f, 102f);
 
         private static List<CiudadVivaBlockPlan> _lastComputedBlockPlans = new List<CiudadVivaBlockPlan>();
 
@@ -631,6 +634,22 @@ namespace VillaDelChef.EditorTools
                 };
                 plan.Locate(casinoPoi, CasinoSeedPos, casinoSprite, out _);
             }
+
+            string poolPath = "Assets/_Projet/Art/Exterior/Facades/facade_pool_taco_vicuna.png";
+            Sprite poolSprite = AssetDatabase.LoadAssetAtPath<Sprite>(poolPath) ?? hostalSprite;
+            if (poolSprite != null)
+            {
+                var poolPoi = new TramaPoi
+                {
+                    id = PoolTacoChuecoId,
+                    name = PoolTacoChuecoName,
+                    category = "comercio_servicios",
+                    address = "Yungay casi San Martín",
+                    x = PoolSeedPos.x,
+                    y = PoolSeedPos.y
+                };
+                plan.Locate(poolPoi, PoolSeedPos, poolSprite, out _);
+            }
         }
 
         /// <summary>
@@ -708,7 +727,32 @@ namespace VillaDelChef.EditorTools
                     resolvedCasinoPath == casinoFacadePath ? null : "fachada_ext_casino");
             }
 
-            // 4. EventoChalla: zona libre de 12x8 casillas dentro de la plaza sin colisionadores
+            // 4. EXT-POOL: Pool El Taco Chueco en vereda norte de Yungay casi San Martín (al frente de VIC-024)
+            const string poolFacadePath = "Assets/_Projet/Art/Exterior/Facades/facade_pool_taco_vicuna.png";
+            string resolvedPoolPath = poolFacadePath;
+            Sprite poolSprite = AssetDatabase.LoadAssetAtPath<Sprite>(poolFacadePath);
+            if (poolSprite == null)
+            {
+                resolvedPoolPath = aspahayFacadePath;
+                poolSprite = aspahaySprite;
+            }
+            if (poolSprite != null)
+            {
+                var poolPoi = new TramaPoi
+                {
+                    id = PoolTacoChuecoId,
+                    name = PoolTacoChuecoName,
+                    category = "comercio_servicios",
+                    address = "Yungay casi San Martín",
+                    x = PoolSeedPos.x,
+                    y = PoolSeedPos.y
+                };
+                RectInt lot = plan.Locate(poolPoi, PoolSeedPos, poolSprite, out Vector3Int facing);
+                SpawnCiudadVivaPoiObject(chunksRoot, chunkMap, poolPoi, lot, facing, poolSprite, resolvedPoolPath,
+                    resolvedPoolPath == poolFacadePath ? null : "fachada_ext_pool");
+            }
+
+            // 5. EventoChalla: zona libre de 12x8 casillas dentro de la plaza sin colisionadores
             BuildEventoChallaZone(scene, cityRoot);
         }
 

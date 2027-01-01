@@ -1,0 +1,11 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres archivos, no instales nada. Solo usa tus herramientas de leer, buscar y escribir archivos. No leas ni copies Resources/NarrativeV8/FullProfiles, Respaldo_PC_*, _Drop_Archive ni partidas guardadas.  No edites codigo ni archivos existentes: solo LEE y escribe UN informe nuevo.
+
+TAREA: preparar lo que Google Play pregunta sobre datos y contenido antes de publicar. Lee Assets/_Projet/Documentation/POLITICA_PRIVACIDAD_BORRADOR.md, Assets/_Projet/Documentation/LEGAL_MANIFEST_AND_ATTRIBUTIONS.md, cualquier AndroidManifest.xml dentro de Assets/Plugins, y busca en Assets/_Projet/Scripts todo lo que sale a internet o usa permisos: UnityWebRequest, HttpClient, sockets, Permission, Microphone, LocationService, SystemInfo.deviceUniqueIdentifier, envio de errores, ranking, cuentas, radio y deteccion de musica del aparato.
+
+ESCRIBE en Reports/L4_12/PRIVACIDAD_286.md, en espanol claro:
+1. tabla: que dato o permiso, archivo y linea, a donde va, si se activa solo o lo activa el jugador, y si existe en la primera version (solo restaurante; ciudad, multijugador, ranking y casino estan bloqueados).
+2. borrador de respuestas para el formulario de seguridad de datos de Google Play, solo con lo que leiste en el codigo.
+3. contenido que puede subir la edad del juego: apuestas ficticias, casino, peleas, alcohol, lenguaje. Di si esta en la primera version.
+4. diferencias entre el borrador de la politica de privacidad y lo que el codigo hace de verdad.
+5. lo que no pudiste confirmar, dicho como duda.
+No inventes datos ni leyes. No escribas correos, nombres ni datos personales. No copies claves si aparece alguna: solo di en que archivo esta.

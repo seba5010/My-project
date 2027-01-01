@@ -1,27 +1,27 @@
 ﻿=== RESUMEN DE SECCIONES DE VICUNA CENTRO ===
 Ciudad_Base.unity: 0.03 MB
-Entidades repartibles en centro (suma de 16 secciones / fuente): 5969 / 5969
-Entidades fuera del centro: 179 (total fuente: 6148)
+Entidades repartibles en centro (suma de 16 secciones / fuente): 6008 / 6008
+Entidades fuera del centro: 179 (total fuente: 6187)
 Edificios cortados asignados por punto de apoyo: 93
 Errores de seguridad: 0
 Scripts perdidos: 0
 
-S01 (Ciudad_S01_FreireNorte): objetos=542, entidades=519, casillas=14567, peso=6.55 MB, refsNulificadas=0
-S02 (Ciudad_S02_SanMartinNorte): objetos=692, entidades=661, casillas=20158, peso=8.36 MB, refsNulificadas=4
-S03 (Ciudad_S03_PoblacionGabrielaMistral): objetos=502, entidades=478, casillas=14522, peso=6.37 MB, refsNulificadas=0
-S04 (Ciudad_S04_BaquedanoNorte): objetos=308, entidades=283, casillas=13410, peso=5.10 MB, refsNulificadas=0
-S05 (Ciudad_S05_BarrioFreire): objetos=246, entidades=222, casillas=6347, peso=3.24 MB, refsNulificadas=0
-S06 (Ciudad_S06_IglesiaYArtesanos): objetos=311, entidades=281, casillas=9027, peso=4.44 MB, refsNulificadas=0
-S07 (Ciudad_S07_CalleGabrielaMistral): objetos=256, entidades=228, casillas=6526, peso=3.55 MB, refsNulificadas=0
-S08 (Ciudad_S08_MuseoGabrielaMistral): objetos=137, entidades=108, casillas=5368, peso=2.55 MB, refsNulificadas=0
-S09 (Ciudad_S09_Infante): objetos=327, entidades=303, casillas=8867, peso=4.21 MB, refsNulificadas=0
-S10 (Ciudad_S10_PlazaGabrielaMistral): objetos=769, entidades=706, casillas=9213, peso=7.27 MB, refsNulificadas=4
-S11 (Ciudad_S11_Carrera): objetos=317, entidades=290, casillas=8601, peso=4.14 MB, refsNulificadas=0
-S12 (Ciudad_S12_Oriente): objetos=170, entidades=142, casillas=7563, peso=3.14 MB, refsNulificadas=0
-S13 (Ciudad_S13_ChacabucoPoniente): objetos=481, entidades=458, casillas=13186, peso=5.86 MB, refsNulificadas=0
-S14 (Ciudad_S14_Chacabuco): objetos=655, entidades=538, casillas=17964, peso=7.68 MB, refsNulificadas=8
-S15 (Ciudad_S15_ChacabucoOriente): objetos=546, entidades=490, casillas=13481, peso=6.22 MB, refsNulificadas=0
-S16 (Ciudad_S16_OHigginsOriente): objetos=285, entidades=262, casillas=12003, peso=4.89 MB, refsNulificadas=0
+S01 (Ciudad_S01_FreireNorte): objetos=541, entidades=517, casillas=14567, peso=6.54 MB, refsNulificadas=0
+S02 (Ciudad_S02_SanMartinNorte): objetos=676, entidades=642, casillas=20050, peso=8.35 MB, refsNulificadas=4
+S03 (Ciudad_S03_PoblacionGabrielaMistral): objetos=502, entidades=477, casillas=14539, peso=6.37 MB, refsNulificadas=0
+S04 (Ciudad_S04_BaquedanoNorte): objetos=310, entidades=282, casillas=13410, peso=5.11 MB, refsNulificadas=0
+S05 (Ciudad_S05_BarrioFreire): objetos=244, entidades=219, casillas=6347, peso=3.23 MB, refsNulificadas=0
+S06 (Ciudad_S06_IglesiaYArtesanos): objetos=311, entidades=279, casillas=9029, peso=4.43 MB, refsNulificadas=0
+S07 (Ciudad_S07_CalleGabrielaMistral): objetos=255, entidades=227, casillas=6526, peso=3.54 MB, refsNulificadas=0
+S08 (Ciudad_S08_MuseoGabrielaMistral): objetos=137, entidades=107, casillas=5368, peso=2.55 MB, refsNulificadas=0
+S09 (Ciudad_S09_Infante): objetos=324, entidades=300, casillas=8867, peso=4.20 MB, refsNulificadas=0
+S10 (Ciudad_S10_PlazaGabrielaMistral): objetos=934, entidades=798, casillas=9213, peso=7.70 MB, refsNulificadas=4 [ALERTA PRESUPUESTO]
+S11 (Ciudad_S11_Carrera): objetos=320, entidades=289, casillas=8601, peso=4.15 MB, refsNulificadas=0
+S12 (Ciudad_S12_Oriente): objetos=171, entidades=141, casillas=7563, peso=3.14 MB, refsNulificadas=0
+S13 (Ciudad_S13_ChacabucoPoniente): objetos=475, entidades=452, casillas=13186, peso=5.84 MB, refsNulificadas=0
+S14 (Ciudad_S14_Chacabuco): objetos=652, entidades=534, casillas=17964, peso=7.67 MB, refsNulificadas=8
+S15 (Ciudad_S15_ChacabucoOriente): objetos=542, entidades=485, casillas=13481, peso=6.21 MB, refsNulificadas=0
+S16 (Ciudad_S16_OHigginsOriente): objetos=282, entidades=259, casillas=12003, peso=4.88 MB, refsNulificadas=0
 
 Objetos fuera del centro por grupo:
   - Senaletica_Y_Cruces: 39

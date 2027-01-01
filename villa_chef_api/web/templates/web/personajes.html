@@ -1,0 +1,499 @@
+<!doctype html>
+{% load static %}
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Métricas de personajes de Villa del Chef: más usados como jugador, como ayudante de cocina y uniforme negro vs blanco.">
+<link rel="icon" type="image/svg+xml" href="{% static 'panel/favicon.svg' %}">
+<title>Personajes — Villa del Chef</title>
+<style>
+:root {
+  --bg: #0B1020;
+  --bg-2: #11182C;
+  --surface: rgba(17, 25, 45, 0.84);
+  --surface-solid: #131C33;
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.20);
+  --text: #F8FAFC;
+  --text-muted: #B6C2D9;
+  --accent-btn: #047857;
+  --accent-btn-hover: #065F46;
+  --indigo: #4F46E5;
+  --indigo-hover: #4338CA;
+  --radius: 20px;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+}
+* { box-sizing: border-box; }
+html { background-color: #0B1020; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background-color: #0B1020;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(79, 70, 229, 0.18), transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.16), transparent 38%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+}
+img { image-rendering: pixelated; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 18px 28px; }
+
+.navbar {
+  position: sticky;
+  top: 12px;
+  z-index: 20;
+  margin-top: 14px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: rgba(11, 16, 32, 0.80);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 17px;
+}
+.nav-brand img { width: 32px; height: 32px; display: block; image-rendering: auto; }
+.nav-menu { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+.nav-pill:hover { background: rgba(255, 255, 255, 0.09); }
+.nav-pill.cta { background: var(--accent-btn); color: #FFFFFF; }
+.nav-pill.cta:hover { background: var(--accent-btn-hover); }
+
+.panel {
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 26px;
+  margin: 22px 0;
+}
+.hero { text-align: center; padding: 34px 24px 28px; }
+.logo-villa { width: 64px; height: 64px; display: block; margin: 0 auto 10px; image-rendering: auto; }
+.eyebrow {
+  display: inline-block;
+  padding: 5px 14px;
+  background: rgba(99, 102, 241, 0.18);
+  border: 1px solid rgba(129, 140, 248, 0.36);
+  color: #C7D2FE;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.hero-chars {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 18px auto 10px;
+  padding: 14px 18px 8px;
+  max-width: 720px;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 95%, rgba(16, 185, 129, 0.20), transparent 64%), rgba(255,255,255,0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+.hero-chars img {
+  height: 118px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.48));
+  transition: transform 0.18s ease;
+}
+.hero-chars img:hover { transform: translateY(-6px) scale(1.04); }
+h1 { margin: 6px 0 8px; font-size: clamp(34px, 5.5vw, 54px); font-weight: 800; letter-spacing: -0.03em; color: #FFFFFF; line-height: 1.05; }
+h2 {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 3.2vw, 30px);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.2;
+}
+.accent-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #F59E0B, #10B981);
+  flex: 0 0 auto;
+}
+.lead { color: var(--text-muted); margin: 0 auto; max-width: 680px; font-size: 17px; }
+.section-lead { color: var(--text-muted); margin: 0 0 18px; font-size: 16px; }
+.top-links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  background: var(--accent-btn);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(4, 120, 87, 0.30);
+  transition: background 0.14s ease, transform 0.14s ease;
+}
+.btn-link:hover { background: var(--accent-btn-hover); transform: translateY(-2px); }
+.btn-link.alt { background: var(--indigo); box-shadow: 0 8px 20px rgba(79, 70, 229, 0.30); }
+.btn-link.alt:hover { background: var(--indigo-hover); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.card {
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(16, 185, 129, 0.55);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.42);
+}
+.thumb {
+  height: 220px;
+  width: 100%;
+  flex: 0 0 220px;
+  overflow: hidden;
+  padding: 12px 10px 8px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.20), transparent 62%), linear-gradient(180deg, #1A2440, #10172B);
+  border-bottom: 1px solid var(--border);
+}
+.thumb img {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: bottom;
+  display: block;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.5));
+}
+.placeholder {
+  width: 100%; height: 100%; display: none; align-items: center; justify-content: center;
+  font-size: 42px; font-weight: 800; color: #94A3B8;
+}
+.info { padding: 14px; background: var(--surface-solid); flex: 1 1 auto; }
+.name { font-size: 19px; font-weight: 800; color: #FFFFFF; }
+.meta { font-size: 14px; color: var(--text-muted); margin-top: 4px; font-weight: 600; }
+.rank {
+  display: inline-block; margin-bottom: 7px; padding: 3px 10px; font-size: 12px; font-weight: 800;
+  color: #E2E8F0; background: rgba(255, 255, 255, 0.10); border-radius: 999px;
+}
+.rank.top { background: #FCD34D; color: #1F1300; }
+
+/* Uniforme */
+.outfit-bar-wrap {
+  margin-bottom: 18px;
+  background: rgba(9, 13, 27, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.outfit-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 10px;
+  color: #FFFFFF;
+}
+.outfit-bar {
+  display: flex;
+  height: 18px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-strong);
+}
+.outfit-seg-black { background: linear-gradient(90deg, #334155, #0F172A); transition: width 0.35s ease; }
+.outfit-seg-white { background: linear-gradient(90deg, #F8FAFC, #CBD5E1); transition: width 0.35s ease; }
+.outfit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.outfit-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px 20px;
+  text-align: center;
+}
+.outfit-icon {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 12px;
+  border-radius: 18px;
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.outfit-icon.black { background: linear-gradient(180deg, #334155, #0F172A); color: #F8FAFC; }
+.outfit-icon.white { background: linear-gradient(180deg, #FFFFFF, #CBD5E1); color: #0F172A; }
+.outfit-icon svg { width: 44px; height: 44px; }
+.outfit-card .num { font-size: 46px; font-weight: 800; color: #FFFFFF; line-height: 1.05; }
+.outfit-card .lbl { font-size: 18px; font-weight: 700; color: #E2E8F0; margin-top: 4px; }
+.outfit-card .top-sub { font-size: 15px; color: var(--text-muted); margin-top: 6px; font-weight: 600; }
+.outfit-top-img { height: 96px; width: auto; display: none; margin: 12px auto 0; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.5)); }
+.empty {
+  grid-column: 1 / -1;
+  color: var(--text-muted);
+  padding: 20px;
+  margin: 0;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  font-weight: 600;
+}
+.footer {
+  margin: 24px 0 10px;
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  background: rgba(9, 13, 27, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 15px;
+}
+@media (max-width: 640px) {
+  .navbar { border-radius: 18px; position: static; }
+  .panel { padding: 18px; }
+  .hero-chars img { height: 92px; }
+  .outfit-grid { grid-template-columns: 1fr; }
+  .btn-link { width: 100%; text-align: center; }
+  .top-links { flex-direction: column; gap: 10px; }
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="navbar" aria-label="Principal">
+      <a class="nav-brand" href="/">
+        <img src="{% static 'panel/favicon.svg' %}" alt="Villa del Chef">
+        <span>Villa del Chef</span>
+      </a>
+      <div class="nav-menu">
+        <a class="nav-pill" href="/">Inicio</a>
+        <a class="nav-pill" href="/personajes/">Personajes</a>
+        <a class="nav-pill cta" href="/#descargas">Descargar</a>
+      </div>
+    </nav>
+
+    <header class="panel hero">
+      <img class="logo-villa" src="{% static 'panel/favicon.svg' %}" alt="Villa del Chef">
+      <span class="eyebrow">Villa del Chef</span>
+      <div class="hero-chars" aria-hidden="true">
+        <img src="{% static 'web/personajes/seba_rnormal.png' %}" alt="">
+        <img src="{% static 'web/personajes/alex_rnormal.png' %}" alt="">
+        <img src="{% static 'web/personajes/conny_rnormal.png' %}" alt="">
+        <img src="{% static 'web/personajes/millaray_rnormal.png' %}" alt="">
+      </div>
+      <h1>Personajes</h1>
+      <p class="lead">Quiénes son los más elegidos como jugador, como ayudante de cocina y qué uniforme usan.</p>
+      <div class="top-links">
+        <a class="btn-link" href="/">Volver al inicio</a>
+        <a class="btn-link alt" href="/#descargas">Descargar juego</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2><span class="accent-dot"></span>Más usados como jugador</h2>
+        <p class="section-lead">Personaje principal elegido por los chefs.</p>
+        <div class="grid" id="grid-player"><p class="empty">Cargando...</p></div>
+      </section>
+
+      <section class="panel">
+        <h2><span class="accent-dot"></span>Más usados como ayudante de cocina</h2>
+        <p class="section-lead">El compañero que más ayuda en la cocina.</p>
+        <div class="grid" id="grid-helper"><p class="empty">Cargando...</p></div>
+      </section>
+
+      <section class="panel">
+        <h2><span class="accent-dot"></span>Uniforme de chef</h2>
+        <p class="section-lead">Cuántos chefs usan uniforme negro y cuántos usan uniforme blanco.</p>
+        <div class="outfit-bar-wrap">
+          <div class="outfit-bar-labels">
+            <span id="pct-black">Negro: 0%</span>
+            <span id="pct-white">Blanco: 0%</span>
+          </div>
+          <div class="outfit-bar" role="img" aria-label="Proporción entre uniforme negro y uniforme blanco">
+            <div class="outfit-seg-black" id="bar-black" style="width:0%;"></div>
+            <div class="outfit-seg-white" id="bar-white" style="width:0%;"></div>
+          </div>
+        </div>
+        <div class="outfit-grid">
+          <div class="outfit-card">
+            <div class="outfit-icon black" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4 5 7v13h14V7l-3-3-4 3-4-3Z"/><circle cx="10" cy="11" r=".7" fill="currentColor"/><circle cx="14" cy="11" r=".7" fill="currentColor"/><circle cx="10" cy="15" r=".7" fill="currentColor"/><circle cx="14" cy="15" r=".7" fill="currentColor"/></svg>
+            </div>
+            <div class="num" id="outfit-black">0</div>
+            <div class="lbl">Uniforme negro</div>
+            <div class="top-sub" id="outfit-black-top">Sin datos todavía.</div>
+            <img class="outfit-top-img" id="outfit-black-img" alt="">
+          </div>
+          <div class="outfit-card">
+            <div class="outfit-icon white" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4 5 7v13h14V7l-3-3-4 3-4-3Z"/><circle cx="10" cy="11" r=".7" fill="currentColor"/><circle cx="14" cy="11" r=".7" fill="currentColor"/><circle cx="10" cy="15" r=".7" fill="currentColor"/><circle cx="14" cy="15" r=".7" fill="currentColor"/></svg>
+            </div>
+            <div class="num" id="outfit-white">0</div>
+            <div class="lbl">Uniforme blanco</div>
+            <div class="top-sub" id="outfit-white-top">Sin datos todavía.</div>
+            <img class="outfit-top-img" id="outfit-white-img" alt="">
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <p class="footer">Villa del Chef · Datos públicos del juego.</p>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var IMG_BASE = '/static/web/personajes';
+      var NOMBRES = {
+        andres_arica: 'Andrés Arica',
+        benja_bacaba: 'Benja Caba',
+        diego_serena: 'Diego Serena',
+        diego_vallenar: 'Diego Vallenar',
+        luis_oscar: 'Luis Óscar',
+        maty_hermano: 'Maty Hermano',
+        bastian: 'Bastián',
+        duvan: 'Duván',
+        valentin: 'Valentín',
+        maria: 'María'
+      };
+      function formatName(s) {
+        if (!s) return '—';
+        var key = String(s).toLowerCase();
+        if (NOMBRES[key]) return NOMBRES[key];
+        return key.split('_').map(function (p) { return p ? p.charAt(0).toUpperCase() + p.slice(1) : ''; }).join(' ');
+      }
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function renderGrid(elId, entries) {
+        var el = document.getElementById(elId);
+        el.innerHTML = '';
+        if (!entries || !entries.length) {
+          el.innerHTML = '<p class="empty">Todavía no hay datos.</p>';
+          return;
+        }
+        for (var i = 0; i < entries.length; i++) {
+          (function (entry, idx) {
+            var id = entry.character_id || '';
+            var name = formatName(id || '—');
+            var count = entry.count || 0;
+            var pct = (entry.percentage || 0).toFixed(1);
+            var card = document.createElement('article');
+            card.className = 'card';
+            var initials = String(name || '').split(/\s+/).map(function (p) { return p.charAt(0); }).filter(Boolean).slice(0, 2).join('').toUpperCase() || '?';
+            card.innerHTML =
+              '<div class="thumb">' +
+                '<img src="' + IMG_BASE + '/' + escapeHtml(id) + '_rnormal.png" alt="' + escapeHtml(name) + '">' +
+                '<div class="placeholder">' + escapeHtml(initials) + '</div>' +
+              '</div>' +
+              '<div class="info">' +
+                '<span class="rank ' + (idx === 0 ? 'top' : '') + '">#' + (idx + 1) + '</span>' +
+                '<div class="name">' + escapeHtml(name) + '</div>' +
+                '<div class="meta">' + count + ' chef(s) · ' + pct + '%</div>' +
+              '</div>';
+            var img = card.querySelector('img');
+            var ph = card.querySelector('.placeholder');
+            img.onerror = function () { img.style.display = 'none'; ph.style.display = 'flex'; };
+            el.appendChild(card);
+          })(entries[i], i);
+        }
+      }
+      function setTopImg(imgId, entry) {
+        var img = document.getElementById(imgId);
+        if (!img || !entry || !entry.character_id) { if (img) img.style.display = 'none'; return; }
+        img.src = IMG_BASE + '/' + entry.character_id + '_rnormal.png';
+        img.alt = formatName(entry.character_id);
+        img.style.display = 'block';
+        img.onerror = function () { img.style.display = 'none'; };
+      }
+      fetch('/api/v1/public/characters')
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (data) {
+          renderGrid('grid-player', data.entries || []);
+          renderGrid('grid-helper', data.helper_entries || []);
+          var o = data.outfit_counts || {};
+          var nb = Number(o.black || 0), nw = Number(o.white || 0);
+          var tot = nb + nw;
+          var pb = tot > 0 ? Math.round((nb * 100) / tot) : 0;
+          var pw = tot > 0 ? (100 - pb) : 0;
+          document.getElementById('outfit-black').textContent = String(nb);
+          document.getElementById('outfit-white').textContent = String(nw);
+          document.getElementById('pct-black').textContent = 'Negro: ' + pb + '%';
+          document.getElementById('pct-white').textContent = 'Blanco: ' + pw + '%';
+          document.getElementById('bar-black').style.width = pb + '%';
+          document.getElementById('bar-white').style.width = pw + '%';
+          var t = data.outfit_top || {};
+          var negro = t.black || {};
+          var blanco = t.white || {};
+          document.getElementById('outfit-black-top').textContent = negro.character_id ? ('Más usado con negro: ' + formatName(negro.character_id) + ' (' + (negro.count || 0) + ')') : 'Sin datos todavía.';
+          document.getElementById('outfit-white-top').textContent = blanco.character_id ? ('Más usado con blanco: ' + formatName(blanco.character_id) + ' (' + (blanco.count || 0) + ')') : 'Sin datos todavía.';
+          setTopImg('outfit-black-img', negro);
+          setTopImg('outfit-white-img', blanco);
+        })
+        .catch(function () {
+          document.getElementById('grid-player').innerHTML = '<p class="empty">No se pudieron cargar los datos.</p>';
+          document.getElementById('grid-helper').innerHTML = '<p class="empty">No se pudieron cargar los datos.</p>';
+        });
+    })();
+  </script>
+</body>
+</html>

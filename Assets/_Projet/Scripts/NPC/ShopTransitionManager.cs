@@ -21,11 +21,20 @@ namespace VillaDelChef.NPC
         public const string CitySceneName = "05_Vicuna";
         public const string ShopInteriorSceneName = "04_ShopInterior";
 
+        /// <summary>
+        /// Escena única que debe cargarse para entrar a la ciudad: Ciudad_Base si está
+        /// disponible en Build Settings; si no, la escena monolítica 05_Vicuna.
+        /// </summary>
+        public static string EscenaCiudadParaCargar() =>
+            SceneAvailability.CanLoad(VillaDelChef.URBAN.CiudadSecciones.EscenaBase)
+                ? VillaDelChef.URBAN.CiudadSecciones.EscenaBase
+                : CitySceneName;
+
         /// <summary>Punto de aparición interior frente a Entrance_DoubleDoors al volver al restaurante.</summary>
         public static readonly Vector3 DefaultRestaurantInteriorSpawn = new Vector3(0f, 3.0f, 0f);
 
         /// <summary>Punto de aparición exterior frente a RestaurantDoor en 05_Vicuna (fuera del trigger).</summary>
-        public static readonly Vector3 DefaultCityRestaurantSpawn = new Vector3(0f, -1.25f, 0f);
+        public static readonly Vector3 DefaultCityRestaurantSpawn = new Vector3(56f, -13.4f, 0f);
 
         private const string PrefHasReturn = "VDC_ShopHasReturn";
         private const string PrefReturnX = "VDC_ShopReturnX";
@@ -179,8 +188,19 @@ namespace VillaDelChef.NPC
         public static void SyncCurrentSceneToSave(string sceneName)
         {
             if (string.IsNullOrEmpty(sceneName)) return;
-            if (!string.Equals(sceneName, RestaurantSceneName, StringComparison.OrdinalIgnoreCase) &&
-                !string.Equals(sceneName, CitySceneName, StringComparison.OrdinalIgnoreCase))
+
+            string escenaNormalizada;
+            if (string.Equals(sceneName, RestaurantSceneName, StringComparison.OrdinalIgnoreCase))
+            {
+                escenaNormalizada = RestaurantSceneName;
+            }
+            else if (VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(sceneName))
+            {
+                // Cualquier escena de la ciudad (Ciudad_Base, secciones o 05_Vicuna)
+                // se persiste siempre con el nombre canónico del guardado.
+                escenaNormalizada = CitySceneName;
+            }
+            else
             {
                 return;
             }
@@ -188,9 +208,9 @@ namespace VillaDelChef.NPC
             SaveData save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
             if (save == null) return;
 
-            if (!string.Equals(save.currentSceneName, sceneName, StringComparison.Ordinal))
+            if (!string.Equals(save.currentSceneName, escenaNormalizada, StringComparison.Ordinal))
             {
-                save.currentSceneName = sceneName;
+                save.currentSceneName = escenaNormalizada;
                 SaveManager.Instance.MarkDirty();
             }
         }
@@ -258,7 +278,7 @@ namespace VillaDelChef.NPC
         public static void PrepareTransitionToCity(Vector3? citySpawnOverride = null)
         {
             Vector3 targetPos = citySpawnOverride ?? DefaultCityRestaurantSpawn;
-            ReturnSceneName = CitySceneName;
+            ReturnSceneName = EscenaCiudadParaCargar();
             ReturnPosition = targetPos;
             HasReturnPosition = true;
             RecordExteriorPosition(targetPos);
@@ -275,6 +295,16 @@ namespace VillaDelChef.NPC
             ReturnPosition = interiorSpawnOverride ?? DefaultRestaurantInteriorSpawn;
             HasReturnPosition = true;
             SyncCurrentSceneToSave(RestaurantSceneName);
+        }
+
+        public static Vector3 ResolverSpawnCiudadSeguro(Vector3 posicion)
+        {
+            Vector2 p = new Vector2(posicion.x, posicion.y);
+            bool invalida = float.IsNaN(p.x) || float.IsNaN(p.y) || float.IsInfinity(p.x) || float.IsInfinity(p.y);
+            if (invalida) return DefaultCityRestaurantSpawn;
+            if (VillaDelChef.URBAN.RedVialCiudad.EstaEnCalzada(p))
+                return DefaultCityRestaurantSpawn;
+            return posicion;
         }
 
         /// <summary>
@@ -295,10 +325,14 @@ namespace VillaDelChef.NPC
             if (HasReturnPosition)
             {
                 string destination = ReturnSceneName;
+                bool destinoEsCiudad = VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(destination);
+                bool activaEsCiudad = VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(activeSceneName);
+                if (destinoEsCiudad) destination = EscenaCiudadParaCargar();
+
                 if (string.Equals(destination, activeSceneName, StringComparison.OrdinalIgnoreCase) ||
-                    SceneAvailability.CanLoad(destination))
+                    (destinoEsCiudad && activaEsCiudad))
                 {
-                    spawnPos = ReturnPosition;
+                    spawnPos = activaEsCiudad ? ResolverSpawnCiudadSeguro(ReturnPosition) : ReturnPosition;
                     HasReturnPosition = false;
                     return true;
                 }
@@ -310,7 +344,7 @@ namespace VillaDelChef.NPC
             if (VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(activeSceneName) &&
                 TryGetSavedExteriorPosition(out Vector3 savedCityPos))
             {
-                spawnPos = savedCityPos;
+                spawnPos = ResolverSpawnCiudadSeguro(savedCityPos);
                 return true;
             }
 
@@ -429,9 +463,10 @@ namespace VillaDelChef.NPC
             if (IsTransitioning) return false;
             string targetScene = ReturnSceneName;
             if (string.IsNullOrEmpty(targetScene) ||
-                string.Equals(targetScene, ShopInteriorSceneName, StringComparison.OrdinalIgnoreCase))
+                string.Equals(targetScene, ShopInteriorSceneName, StringComparison.OrdinalIgnoreCase) ||
+                VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(targetScene))
             {
-                targetScene = CitySceneName;
+                targetScene = EscenaCiudadParaCargar();
             }
 
             if (!string.Equals(targetScene, RestaurantSceneName, StringComparison.OrdinalIgnoreCase) &&
@@ -463,24 +498,26 @@ namespace VillaDelChef.NPC
         /// </summary>
         public static bool ExitRestaurantToVicuna(Vector3? citySpawnOverride = null)
         {
-            if (IsTransitioning || !CanEnterUrbanScene(CitySceneName)) return false;
-            if (string.Equals(SceneManager.GetActiveScene().name, CitySceneName, StringComparison.OrdinalIgnoreCase))
+            if (IsTransitioning) return false;
+            string escenaCiudad = EscenaCiudadParaCargar();
+            if (!CanEnterUrbanScene(escenaCiudad)) return false;
+            if (VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(SceneManager.GetActiveScene().name))
             {
                 return false;
             }
 
             PrepareTransitionToCity(citySpawnOverride);
             IsTransitioning = true;
-            Debug.Log($"[ShopTransitionManager] Saliendo del restaurante hacia {CitySceneName} en {ReturnPosition}.");
+            Debug.Log($"[ShopTransitionManager] Saliendo del restaurante hacia {escenaCiudad} en {ReturnPosition}.");
             try
             {
-                SceneManager.LoadScene(CitySceneName);
+                SceneManager.LoadScene(escenaCiudad);
                 return true;
             }
             catch (Exception exception)
             {
                 IsTransitioning = false;
-                Debug.LogError($"[ShopTransitionManager] No se pudo cargar {CitySceneName}: {exception.Message}");
+                Debug.LogError($"[ShopTransitionManager] No se pudo cargar {escenaCiudad}: {exception.Message}");
                 return false;
             }
         }

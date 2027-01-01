@@ -2782,7 +2782,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5420d836ab2ebf140a86823031b152b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.NPC.RestaurantExitDoorTrigger
-  defaultCitySpawn: {x: 0, y: -1.25, z: 0}
+  defaultCitySpawn: {x: 56, y: -13.4, z: 0}
   entryGraceSeconds: 0.6
   blockedToastCooldown: 1.5
 --- !u!1 &119791504
@@ -5867,21 +5867,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8be39021c80038842bf913111ed508fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Building.KitchenFurniturePresentation
---- !u!115 &307476516
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: CharacterContactShadow
-  m_Namespace: VillaDelChef.Characters
-  m_AssemblyName: Assembly-CSharp
 --- !u!1 &319065694
 GameObject:
   m_ObjectHideFlags: 0
@@ -20967,7 +20952,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1268831529}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 307476516}
+  m_Script: {fileID: 11500000, guid: e18a10a3252f4e930c8f0e92b7ea5245, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Characters.CharacterContactShadow
 --- !u!1 &1280165773

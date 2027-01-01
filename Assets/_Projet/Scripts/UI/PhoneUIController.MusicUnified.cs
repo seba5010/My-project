@@ -441,16 +441,20 @@ namespace VillaDelChef.UI
             MusicButton(searchRow, musicHub.IsSearching ? "Buscando..." : "BUSCAR", 300,
                 () => musicHub.SearchOnline(musicSearchText), MusicAccent);
 
-            RectTransform actions = AddCard("RadioElquiLocalAction", controlHeight * 2f + 30f, MusicSoft);
+            RectTransform actions = AddCard("RadioElquiLocalAction", controlHeight * 3f + 206f, MusicSoft);
             MusicVertical(actions, 9, 6);
+            AddLabel(actions, "MI MÚSICA", 20, TextAnchor.MiddleLeft, MusicInk, true, 28);
             RectTransform localTop = MusicRow(actions, "LocalImportAction", controlHeight + 4f);
             MusicHorizontal(localTop, 0, 8);
-            MusicButton(localTop, "Elegir archivo personal", 305,
+            MusicButton(localTop, "Elegir mi música", 305,
                 () => musicHub.SelectLocalAudio(), MusicAccent);
             RectTransform localBottom = MusicRow(actions, "LocalLibraryAction", controlHeight + 4f);
             MusicHorizontal(localBottom, 0, 8);
-            MusicButton(localBottom, "Ver biblioteca local", 305,
+            MusicButton(localBottom, "Ver mi biblioteca", 305,
                 () => musicHub.ShowLocalLibrary(), MusicSecondary);
+            AddLabel(actions, "Elige canciones de tu equipo (MP3, WAV u OGG) para escucharlas en el restaurante.",
+                15, TextAnchor.MiddleLeft, MutedText, false, 42);
+            RenderMusicShareOptIn(actions, controlHeight);
         }
 
         private void RenderMusicSearchResults()
@@ -664,6 +668,28 @@ namespace VillaDelChef.UI
                         MusicButton(buttons, "Info", 63, () => OpenMusicCredits(song.creditUrl), MusicSecondary);
                 }
             }
+        }
+
+        private void RenderMusicShareOptIn(RectTransform parent, float controlHeight)
+        {
+            bool enabled = UnifiedMusicHub.ShareListeningEnabled;
+            var row = MusicRow(parent, "ShareListeningRow", controlHeight + 4f);
+            MusicHorizontal(row, 0, 8);
+            var caption = AddLabel(row, "Compartir lo que escucho", 16, TextAnchor.MiddleLeft, MusicInk, true, controlHeight);
+            caption.supportRichText = false;
+            var captionLe = caption.GetComponent<LayoutElement>();
+            if (captionLe != null) captionLe.flexibleWidth = 1f;
+            MusicButton(row, enabled ? "Sí" : "No", 72f, () =>
+            {
+                UnifiedMusicHub.SetShareListeningEnabled(!UnifiedMusicHub.ShareListeningEnabled);
+                HandleMusicHubUpdated();
+            }, enabled ? MusicAccent : MusicSecondary);
+
+            var note = AddLabel(parent,
+                "Apagado por defecto. Si lo activas, solo se envía título, artista y género para mejorar la radio. Nunca se envían archivos, rutas ni cuentas.",
+                16, TextAnchor.MiddleLeft, MutedText, false, 72f);
+            note.supportRichText = false;
+            note.horizontalOverflow = HorizontalWrapMode.Wrap;
         }
 
         private static void OpenMusicCredits(string url)

@@ -1,5 +1,6 @@
 """Pruebas HTTP, de consultas, de máquina de llamadas y de WebSocket para ``social``."""
 
+from datetime import timedelta
 from unittest import mock
 
 from channels.db import database_sync_to_async
@@ -19,7 +20,7 @@ from villa_chef_api.asgi import application
 
 from . import consumers, services
 from .consumers import CallManager
-from .models import Block, FriendRequest, Friendship, Message, Report, SocialProfile
+from .models import Block, Encuentro, FriendRequest, Friendship, Message, Report, SocialProfile
 
 
 def _crear_usuario(username):
@@ -412,3 +413,97 @@ class SocialWebSocketTests(TransactionTestCase):
             self.assertEqual((await ana_ws.receive_json_from())['err'], 'muchas_llamadas')
         finally:
             await ana_ws.disconnect()
+
+
+class RecientesTests(APITestCase):
+    def setUp(self):
+        cache.clear()
+        self.ana, self.beto, self.carla = _crear_usuario('ana'), _crear_usuario('beto'), _crear_usuario('carla')
+        services.registrar_encuentro(self.ana.pk, self.beto.pk, 'Coop')
+        self.client.force_authenticate(self.ana)
+
+    def recientes(self):
+        return self.client.get('/api/v1/social/recent').json()['recent']
+
+    def pedir(self, user_id):
+        return self.client.post('/api/v1/social/requests', {'user_id': user_id}, format='json')
+
+    def test_lista_sin_datos_privados_y_con_la_relacion(self):
+        fila = self.recientes()[0]
+        self.assertEqual(
+            set(fila), {'user_id', 'name', 'character_id', 'level', 'mode', 'played_at', 'relacion'})
+        self.assertEqual((fila['user_id'], fila['relacion']), (self.beto.pk, 'ninguna'))
+        self.assertEqual(self.pedir(self.beto.pk).status_code, 201)
+        self.assertEqual(self.recientes()[0]['relacion'], 'pendiente_enviada')
+        self.client.force_authenticate(self.beto)
+        self.assertEqual(self.recientes()[0]['relacion'], 'pendiente_recibida')
+        self.assertEqual(self.pedir(self.ana.pk).json()['friend']['user_id'], self.ana.pk)
+        self.assertEqual(self.recientes()[0]['relacion'], 'amigos')
+
+    def test_sin_encuentro_no_se_puede_agregar_ni_bloquear_por_numero(self):
+        self.assertEqual(self.pedir(self.carla.pk).status_code, 404)
+        self.assertEqual(self.pedir('x').status_code, 400)
+        self.assertEqual(self.pedir(10**30).status_code, 400)
+        r = self.client.post('/api/v1/social/blocks', {'user_id': self.carla.pk}, format='json')
+        self.assertEqual(r.status_code, 404)
+
+    def test_bloqueo_y_reporte_con_encuentro_lo_sacan_de_los_dos_lados(self):
+        rep = self.client.post('/api/v1/social/reports', {'user_id': self.beto.pk, 'reason': 'insultos'}, format='json')
+        self.assertEqual(rep.status_code, 201)
+        r = self.client.post('/api/v1/social/blocks', {'user_id': self.beto.pk}, format='json')
+        self.assertEqual(r.status_code, 204)
+        self.assertEqual(self.recientes(), [])
+        self.client.force_authenticate(self.beto)
+        self.assertEqual(self.recientes(), [])
+        inexistente = self.pedir(999999)
+        bloqueado = self.pedir(self.ana.pk)
+        self.assertEqual((bloqueado.status_code, bloqueado.json()), (inexistente.status_code, inexistente.json()))
+
+    def test_se_borra_a_los_30_dias(self):
+        Encuentro.objects.update(last_at=timezone.now() - timedelta(days=31))
+        self.assertEqual(self.pedir(self.beto.pk).status_code, 404)
+        self.assertEqual(self.recientes(), [])
+        self.assertEqual(Encuentro.objects.count(), 0)
+
+    def test_maximo_veinte(self):
+        for i in range(25):
+            services.registrar_encuentro(_crear_usuario(f'x{i}').pk, self.ana.pk, 'Pool')
+        self.assertEqual(len(self.recientes()), 20)
+
+
+class InvitacionTests(TransactionTestCase):
+    def setUp(self):
+        consumers._invitaciones_hechas.clear()
+        self.ana, self.beto, self.carla = _crear_usuario('ana'), _crear_usuario('beto'), _crear_usuario('carla')
+        low, high = sorted((self.ana.pk, self.beto.pk))
+        Friendship.objects.create(user_low_id=low, user_high_id=high)
+
+    async def conectar(self, user):
+        chef = WebsocketCommunicator(application, f'/ws/social/?token={RefreshToken.for_user(user).access_token}')
+        conectado, _ = await chef.connect()
+        self.assertTrue(conectado)
+        self.assertEqual((await chef.receive_json_from())['t'], 'hello')
+        return chef
+
+    async def test_solo_amigos_conectados_y_con_limite(self):
+        ana = await self.conectar(self.ana)
+        invitar = {'t': 'invite', 'to': self.beto.pk, 'room': 'ABC234', 'mode': 'Coop'}
+        await ana.send_json_to(invitar)
+        self.assertEqual((await ana.receive_json_from())['err'], 'no_conectado')
+        beto = await self.conectar(self.beto)
+        self.assertEqual((await ana.receive_json_from())['t'], 'presence')
+        await ana.send_json_to(invitar)
+        llego = await beto.receive_json_from()
+        self.assertEqual(
+            (llego['t'], llego['user_id'], llego['room'], llego['mode']), ('invite', self.ana.pk, 'ABC234', 'Coop'))
+        await ana.send_json_to({**invitar, 'to': self.carla.pk})
+        self.assertEqual((await ana.receive_json_from())['err'], 'no_son_amigos')
+        await ana.send_json_to({**invitar, 'room': '<x>'})
+        self.assertEqual((await ana.receive_json_from())['err'], 'invitacion_invalida')
+        for _ in range(3):
+            await ana.send_json_to(invitar)
+            await beto.receive_json_from()
+        await ana.send_json_to(invitar)
+        self.assertEqual((await ana.receive_json_from())['err'], 'muchas_invitaciones')
+        await ana.disconnect()
+        await beto.disconnect()

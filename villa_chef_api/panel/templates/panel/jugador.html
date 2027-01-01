@@ -13,7 +13,7 @@
     <span class="chef-id-sub">{{ j.chef_code }}</span>
     {% endif %}
     <p class="muted">
-      Personaje: {{ j.character_id }} · Versión: {{ j.client_version }} · Plataforma: {{ j.platform }}
+      Personaje: {{ j.character_id }} · Ayudante: {{ j.helper_character_id }} · Uniforme: {{ j.chef_outfit }} · Versión: {{ j.client_version }} · Plataforma: {{ j.platform }}
     </p>
   </div>
   <span class="status-pill {% if j.jugando %}online{% endif %}">{{ j.estado }}</span>

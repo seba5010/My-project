@@ -330,9 +330,8 @@ namespace VillaDelChef.EditorTests
 
             Assert.AreEqual(Vector2.zero, miracleRT.anchorMin, "MiracleHUDButton debe anclarse abajo-izquierda.");
             Assert.AreEqual(Vector2.zero, miracleRT.anchorMax, "MiracleHUDButton debe anclarse abajo-izquierda.");
-            Assert.AreEqual(MiracleHUDButton.MobileAnchoredY, miracleRT.anchoredPosition.y, 0.001f,
-                "En móvil, MiracleHUDButton debe ubicarse a y=230.");
-            Assert.AreEqual(230f, miracleRT.anchoredPosition.y, 0.001f);
+            Assert.GreaterOrEqual(miracleRT.anchoredPosition.y, MiracleHUDButton.MobileAnchoredY,
+                "En móvil, MiracleHUDButton va a y=230 o más arriba si el joystick es más alto.");
 
             Rect joystickRect = new Rect(touchCtrl.joystickBase.anchoredPosition, touchCtrl.joystickBase.sizeDelta);
             Rect miracleRect = new Rect(miracleRT.anchoredPosition, miracleRT.sizeDelta);

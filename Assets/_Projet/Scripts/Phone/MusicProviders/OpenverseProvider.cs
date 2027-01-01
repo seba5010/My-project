@@ -46,8 +46,9 @@ namespace VillaDelChef.Phone.MusicProviders
                 yield break;
             }
 
+            // Sin cuenta, Openverse acepta como máximo 20 por página; con más responde 401.
             string url = "https://api.openverse.org/v1/audio/?q=" +
-                         UnityWebRequest.EscapeURL(request.query) + "&license=cc0,by&page_size=35";
+                         UnityWebRequest.EscapeURL(request.query) + "&license=cc0,by&page_size=20";
             using (var web = UnityWebRequest.Get(url))
             {
                 web.timeout = 20;

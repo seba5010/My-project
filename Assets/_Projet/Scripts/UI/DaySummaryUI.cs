@@ -639,7 +639,9 @@ namespace VillaDelChef.UI
                 ? $"luz, agua y gas en {(dias == 1 ? "1 día" : $"{dias} días")} (aprox. {ChileanCurrency.Format(estimado)})"
                 : string.Empty;
             string parteCuotas = cuotas > 0
-                ? $"cuotas CTM por {ChileanCurrency.Format(cuotas)}"
+                ? (PrestamoSucursal.Cantidad > 0
+                    ? $"cuotas de préstamos por {ChileanCurrency.Format(cuotas)}"
+                    : $"cuotas CTM por {ChileanCurrency.Format(cuotas)}")
                 : string.Empty;
 
             if (!string.IsNullOrEmpty(parteBoleta) && !string.IsNullOrEmpty(parteCuotas))

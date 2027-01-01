@@ -29,6 +29,8 @@ CAMPOS_ACTUALIZABLES = (
     'vs_cpu_losses',
     'vs_cpu_draws',
     'character_id',
+    'helper_character_id',
+    'chef_outfit',
     'client_version',
     'platform',
 )
@@ -56,6 +58,8 @@ class StatsReportSerializer(serializers.Serializer):
     vs_cpu_losses = serializers.IntegerField(min_value=0, max_value=100_000_000, required=False, default=0)
     vs_cpu_draws = serializers.IntegerField(min_value=0, max_value=100_000_000, required=False, default=0)
     character_id = serializers.CharField(max_length=64, required=False, allow_blank=True, default='')
+    helper_character_id = serializers.CharField(max_length=64, required=False, allow_blank=True, default='')
+    chef_outfit = serializers.CharField(max_length=16, required=False, allow_blank=True, default='')
     client_version = serializers.CharField(max_length=32, required=False, allow_blank=True, default='')
     platform = serializers.CharField(max_length=32, required=False, allow_blank=True, default='')
 

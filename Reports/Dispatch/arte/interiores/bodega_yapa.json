@@ -1,200 +1,206 @@
 {
  "id": "bodega_yapa",
  "nombre": "Bodega La Yapa",
- "anchoPx": 576,
- "altoPx": 416,
+ "anchoPx": 736,
+ "altoPx": 512,
  "fondo": "Interiores/bodega_yapa_fondo",
- "entradaX": 288,
- "entradaY": 34,
+ "entradaX": 368,
+ "entradaY": 44,
  "salida": {
-  "x": 262,
+  "x": 346,
   "y": 0,
-  "ancho": 52,
+  "ancho": 44,
   "alto": 14
  },
  "muros": [
   {
    "x": 0,
-   "y": 310,
-   "ancho": 576,
-   "alto": 106
+   "y": 320,
+   "ancho": 736,
+   "alto": 192
   },
   {
    "x": 0,
    "y": 0,
    "ancho": 8,
-   "alto": 416
+   "alto": 512
   },
   {
-   "x": 568,
+   "x": 728,
    "y": 0,
    "ancho": 8,
-   "alto": 416
+   "alto": 512
   },
   {
    "x": 0,
    "y": 0,
-   "ancho": 260,
+   "ancho": 346,
    "alto": 18
   },
   {
-   "x": 316,
+   "x": 390,
    "y": 0,
-   "ancho": 260,
+   "ancho": 346,
    "alto": 18
   }
  ],
  "muebles": [
   {
-   "sprite": "Interiores/bodega_yapa_rack_a",
-   "x": 14,
-   "pieY": 226,
-   "desdePieSprite": 5,
+   "sprite": "Interiores/bodega_yapa_feria_a",
+   "x": 20,
+   "pieY": 158,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 3,
+    "x": 6,
     "y": 0,
-    "ancho": 125,
-    "alto": 16
+    "ancho": 201,
+    "alto": 44
    }
   },
   {
-   "sprite": "Interiores/bodega_yapa_rack_b",
-   "x": 432,
-   "pieY": 226,
-   "desdePieSprite": 5,
+   "sprite": "Interiores/bodega_yapa_t_a",
+   "x": 268,
+   "pieY": 236,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 3,
+    "x": 7,
     "y": 0,
-    "ancho": 125,
-    "alto": 16
-   }
-  },
-  {
-   "sprite": "Interiores/bodega_yapa_meson",
-   "x": 166,
-   "pieY": 214,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 3,
-    "y": 0,
-    "ancho": 236,
+    "ancho": 91,
     "alto": 28
    }
   },
   {
-   "sprite": "Interiores/bodega_yapa_isla0",
-   "x": 48,
-   "pieY": 132,
-   "desdePieSprite": 5,
+   "sprite": "Interiores/bodega_yapa_t_b",
+   "x": 378,
+   "pieY": 236,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 4,
+    "x": 7,
     "y": 0,
-    "ancho": 112,
-    "alto": 30
+    "ancho": 91,
+    "alto": 28
    }
   },
   {
-   "sprite": "Interiores/bodega_yapa_isla0",
-   "x": 406,
-   "pieY": 64,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 112,
-    "alto": 30
-   }
-  },
-  {
-   "sprite": "Interiores/bodega_yapa_isla1",
-   "x": 226,
-   "pieY": 132,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 112,
-    "alto": 30
-   }
-  },
-  {
-   "sprite": "Interiores/bodega_yapa_isla1",
-   "x": 48,
-   "pieY": 64,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 112,
-    "alto": 30
-   }
-  },
-  {
-   "sprite": "Interiores/bodega_yapa_isla2",
-   "x": 406,
-   "pieY": 132,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 112,
-    "alto": 30
-   }
-  },
-  {
-   "sprite": "Interiores/bodega_yapa_sacos",
-   "x": 128,
-   "pieY": 18,
-   "desdePieSprite": 5,
+   "sprite": "Interiores/bodega_yapa_caja",
+   "x": 540,
+   "pieY": 224,
+   "desdePieSprite": 6,
    "colisionador": {
     "x": 5,
     "y": 0,
-    "ancho": 84,
-    "alto": 20
+    "ancho": 123,
+    "alto": 34
    }
   },
   {
-   "sprite": "Interiores/bodega_yapa_sacos",
-   "x": 462,
-   "pieY": 18,
-   "desdePieSprite": 5,
+   "sprite": "Interiores/bodega_yapa_t_c",
+   "x": 610,
+   "pieY": 98,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 5,
+    "x": 7,
     "y": 0,
-    "ancho": 84,
-    "alto": 20
+    "ancho": 91,
+    "alto": 28
    }
   },
   {
-   "sprite": "Interiores/bodega_yapa_sacos",
-   "x": 14,
-   "pieY": 18,
-   "desdePieSprite": 5,
+   "sprite": "Interiores/bodega_yapa_t_a",
+   "x": 500,
+   "pieY": 98,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 5,
+    "x": 7,
     "y": 0,
-    "ancho": 84,
-    "alto": 20
+    "ancho": 91,
+    "alto": 28
+   }
+  },
+  {
+   "sprite": "Interiores/bodega_yapa_carro",
+   "x": 262,
+   "pieY": 118,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 46,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/bodega_yapa_carro0",
+   "x": 40,
+   "pieY": 44,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 46,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/bodega_yapa_carro0",
+   "x": 74,
+   "pieY": 32,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 46,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/bodega_yapa_carro",
+   "x": 176,
+   "pieY": 40,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 46,
+    "alto": 16
    }
   }
  ],
  "personas": [
   {
    "personaje": "mesero_barba",
-   "x": 340,
-   "pieY": 248,
+   "x": 520,
+   "pieY": 230,
    "mirada": "abajo"
   }
  ],
  "puntos": [
   {
    "id": "caja",
-   "x": 386,
-   "y": 200,
-   "radio": 30,
+   "x": 518,
+   "y": 206,
+   "radio": 38,
    "texto": "Hablar",
    "accion": "decir",
    "dice": "Le pongo un pan más por si acaso. Esa es la yapa."
+  },
+  {
+   "id": "fruta",
+   "x": 126,
+   "y": 142,
+   "radio": 44,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Los plátanos vienen de lejos. Las paltas, del patio de la vecina."
+  },
+  {
+   "id": "pallet",
+   "x": 372,
+   "y": 220,
+   "radio": 40,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Cuarenta kilos de arroz. Con la yapa, cuarenta y uno."
   }
  ]
 }

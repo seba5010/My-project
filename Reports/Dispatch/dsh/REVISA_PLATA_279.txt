@@ -1,0 +1,14 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres ni edites archivos del juego. Solo LEE codigo y escribe UN informe nuevo.
+
+TAREA: revision de errores en todo lo que mueve plata del juego y es nuevo. Archivos (dentro de Assets/_Projet/Scripts): Economy/DepositoPlazo.cs, Economy/PrestamoSucursal.cs, Save/SaveData_BancoSucursal.cs, UI/EjecutivosBancoUI.cs, y las carpetas UI/Pool, UI/Casino y las clases que ellas usan para cobrar o pagar (busca PoolCuenta, apuestas del pool, cuenta del casino, Tragamonedas, SuperPichanga, JuntaYGana).
+
+BUSCA SOLO fallas reales con un caso concreto que las produzca:
+1. plata que se descuenta dos veces, se paga dos veces o se pierde al cerrar la ventana, cambiar de escena, apretar dos veces rapido, cerrar el juego o perder la conexion a mitad de una apuesta.
+2. saldo que pueda quedar negativo o bajo la caja minima de 10.000.
+3. topes que no se respetan: perdida diaria del casino 20.000, 3 partidas pagadas de Junta y Gana por dia, 4 apuestas de pool por dia, 3 depositos y 500.000 en total, un prestamo a la vez, recargo maximo 20 por ciento.
+4. ventanas que dejan al jugador sin poder moverse al cerrarlas, eventos que no se desuscriben, corrutinas que siguen cuando la ventana se cierra.
+5. contadores diarios que no se reinician o se reinician al recargar la partida.
+
+Para cada falla: archivo y linea, caso paso a paso, que pasa y que deberia pasar, y un arreglo minimo. Antes de anotarla vuelve a leer el codigo para comprobar que de verdad ocurre; si algo ya lo impide, no la anotes. Es mejor entregar 3 fallas seguras que 20 dudosas. Si no hay, dilo.
+
+ENTREGA: Reports/L4_12/REVISA_PLATA_279.md en espanol. No digas que probaste nada que no pudiste ejecutar.

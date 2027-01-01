@@ -136,6 +136,24 @@ class ProgressPublicAPITests(TestCase):
         payload = str(response.data)
         self.assertNotIn('@', payload)
 
+    def test_characters_incluye_ayudante_y_uniformes(self):
+        from stats.models import PlayerStats
+        PlayerStats.objects.create(user=self.user, character_id='alex', helper_character_id='conny', chef_outfit='ChefBlack')
+        PlayerStats.objects.create(user=self.other, character_id='zack', helper_character_id='conny', chef_outfit='ChefWhite')
+        response = self.anon_client.get(CHARACTERS_URL)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('helper_entries', response.data)
+        self.assertIn('outfit_counts', response.data)
+        helpers = {e['character_id']: e['count'] for e in response.data['helper_entries']}
+        self.assertEqual(helpers.get('conny'), 2)
+        self.assertEqual(response.data['outfit_counts']['black'], 1)
+        self.assertEqual(response.data['outfit_counts']['white'], 1)
+        self.assertIn('outfit_top', response.data)
+        self.assertEqual(response.data['outfit_top']['black']['character_id'], 'alex')
+        self.assertEqual(response.data['outfit_top']['black']['count'], 1)
+        self.assertEqual(response.data['outfit_top']['white']['character_id'], 'zack')
+        self.assertEqual(response.data['outfit_top']['white']['count'], 1)
+
 
 class ProgressLevelTests(TestCase):
     DATOS = {'level': 4, 'xp': 120, 'reputation': 30, 'day': 6, 'character_id': 'camilo'}

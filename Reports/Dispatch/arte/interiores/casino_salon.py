@@ -71,6 +71,34 @@ def gran_mesa():                                                 # gabinete anch
     for y in range(112,126): [f.px(cx+e,y,ramp(VIO,.72+.2*abs(e)/50)) for e in range(-48,49) if (abs(e)/49)**6+(abs(y-119)/7.5)**4<1]
     for i in range(7): simbolo(f,cx-45+i*14,115,i)
     neon(f,lambda t:(cx-59,38+t),0,84,'d8ffff','30c8ff',20); neon(f,lambda t:(cx+58,38+t),0,84,'d8ffff','30c8ff',20); return f,by,(14,138,22)
+def pichanga():                                                  # maquina Super Pichanga: tablero de luces arriba y mesa de vidrio inclinada adelante
+    f=Fa(84,150,41); by=143; cx=42; suelo(f,6,78,by-2,7,150); S2='Reports/Dispatch/arte/casino2/salida/'
+    T=Image.open(S2+'pinball_tablero.png').convert('RGB').resize((58,58),Image.LANCZOS); T=T.load(); m=Image.open(S2+'pinball_mesa.png').convert('RGBA'); fo=Image.new('RGBA',m.size,(30,90,46,255)); fo.alpha_composite(m); Mp=fo.convert('RGB').resize((60,44),Image.LANCZOS).load()
+    for y in range(14,96):                                       # mueble de atras
+        t=(y-14)/82; w=33-3.0*math.sin(max(0,(t-.72)/.28)*math.pi)
+        for e in range(-round(w),round(w)+1): u=e/w; f.px(cx+e,y,ramp(CEL,max(0,min(.99,.42+.20*u+.16*t+(.24 if u>.94 else 0)-(.26 if -.97<u<-.88 else 0)+r(.02)))))
+    for x in range(cx-36,cx+37):                                 # copete con forma de arco y pelotas
+        u=(x-cx)/36; y0=round(3+9*abs(u)**2.4)
+        for y in range(y0,20): f.px(x,y,ramp(ORO,.05+.5*(u+1)/2) if y<y0+2 or y>17 else ramp(['2c78e0','1a3c98','0c1a52'],.05+.6*(y-y0)/15+r(.02)))
+    t='PICHANGA'; f.txt(t,cx-f.ancho(t,L3)//2,9,'fff2a8','0a1440',L3)
+    for i in range(11): u=-1+2*i/10; foco(f,round(cx+33*u),round(5+9*abs(u)**2.4),('fff2a0','ff9ad8','7af0ff')[i%3])
+    f.R(cx-31,20,cx+30,81,ORO[3]); f.R(cx-31,20,cx+30,20,ORO[0]); f.R(cx-31,20,cx-31,81,ORO[1]); [f.px(cx-29+i,22+j,'%02x%02x%02x'%T[i,j]) for i in range(58) for j in range(58)]
+    [f.P.__setitem__((cx-8+q,24+q),mez(f.P[cx-8+q,24+q],c('ffffff'),.28)) for q in range(34)]
+    for y in range(84,122):                                      # mesa inclinada: mas ancha al frente
+        t=(y-84)/37; w=29+9*t
+        for e in range(-round(w),round(w)+1):
+            a=abs(e)/w
+            if a>.90: f.px(cx+e,y,ramp(ORO,.08+.3*(e>0)+.3*(a-.9)*10*(e>0)))
+            else: k=Mp[min(59,int((e/w/.90+1)/2*60)),min(43,int(t*43))]; f.px(cx+e,y,'%02x%02x%02x'%k)
+    [f.P.__setitem__((cx-20+q//2,87+q),mez(f.P[cx-20+q//2,87+q],c('ffffff'),.4)) for q in range(30)]; [f.P.__setitem__((cx-18+q//2,87+q),mez(f.P[cx-18+q//2,87+q],c('ffffff'),.25)) for q in range(30)]
+    for y in range(122,131): [f.px(cx+e,y,ramp(CEL if y>123 else ORO,max(0,min(.99,.10+.07*(y-122)+.2*(e+38)/76)))) for e in range(-39+(y-122)//4,40-(y-122)//4)]
+    for i,k in enumerate(('d83a44','e88a2c','2c8a4c','8a4cb8','3c4c5c','2c78c8','e05a9a','6a4a32')): f.R(cx-34+i*6,125,cx-31+i*6,127,k); f.R(cx-34+i*6,125,cx-32+i*6,125,'ffffff')
+    for i,k in enumerate(('ff4a4a','4aa8ff','ff4a4a')): mancha(f,cx+19+i*6,126,2.6,2.2,lambda a:1,['ffffff',k,'40101a'])
+    for s in(-1,1):                                              # patas cromadas
+        for y in range(131,by): [f.px(round(cx+s*(33+(y-131)*.18)+e),y,ramp(MET,.12+.25*(e+1))) for e in(-1,0,1,2)]
+        mancha(f,cx+s*35,by-1,4,2,lambda a:1,NEG)
+    for y in range(131,137): [f.mul(cx+e,y,.7) for e in range(-30,31)]
+    f.R(cx+34,112,cx+37,121,MET[2]); mancha(f,cx+38,118,3,3,lambda a:1,['ffffff','ff8a8a','e8203a','8a0c20']); return f,by,(5,79,46)
 def piso_taburete(ks,seed=3):                                    # taburete giratorio acolchado
     f=Fa(30,40,seed); by=35; suelo(f,5,24,by-1,4,130); mancha(f,15,by-3,9,3.6,lambda a:1,MET); f.R(13,14,16,by-4,MET[2]); f.R(13,14,13,by-4,MET[0]); f.R(16,14,16,by-4,MET[4]); mancha(f,15,by-10,6.4,2,lambda a:1,MET)
     mancha(f,15,13,11.4,5.4,lambda a:1+.02*math.sin(a*8),K(ks)[1:],a=.40); mancha(f,15,9.5,11.2,5.2,lambda a:1+.02*math.sin(a*8),ks,a=.28); f.px(15,9,K(ks)[4]); [f.px(15+q,8+abs(q)//3,K(ks)[3]) for q in(-6,-3,3,6)]; return f,by,(8,21,7)
@@ -131,7 +159,7 @@ def arana(f,cx,y,g=1.0):                                         # lampara de la
         if n<2: [ (f.R(cx+i,y+dy-6,cx+i+1,y+dy-3,'fff8e0'),foco(f,cx+i,y+dy-8,'ffdf80')) for i in range(-rr+3,rr-1,9)]
     brillo(f,cx,y+16,48,34,'ffe8a0',.22)
 def casino():
-    W,H,YM=704,480,132; S=Salon('casino_peso_perdido','Casino El Peso Perdido',W,H); f=Fa(W,H,77); S.YM=YM
+    W,H,YM=704,560,132; S=Salon('casino_peso_perdido','Casino El Peso Perdido',W,H); f=Fa(W,H,77); S.YM=YM
     # muro: terciopelo plisado, friso dorado y zocalo de madera
     for x in range(W):
         p=(x%22)/22
@@ -193,16 +221,17 @@ def casino():
     for i,(x,_) in enumerate(LA+LB): S.pon(f'taburete{i%2+1}',x+15,313)
     S.pieza('gran',gran_mesa()); S.pon('gran',cx-76,214)
     S.pieza('caja',caja_casino()); S.pon('caja',30,172); S.pieza('repisa',repisa()); S.pon('repisa',W-182,137); S.pieza('barra',barra()); S.pon('barra',W-182,172)
-    S.pieza('mesita',mesita()); [S.pon('mesita',x,y) for x,y in((150,398),(W-202,398))]
+    S.pieza('mesita',mesita()); S.pon('mesita',W-202,440); S.pieza('pichanga',pichanga()); S.pon('pichanga',104,474); S.pon('pichanga',196,474)
     for n,cara in(('este','este'),('oeste','oeste')): S.pieza('silla_'+n,silla_tapiz(VIO,cara,ORO))
-    for x,y in((150,398),(W-202,398)): S.pon('silla_este',x-34,y+2); S.pon('silla_oeste',x+46,y+2)
-    S.pieza('palma',palmera(9,118,156)); S.pon('palma',-52,446); S.pon('palma',W-104,446)
+    for x,y in((W-202,440),): S.pon('silla_este',x-34,y+2); S.pon('silla_oeste',x+46,y+2)
+    S.pieza('palma',palmera(9,118,156)); S.pon('palma',-56,530); S.pon('palma',W-100,530)
     S.pieza('mata',monstera(5,.72,mac=ORO)); S.pon('mata',cx-132,214); S.pon('mata',cx+50,214)
-    S.pieza('poste',poste()); [S.pon('poste',cx+s*62-9,y) for s in(-1,1) for y in(330,384)]
+    S.pieza('poste',poste()); [S.pon('poste',cx+s*62-9,y) for s in(-1,1) for y in(330,390,450)]
     S.gente('garzona_trenza',96,146,0); S.gente('mesero_barba',W-106,148,0); S.gente('guardia_banco',cx+62,H-34,0)
     S.muro(30,136,162,168); S.muro(W-182,136,W-32,168)
     # que se puede hacer
     for i,(x,_) in enumerate(LA+LB): S.punto(f'maquina{i+1}',x+30,322,'@tragamonedas','Jugar tragamonedas',26)
+    for i,x in enumerate((146,238)): S.punto(f'pichanga{i+1}',x,488,'@pichanga','Jugar Súper Pichanga',30)
     S.punto('junta',cx,234,'@junta_gana','Jugar Junta y Gana',46)
     S.punto('caja',96,190,'Bienvenido al Peso Perdido. Aquí se juega por gusto: fija cuánto vas a gastar antes de empezar y, si se acaba, a otra cosa. La casa gana casi siempre, por eso tiene alfombra.','Hablar en la caja',34)
     S.punto('barra',W-106,190,'Aquí no se vende alcohol a los que juegan. Tengo jugo natural, bebida y papas fritas. Y un consejo gratis: el que persigue lo que perdió, pierde dos veces.','Hablar en la barra',34)

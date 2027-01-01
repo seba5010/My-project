@@ -106,7 +106,54 @@ namespace VillaDelChef.Social
         public bool more;
     }
 
+    /// <summary>Transferencia de plata del juego entre amigos (pendiente, recibida o devuelta).</summary>
+    [Serializable]
+    public sealed class SocialTransferencia
+    {
+        public long id;
+        public long from_user_id;
+        public long to_user_id;
+        public string from_name = "";
+        public string to_name = "";
+        public int amount;
+        public string estado = "pendiente";
+        public string client_id = "";
+        public string created_at = "";
+        public string resolved_at = "";
+    }
+
+    /// <summary>Respuesta de GET /api/v1/social/transfers.</summary>
+    [Serializable]
+    public sealed class SocialTransferenciasPage
+    {
+        public SocialTransferencia[] transfers;
+        public long saldo;
+    }
+
+    /// <summary>Respuesta de POST /api/v1/social/transfers/{id}/receive.</summary>
+    [Serializable]
+    public sealed class SocialTransferenciaCobro
+    {
+        public SocialTransferencia transfer;
+        public bool acreditado;
+    }
+
     // ---------- Cuerpos de envío HTTP ----------
+
+    [Serializable]
+    public sealed class SocialSendTransferBody
+    {
+        public long to_user_id;
+        public int amount;
+        public string client_id = "";
+        public int balance;
+    }
+
+    [Serializable]
+    public sealed class SocialReceiveTransferBody
+    {
+        public int balance;
+    }
 
     [Serializable]
     public sealed class SocialPatchProfileBody
@@ -183,6 +230,49 @@ namespace VillaDelChef.Social
         public string reason = "";
         public string err = "";
         public string detail = "";
+        public string room = "";
+        public string mode = "";
+        public int transfers;
+        public SocialTransferencia transfer;
+    }
+
+    /// <summary>Persona con quien se compartió sala (GET social/recent).</summary>
+    [Serializable]
+    public sealed class SocialRecent
+    {
+        public long user_id;
+        public string name = "";
+        public string character_id = "";
+        public int level = 1;
+        public string mode = "";
+        public string played_at = "";
+        public string relacion = "ninguna";
+    }
+
+    [Serializable]
+    public sealed class SocialRecentResponse
+    {
+        public SocialRecent[] recent;
+    }
+
+    [Serializable]
+    public sealed class SocialWsInvite
+    {
+        public string t = "invite";
+        public long to;
+        public string room = "";
+        public string mode = "";
+    }
+
+    /// <summary>Invitación recibida: vale 60 s desde que llegó.</summary>
+    public sealed class SocialInvitacion
+    {
+        public long UserId;
+        public string Name = "";
+        public string CharacterId = "";
+        public string Room = "";
+        public string Mode = "";
+        public double Vence;
     }
 
     [Serializable]

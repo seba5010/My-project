@@ -508,10 +508,12 @@ namespace VillaDelChef.Building
                     }
                     else
                     {
-                        float colHeight = Mathf.Min(depth * cell * 0.34f, 0.62f);
-                        float colOffsetY = -depth * cell * 0.5f + colHeight * 0.5f + 0.08f * cell;
-                        box.size = new Vector2((width * cell * 0.70f) / Mathf.Max(0.001f, Mathf.Abs(scale.x)), colHeight / Mathf.Max(0.001f, Mathf.Abs(scale.y)));
-                        box.offset = new Vector2(0f, colOffsetY / Mathf.Max(0.001f, Mathf.Abs(scale.y)));
+                        // Collider sólido casi del tamaño de la casilla: bloquea atravesar el mueble
+                        // pero deja un margen pequeño para no trabar al jugador en bordes.
+                        float colWidth = width * cell * 0.9f;
+                        float colHeight = depth * cell * 0.9f;
+                        box.size = new Vector2(colWidth / Mathf.Max(0.001f, Mathf.Abs(scale.x)), colHeight / Mathf.Max(0.001f, Mathf.Abs(scale.y)));
+                        box.offset = Vector2.zero;
                     }
                 }
             }

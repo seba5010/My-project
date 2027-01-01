@@ -89,7 +89,7 @@ namespace VillaDelChef.Environment
             EnsureGroundPuddle();
 
             if (lampRenderer == null) lampRenderer = GetComponent<SpriteRenderer>();
-            if (lampRenderer != null)
+            if (lampRenderer != null && GetComponent<VillaDelChef.URBAN.WindowLightController>() == null)
             {
                 Sprite targetSprite = active ? (lampLit != null ? lampLit : lampOff) : lampOff;
                 if (targetSprite != null && lampRenderer.sprite != targetSprite)
@@ -142,15 +142,12 @@ namespace VillaDelChef.Environment
                     glowRenderer.sprite = (Resources.Load<Sprite>("Decorations/fx_light_halo_soft_radial") is var spriteRef && spriteRef != null ? spriteRef
                                        : (Resources.Load<Sprite>("Decorations/light_halo_warm") is var spriteRef2 && spriteRef2 != null ? spriteRef2
                                        : CreateSoftRadialHaloSprite(64)));
-                    Shader unlit = (Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") is var shaderRef && shaderRef != null ? shaderRef : Shader.Find("Sprites/Default"));
-                    if (unlit != null)
-                    {
-                        glowRenderer.sharedMaterial = new Material(unlit) { hideFlags = HideFlags.HideAndDontSave };
-                    }
+                    Material luz = MaterialDeLuz();
+                    if (luz != null) glowRenderer.sharedMaterial = luz;
                     _glowVisualConfigured = true;
                 }
-                glowRenderer.sortingOrder = 6;
-                glowRenderer.color = warmLightColor;
+                glowRenderer.sortingOrder = lampRenderer != null ? Mathf.Min(5, lampRenderer.sortingOrder - 1) : 5;
+                glowRenderer.color = new Color(warmLightColor.r, warmLightColor.g, warmLightColor.b, warmLightColor.a * 0.55f); // halo suave: se ve la calle detrás
             }
 
             if (nightGlow != null)
@@ -225,16 +222,25 @@ namespace VillaDelChef.Environment
                 {
                     puddleSR.sprite = (Resources.Load<Sprite>("Decorations/fx_light_halo_soft_ellipse") is var spriteRef && spriteRef != null ? spriteRef
                                    : Resources.Load<Sprite>("Decorations/fx_light_halo_soft_radial"));
-                    Shader unlit = (Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") is var shaderRef && shaderRef != null ? shaderRef : Shader.Find("Sprites/Default"));
-                    if (unlit != null)
-                    {
-                        puddleSR.sharedMaterial = new Material(unlit) { hideFlags = HideFlags.HideAndDontSave };
-                    }
+                    Material luz = MaterialDeLuz();
+                    if (luz != null) puddleSR.sharedMaterial = luz;
                     _groundPuddleVisualConfigured = true;
                 }
                 puddleSR.sortingOrder = 3;
                 puddleSR.color = groundPuddleColor;
             }
+        }
+
+        private static Material _materialDeLuz;
+
+        /// <summary>Un solo material para todos los faroles: se dibujan juntos y no se acumulan al cambiar de sección.</summary>
+        private static Material MaterialDeLuz()
+        {
+            if (_materialDeLuz != null) return _materialDeLuz;
+            Shader sinLuz = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default");
+            if (sinLuz == null) sinLuz = Shader.Find("Sprites/Default");
+            if (sinLuz != null) _materialDeLuz = new Material(sinLuz) { hideFlags = HideFlags.HideAndDontSave };
+            return _materialDeLuz;
         }
 
         private static Sprite cachedHalo;

@@ -1,0 +1,17 @@
+El dueño del juego Villa del Chef te pide activar el MODO BROWSER (tu herramienta de navegador, browser_subagent o la que tengas) y sacar capturas de pantalla del Hospital San Juan de Dios de Vicuña, Chile, y de su Urgencia, en Google Maps y Street View. Sirven solo como referencia privada para dibujarlo fiel; no se publican.
+Las direcciones exactas están en la columna url de este archivo: D:\escritorio\juego creado\My project\_Drop_Archive\ReferenciasLocales\78_Hospital_San_Juan_de_Dios\fuentes.csv
+CAPTURAS, ventana de 1600x900 o mayor, esperando a que la imagen cargue nítida y cerrando avisos (si Google pide aceptar cookies elige Rechazar todo). No inicies sesión en ninguna cuenta:
+01_satelite: vista satélite de la manzana completa (Arturo Prat, Independencia, San Martín, Pinto), lo más cerca posible donde quepa entera.
+02_satelite_cerca: los techos de los pabellones de cerca.
+03_frontis: Street View por Arturo Prat, entrada principal de frente con la marquesina.
+04_frontis_izquierda y 05_frontis_derecha: avanzando por la misma calle hacia cada lado, para ver TODO el largo del edificio.
+06_ala_noreste: el ala derecha, la estatua, la reja.
+07_esquina_independencia: desde la esquina de Prat con Independencia.
+08_independencia: el costado norte por calle Independencia.
+09_urgencia_frente: Street View por San Martín, portón de Urgencia de frente.
+10_urgencia_izquierda y 11_urgencia_derecha: el mismo costado hacia cada lado.
+12 en adelante: fotos subidas en las fichas de Google Maps del hospital y de Urgencia que muestren el EDIFICIO por fuera (máximo 6; ninguna donde se reconozcan personas de cerca ni interiores con pacientes).
+GUARDA los PNG en: D:\escritorio\juego creado\My project\_Drop_Archive\ReferenciasLocales\78_Hospital_San_Juan_de_Dios\ con esos nombres (01_satelite.png, etc.). Abre cada captura y comprueba que se vea el hospital y no una pantalla negra, de carga o de otro lugar; si salió mal repítela hasta 3 veces.
+AL TERMINAR escribe en esa carpeta CAPTURAS.md con una línea por imagen: NOMBRE | dirección web | fecha de la toma que muestra Google | qué se ve (volumen, techo, colores, puertas, ventanas, reja, árboles) | hacia qué lado mira la cámara. Después agrega PLANO: cómo están puestos los pabellones vistos desde arriba (cuántos, orientación, largo aproximado en metros, dónde quedan patios, entrada, Urgencia, estacionamiento de ambulancias).
+Si no tienes navegador disponible dilo en CAPTURAS.md con el mensaje exacto del error y termina; no inventes capturas ni las dibujes.
+PROHIBIDO: git, borrar archivos, instalar paquetes, abrir Unity, generar imágenes, tocar Assets o cualquier otro archivo.

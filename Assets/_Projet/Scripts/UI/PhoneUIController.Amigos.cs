@@ -5,7 +5,9 @@ using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using VillaDelChef.Network.Transport;
 using VillaDelChef.Social;
+using VillaDelChef.UI.Multiplayer;
 
 namespace VillaDelChef.UI
 {
@@ -35,6 +37,9 @@ namespace VillaDelChef.UI
         private bool _socialCargandoBloqueados;
         private bool _socialBloqueadosCargados;
         private bool _socialCargandoChat;
+        private bool _socialFalloAmigos;
+        private bool _socialFalloBloqueados;
+        private bool _socialFalloChat;
         private bool _socialEnviandoMensaje;
         private bool _socialBorrandoCuenta;
         private string _socialCodigoEntrada = "";
@@ -159,7 +164,7 @@ namespace VillaDelChef.UI
             if (_socialCodeInput != null) _socialCodigoEntrada = _socialCodeInput.text ?? _socialCodigoEntrada;
             BeginScreen(View.Amigos, "AMIGOS");
             LimpiarFocoConversacionSocial();
-            if (!yaEnAmigos || _socialConfirmacionAccion != "delete_account") ResetearConfirmacionSocial();
+            if (!yaEnAmigos || (_socialConfirmacionAccion != "delete_account" && _socialConfirmacionAccion != "block_recent")) ResetearConfirmacionSocial();
 
             if (!SocialClient.HayServidorDisponible)
             {
@@ -175,9 +180,12 @@ namespace VillaDelChef.UI
             if (!_socialBorrandoCuenta)
             {
                 cliente.PermitirReconexionTrasBorrado();
-                cliente.Conectar();
+                // Abrir la pantalla fuerza un intento; los repintados no.
+                if (!yaEnAmigos && !cliente.EstaConectado && !cliente.EstaConectando) cliente.Reintentar();
+                else cliente.Conectar();
+                if (!yaEnAmigos) EsperaServidor.Forzar();
 
-                if (!_socialDatosCargados && !_socialCargandoAmigos)
+                if (!_socialDatosCargados && !_socialCargandoAmigos && (!yaEnAmigos || !_socialFalloAmigos))
                 {
                     _ = RefrescarAmigosAsync();
                 }
@@ -185,16 +193,16 @@ namespace VillaDelChef.UI
 
             RenderBarraLlamadaActiva();
 
-            if (!cliente.EstaConectado && !_socialCargandoAmigos)
+            if ((!cliente.EstaConectado || _socialFalloAmigos) && !_socialCargandoAmigos)
             {
                 RectTransform offCard = AddCard("SocialOfflineCard", 96, new Color(1f, 0.94f, 0.86f, 1f));
                 CrearColumnaTarjeta(offCard, 22, 16, 6);
                 AjustarTarjetaAlContenido(offCard, 96f);
-                AddLabel(offCard, cliente.EstaConectando ? "Conectando con el servidor..." : "Sin conexión con el servidor", 16, TextAnchor.MiddleLeft, GoldenTitle, true, 24);
+                AddLabel(offCard, cliente.EstaConectando && !_socialFalloAmigos ? "Conectando con el servidor..." : EsperaServidor.Mensaje, 16, TextAnchor.MiddleLeft, GoldenTitle, true, 24);
                 RectTransform orow = CrearFilaEnPadre(offCard, "OfflineRetryRow", 44);
                 CreateSmallPillButton(orow, "REINTENTAR", () =>
                 {
-                    cliente.Conectar();
+                    cliente.Reintentar();
                     _ = RefrescarAmigosAsync();
                 }, WarmAmber, 38f);
             }
@@ -220,7 +228,7 @@ namespace VillaDelChef.UI
                 GUIUtility.systemCopyBuffer = cliente.MiPerfil.code;
                 SetStatus("Código copiado: " + cliente.MiPerfil.code);
             }, EmeraldGreen, 40f);
-            CreateSmallPillButton(codeActions, "BLOQUEADOS", ShowBloqueados, WarmAmber, 40f);
+            CreateSmallPillButton(codeActions, _socialBloqueadosCargados ? $"BLOQUEADOS ({cliente.Bloqueados.Count})" : "BLOQUEADOS", ShowBloqueados, WarmAmber, 40f);
 
             RectTransform muteRow = CrearFilaEnPadre(codeCard, "MuteNoticesRow", 42);
             bool silenciados = AvisoSocialUI.Silenciados;
@@ -250,7 +258,7 @@ namespace VillaDelChef.UI
 
             RectTransform addBtnRow = CrearFilaEnPadre(addCard, "AddFriendBtnRow", 44);
             CreateSmallPillButton(addBtnRow, "AGREGAR", () => _ = EnviarSolicitudDesdeUIAsync(codeInput.text), EmeraldGreen, 40f);
-            CreateSmallPillButton(addBtnRow, "ACTUALIZAR", () => _ = RefrescarAmigosAsync(), SageLight, 40f);
+            CreateSmallPillButton(addBtnRow, "ACTUALIZAR", () => { EsperaServidor.Forzar(); _ = RefrescarAmigosAsync(); }, SageLight, 40f);
 
             // 3. Solicitudes recibidas
             if (cliente.SolicitudesEntrantes.Count > 0)
@@ -295,7 +303,10 @@ namespace VillaDelChef.UI
                 {
                     ConstruirTarjetaAmigo(amigo);
                 }
+                AddInfoText("Toca un amigo para ELIMINAR AMIGO o BLOQUEAR.", 40);
             }
+
+            ConstruirRecientesSociales(cliente);
 
             // 6. Borrar mi cuenta del servidor (doble pulsación, sin tocar la partida de este equipo)
             RectTransform deleteCard = AddCard("DeleteAccountCard", 160, new Color(1f, 0.94f, 0.93f, 1f));
@@ -423,6 +434,46 @@ namespace VillaDelChef.UI
             openProfile.onClick.AddListener(() => ShowAmigoPerfil(friendId));
         }
 
+        private void ConstruirRecientesSociales(SocialClient cliente)
+        {
+            if (cliente.Recientes.Count == 0) return;
+            AddLabel(AddCard("RecentHeader", 36, Color.clear), "RECIENTES", 16, TextAnchor.MiddleLeft, DarkText, true, 32);
+            foreach (SocialRecent reciente in cliente.Recientes.ToList())
+            {
+                long id = reciente.user_id;
+                string relacion = cliente.RelacionCon(id);
+                RectTransform card = AddCard("Recent_" + id, 112, CardBgLight);
+                CrearColumnaTarjeta(card, 22, 16, 6);
+                AjustarTarjetaAlContenido(card, 112f);
+                string estado = relacion == "amigos" ? " · Ya son amigos" : relacion == "pendiente_enviada" ? " · Solicitud enviada" : "";
+                AddUserLabel(card, (string.IsNullOrWhiteSpace(reciente.name) ? "Chef" : reciente.name) + estado, 16, TextAnchor.MiddleLeft, DarkText, true, 26);
+                bool confirma = _socialConfirmacionObjetivoId == id && _socialConfirmacionAccion == "block_recent";
+                if (confirma) AddLabel(card, DialogoSocial.TextoBloquear, 14, TextAnchor.MiddleLeft, SocialDangerBg, true, 40);
+                RectTransform fila = CrearFilaEnPadre(card, "RecentBtns", 44);
+                if (relacion == "ninguna" || relacion == "pendiente_recibida")
+                    CreateSmallPillButton(fila, relacion == "ninguna" ? "AGREGAR" : "ACEPTAR", () => _ = AgregarRecienteUIAsync(id), EmeraldGreen, 40f);
+                CreateSmallPillButton(fila, confirma ? "¿Seguro? BLOQUEAR" : "BLOQUEAR", () =>
+                {
+                    if (!confirma)
+                    {
+                        ArmarConfirmacionSocial(id, "block_recent", "Pulsa otra vez para bloquear.");
+                        ShowAmigos();
+                        return;
+                    }
+                    ResetearConfirmacionSocial();
+                    _ = BloquearUsuarioUIAsync(id);
+                }, SocialDangerBg, 40f);
+            }
+        }
+
+        private async Task AgregarRecienteUIAsync(long userId)
+        {
+            var res = await SocialClient.Instance.AgregarPorIdAsync(userId);
+            if (this == null) return;
+            SetStatus(!res.Ok ? res.ErrorDetail : res.Data != null && res.Data.EsAmigoDirecto ? "¡Ahora son amigos!" : "Solicitud enviada.");
+            if (opened && currentView == View.Amigos) ShowAmigos();
+        }
+
         // =========================================================================
         // PANTALLA 2: PERFIL DEL AMIGO (nivel, record, escribir, llamar, acciones x2)
         // =========================================================================
@@ -502,12 +553,13 @@ namespace VillaDelChef.UI
 
             // Segunda pulsación para confirmar: DEJAR DE SEGUIR y BLOQUEAR
             bool confUnfollow = _socialConfirmacionObjetivoId == userId && _socialConfirmacionAccion == "unfollow";
-            CreateButton(confUnfollow ? "¿Seguro? Pulsa otra vez: DEJAR DE SEGUIR" : "DEJAR DE SEGUIR",
+            if (confUnfollow) AddInfoText(DialogoSocial.TextoEliminar, 48);
+            CreateButton(confUnfollow ? "¿Seguro? Pulsa otra vez: ELIMINAR AMIGO" : "ELIMINAR AMIGO",
                 confUnfollow ? SocialDangerBg : WarmAmber, () =>
                 {
                     if (!confUnfollow)
                     {
-                        ArmarConfirmacionSocial(userId, "unfollow", "Pulsa otra vez para dejar de seguir a " + nombre + ".");
+                        ArmarConfirmacionSocial(userId, "unfollow", "Pulsa otra vez para eliminar a " + nombre + ".");
                         ShowAmigoPerfil(userId);
                         return;
                     }
@@ -516,6 +568,7 @@ namespace VillaDelChef.UI
                 }, 48);
 
             bool confBlock = _socialConfirmacionObjetivoId == userId && _socialConfirmacionAccion == "block";
+            if (confBlock) AddInfoText(DialogoSocial.TextoBloquear, 48);
             CreateButton(confBlock ? "¿Seguro? Pulsa otra vez: BLOQUEAR" : "BLOQUEAR",
                 SocialDangerBg, () =>
                 {
@@ -586,6 +639,11 @@ namespace VillaDelChef.UI
                 EstablecerBorradorSocial(_socialChatInputOwnerId, _socialChatInput.text ?? "");
             }
             long conversacionPrevia = SocialClient.ExistingInstance != null ? SocialClient.ExistingInstance.ConversacionAbiertaUserId : 0;
+            if (currentView != View.Conversacion || _socialAmigoActivoId != userId)
+            {
+                _socialFalloChat = false;
+                EsperaServidor.Forzar();
+            }
             if (_socialAmigoActivoId != userId) _socialAmigoRespaldoNombre = "";
             _socialAmigoActivoId = userId;
             BeginScreen(View.Conversacion, "CONVERSACIÓN");
@@ -623,7 +681,7 @@ namespace VillaDelChef.UI
                 _socialScrollAlFinal = true;
                 _ = CargarPaginaMensajesAsync(userId, 0, _socialChatCargaSeq);
             }
-            else if (!_socialCargandoChat && (_socialChatPendienteRecarga || (!_socialChatInicialOk && _socialChatMensajes.Count == 0)))
+            else if (!_socialCargandoChat && !_socialFalloChat && (_socialChatPendienteRecarga || (!_socialChatInicialOk && _socialChatMensajes.Count == 0)))
             {
                 _socialChatPendienteRecarga = false;
                 _socialChatCargaSeq++;
@@ -691,6 +749,16 @@ namespace VillaDelChef.UI
             if (_socialCargandoChat && _socialChatMensajes.Count == 0)
             {
                 AddInfoText("Cargando mensajes...", 60);
+            }
+            else if (_socialChatMensajes.Count == 0 && _socialFalloChat)
+            {
+                AddInfoText(EsperaServidor.Mensaje, 60);
+                CreateButton("REINTENTAR", WarmAmber, () =>
+                {
+                    cliente.Reintentar();
+                    _socialFalloChat = false;
+                    ShowConversacion(userId);
+                }, 44);
             }
             else if (_socialChatMensajes.Count == 0)
             {
@@ -865,6 +933,11 @@ namespace VillaDelChef.UI
         public void ShowBloqueados()
         {
             if (screenContent == null) EnsureUIBuilt();
+            if (currentView != View.Bloqueados)
+            {
+                _socialFalloBloqueados = false;
+                EsperaServidor.Forzar();
+            }
             BeginScreen(View.Bloqueados, "BLOQUEADOS");
             LimpiarFocoConversacionSocial();
 
@@ -877,7 +950,7 @@ namespace VillaDelChef.UI
 
             SuscribirEventosSociales();
             SocialClient cliente = SocialClient.Instance;
-            if (!_socialBloqueadosCargados && !_socialCargandoBloqueados)
+            if (!_socialBloqueadosCargados && !_socialCargandoBloqueados && !_socialFalloBloqueados)
             {
                 _ = CargarBloqueadosUIAsync();
             }
@@ -886,10 +959,14 @@ namespace VillaDelChef.UI
             {
                 AddInfoText("Cargando bloqueados...", 60);
             }
-            else if (!cliente.EstaConectado && cliente.Bloqueados.Count == 0)
+            else if ((_socialFalloBloqueados || !cliente.EstaConectado) && cliente.Bloqueados.Count == 0)
             {
-                AddInfoText("Sin conexión con el servidor.", 64);
-                CreateButton("Reintentar", WarmAmber, () => _ = CargarBloqueadosUIAsync(), 46);
+                AddInfoText(EsperaServidor.Mensaje, 64);
+                CreateButton("REINTENTAR", WarmAmber, () =>
+                {
+                    cliente.Reintentar();
+                    _ = CargarBloqueadosUIAsync();
+                }, 46);
             }
             else if (cliente.Bloqueados.Count == 0)
             {
@@ -965,15 +1042,34 @@ namespace VillaDelChef.UI
             if (_socialCargandoAmigos) return;
             _socialCargandoAmigos = true;
             SocialClient cliente = SocialClient.Instance;
+            _socialFalloAmigos = false;
             var tPerfil = cliente.CargarPerfilAsync();
             var tAmigos = cliente.CargarAmigosAsync();
-            await Task.WhenAll(tPerfil, tAmigos);
+            var ambos = Task.WhenAll(tPerfil, tAmigos);
+            if (!await EsperaServidor.EnPlazo(ambos))
+            {
+                // Pasó el plazo: se avisa ya, y si la respuesta llega después se muestra igual.
+                _socialCargandoAmigos = false;
+                _socialFalloAmigos = true;
+                if (this != null && opened && currentView == View.Amigos) ShowAmigos();
+            }
+            await ambos;
             _socialCargandoAmigos = false;
             _socialDatosCargados = tPerfil.Result.Ok || tAmigos.Result.Ok;
+            _socialFalloAmigos = !_socialDatosCargados;
             if (this == null) return;
             RefreshBadge();
             if (opened && currentView == View.Amigos) ShowAmigos();
             else if (opened && currentView == View.Inicio) ShowHome();
+
+            // Solo con el servidor respondiendo: recientes y la cantidad de bloqueados.
+            if (!_socialDatosCargados) return;
+            var recientes = cliente.CargarRecientesAsync();
+            var bloqueados = cliente.CargarBloqueadosAsync();
+            await Task.WhenAll(recientes, bloqueados);
+            if (this == null) return;
+            if (bloqueados.Result.Ok) _socialBloqueadosCargados = true;
+            if ((recientes.Result.Ok || bloqueados.Result.Ok) && opened && currentView == View.Amigos) ShowAmigos();
         }
 
         private async Task EnviarSolicitudDesdeUIAsync(string codigo)
@@ -1018,7 +1114,7 @@ namespace VillaDelChef.UI
         {
             var res = await SocialClient.Instance.EliminarAmigoAsync(userId);
             if (this == null) return;
-            SetStatus(res.Ok ? "Dejaste de seguir a este chef." : res.ErrorDetail);
+            SetStatus(res.Ok ? "Amigo eliminado." : res.ErrorDetail);
             if (res.Ok) ShowAmigos();
         }
 
@@ -1042,8 +1138,17 @@ namespace VillaDelChef.UI
         private async Task CargarBloqueadosUIAsync()
         {
             _socialCargandoBloqueados = true;
-            var res = await SocialClient.Instance.CargarBloqueadosAsync();
+            _socialFalloBloqueados = false;
+            var pedido = SocialClient.Instance.CargarBloqueadosAsync();
+            if (!await EsperaServidor.EnPlazo(pedido))
+            {
+                _socialCargandoBloqueados = false;
+                _socialFalloBloqueados = true;
+                if (this != null && opened && currentView == View.Bloqueados) ShowBloqueados();
+            }
+            var res = await pedido;
             _socialCargandoBloqueados = false;
+            _socialFalloBloqueados = !res.Ok;
             _socialBloqueadosCargados = res.Ok;
             if (this == null) return;
             if (opened && currentView == View.Bloqueados) ShowBloqueados();
@@ -1060,11 +1165,21 @@ namespace VillaDelChef.UI
         private async Task CargarPaginaMensajesAsync(long userId, long beforeId, int cargaSeq, bool esReconexion = false)
         {
             _socialCargandoChat = true;
-            var res = await SocialClient.Instance.CargarMensajesAsync(userId, beforeId);
+            _socialFalloChat = false;
+            var pedido = SocialClient.Instance.CargarMensajesAsync(userId, beforeId);
+            if (!await EsperaServidor.EnPlazo(pedido) && this != null &&
+                cargaSeq == _socialChatCargaSeq && _socialChatCargadoParaId == userId)
+            {
+                _socialCargandoChat = false;
+                _socialFalloChat = true;
+                if (opened && currentView == View.Conversacion && _socialAmigoActivoId == userId) ShowConversacion(userId);
+            }
+            var res = await pedido;
             if (this == null) return;
             // Descarta respuestas atrasadas de otro amigo o de una carga superada.
             if (cargaSeq != _socialChatCargaSeq || _socialChatCargadoParaId != userId) return;
             _socialCargandoChat = false;
+            _socialFalloChat = !res.Ok;
 
             if (!res.Ok)
             {
@@ -1299,6 +1414,10 @@ namespace VillaDelChef.UI
             RefreshBadge();
             if (_socialBorrandoCuenta) return;
             if (opened && (currentView == View.Amigos || currentView == View.AmigoPerfil)) RefrescarVistaSocialActual();
+            // Si el amigo del chat abierto ya no está (eliminado o bloqueado), se cierra la conversación.
+            SocialClient cliente = SocialClient.ExistingInstance;
+            if (opened && currentView == View.Conversacion && _socialDatosCargados && cliente != null &&
+                !cliente.Amigos.Exists(a => a.user_id == _socialAmigoActivoId)) ShowAmigos();
         }
 
         private void AlCambiarPresenciaSocial(long userId, bool online)
@@ -1355,6 +1474,11 @@ namespace VillaDelChef.UI
 
             bool esReconexion = _socialTuvoHello || _socialDatosCargados || _socialChatInicialOk;
             _socialTuvoHello = true;
+            if (_socialFalloAmigos && !_socialCargandoAmigos && opened && currentView == View.Amigos)
+            {
+                _ = RefrescarAmigosAsync();
+                return;
+            }
             if (!esReconexion) return;
 
             if (!_socialCargandoAmigos)
@@ -1589,7 +1713,8 @@ namespace VillaDelChef.UI
             Text text = tr.gameObject.AddComponent<Text>();
             text.font = uiFont;
             text.text = content ?? "";
-            text.fontSize = UIFontHelper.ScaleFontSize(12, 12);
+            text.fontSize = UIFontHelper.ScaleFontSize(14, 14);
+            UIFontHelper.RegisterScaledText(text, 14, 14);
             text.horizontalOverflow = HorizontalWrapMode.Wrap;
             text.verticalOverflow = VerticalWrapMode.Overflow;
             text.alignment = TextAnchor.MiddleLeft;

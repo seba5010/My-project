@@ -5,7 +5,7 @@ from django.contrib.auth.models import Group
 from django.core.cache import cache
 from django.core.management import call_command
 from django.db import connection
-from django.test import RequestFactory, TestCase, override_settings
+from django.test import Client, RequestFactory, TestCase, override_settings
 from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
 
@@ -13,6 +13,7 @@ from accounts.models import Player
 from matches.models import Match, MatchPlayer
 from progress.models import Progress
 from stats.models import DailyActivity, PlayerStats
+from telemetry.models import ErrorOccurrence, ErrorReport
 
 from .views import _ip_cliente
 
@@ -203,6 +204,9 @@ class PanelAdminTests(TestCase):
             money_now=10_345,
             level=5,
             day=8,
+            character_id='alex',
+            helper_character_id='conny',
+            chef_outfit='ChefBlack',
             last_report_at=ahora,
         )
         hoy = ahora.date()
@@ -245,6 +249,14 @@ class PanelAdminTests(TestCase):
         self.assertEqual(len(payload['serie']['dias']), 14)
         self.assertEqual(payload['tabla']['total_count'], 1)
         self.assertEqual(payload['tabla']['jugadores'][0]['alias'], 'ChefNormal')
+        self.assertEqual(payload['personajes']['top_jugador_id'], 'alex')
+        self.assertEqual(payload['personajes']['top_ayudante_id'], 'conny')
+        self.assertEqual(payload['personajes']['uniforme_negro'], 1)
+        self.assertEqual(payload['personajes']['uniforme_blanco'], 0)
+        self.assertEqual(payload['personajes']['top_negro_id'], 'alex')
+        self.assertEqual(payload['personajes']['top_negro_total'], 1)
+        self.assertEqual(payload['personajes']['top_blanco_id'], '')
+        self.assertEqual(payload['personajes']['top_blanco_total'], 0)
 
     def test_numero_acotado_de_consultas_con_60_jugadores(self):
         User = get_user_model()
@@ -303,3 +315,120 @@ class PanelAdminTests(TestCase):
         ficha = self.client.get(f'/panel/jugador/{sin_alias.pk}/')
         self.assertEqual(ficha.status_code, 200)
         self.assertNotContains(ficha, f'<span class="chef-id-sub">{codigo}</span>')
+
+
+class PanelErroresTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        User = get_user_model()
+        User.objects.create_superuser(username='jefe_errores', email='', password='clave-de-prueba-123')
+        User.objects.create_user(username='jugador_errores', password='clave-de-prueba-123')
+        self.error = ErrorReport.objects.create(
+            fingerprint='a' * 64, message='Fallo <script>alert(1)</script>', stack='en Cocina',
+            platform='Android', client_version='1.0', scene='02_Restaurant', equipos=2,
+        )
+        self.otro = ErrorReport.objects.create(
+            fingerprint='b' * 64, message='Otro en PC', platform='WindowsPlayer',
+            client_version='1.1', equipos=5,
+        )
+        ErrorOccurrence.objects.create(report=self.error, previous_log='<b>antes</b>')
+
+    def entrar(self):
+        self.client.login(username='jefe_errores', password='clave-de-prueba-123')
+
+    def test_solo_administradores(self):
+        urls = ['/panel/errores/', '/panel/errores/descargar/', '/panel/errores/{}/'.format(self.error.pk)]
+        for url in urls:
+            self.assertEqual(self.client.get(url).status_code, 302)
+        self.client.login(username='jugador_errores', password='clave-de-prueba-123')
+        for url in urls:
+            self.assertEqual(self.client.get(url).status_code, 403)
+
+    def test_lista_con_filtros_menu_y_escapado(self):
+        self.entrar()
+        r = self.client.get('/panel/errores/')
+        self.assertContains(r, 'Errores (2)')
+        self.assertContains(r, '&lt;script&gt;')
+        self.assertNotContains(r, '<script>alert')
+        r = self.client.get('/panel/errores/?plataforma=android&estado=nuevo&q=Fallo')
+        self.assertContains(r, 'Fallo')
+        self.assertNotContains(r, 'Otro en PC')
+        r = self.client.get('/panel/errores/?plataforma=pc&version=1.1')
+        self.assertContains(r, 'Otro en PC')
+        self.assertNotContains(r, 'Fallo')
+        self.assertContains(self.client.get('/panel/'), 'Errores nuevos')
+
+    def test_paginada(self):
+        ErrorReport.objects.bulk_create(
+            ErrorReport(fingerprint=str(i), message='n {}'.format(i)) for i in range(40)
+        )
+        self.entrar()
+        r = self.client.get('/panel/errores/?pagina=2')
+        self.assertContains(r, 'Página 2 de 2')
+
+    def test_detalle_escapa_el_registro_previo(self):
+        self.entrar()
+        r = self.client.get('/panel/errores/{}/'.format(self.error.pk))
+        self.assertContains(r, '&lt;b&gt;antes&lt;/b&gt;')
+        self.assertNotContains(r, '<b>antes</b>')
+
+    def test_cambiar_estado_y_nota(self):
+        self.entrar()
+        url = '/panel/errores/{}/cambiar/'.format(self.error.pk)
+        self.assertEqual(self.client.get(url).status_code, 405)
+        self.client.post(url, {'estado': 'arreglado', 'version_arreglado': ''})
+        self.error.refresh_from_db()
+        self.assertEqual(self.error.estado, 'nuevo')
+        self.client.post(url, {'estado': 'arreglado', 'version_arreglado': '1.2', 'nota': 'listo'})
+        self.error.refresh_from_db()
+        self.assertEqual(
+            (self.error.estado, self.error.version_arreglado, self.error.nota),
+            ('arreglado', '1.2', 'listo'),
+        )
+
+    def test_cambiar_exige_csrf(self):
+        cliente = Client(enforce_csrf_checks=True)
+        cliente.login(username='jefe_errores', password='clave-de-prueba-123')
+        r = cliente.post('/panel/errores/{}/cambiar/'.format(self.error.pk), {'estado': 'ignorado'})
+        self.assertEqual(r.status_code, 403)
+
+    def test_descarga_solo_abiertos_por_equipos(self):
+        ErrorReport.objects.create(fingerprint='c' * 64, message='Ya arreglado', estado='arreglado')
+        self.entrar()
+        r = self.client.get('/panel/errores/descargar/')
+        texto = r.content.decode('utf-8')
+        self.assertIn('attachment', r['Content-Disposition'])
+        self.assertLess(texto.index('Otro en PC'), texto.index('Fallo <script>'))
+        self.assertIn('<b>antes</b>', texto)
+        self.assertNotIn('Ya arreglado', texto)
+
+
+class PanelDescargasTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        User = get_user_model()
+        self.admin = User.objects.create_superuser(username='admin_desc', password='clave-segura-panel-123')
+
+    def test_panel_descargas_requiere_admin(self):
+        resp = self.client.get('/panel/descargas/')
+        self.assertEqual(resp.status_code, 302)
+        self.assertIn('/panel/entrar/', resp['Location'])
+
+    def test_panel_descargas_muestra_plataformas(self):
+        self.client.force_login(self.admin)
+        resp = self.client.get('/panel/descargas/')
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'PC')
+        self.assertContains(resp, 'Android')
+        self.assertContains(resp, 'iPhone')
+
+    def test_rechaza_extension_invalida(self):
+        self.client.force_login(self.admin)
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        archivo = SimpleUploadedFile('juego.txt', b'no', content_type='text/plain')
+        resp = self.client.post('/panel/descargas/', {'plataforma': 'android', 'version': '1.0', 'archivo': archivo})
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'Extensión no permitida')
+        from web.models import Descarga
+        d = Descarga.objects.get(plataforma='android')
+        self.assertFalse(bool(d.archivo))

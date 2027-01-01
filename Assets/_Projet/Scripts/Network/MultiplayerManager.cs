@@ -23,7 +23,8 @@ namespace VillaDelChef.Network
         SinglePlayer,
         Coop,
         ChefVsChef,
-        RecipeTrading
+        RecipeTrading,
+        Pool
     }
 
     /// <summary>
@@ -56,6 +57,13 @@ namespace VillaDelChef.Network
             private set => _instance = value;
         }
 
+        /// <summary>El administrador si ya existe; no crea uno.</summary>
+        public static MultiplayerManager Existente => _instance;
+
+        /// <summary>Cuenta del último rival por internet (0 por Wi-Fi). Sigue puesta al cerrarse la sala.</summary>
+        public long UltimoRivalId { get; private set; }
+        public string UltimoRivalNombre { get; private set; } = "";
+
         public NetworkRole Role { get; private set; } = NetworkRole.None;
         public MultiplayerGameMode ActiveMode { get; private set; } = MultiplayerGameMode.SinglePlayer;
         public ModoVs ModoVs { get; set; } = ModoVs.Completo;
@@ -74,6 +82,15 @@ namespace VillaDelChef.Network
         public event Action<int, int> OnOnlineRecord;
         /// <summary>El servidor guardó la partida: ganadas, perdidas y empatadas en total.</summary>
         public event Action<int, int, int> OnOnlineRecordConEmpates;
+        public static event Action<NetworkPacket> OnPoolPacketReceived;
+        public static event Action OnPoolRemoteLeft;
+        public static event Action<bool> OnPoolRemoteLeftConMotivo;
+
+        private static void NotificarPoolRemoteLeft(bool seSalio)
+        {
+            OnPoolRemoteLeft?.Invoke();
+            OnPoolRemoteLeftConMotivo?.Invoke(seSalio);
+        }
 
         [Header("Prefabs & References")]
         [SerializeField] private RemoteChefActor remoteChefPrefab;
@@ -134,10 +151,20 @@ namespace VillaDelChef.Network
             }
         }
 
+        /// <summary>Salas, cooperativo, recetas y VS piden nivel 5. El pool vive en la ciudad y ya queda cubierto por ella.</summary>
+        private bool AccesoCerrado(MultiplayerGameMode mode)
+        {
+            if (mode == MultiplayerGameMode.Pool || VillaDelChef.Core.MultijugadorAcceso.PermitidoConPrueba(out string motivo)) return false;
+            OnOnlineError?.Invoke(motivo);
+            return true;
+        }
+
         public bool HostSession(string roomName, MultiplayerGameMode mode, int port = 7777)
         {
+            if (AccesoCerrado(mode)) return false;
             var modoVs = ModoVs;
             DisconnectSession();
+            AnotarRival(0, "");
             ModoVs = modoVs;
 
             _server = new P2PNetworkServer();
@@ -177,7 +204,9 @@ namespace VillaDelChef.Network
 
         public bool JoinSession(string hostIp, int port, MultiplayerGameMode mode)
         {
+            if (AccesoCerrado(mode)) return false;
             DisconnectSession();
+            AnotarRival(0, "");
 
             _client = new P2PNetworkClient();
             _client.OnConnected += HandleClientConnected;
@@ -204,6 +233,7 @@ namespace VillaDelChef.Network
         /// <summary>Abre una sala por internet. El código llega en OnOnlineRoomCreated.</summary>
         public void HostOnline(MultiplayerGameMode mode)
         {
+            if (AccesoCerrado(mode)) return;
             var modoVs = ModoVs;
             AbrirOnline();
             ModoVs = modoVs;
@@ -225,6 +255,7 @@ namespace VillaDelChef.Network
         private void AbrirOnline()
         {
             DisconnectSession();
+            AnotarRival(0, "");
             var online = new OnlineRelayTransport();
             _online = online;
             online.SalaCreada += codigo => { if (_online == online) OnOnlineRoomCreated?.Invoke(codigo); };
@@ -232,20 +263,30 @@ namespace VillaDelChef.Network
             {
                 if (_online != online) return;
                 ActiveMode = Enum.TryParse(modo, out MultiplayerGameMode recibido) ? recibido : MultiplayerGameMode.SinglePlayer;
+                // El modo se sabe recién al entrar: sin nivel se sale y la sala sigue libre para otro.
+                if (AccesoCerrado(ActiveMode)) { DisconnectSession(); return; }
+                AnotarRival(online.RivalUserId, rival);
                 EntrarOnline(rival);
             };
-            online.RivalEntro += rival => { if (_online == online) EntrarOnline(rival); };
+            online.RivalEntro += rival => { if (_online == online) { AnotarRival(online.RivalUserId, rival); EntrarOnline(rival); } };
             online.PaqueteRecibido += paquete => { if (_online == online) ProcessPacket(paquete); };
             online.RivalSalio += () =>
             {
                 if (_online != online) return;
                 if (Junta3UI.Activa != null) Junta3UI.Activa.RivalSeFue(true); // lo confirma el servidor: pierde su apuesta
+                NotificarPoolRemoteLeft(true);
                 TerminarOnline("El otro chef salió de la sala.");
             };
             online.Cerrado += () => { if (_online == online) TerminarOnline(null); };
             online.RecordRecibido += (ganadas, perdidas) => { if (_online == online) OnOnlineRecord?.Invoke(ganadas, perdidas); };
             online.RecordConEmpatesRecibido += (ganadas, perdidas, empatadas) => { if (_online == online) OnOnlineRecordConEmpates?.Invoke(ganadas, perdidas, empatadas); };
             online.Fallo += texto => { if (_online == online) TerminarOnline(texto); };
+        }
+
+        private void AnotarRival(long userId, string nombre)
+        {
+            UltimoRivalId = userId;
+            UltimoRivalNombre = nombre ?? "";
         }
 
         private void EntrarOnline(string rival)
@@ -292,6 +333,7 @@ namespace VillaDelChef.Network
             online?.Cerrar();
             _remoto = null;
             if (Junta3UI.Activa != null) Junta3UI.Activa.RivalSeFue();
+            NotificarPoolRemoteLeft(false);
 
             if (LanDiscoveryBeacon.Instance is var lanDiscoveryBeaconRef && lanDiscoveryBeaconRef != null) lanDiscoveryBeaconRef.StopBroadcasting();
             if (LanDiscoveryBeacon.Instance is var lanDiscoveryBeaconRef2 && lanDiscoveryBeaconRef2 != null) lanDiscoveryBeaconRef2.StopListening();
@@ -315,6 +357,10 @@ namespace VillaDelChef.Network
             }
 
             if (CoopKitchenFusionService.Instance is var coopKitchenFusionServiceRef && coopKitchenFusionServiceRef != null) coopKitchenFusionServiceRef.RestoreSoloKitchen();
+
+            // El cooperativo no tiene pantalla de resultado: al cerrarse se ofrece agregar al otro chef.
+            if (ActiveMode == MultiplayerGameMode.Coop && UltimoRivalId > 0 && Application.isPlaying)
+                RivalSocialUI.MostrarTarjeta(UltimoRivalId, UltimoRivalNombre);
 
             Role = NetworkRole.None;
             ActiveMode = MultiplayerGameMode.SinglePlayer;
@@ -360,6 +406,7 @@ namespace VillaDelChef.Network
                 _spawnedRemoteChef = null;
             }
             if (Junta3UI.Activa != null) Junta3UI.Activa.RivalSeFue();
+            NotificarPoolRemoteLeft(false);
             ApuestaUI.Cerrar(); // sin rival no hay con quién acordar: se vuelve a la sala, que sigue abierta
             OnRemotePlayerLeft?.Invoke(clientId);
         }
@@ -393,7 +440,8 @@ namespace VillaDelChef.Network
                 outfit = Characters.PlayerController.ResolveSavedOutfit(save).ToString(),
                 gameMode = ActiveMode.ToString(),
                 vsMode = (int)ModoVs,
-                protocolVersion = 1
+                protocolVersion = 2,
+                escenarios = Contenido.ContenidoRemoto.ClavesEscenarios()
             };
 
             SendPacket(new NetworkPacket(NetworkPacketType.HelloHandshake, "Local", payload));
@@ -423,9 +471,13 @@ namespace VillaDelChef.Network
                         if (Role == NetworkRole.Client && ActiveMode == MultiplayerGameMode.ChefVsChef)
                             ModoVs = ParseModoVs(handshake.vsMode);
                         OnRemoteChefKnown?.Invoke();
-                        if (ActiveMode != MultiplayerGameMode.ChefVsChef) SpawnOrUpdateRemoteChef(handshake.playerName, handshake.characterId, handshake.outfit);
-                        else if (Application.isPlaying) AbrirApuesta();
-                        else if (Role == NetworkRole.Host) EmpezarVs(0); // pruebas sin pantalla
+                        if (ActiveMode != MultiplayerGameMode.ChefVsChef && ActiveMode != MultiplayerGameMode.Pool)
+                            SpawnOrUpdateRemoteChef(handshake.playerName, handshake.characterId, handshake.outfit);
+                        else if (ActiveMode == MultiplayerGameMode.ChefVsChef)
+                        {
+                            if (Application.isPlaying) AbrirApuesta();
+                            else if (Role == NetworkRole.Host) EmpezarVs(0); // pruebas sin pantalla
+                        }
                     }
                     break;
 
@@ -435,7 +487,7 @@ namespace VillaDelChef.Network
                     {
                         ModoVs = ParseModoVs(inicio.vsMode);
                         // Solo se juega por lo que este jugador aceptó en pantalla.
-                        if (inicio.bet == 0 || (ApuestaUI.Activa != null && ApuestaUI.Activa.Vale(inicio.bet))) AbrirVs(inicio.seed, inicio.bet);
+                        if (inicio.bet == 0 || (ApuestaUI.Activa != null && ApuestaUI.Activa.Vale(inicio.bet))) AbrirVs(inicio.seed, inicio.bet, inicio.escenarios);
                         else TerminarOnline("No se pusieron de acuerdo en la apuesta.");
                     }
                     break;
@@ -454,6 +506,15 @@ namespace VillaDelChef.Network
 
                 case NetworkPacketType.ChefVsChefTieVote:
                     if (Junta3UI.Activa != null) Junta3UI.Activa.VotoEmpateRival(packet.GetPayload<ChefVsChefTieVotePayload>());
+                    break;
+
+                case NetworkPacketType.PoolTiro:
+                case NetworkPacketType.PoolApunta:
+                case NetworkPacketType.PoolEstado:
+                case NetworkPacketType.PoolOtra:
+                case NetworkPacketType.PoolApuesta:
+                case NetworkPacketType.PoolParte:
+                    OnPoolPacketReceived?.Invoke(packet);
                     break;
 
                 case NetworkPacketType.PlayerTransformSync:
@@ -492,6 +553,7 @@ namespace VillaDelChef.Network
 
                 case NetworkPacketType.Disconnect:
                     if (Junta3UI.Activa != null) Junta3UI.Activa.RivalSeFue(true);
+                    NotificarPoolRemoteLeft(true);
                     if (_spawnedRemoteChef != null)
                     {
                         Destroy(_spawnedRemoteChef.gameObject);
@@ -505,8 +567,9 @@ namespace VillaDelChef.Network
         public void EmpezarVs(int apuesta)
         {
             int semilla = UnityEngine.Random.Range(1, int.MaxValue);
-            if (!AbrirVs(semilla, apuesta)) return;
-            SendPacket(new NetworkPacket(NetworkPacketType.ChefVsChefStart, "Local", new ChefVsChefStartPayload { seed = semilla, bet = apuesta, vsMode = (int)ModoVs }));
+            string[] comunes = Contenido.ContenidoLogica.Compartidos(Contenido.ContenidoRemoto.ClavesEscenarios(), _remoto?.escenarios);
+            if (!AbrirVs(semilla, apuesta, comunes)) return;
+            SendPacket(new NetworkPacket(NetworkPacketType.ChefVsChefStart, "Local", new ChefVsChefStartPayload { seed = semilla, bet = apuesta, vsMode = (int)ModoVs, escenarios = comunes }));
         }
 
         private static ModoVs ParseModoVs(int raw) =>
@@ -531,7 +594,7 @@ namespace VillaDelChef.Network
             return rival;
         }
 
-        private bool AbrirVs(int semilla, int apuesta)
+        private bool AbrirVs(int semilla, int apuesta, string[] escenarios)
         {
             var vs = ChefVsChefController.Instance;
             if (vs == null || vs.EnPartida) return false;
@@ -539,7 +602,7 @@ namespace VillaDelChef.Network
             if (!vs.TryStartMatch(out _)) return false;
             if (!Application.isPlaying) return true; // pruebas sin pantalla
             ApuestaUI.Cerrar();
-            Junta3UI.AbrirConRival(vs, semilla, Role == NetworkRole.Host, RivalRemoto(), apuesta, ModoVs);
+            Junta3UI.AbrirConRival(vs, semilla, Role == NetworkRole.Host, RivalRemoto(), apuesta, ModoVs, escenarios);
             return true;
         }
 
@@ -559,7 +622,7 @@ namespace VillaDelChef.Network
 
         private void LateUpdate()
         {
-            if (!IsConnected || ActiveMode == MultiplayerGameMode.ChefVsChef) return;
+            if (!IsConnected || ActiveMode == MultiplayerGameMode.ChefVsChef || ActiveMode == MultiplayerGameMode.Pool) return;
 
             // Sincronizar transformación del jugador local (12 ticks por segundo)
             if (Time.time - _lastTransformSyncTime > 0.083f)

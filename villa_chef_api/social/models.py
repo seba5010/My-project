@@ -194,3 +194,91 @@ class Report(models.Model):
 
     def __str__(self):
         return f'Reporte {self.pk}: {self.reason} ({self.reporter_id} -> {self.reported_id})'
+
+
+class Encuentro(models.Model):
+    """Dos cuentas que compartieron sala por internet: una fila por pareja, con la última vez."""
+
+    user_low = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='encounters_low',
+    )
+    user_high = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='encounters_high',
+    )
+    mode = models.CharField(max_length=16)
+    last_at = models.DateTimeField(db_index=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user_low', 'user_high'],
+                name='social_unique_encounter',
+            ),
+        ]
+        verbose_name = 'encuentro'
+        verbose_name_plural = 'encuentros'
+
+    def __str__(self):
+        return f'{self.user_low_id} <-> {self.user_high_id} ({self.mode})'
+
+
+class Transferencia(models.Model):
+    """Transferencia de plata del juego entre dos amigos, con cobro único.
+
+    ``client_id`` lo genera el teléfono al confirmar el envío: repetir el envío
+    con el mismo ``client_id`` devuelve esta misma fila y nunca descuenta dos
+    veces. Estados: ``pendiente`` (creada, sin cobrar), ``recibida`` (cobrada
+    una sola vez) y ``devuelta`` (nadie la cobró en 7 días: vuelve al que envió).
+    La plata del juego nunca se compra con dinero real: no hay ningún precio ni
+    pago externo asociado a esta fila.
+    """
+
+    ESTADO_CHOICES = [
+        ('pendiente', 'Pendiente'),
+        ('recibida', 'Recibida'),
+        ('devuelta', 'Devuelta'),
+    ]
+
+    from_user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='transfers_sent',
+    )
+    to_user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='transfers_received',
+    )
+    amount = models.PositiveIntegerField()
+    client_id = models.CharField(max_length=64)
+    estado = models.CharField(max_length=16, choices=ESTADO_CHOICES, default='pendiente')
+    created_at = models.DateTimeField(auto_now_add=True)
+    resolved_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ['-created_at', '-id']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['from_user', 'client_id'],
+                name='social_unique_transfer_client_id',
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=['from_user', '-created_at'],
+                name='social_transfer_sent_idx',
+            ),
+            models.Index(
+                fields=['to_user', 'estado', '-id'],
+                name='social_transfer_inbox_idx',
+            ),
+        ]
+        verbose_name = 'transferencia'
+        verbose_name_plural = 'transferencias'
+
+    def __str__(self):
+        return f'{self.from_user_id} -> {self.to_user_id} ({self.amount}, {self.estado})'

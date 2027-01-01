@@ -1,11 +1,17 @@
 {% extends "panel/base.html" %}
+{% load static %}
 {% block title %}Entrar al Panel — Villa del Chef{% endblock %}
 
 {% block content %}
 <section class="auth-wrap">
   <div class="card auth-card">
-    <h1>Entrar al panel</h1>
-    <p class="muted">Acceso exclusivo para administradores de Villa del Chef.</p>
+    <div class="auth-head">
+      <img src="{% static 'panel/favicon.svg' %}" alt="Villa del Chef" class="auth-logo">
+      <div>
+        <h1>Entrar al panel</h1>
+        <p class="muted" style="margin:0;">Acceso exclusivo para administradores de Villa del Chef.</p>
+      </div>
+    </div>
 
     {% if error %}
     <div class="alert alert-error" role="alert">{{ error }}</div>
@@ -24,6 +30,7 @@
 
       <button type="submit" class="btn btn-primary btn-block">Entrar</button>
     </form>
+    <p class="auth-back"><a href="/">← Volver al portal público</a></p>
   </div>
 </section>
 {% endblock %}

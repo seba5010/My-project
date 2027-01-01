@@ -54,13 +54,20 @@ namespace VillaDelChef.UI
         private GameObject modalRoot;
         private GameObject touchSettingsModalRoot;
         private Text fullscreenLabel;
-        private Text opacityStatusLabel;
-        private Image fixedModeBtnImg;
-        private Image floatingModeBtnImg;
         private Slider musicVolumeSlider;
         private Slider radioVolumeSlider;
+        private Slider generalVolumeSlider;
+        private Text generalVolumeLabel;
+        private Slider sfxVolumeSlider;
         private Text musicVolumeLabel;
         private Text radioVolumeLabel;
+        private Text sfxVolumeLabel;
+        private Image textScaleNormalImage;
+        private Image textScaleLargeImage;
+        private Image textScaleVeryLargeImage;
+        private Text textScaleNormalText;
+        private Text textScaleLargeText;
+        private Text textScaleVeryLargeText;
         private bool isPaused;
         private bool isReturningToMenu;
         private Button saveMenuButton;
@@ -208,7 +215,7 @@ namespace VillaDelChef.UI
                 ToggleFullscreen();
             }
 
-            if (isPaused)
+            if (isPaused && !MisControlesUI.Abierta)
             {
                 GameObject activeRoot = (touchSettingsModalRoot != null && touchSettingsModalRoot.activeInHierarchy)
                     ? touchSettingsModalRoot
@@ -229,6 +236,16 @@ namespace VillaDelChef.UI
             bool startPressed = startPressedOverride ?? UIInputFocusGuard.IsGamepadStartPressed();
             bool backPressed = backPressedOverride ?? UIInputFocusGuard.IsGamepadBackPressed();
 
+            // "MIS CONTROLES" va por encima de todo: Atrás la cancela.
+            if (MisControlesUI.Abierta)
+            {
+                if (EscapeRouter.WasConsumedThisFrame) return false;
+                if (!backPressed && !(escapePressedOverride ?? EscapeRouter.IsEscapePressedThisFrame())) return false;
+                EscapeRouter.ConsumeEscape();
+                MisControlesUI.Cerrar(false);
+                return true;
+            }
+
             if (!isPaused)
             {
                 if (IsKitchenPanelOpen()) return false;
@@ -248,20 +265,6 @@ namespace VillaDelChef.UI
             if (backPressed || startPressed || (escapePressedOverride ?? EscapeRouter.IsEscapePressedThisFrame()))
             {
                 EscapeRouter.ConsumeEscape();
-                // Si el modo de edición de controles táctiles está activo, Escape lo cancela y vuelve a ajustes táctiles
-                if (MobileTouchControlsUI.Instance != null && MobileTouchControlsUI.Instance.isEditMode)
-                {
-                    MobileTouchControlsUI.Instance.EndEditMode(false);
-                    return true;
-                }
-
-                // Si los ajustes táctiles están abiertos, Escape regresa a la pausa
-                if (touchSettingsModalRoot != null && touchSettingsModalRoot.activeSelf)
-                {
-                    CloseTouchSettingsModal();
-                    return true;
-                }
-
                 TogglePause();
                 return true;
             }
@@ -342,7 +345,7 @@ namespace VillaDelChef.UI
             cardRect.anchorMin = new Vector2(0.5f, 0.5f);
             cardRect.anchorMax = new Vector2(0.5f, 0.5f);
             cardRect.pivot = new Vector2(0.5f, 0.5f);
-            cardRect.sizeDelta = new Vector2(580f, 560f);
+            cardRect.sizeDelta = new Vector2(580f, 700f);
             cardRect.anchoredPosition = Vector2.zero;
             var cardImage = card.GetComponent<Image>();
             if (woodPanelSprite != null)
@@ -404,7 +407,7 @@ namespace VillaDelChef.UI
             layout.childControlHeight = true;
             layout.childForceExpandWidth = true;
             layout.childForceExpandHeight = false;
-            layout.spacing = 14f;
+            layout.spacing = MobileTouchControlsUI.IsMobilePlatform() ? 6f : 9f;
             layout.padding = new RectOffset(0, 0, 0, 0);
 
             CreateLayoutButton(content.transform, "ResumeButton", "▶  Reanudar", btnSuccessSprite, new Color(0.23f, 0.55f, 0.33f), TogglePause);
@@ -412,15 +415,21 @@ namespace VillaDelChef.UI
             saveMenuButton = saveMenuLabel != null ? saveMenuLabel.GetComponentInParent<Button>() : null;
 
             // Audio accesible sin salir de la pausa (R28: fuentes >= 14).
+            generalVolumeSlider = CreateVolumeRow(content.transform, "GeneralVolumeRow", "General",
+                VillaDelChef.Managers.AudioManager.VolumenGeneral, VillaDelChef.Managers.AudioManager.FijarVolumenGeneral, out generalVolumeLabel);
             musicVolumeSlider = CreateVolumeRow(content.transform, "MusicVolumeRow", "Música",
                 PhoneUIController.GetSavedMusicVolume(), PhoneUIController.SetMusicVolumeSetting, out musicVolumeLabel);
             radioVolumeSlider = CreateVolumeRow(content.transform, "RadioVolumeRow", "Radio",
                 PhoneUIController.GetSavedRadioVolume(), PhoneUIController.SetRadioVolumeSetting, out radioVolumeLabel);
+            sfxVolumeSlider = CreateVolumeRow(content.transform, "SfxVolumeRow", "Efectos",
+                PhoneUIController.GetSavedSfxVolume(), PhoneUIController.SetSfxVolumeSetting, out sfxVolumeLabel);
+
+            CreateTextScaleRow(content.transform);
 
             // CONDICIONAL: Ajustes de controles táctiles SOLO aparecen si el dispositivo es táctil o móvil
             if (MobileTouchControlsUI.IsMobilePlatform())
             {
-                CreateLayoutButton(content.transform, "TouchSettingsButton", "🎮  Ajustes de Controles Táctiles", btnSecondarySprite, new Color(0.28f, 0.44f, 0.58f), OpenTouchSettingsModal);
+                CreateLayoutButton(content.transform, "TouchSettingsButton", "CONTROLES", btnSecondarySprite, new Color(0.28f, 0.44f, 0.58f), OpenTouchSettingsModal);
             }
             else
             {
@@ -434,263 +443,15 @@ namespace VillaDelChef.UI
 
         private void OpenTouchSettingsModal()
         {
-            if (modalRoot != null) modalRoot.SetActive(false);
-
-            if (touchSettingsModalRoot == null)
+            var menu = MisControlesUI.Abrir(() =>
             {
-                BuildTouchSettingsModal();
-            }
-
-            UpdateTouchSettingsView();
-            if (touchSettingsModalRoot != null)
-            {
-                touchSettingsModalRoot.SetActive(true);
-                UIInputFocusGuard.EnsureModalSelection(touchSettingsModalRoot);
-            }
-        }
-
-        private void CloseTouchSettingsModal()
-        {
-            if (touchSettingsModalRoot != null) touchSettingsModalRoot.SetActive(false);
-            if (modalRoot != null)
-            {
+                if (!isPaused || modalRoot == null) return;
                 modalRoot.SetActive(true);
                 UIInputFocusGuard.EnsureModalSelection(modalRoot);
-            }
-        }
-
-        private void BuildTouchSettingsModal()
-        {
-            touchSettingsModalRoot = new GameObject("TouchSettingsModalRoot", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
-            touchSettingsModalRoot.transform.SetParent(canvas.transform, false);
-            var modalRect = touchSettingsModalRoot.GetComponent<RectTransform>();
-            modalRect.anchorMin = Vector2.zero;
-            modalRect.anchorMax = Vector2.one;
-            modalRect.offsetMin = Vector2.zero;
-            modalRect.offsetMax = Vector2.zero;
-            var blocker = touchSettingsModalRoot.GetComponent<Image>();
-            blocker.color = new Color(0.04f, 0.03f, 0.02f, 0.72f);
-            blocker.raycastTarget = true;
-
-            var card = new GameObject("ModalCard", typeof(RectTransform), typeof(Image));
-            card.transform.SetParent(touchSettingsModalRoot.transform, false);
-            var cardRect = card.GetComponent<RectTransform>();
-            cardRect.anchorMin = new Vector2(0.5f, 0.5f);
-            cardRect.anchorMax = new Vector2(0.5f, 0.5f);
-            cardRect.pivot = new Vector2(0.5f, 0.5f);
-            cardRect.sizeDelta = new Vector2(620f, 620f);
-            cardRect.anchoredPosition = Vector2.zero;
-            var cardImage = card.GetComponent<Image>();
-            if (woodPanelSprite != null)
-            {
-                cardImage.sprite = woodPanelSprite;
-                cardImage.type = Image.Type.Sliced;
-                cardImage.color = Color.white;
-            }
-            else
-            {
-                cardImage.color = new Color(0.24f, 0.14f, 0.08f, 0.98f);
-            }
-
-            var innerParchment = new GameObject("InnerParchment", typeof(RectTransform), typeof(Image));
-            innerParchment.transform.SetParent(card.transform, false);
-            var innerRect = innerParchment.GetComponent<RectTransform>();
-            innerRect.anchorMin = Vector2.zero;
-            innerRect.anchorMax = Vector2.one;
-            innerRect.offsetMin = new Vector2(16f, 16f);
-            innerRect.offsetMax = new Vector2(-16f, -16f);
-            var innerImage = innerParchment.GetComponent<Image>();
-            if (parchmentSprite != null)
-            {
-                innerImage.sprite = parchmentSprite;
-                innerImage.type = Image.Type.Sliced;
-                innerImage.color = Color.white;
-            }
-            else
-            {
-                innerImage.color = new Color(0.96f, 0.92f, 0.82f, 0.95f);
-            }
-
-            // Título
-            var title = CreateText(innerParchment.transform, "Title", "★  CONTROLES TÁCTILES  ★", 28, TextAnchor.MiddleCenter, new Color(0.24f, 0.12f, 0.05f));
-            var titleRect = title.rectTransform;
-            titleRect.anchorMin = new Vector2(0f, 1f);
-            titleRect.anchorMax = new Vector2(1f, 1f);
-            titleRect.pivot = new Vector2(0.5f, 1f);
-            titleRect.sizeDelta = new Vector2(0f, 48f);
-            titleRect.anchoredPosition = new Vector2(0f, -14f);
-
-            var subtitle = CreateText(innerParchment.transform, "Subtitle", "Personaliza la posición y visibilidad del pad", 16, TextAnchor.MiddleCenter, new Color(0.48f, 0.32f, 0.18f));
-            var subtitleRect = subtitle.rectTransform;
-            subtitleRect.anchorMin = new Vector2(0f, 1f);
-            subtitleRect.anchorMax = new Vector2(1f, 1f);
-            subtitleRect.pivot = new Vector2(0.5f, 1f);
-            subtitleRect.sizeDelta = new Vector2(0f, 26f);
-            subtitleRect.anchoredPosition = new Vector2(0f, -62f);
-
-            // Contenedor vertical de opciones
-            var content = new GameObject("OptionsContent", typeof(RectTransform), typeof(VerticalLayoutGroup));
-            content.transform.SetParent(innerParchment.transform, false);
-            var contentRect = content.GetComponent<RectTransform>();
-            contentRect.anchorMin = new Vector2(0f, 0f);
-            contentRect.anchorMax = new Vector2(1f, 1f);
-            contentRect.offsetMin = new Vector2(28f, 20f);
-            contentRect.offsetMax = new Vector2(-28f, -96f);
-
-            var layout = content.GetComponent<VerticalLayoutGroup>();
-            layout.childAlignment = TextAnchor.UpperCenter;
-            layout.childControlWidth = true;
-            layout.childControlHeight = false;
-            layout.childForceExpandWidth = true;
-            layout.childForceExpandHeight = false;
-            layout.spacing = 12f;
-
-            // 1. SECCIÓN TRANSPARENCIA / OPACIDAD
-            opacityStatusLabel = CreateOptionLabel(content.transform, "Opacidad / Transparencia del Pad: 85%");
-            var opacityRow = CreateHorizontalRow(content.transform, "OpacityRow", 42f);
-            CreatePresetOpacityBtn(opacityRow.transform, "25%", 0.25f);
-            CreatePresetOpacityBtn(opacityRow.transform, "50%", 0.50f);
-            CreatePresetOpacityBtn(opacityRow.transform, "75%", 0.75f);
-            CreatePresetOpacityBtn(opacityRow.transform, "100%", 1.00f);
-
-            // 2. SECCIÓN MODO DE MOVIMIENTO (Fijo vs Flotante)
-            CreateOptionLabel(content.transform, "Comportamiento del Pad:");
-            var modeRow = CreateHorizontalRow(content.transform, "ModeRow", 46f);
-            fixedModeBtnImg = CreateModeButton(modeRow.transform, "Pad Fijo (Guardado)", false);
-            floatingModeBtnImg = CreateModeButton(modeRow.transform, "Pad Flotante (Sigue al Dedo)", true);
-
-            // 3. SECCIÓN REPOSICIONAMIENTO
-            CreateOptionLabel(content.transform, "Ubicación en Pantalla:");
-            CreateLayoutButton(content.transform, "MovePadBtn", "📍  Mover Pad en Pantalla (Arrastrar)", btnPrimarySprite, new Color(0.85f, 0.52f, 0.16f), StartMovePadMode);
-            CreateLayoutButton(content.transform, "ResetPadBtn", "↺  Restablecer Posición Original", btnSecondarySprite, new Color(0.48f, 0.38f, 0.28f), ResetPadPosition);
-
-            // 4. BOTÓN VOLVER
-            CreateLayoutButton(content.transform, "BackBtn", "◀  Volver al Menú de Pausa", btnSecondarySprite, new Color(0.35f, 0.28f, 0.20f), CloseTouchSettingsModal);
-        }
-
-        private Text CreateOptionLabel(Transform parent, string text)
-        {
-            var go = new GameObject("Label", typeof(RectTransform), typeof(Text), typeof(LayoutElement));
-            go.transform.SetParent(parent, false);
-            var le = go.GetComponent<LayoutElement>();
-            le.preferredHeight = 24f;
-            var lbl = go.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(lbl, 14, new Color(0.28f, 0.16f, 0.08f), true);
-            lbl.text = text;
-            lbl.alignment = TextAnchor.MiddleLeft;
-            return lbl;
-        }
-
-        private GameObject CreateHorizontalRow(Transform parent, string name, float height)
-        {
-            var go = new GameObject(name, typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
-            go.transform.SetParent(parent, false);
-            var le = go.GetComponent<LayoutElement>();
-            le.preferredHeight = height;
-            var hl = go.GetComponent<HorizontalLayoutGroup>();
-            hl.childAlignment = TextAnchor.MiddleCenter;
-            hl.childControlWidth = true;
-            hl.childControlHeight = true;
-            hl.childForceExpandWidth = true;
-            hl.childForceExpandHeight = true;
-            hl.spacing = 10f;
-            return go;
-        }
-
-        private void CreatePresetOpacityBtn(Transform parent, string label, float alpha)
-        {
-            var go = new GameObject("OpacityBtn_" + label, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
-            go.transform.SetParent(parent, false);
-            var img = go.GetComponent<Image>();
-            img.color = new Color(0.24f, 0.38f, 0.48f);
-
-            var btn = go.GetComponent<Button>();
-            btn.targetGraphic = img;
-            btn.onClick.AddListener(() =>
-            {
-                if (MobileTouchControlsUI.Instance != null)
-                {
-                    MobileTouchControlsUI.Instance.SetOpacity(alpha);
-                }
-                UpdateTouchSettingsView();
             });
-
-            var txt = CreateText(go.transform, "Text", label, 15, TextAnchor.MiddleCenter, Color.white);
-            var tRect = txt.rectTransform;
-            tRect.anchorMin = Vector2.zero;
-            tRect.anchorMax = Vector2.one;
-            tRect.offsetMin = Vector2.zero;
-            tRect.offsetMax = Vector2.zero;
-        }
-
-        private Image CreateModeButton(Transform parent, string label, bool forFloating)
-        {
-            var go = new GameObject("ModeBtn_" + label, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
-            go.transform.SetParent(parent, false);
-            var img = go.GetComponent<Image>();
-            img.color = new Color(0.35f, 0.30f, 0.24f);
-
-            var btn = go.GetComponent<Button>();
-            btn.targetGraphic = img;
-            btn.onClick.AddListener(() =>
-            {
-                if (MobileTouchControlsUI.Instance != null)
-                {
-                    MobileTouchControlsUI.Instance.SetFloatingMode(forFloating);
-                }
-                UpdateTouchSettingsView();
-            });
-
-            var txt = CreateText(go.transform, "Text", label, 14, TextAnchor.MiddleCenter, Color.white);
-            var tRect = txt.rectTransform;
-            tRect.anchorMin = Vector2.zero;
-            tRect.anchorMax = Vector2.one;
-            tRect.offsetMin = Vector2.zero;
-            tRect.offsetMax = Vector2.zero;
-            return img;
-        }
-
-        private void UpdateTouchSettingsView()
-        {
-            if (MobileTouchControlsUI.Instance == null) return;
-
-            float op = MobileTouchControlsUI.Instance.currentOpacity;
-            if (opacityStatusLabel != null)
-            {
-                opacityStatusLabel.text = string.Format("Opacidad / Transparencia del Pad: {0:P0}", op);
-            }
-
-            bool floating = MobileTouchControlsUI.Instance.isFloatingMode;
-            if (fixedModeBtnImg != null)
-            {
-                fixedModeBtnImg.color = !floating ? new Color(0.18f, 0.55f, 0.28f) : new Color(0.40f, 0.34f, 0.26f);
-            }
-            if (floatingModeBtnImg != null)
-            {
-                floatingModeBtnImg.color = floating ? new Color(0.18f, 0.55f, 0.28f) : new Color(0.40f, 0.34f, 0.26f);
-            }
-        }
-
-        private void StartMovePadMode()
-        {
-            if (MobileTouchControlsUI.Instance == null) return;
-
-            if (touchSettingsModalRoot != null) touchSettingsModalRoot.SetActive(false);
-            if (modalRoot != null) modalRoot.SetActive(false);
-
-            MobileTouchControlsUI.Instance.StartEditMode(() =>
-            {
-                // Al terminar la edición, reabrir el menú de ajustes táctiles
-                if (touchSettingsModalRoot != null) touchSettingsModalRoot.SetActive(true);
-            });
-        }
-
-        private void ResetPadPosition()
-        {
-            if (MobileTouchControlsUI.Instance != null)
-            {
-                MobileTouchControlsUI.Instance.ResetToDefaultPosition();
-            }
+            touchSettingsModalRoot = menu != null ? menu.gameObject : null;
+            // La pausa se aparta mientras tanto, para ver los controles sobre el juego.
+            if (menu != null && modalRoot != null) modalRoot.SetActive(false);
         }
 
         private static string FullscreenButtonText()
@@ -786,6 +547,119 @@ namespace VillaDelChef.UI
             return text;
         }
 
+        private void CreateTextScaleRow(Transform parent)
+        {
+            var row = new GameObject("TextScaleRow", typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(LayoutElement));
+            row.transform.SetParent(parent, false);
+            var rowLe = row.GetComponent<LayoutElement>();
+            rowLe.minHeight = rowLe.preferredHeight = (MobileTouchControlsUI.IsMobilePlatform() ? 86f : 74f) * Mathf.Max(1f, UIFontHelper.GetTextScale());
+            rowLe.flexibleWidth = 1f;
+            var vlg = row.GetComponent<VerticalLayoutGroup>();
+            vlg.childAlignment = TextAnchor.UpperLeft;
+            vlg.childControlWidth = true;
+            vlg.childControlHeight = true;
+            vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
+            vlg.spacing = 4f;
+            vlg.padding = new RectOffset(0, 0, 0, 0);
+
+            Text label = CreateText(row.transform, "Label", "Tamaño de letra e interfaz", 16, TextAnchor.MiddleLeft, new Color(0.28f, 0.16f, 0.08f));
+            var labelLe = label.gameObject.AddComponent<LayoutElement>();
+            labelLe.minHeight = labelLe.preferredHeight = 24f;
+            labelLe.flexibleWidth = 1f;
+
+            var buttons = new GameObject("Buttons", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
+            buttons.transform.SetParent(row.transform, false);
+            var buttonsLe = buttons.GetComponent<LayoutElement>();
+            buttonsLe.minHeight = buttonsLe.preferredHeight = MobileTouchControlsUI.IsMobilePlatform() ? 48f : 40f;
+            buttonsLe.flexibleWidth = 1f;
+            var hlg = buttons.GetComponent<HorizontalLayoutGroup>();
+            hlg.childAlignment = TextAnchor.MiddleCenter;
+            hlg.childControlWidth = true;
+            hlg.childControlHeight = true;
+            hlg.childForceExpandWidth = true;
+            hlg.childForceExpandHeight = true;
+            hlg.spacing = 8f;
+
+            CreateTextScaleButton(buttons.transform, "BtnTextScale_Normal", "Normal", () => SetTextScaleMode(0));
+            CreateTextScaleButton(buttons.transform, "BtnTextScale_Large", "Grande", () => SetTextScaleMode(1));
+            CreateTextScaleButton(buttons.transform, "BtnTextScale_ExtraLarge", "Muy grande", () => SetTextScaleMode(2));
+            RefreshTextScaleButtons();
+        }
+
+        private void CreateTextScaleButton(Transform parent, string name, string label, UnityEngine.Events.UnityAction onClick)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
+            go.transform.SetParent(parent, false);
+            var le = go.GetComponent<LayoutElement>();
+            le.flexibleWidth = 1f;
+            le.minHeight = MobileTouchControlsUI.IsMobilePlatform() ? 48f : 40f;
+            le.preferredHeight = le.minHeight;
+
+            var image = go.GetComponent<Image>();
+            if (btnSecondarySprite != null)
+            {
+                image.sprite = btnSecondarySprite;
+                image.type = Image.Type.Sliced;
+                image.color = Color.white;
+            }
+            else
+            {
+                image.color = new Color(0.42f, 0.33f, 0.22f, 1f);
+            }
+
+            var button = go.GetComponent<Button>();
+            button.targetGraphic = image;
+            button.onClick.AddListener(onClick);
+            UIFontHelper.SetupButton(button, 1.03f, 0.97f);
+
+            Text text = CreateText(go.transform, "Label", label, 16, TextAnchor.MiddleCenter, Color.white);
+            var textRect = text.rectTransform;
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.offsetMin = new Vector2(4f, 2f);
+            textRect.offsetMax = new Vector2(-4f, -2f);
+
+            if (name == "BtnTextScale_Normal") { textScaleNormalImage = image; textScaleNormalText = text; }
+            else if (name == "BtnTextScale_Large") { textScaleLargeImage = image; textScaleLargeText = text; }
+            else { textScaleVeryLargeImage = image; textScaleVeryLargeText = text; }
+        }
+
+        private void SetTextScaleMode(int mode)
+        {
+            if (mode == 2) UIFontHelper.SetVeryLargeTextEnabled(true);
+            else UIFontHelper.SetLargeTextEnabled(mode == 1);
+            RefreshTextScaleButtons();
+        }
+
+        private void RefreshTextScaleButtons()
+        {
+            bool veryLarge = UIFontHelper.IsVeryLargeTextEnabled();
+            bool largeOnly = UIFontHelper.IsLargeTextEnabled() && !veryLarge;
+            bool normal = !UIFontHelper.IsLargeTextEnabled();
+            ApplyTextScaleButtonState(textScaleNormalImage, textScaleNormalText, normal, "Normal");
+            ApplyTextScaleButtonState(textScaleLargeImage, textScaleLargeText, largeOnly, "Grande");
+            ApplyTextScaleButtonState(textScaleVeryLargeImage, textScaleVeryLargeText, veryLarge, "Muy grande");
+        }
+
+        private void ApplyTextScaleButtonState(Image image, Text text, bool selected, string label)
+        {
+            if (image != null)
+            {
+                if (image.sprite != null)
+                    image.color = selected ? new Color(0.68f, 0.96f, 0.72f, 1f) : new Color(0.92f, 0.88f, 0.82f, 1f);
+                else
+                    image.color = selected ? new Color(0.23f, 0.55f, 0.33f, 1f) : new Color(0.42f, 0.33f, 0.22f, 1f);
+            }
+            if (text != null)
+            {
+                text.text = (selected ? "✓ " : "") + label;
+                text.color = image != null && image.sprite != null
+                    ? (selected ? new Color(0.08f, 0.22f, 0.08f, 1f) : UIDesignTheme.TextOn(image.sprite))
+                    : Color.white;
+            }
+        }
+
         /// <summary>
         /// Fila compacta de audio (etiqueta + deslizador). Devuelve el deslizador y la
         /// etiqueta para poder sincronizar ambos al abrir la pausa.
@@ -796,7 +670,7 @@ namespace VillaDelChef.UI
             var row = new GameObject(name, typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
             row.transform.SetParent(parent, false);
             var rowLe = row.GetComponent<LayoutElement>();
-            rowLe.minHeight = rowLe.preferredHeight = 44f;
+            rowLe.minHeight = rowLe.preferredHeight = MobileTouchControlsUI.IsMobilePlatform() ? 48f : 44f;
             var hlg = row.GetComponent<HorizontalLayoutGroup>();
             hlg.childAlignment = TextAnchor.MiddleLeft;
             hlg.childControlWidth = true;
@@ -827,7 +701,7 @@ namespace VillaDelChef.UI
             var root = new GameObject(name, typeof(RectTransform), typeof(LayoutElement));
             root.transform.SetParent(parent, false);
             var le = root.GetComponent<LayoutElement>();
-            le.minHeight = le.preferredHeight = 32f;
+            le.minHeight = le.preferredHeight = MobileTouchControlsUI.IsMobilePlatform() ? 48f : 32f;
             le.flexibleWidth = 1f;
 
             Image touchBg = root.AddComponent<Image>();
@@ -854,8 +728,9 @@ namespace VillaDelChef.UI
 
             RectTransform handleArea = new GameObject("HandleArea", typeof(RectTransform)).GetComponent<RectTransform>();
             handleArea.SetParent(root.transform, false);
-            handleArea.anchorMin = Vector2.zero;
-            handleArea.anchorMax = Vector2.one;
+            // Sin alto propio: el Slider estira la perilla a todo el alto de esta zona.
+            handleArea.anchorMin = new Vector2(0f, 0.5f);
+            handleArea.anchorMax = new Vector2(1f, 0.5f);
             handleArea.offsetMin = new Vector2(12f, 0f);
             handleArea.offsetMax = new Vector2(-12f, 0f);
 
@@ -863,10 +738,14 @@ namespace VillaDelChef.UI
             handle.SetParent(handleArea, false);
             handle.anchorMin = new Vector2(0f, 0.5f);
             handle.anchorMax = new Vector2(0f, 0.5f);
-            handle.sizeDelta = new Vector2(22f, 22f);
+            handle.pivot = new Vector2(0.5f, 0.5f);
+            handle.anchoredPosition = Vector2.zero;
+            handle.sizeDelta = new Vector2(24f, 24f);
             Image handleImg = handle.gameObject.AddComponent<Image>();
-            handleImg.color = new Color(0.23f, 0.55f, 0.33f);
+            handleImg.color = new Color(0.96f, 0.92f, 0.82f, 1f);
             handleImg.raycastTarget = false;
+            handleImg.sprite = Resources.Load<Sprite>("UI/Touch/ui_touch_joystick_knob");
+            if (handleImg.sprite != null) handleImg.color = Color.white;
 
             Slider slider = root.AddComponent<Slider>();
             slider.targetGraphic = touchBg;
@@ -898,6 +777,21 @@ namespace VillaDelChef.UI
                 if (radioVolumeLabel != null)
                     radioVolumeLabel.text = $"Radio: {Mathf.RoundToInt(radio * 100f)}%";
             }
+            if (generalVolumeSlider != null)
+            {
+                float general = VillaDelChef.Managers.AudioManager.VolumenGeneral;
+                generalVolumeSlider.SetValueWithoutNotify(general);
+                if (generalVolumeLabel != null)
+                    generalVolumeLabel.text = $"General: {Mathf.RoundToInt(general * 100f)}%";
+            }
+            if (sfxVolumeSlider != null)
+            {
+                float sfx = PhoneUIController.GetSavedSfxVolume();
+                sfxVolumeSlider.SetValueWithoutNotify(sfx);
+                if (sfxVolumeLabel != null)
+                    sfxVolumeLabel.text = $"Efectos: {Mathf.RoundToInt(sfx * 100f)}%";
+            }
+            RefreshTextScaleButtons();
         }
 
         private void TogglePause()
@@ -937,7 +831,7 @@ namespace VillaDelChef.UI
                 audio.PauseSFX();     // F2: los efectos ya lanzados también se detienen
             }
             if (modalRoot != null) modalRoot.SetActive(true);
-            if (touchSettingsModalRoot != null) touchSettingsModalRoot.SetActive(false);
+            if (touchSettingsModalRoot != null) MisControlesUI.Cerrar(false);
             if (pauseButton != null) pauseButton.SetActive(false);
             SyncVolumeControls();
             UIInputFocusGuard.EnsureModalSelection(modalRoot);
@@ -966,7 +860,7 @@ namespace VillaDelChef.UI
             if (!isPaused) return;
             ReleasePause();
             if (modalRoot != null) modalRoot.SetActive(false);
-            if (touchSettingsModalRoot != null) touchSettingsModalRoot.SetActive(false);
+            if (touchSettingsModalRoot != null) MisControlesUI.Cerrar(false);
             if (pauseButton != null)
                 pauseButton.SetActive(PhoneUIController.Instance == null || !PhoneUIController.Instance.BlocksWorldInput);
         }
@@ -989,6 +883,8 @@ namespace VillaDelChef.UI
             bool saved = true;
             try
             {
+                // Quien ya recibió su comida paga antes de guardar: su mesa no se restaura.
+                Economy.RestaurantPayments.CobrarMesasServidas();
                 // Sin partida o en pleno VS no hay nada que guardar: eso no es un fallo.
                 if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null)
                     saved = saveManagerRef.SaveGame() || saveManagerRef.CurrentSave == null ||
@@ -1055,6 +951,7 @@ namespace VillaDelChef.UI
 
         private void QuitGame()
         {
+            Economy.RestaurantPayments.CobrarMesasServidas();
             if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.SaveBeforeQuit();
             ReleasePause();
 #if UNITY_EDITOR

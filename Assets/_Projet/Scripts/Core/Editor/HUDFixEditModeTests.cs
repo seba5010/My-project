@@ -25,20 +25,20 @@ namespace VillaDelChef.EditorTests
         {
             string src = ReadProjectFile("Assets/_Projet/Scripts/UI/InventoryUI.cs");
 
-            // R28.4: tabs y tarjetas del inventario no deben usar tamaños base < 14 pt.
+            // R28.4/W8: tabs y tarjetas del inventario no deben usar tamaños base < 20 pt.
             StringAssert.DoesNotContain("ApplyCozyStyle(t, 13, textColor, true);", src,
-                "Las pestañas del inventario deben usar >= 14 pt.");
+                "Las pestañas del inventario deben usar >= 20 pt.");
             StringAssert.DoesNotContain("ApplyCozyStyle(nameText, 11, Color.white, true);", src,
-                "El nombre de objeto almacenado debe usar >= 14 pt.");
+                "El nombre de objeto almacenado debe usar >= 20 pt.");
             StringAssert.DoesNotContain("ApplyCozyStyle(countText, 12, new Color(0.35f, 0.95f, 0.55f), true);", src,
-                "El contador de almacén debe usar >= 14 pt.");
+                "El contador de almacén debe usar >= 20 pt.");
             StringAssert.DoesNotContain("ApplyCozyStyle(btnTxt, 11, new Color(0.12f, 0.08f, 0.02f), true);", src,
-                "El botón COLOCAR del inventario debe usar >= 14 pt.");
+                "El botón COLOCAR del inventario debe usar >= 20 pt.");
 
-            StringAssert.Contains("ApplyCozyStyle(t, 14, textColor, true);", src);
-            StringAssert.Contains("ApplyCozyStyle(nameText, 14, Color.white, true);", src);
-            StringAssert.Contains("ApplyCozyStyle(countText, 14, new Color(0.35f, 0.95f, 0.55f), true);", src);
-            StringAssert.Contains("ApplyCozyStyle(btnTxt, 14, new Color(0.12f, 0.08f, 0.02f), true);", src);
+            StringAssert.Contains("ApplyCozyStyle(t, 20, textColor, true);", src);
+            StringAssert.Contains("ApplyCozyStyle(nameText, 22, TextoCafe, true);", src);
+            StringAssert.Contains("ApplyCozyStyle(countText, 20, TextoCafe, true);", src);
+            StringAssert.Contains("ApplyCozyStyle(btnTxt, 20, TextoCafe, true);", src);
         }
 
         [Test]

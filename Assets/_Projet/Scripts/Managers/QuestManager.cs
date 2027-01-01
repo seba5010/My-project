@@ -184,11 +184,12 @@ namespace VillaDelChef.Managers
             }
             boundSaveManager = SaveManager.Instance;
             if (boundSaveManager != null) boundSaveManager.OnLoadGame += HandleSaveLoaded;
+            // Antes de cargar: las estaciones anotan en ese momento lo cocido con el juego cerrado.
+            GameEvents.OnQuestProgressMadeWithOrigin -= HandleQuestProgressWithOrigin;
+            GameEvents.OnQuestProgressMadeWithOrigin += HandleQuestProgressWithOrigin;
             ReloadQuestsFromSave();
             GameEvents.OnDishDelivered -= HandleDishDelivered;
             GameEvents.OnDishDelivered += HandleDishDelivered;
-            GameEvents.OnQuestProgressMadeWithOrigin -= HandleQuestProgressWithOrigin;
-            GameEvents.OnQuestProgressMadeWithOrigin += HandleQuestProgressWithOrigin;
             GameEvents.OnLevelUp -= HandleLevelUp;
             GameEvents.OnLevelUp += HandleLevelUp;
             GameEvents.OnNewDay -= HandleNewDay;
@@ -1357,11 +1358,15 @@ private static int GetQuestSortNumber(string questID)
                 return;
             }
 
+            bool changed = false;
             if (type == QuestType.UnlockExpansion && !string.IsNullOrEmpty(targetID) && amount > 0)
             {
                 // El evento de compra precede a la escritura de unlockedExpansions.
-                expansionsPurchasedSinceLoad.Add(targetID);
-                if (targetID == "exp_crops" || targetID == "exp_terrace") FillAvailableQuestSlots(GetPlayerLevel());
+                if (expansionsPurchasedSinceLoad.Add(targetID)) changed = true;
+                if (targetID == "exp_crops" || targetID == "exp_terrace")
+                {
+                    if (FillAvailableQuestSlots(GetPlayerLevel()) > 0) changed = true;
+                }
             }
 
             for (int i = 0; i < activeQuests.Count; i++)
@@ -1376,6 +1381,7 @@ private static int GetQuestSortNumber(string questID)
                     {
                         bool wasReady = IsReadyToClaim(q);
                         int required = Mathf.Max(1, q.questData.requiredAmount);
+                        int previous = q.currentProgress;
 
                         // Construir también emite BuyFurniture al mover el mismo mueble.
                         if (CountsPlacedFurniture(q.questData))
@@ -1391,18 +1397,22 @@ private static int GetQuestSortNumber(string questID)
                             q.currentProgress = Mathf.Min(q.currentProgress + amount, required);
                         }
 
+                        if (q.currentProgress != previous) changed = true;
+
                         // El cierre y la recompensa son explícitos: el jugador debe
                         // reclamar desde el HUD o el teléfono. Así una misión nunca
                         // entrega su recompensa dos veces ni queda "completada" sin
                         // que el jugador vea el cobro.
                         if (!wasReady && IsReadyToClaim(q))
                         {
+                            changed = true;
                             GameEvents.TriggerQuestReadyToClaim(q.questData);
                         }
                         if (linkedQuestID != null) break;
                     }
                 }
             }
+            if (!changed) return;
             SaveMerchantRelationships();
             SyncToSave();
             RaiseQuestsChanged();
@@ -1418,7 +1428,8 @@ private static int GetQuestSortNumber(string questID)
         public void CompleteQuest(ActiveQuest q)
         {
             if (q == null || q.questData == null || q.isCompleted) return;
-            if (!IsReadyToClaim(q)) return;
+            // Un botón de una vista anterior puede conservar una referencia previa a la recarga.
+            if (activeQuests == null || !activeQuests.Contains(q) || !IsReadyToClaim(q)) return;
 
             q.isCompleted = true;
             q.currentProgress = Mathf.Max(1, q.questData.requiredAmount);

@@ -280,6 +280,8 @@ namespace VillaDelChef.Environment
             foreach (SpriteRenderer renderer in renderers)
             {
                 if (renderer == null || renderer.gameObject == null) continue;
+                string sceneName = renderer.gameObject.scene.name;
+                if (sceneName == "02_Restaurant" || sceneName == "04_ShopInterior") continue;
                 string objectName = renderer.gameObject.name.ToLowerInvariant();
                 if (!objectName.Contains("streetlamp") && !objectName.Contains("street_lamp") &&
                     !objectName.Contains("farol") && !objectName.Contains("lamp")) continue;
@@ -459,7 +461,7 @@ namespace VillaDelChef.Environment
                                                : (Resources.Load<Sprite>($"Exterior/{baseName}_night_unlit") is var spriteRef8 && spriteRef8 != null ? spriteRef8
                                                : (Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_unlit") is var spriteRef12 && spriteRef12 != null ? spriteRef12
                                                : (Resources.Load<Sprite>($"Construction/{baseName}_night_unlit") is var spriteRef16 && spriteRef16 != null ? spriteRef16
-                                               : controller.dayFacade))));
+                                               : controller.nightLitFacade != null ? controller.nightLitFacade : controller.dayFacade))));
                 }
 
                 controller.UpdateFacadeState();
@@ -480,6 +482,10 @@ namespace VillaDelChef.Environment
 
                 // Evitar ventanas, puestos o fachadas completas que poseen sus propios controladores específicos
                 if (spName.StartsWith("window_") || objName.Contains("window") || spName.StartsWith("stall_") || spName.StartsWith("store_") || spName.StartsWith("facade_"))
+                    continue;
+
+                // Evitar sobrescribir sprite abierto/cerrado de puertas animadas con DoorController
+                if (sr.GetComponent<VillaDelChef.Restaurant.DoorController>() != null)
                     continue;
 
                 NightVariantController controller = sr.GetComponent<NightVariantController>();

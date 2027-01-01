@@ -13,9 +13,22 @@ namespace VillaDelChef.UI.Multiplayer
     /// Interfaz modal de Intercambio de Recetas P2P conectada a RecipeTradingController.
     /// Permite ofrecer una receta desbloqueada, ver la propuesta rival, confirmar mutuamente o cancelar.
     /// </summary>
+    [DefaultExecutionOrder(-40)]
     public class RecipeTradingUI : MonoBehaviour
     {
         public static RecipeTradingUI Instance { get; private set; }
+
+        public bool Abierto => panelRoot != null && panelRoot.activeInHierarchy;
+
+        private void Update() => ProcesarAtras();
+
+        /// <summary>Atrás cierra igual que la X. El teléfono y la apuesta van encima: si están, les toca a ellos.</summary>
+        public bool ProcesarAtras(bool? pulsado = null)
+        {
+            if (!Abierto || UIInputFocusGuard.IsPhoneBlockingWorld || ApuestaUI.Activa != null || !UIInputFocusGuard.TomarAtras(pulsado)) return false;
+            Hide();
+            return true;
+        }
 
         public GameObject panelRoot;
         public Text localOfferText;
@@ -93,6 +106,8 @@ namespace VillaDelChef.UI.Multiplayer
             hostRt.anchorMax = Vector2.one;
             hostRt.offsetMin = Vector2.zero;
             hostRt.offsetMax = Vector2.zero;
+            if (GetComponent<SafeAreaFitter>() == null) gameObject.AddComponent<SafeAreaFitter>();
+            bool movil = MobileTouchControlsUI.IsMobilePlatform();
 
             GameObject modal = new GameObject("RecipeTradingModal", typeof(RectTransform), typeof(Image));
             modal.transform.SetParent(transform, false);
@@ -112,7 +127,8 @@ namespace VillaDelChef.UI.Multiplayer
                 new Color(1f, 0.91f, 0.55f), true, new Vector2(0f, 226f), new Vector2(580f, 34f));
 
             closeButton = CreateButton(modal.transform, "CloseBtn", "X", new Vector2(1f, 1f),
-                new Vector2(-24f, -24f), new Vector2(36f, 36f), new Color(0.76f, 0.22f, 0.22f), Hide);
+                movil ? new Vector2(-36f, -36f) : new Vector2(-24f, -24f), movil ? new Vector2(64f, 64f) : new Vector2(48f, 48f),
+                new Color(0.76f, 0.22f, 0.22f), Hide);
 
             // Comparativa Oferta Local vs Oferta Rival
             GameObject localBox = CreateOfferCard(modal.transform, "LocalOfferBox", new Vector2(-160f, 146f),
@@ -159,14 +175,16 @@ namespace VillaDelChef.UI.Multiplayer
 
             // Botones inferiores
             confirmButton = CreateButton(modal.transform, "ConfirmTradeBtn", "Confirmar Intercambio",
-                new Vector2(0.5f, 0f), new Vector2(-115f, 36f), new Vector2(210f, 44f),
+                new Vector2(0.5f, 0f), new Vector2(-115f, 36f), new Vector2(210f, movil ? 56f : 48f),
                 new Color(0.22f, 0.56f, 0.28f), OnConfirmClicked);
             cancelButton = CreateButton(modal.transform, "CancelTradeBtn", "Cancelar",
-                new Vector2(0.5f, 0f), new Vector2(115f, 36f), new Vector2(180f, 44f),
+                new Vector2(0.5f, 0f), new Vector2(115f, 36f), new Vector2(180f, movil ? 56f : 48f),
                 new Color(0.64f, 0.24f, 0.22f), OnCancelClicked);
 
             closeButton.transform.SetAsLastSibling();
         }
+
+        private static float AltoFilaReceta => MobileTouchControlsUI.IsMobilePlatform() ? 52f : 48f;
 
         public void PopulateLocalUnlockedRecipes()
         {
@@ -203,9 +221,9 @@ namespace VillaDelChef.UI.Multiplayer
                 string capturedName = string.IsNullOrEmpty(recipe.recipeName) ? recipe.recipeID : recipe.recipeName;
                 Button rowBtn = CreateButton(recipesListContainer, $"Offer_{capturedId}",
                     $"{capturedName}  ({ChileanCurrency.Format(recipe.sellPrice)})", new Vector2(0.5f, 0.5f), Vector2.zero,
-                    new Vector2(590f, 38f), new Color(0.32f, 0.24f, 0.17f), () => OnOfferRecipeClicked(capturedId));
+                    new Vector2(590f, AltoFilaReceta), new Color(0.32f, 0.24f, 0.17f), () => OnOfferRecipeClicked(capturedId));
                 LayoutElement le = rowBtn.gameObject.AddComponent<LayoutElement>();
-                le.preferredHeight = 38f;
+                le.preferredHeight = AltoFilaReceta;
                 _recipeRows.Add(rowBtn.gameObject);
             }
         }
@@ -360,7 +378,7 @@ namespace VillaDelChef.UI.Multiplayer
             rt.sizeDelta = sizeDelta;
             Text txt = go.GetComponent<Text>();
             txt.text = content;
-            UIFontHelper.ApplyCozyStyle(txt, size, color, bold);
+            UIFontHelper.ApplyCozyStyle(txt, MobileTouchControlsUI.IsMobilePlatform() ? Mathf.Max(16, size) : size, color, bold);
             txt.alignment = TextAnchor.MiddleCenter;
             txt.raycastTarget = false;
             return txt;

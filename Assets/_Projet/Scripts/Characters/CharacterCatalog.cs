@@ -225,6 +225,26 @@ namespace VillaDelChef.Characters
             return loaded;
         }
 
+        /// <summary>Suelta las referencias guardadas sin descargar nada; el índice se conserva.</summary>
+        public static void VaciarCache() => _cache.Clear();
+
+        /// <summary>
+        /// Elige al azar entre los ids y carga solo lo que prueba: los que no sirven salen de la lista
+        /// y se sueltan. Cada uno de los que sirven tiene la misma probabilidad.
+        /// </summary>
+        public static CharacterSO TomarAlAzar(List<string> ids, Predicate<CharacterSO> sirve)
+        {
+            while (ids != null && ids.Count > 0)
+            {
+                int i = UnityEngine.Random.Range(0, ids.Count);
+                CharacterSO ch = Load(ids[i]);
+                if (ch != null && (sirve == null || sirve(ch))) return ch;
+                Release(ids[i]);
+                ids.RemoveAt(i);
+            }
+            return null;
+        }
+
         public static void Release(string id)
         {
             if (string.IsNullOrWhiteSpace(id)) return;

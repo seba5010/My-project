@@ -137,6 +137,8 @@ namespace VillaDelChef.EditorTests
             InvokeNonPublic(phoneUI, "Start");
 
             cityConfig = Track(ScriptableObject.CreateInstance<CityAccessConfig>());
+            cityConfig.mode = CityAccessMode.Bloqueada; // la partida de prueba está en nivel 5
+            CityAccessConfig.SetOverrideForTests(cityConfig);
         }
 
         [TearDown]
@@ -284,6 +286,9 @@ namespace VillaDelChef.EditorTests
             Assert.IsNull(FindButtonByText("Cobrar"), "En la pestana Hechas tampoco debe haber Cobrar.");
 
             questManager.CompleteQuest(active);
+            var anterior = new ActiveQuest { questData = active.questData, currentProgress = active.currentProgress };
+            questManager.CompleteQuest(anterior);
+            Assert.IsFalse(anterior.isCompleted, "Una referencia fuera de la lista no puede cobrar.");
             Assert.AreEqual(coinsBefore + 1250, economyManager.Coins);
             Assert.AreEqual(repBefore + 7, economyManager.Reputation);
         }

@@ -10,7 +10,7 @@ namespace VillaDelChef.Core
     /// </summary>
     public enum CityAccessMode
     {
-        /// <summary>La ciudad queda cerrada con el aviso configurable («Próximamente»).</summary>
+        /// <summary>La ciudad queda cerrada con el aviso configurable.</summary>
         Bloqueada = 0,
         /// <summary>La ciudad se abre al alcanzar <see cref="CityAccessConfig.requiredLevel"/>.</summary>
         PorNivel = 1,
@@ -21,8 +21,8 @@ namespace VillaDelChef.Core
     /// <summary>
     /// Configuración de acceso a 05_Vicuna SIN tocar SaveData.cs.
     /// Se carga de <c>Resources/Config/CityAccessConfig</c>; si el asset no existe se usan
-    /// los valores por defecto de este código (Bloqueada con aviso «Próximamente»), de modo
-    /// que la ciudad queda cerrada incluso antes de crear el asset.
+    /// los valores por defecto de este código (PorNivel, nivel 5; decisión del dueño 2026-12-27),
+    /// de modo que la regla rige incluso antes de crear el asset.
     /// Crear el asset ajustable desde: Assets > Create > Villa del Chef > Configuración de acceso a la ciudad,
     /// y guardarlo en <c>Assets/_Projet/Resources/Config/CityAccessConfig.asset</c>.
     /// </summary>
@@ -33,11 +33,11 @@ namespace VillaDelChef.Core
     public class CityAccessConfig : ScriptableObject
     {
         public const string ResourcesPath = "Config/CityAccessConfig";
-        public const string DefaultBlockedMessage = "La ciudad abre pronto. ¡Sigue haciendo crecer tu restaurante!";
+        public const string DefaultBlockedMessage = "La ciudad se abre al llegar al nivel 5. ¡Sigue haciendo crecer tu restaurante!";
 
         [Header("Acceso a Vicuña")]
         [Tooltip("Bloqueada: ciudad cerrada con aviso. PorNivel: se abre al alcanzar requiredLevel. Abierta: sin bloqueo.")]
-        public CityAccessMode mode = CityAccessMode.Bloqueada;
+        public CityAccessMode mode = CityAccessMode.PorNivel;
 
         [Tooltip("Nivel mínimo del jugador para abrir la ciudad cuando mode = PorNivel.")]
         [Min(1)] public int requiredLevel = 5;

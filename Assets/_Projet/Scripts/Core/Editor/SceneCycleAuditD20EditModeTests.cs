@@ -74,7 +74,7 @@ namespace VillaDelChef.EditorTools
             TryDeleteFile(_tempSavePath + ".bak");
             TryDeleteFile(_tempSavePath + ".tmp");
 
-            if (!string.IsNullOrEmpty(_previousScenePath) && File.Exists(_previousScenePath))
+            if (!string.IsNullOrEmpty(_previousScenePath) && _previousScenePath.StartsWith("Assets/") && File.Exists(_previousScenePath))
             {
                 EditorSceneManager.OpenScene(_previousScenePath, OpenSceneMode.Single);
             }

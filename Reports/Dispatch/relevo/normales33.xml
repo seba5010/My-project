@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-30 03:43:35Z" end-time="2026-12-30 03:43:43Z" duration="7,4978827">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="3792" result="Passed" start-time="2026-12-30 03:43:35Z" end-time="2026-12-30 03:43:43Z" duration="7.497883" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="5471" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/juego creado/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="3792" result="Passed" start-time="2026-12-30 03:43:35Z" end-time="2026-12-30 03:43:43Z" duration="7.421323" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="4220" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="5472" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="3792" result="Passed" start-time="2026-12-30 03:43:36Z" end-time="2026-12-30 03:43:43Z" duration="7.355332" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="5476" name="Core" fullname="VillaDelChef.Core" runstate="Runnable" testcasecount="628" result="Passed" start-time="2026-12-30 03:43:36Z" end-time="2026-12-30 03:43:43Z" duration="7.239301" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="5479" name="Editor" fullname="VillaDelChef.Core.Editor" runstate="Runnable" testcasecount="611" result="Passed" start-time="2026-12-30 03:43:36Z" end-time="2026-12-30 03:43:43Z" duration="7.224461" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1768" name="VsJunta3EditModeTests" fullname="VillaDelChef.Core.Editor.VsJunta3EditModeTests" classname="VillaDelChef.Core.Editor.VsJunta3EditModeTests" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-12-30 03:43:36Z" end-time="2026-12-30 03:43:43Z" duration="7.211112" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1794" name="HojasDePelea_CumplenElFormato" fullname="VillaDelChef.Core.Editor.VsJunta3EditModeTests.HojasDePelea_CumplenElFormato" methodname="HojasDePelea_CumplenElFormato" classname="VillaDelChef.Core.Editor.VsJunta3EditModeTests" runstate="Runnable" seed="268467367" result="Passed" start-time="2026-12-30 03:43:36Z" end-time="2026-12-30 03:43:43Z" duration="7.006028" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1793" name="HojasDePelea_RespetanVestuario" fullname="VillaDelChef.Core.Editor.VsJunta3EditModeTests.HojasDePelea_RespetanVestuario" classname="VillaDelChef.Core.Editor.VsJunta3EditModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-30 03:43:43Z" end-time="2026-12-30 03:43:43Z" duration="0.133673" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1790" name="HojasDePelea_RespetanVestuario(Normal,&quot;normal&quot;)" fullname="VillaDelChef.Core.Editor.VsJunta3EditModeTests.HojasDePelea_RespetanVestuario(Normal,&quot;normal&quot;)" methodname="HojasDePelea_RespetanVestuario" classname="VillaDelChef.Core.Editor.VsJunta3EditModeTests" runstate="Runnable" seed="1101285501" result="Passed" start-time="2026-12-30 03:43:43Z" end-time="2026-12-30 03:43:43Z" duration="0.022743" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1791" name="HojasDePelea_RespetanVestuario(ChefWhite,&quot;blanco&quot;)" fullname="VillaDelChef.Core.Editor.VsJunta3EditModeTests.HojasDePelea_RespetanVestuario(ChefWhite,&quot;blanco&quot;)" methodname="HojasDePelea_RespetanVestuario" classname="VillaDelChef.Core.Editor.VsJunta3EditModeTests" runstate="Runnable" seed="1699859634" result="Passed" start-time="2026-12-30 03:43:43Z" end-time="2026-12-30 03:43:43Z" duration="0.000741" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1792" name="HojasDePelea_RespetanVestuario(ChefBlack,&quot;negro&quot;)" fullname="VillaDelChef.Core.Editor.VsJunta3EditModeTests.HojasDePelea_RespetanVestuario(ChefBlack,&quot;negro&quot;)" methodname="HojasDePelea_RespetanVestuario" classname="VillaDelChef.Core.Editor.VsJunta3EditModeTests" runstate="Runnable" seed="1147966775" result="Passed" start-time="2026-12-30 03:43:43Z" end-time="2026-12-30 03:43:43Z" duration="0.000610" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

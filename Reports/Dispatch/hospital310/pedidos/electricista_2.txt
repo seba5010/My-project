@@ -1,0 +1,17 @@
+MOST IMPORTANT RULE: this must be the SAME PERSON as in the reference, recognisable at a glance. Do not redesign, simplify or beautify. If a pose and the likeness conflict, keep the likeness.
+IMAGE 1 is the approved first sheet of this same character: copy EXACTLY its face, hair, accessories, uniform, shoes, colours, scale and drawing style. IMAGE 2 is a grey faceless mannequin: use it ONLY for the 12 new body poses and the grid; never copy its blank grey head, its grey colour, its buttons or shoes. The hair must have EXACTLY the length and outline of IMAGE 1 also behind the head and at the nape: never add a ponytail, a tail or loose locks hanging on the back that IMAGE 1 does not have.
+
+CHARACTER IDENTITY, identical in all 12 figures: "Don Voltio", a friendly grumpy neighbourhood electrician, an invented adult man.
+- HAIR AND HEAD: short black hair, sideburns, yellow hard hat with a small ridge, always on his head.
+- FACE: round face, big thick black moustache, thick eyebrows, small dark eyes, tan warm skin.
+- CLOTHES: orange work shirt with rolled sleeves, blue denim bib overalls with brass buckles and a chest pocket with a screwdriver, brown leather tool belt with pliers and a roll of tape, beige leather work gloves.
+- SHOES: brown work boots with thick soles.
+- NEVER DRAW: the grey electric meter box, the red toolbox, chef clothes, apron, letters, logos, cables in the hands, tools in the hands: both hands are gloved fists.
+
+SHEET: one square 1:1 image, exactly 4 columns x 3 rows = 12 full-body figures of this one character, evenly spaced, wide empty gaps, nothing touching, nothing cropped, same scale everywhere. All figures face RIGHT in profile or three-quarter view (except the back view if listed).
+Row 1: (1) step in guard, fists up, front leg lifting. (2) step in guard, fists up, legs crossing while walking. (3) sweep wind-up, crouching. (4) sweep kick, crouching, one leg stretched along the floor to the right.
+Row 2: (5) uppercut wind-up, crouching, fist low. (6) uppercut rising. (7) uppercut finish, fist high above the head, body stretched, leaving the floor. (8) falling down after the uppercut.
+Row 3: (9) spinning kick start, torso twisted. (10) BACK VIEW in the middle of the spin, we see the hard hat from behind and the crossed overall straps, no face. (11) spinning kick, leg stretched very high to the right. (12) flying backwards through the air after a strong hit.
+
+STYLE: hand-made pixel art, crisp square pixels, chibi proportion (head about 42% of the height), dark thin outline, light from the upper left, 5 to 8 tones per material, clear hair strands. One face, two arms, two legs, five-finger fists, short work gloves.
+BACKGROUND: perfectly flat solid magenta #FF00FF. No grid lines, no text, no numbers, no floor, no shadows, no glow, no magenta light on the character. Family-friendly cartoon fight: no blood, no wounds, no weapons.

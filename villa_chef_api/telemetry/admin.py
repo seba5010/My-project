@@ -2,7 +2,7 @@
 
 from django.contrib import admin
 
-from .models import ErrorReport, TelemetryEvent
+from .models import ErrorReport, MusicaEscuchada, TelemetryEvent
 
 
 @admin.register(ErrorReport)
@@ -15,16 +15,18 @@ class ErrorReportAdmin(admin.ModelAdmin):
         'client_version',
         'device_model',
         'count',
+        'equipos',
+        'estado',
         'first_seen',
         'last_seen',
     )
-    list_filter = ('platform', 'client_version', 'scene', 'device_model')
+    list_filter = ('estado', 'platform', 'client_version', 'scene', 'device_model')
     search_fields = (
         'message', 'stack', 'fingerprint', 'scene', 'device_model', 'client_version',
     )
     ordering = ('-count', '-last_seen')
     date_hierarchy = 'last_seen'
-    readonly_fields = ('fingerprint', 'count', 'first_seen', 'last_seen')
+    readonly_fields = ('fingerprint', 'count', 'equipos', 'first_seen', 'last_seen')
     list_per_page = 50
 
     @admin.display(description='Huella')
@@ -46,3 +48,12 @@ class TelemetryEventAdmin(admin.ModelAdmin):
     date_hierarchy = 'ts'
     ordering = ('-ts',)
     readonly_fields = ('received_at',)
+
+
+@admin.register(MusicaEscuchada)
+class MusicaEscuchadaAdmin(admin.ModelAdmin):
+    list_display = ('title', 'artist', 'genre', 'escuchas', 'first_seen', 'last_seen')
+    list_filter = ('genre',)
+    search_fields = ('title', 'artist', 'genre')
+    ordering = ('-escuchas', '-last_seen')
+    readonly_fields = ('title_norm', 'artist_norm', 'genre_norm', 'first_seen', 'last_seen')

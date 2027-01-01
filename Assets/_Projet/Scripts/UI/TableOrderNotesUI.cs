@@ -306,9 +306,19 @@ namespace VillaDelChef.UI
 
             rootRect.anchorMin = rootRect.anchorMax = new Vector2(1f, 1f);
             rootRect.pivot = new Vector2(1f, 1f);
-            rootRect.anchoredPosition = new Vector2(-16f, -this.topOffset);
-
             RectTransform parentRect = transform.parent as RectTransform;
+            float inset = 0f;
+            Canvas canvas = parentRect != null ? parentRect.GetComponentInParent<Canvas>() : null;
+            if (canvas != null && canvas.rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay)
+            {
+                var corners = new Vector3[4];
+                parentRect.GetWorldCorners(corners);
+                // Un canvas más ancho que la pantalla no es el de verdad (pruebas): ahí no hay margen que medir.
+                if (corners[2].x <= Screen.width + 1f)
+                    inset = MargenSeguroDerecho(corners[2].x, Screen.safeArea.xMax, canvas.rootCanvas.scaleFactor);
+            }
+            rootRect.anchoredPosition = new Vector2(-16f - inset, -this.topOffset);
+
             float availableWidth = parentRect != null ? parentRect.rect.width : 0f;
             float widgetWidth = availableWidth > 0f
                 ? Mathf.Min(WidgetWidth, Mathf.Max(160f, availableWidth - 32f))
@@ -316,6 +326,10 @@ namespace VillaDelChef.UI
             float widgetHeight = HeaderHeight + MaxVisibleSlips * (SlipHeight + SlipSpacing);
             rootRect.sizeDelta = new Vector2(widgetWidth, widgetHeight);
         }
+
+        /// <summary>Lo que hay que correr hacia adentro para quedar en el área segura, en unidades del canvas.</summary>
+        public static float MargenSeguroDerecho(float bordeDelPadre, float bordeSeguro, float escala) =>
+            Mathf.Max(0f, bordeDelPadre - bordeSeguro) / Mathf.Max(0.01f, escala);
 
         /// <summary>Zona de la pantalla, en píxeles, que ocupan la cabecera y las comandas visibles.</summary>
         public bool TryGetScreenRect(out Rect area)

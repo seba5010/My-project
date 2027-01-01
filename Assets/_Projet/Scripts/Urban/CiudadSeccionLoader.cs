@@ -54,11 +54,20 @@ namespace VillaDelChef.URBAN
                 return;
             }
             Instance = this;
+            if (Application.isPlaying && !TryGetComponent<CiudadEnLinea>(out _))
+                gameObject.AddComponent<CiudadEnLinea>();
 
             _previousLoadingPriority = Application.backgroundLoadingPriority;
             Application.backgroundLoadingPriority = ThreadPriority.Low;
             _priorityOverridden = true;
         }
+
+        private const float SegundosReserva = 15f;
+        /// <summary>Lo que alcanza a verse desde el jugador; el viaje espera a oscuras hasta tenerlo cargado.</summary>
+        private const float AlcanceVisible = 18f;
+        private string _destinoReservado;
+        private readonly HashSet<string> _seccionesReservadas = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private float _reservaHasta;
 
         private void Start()
         {
@@ -235,6 +244,11 @@ namespace VillaDelChef.URBAN
 
             _lastSafePosition = pos;
             _hasSafePosition = true;
+            if (string.Equals(_destinoReservado, sec.Id, StringComparison.OrdinalIgnoreCase))
+            {
+                _destinoReservado = null;
+                _seccionesReservadas.Clear();
+            }
 
             if (!string.Equals(_currentPlayerSectionId, sec.Id, StringComparison.OrdinalIgnoreCase))
             {
@@ -245,10 +259,32 @@ namespace VillaDelChef.URBAN
 
         private void MovePlayerSafely(Vector3 targetPos)
         {
-            playerTransform.position = targetPos;
-            Rigidbody2D rb = playerTransform.GetComponent<Rigidbody2D>();
-            if (rb != null)
+            MoverCuerpo(playerTransform, targetPos);
+        }
+
+        /// <summary>
+        /// Mueve al jugador de golpe. Con interpolacion no basta con el transform: la fisica lo devolveria.
+        /// </summary>
+        public static void MoverCuerpo(Transform cuerpo, Vector2 destino)
+        {
+            if (cuerpo == null) return;
+            cuerpo.position = new Vector3(destino.x, destino.y, cuerpo.position.z);
+            if (cuerpo.TryGetComponent(out Rigidbody2D rb))
+            {
                 rb.linearVelocity = Vector2.zero;
+                rb.position = destino;
+            }
+        }
+
+        private bool EstaReservada(string id)
+        {
+            if (_seccionesReservadas.Count == 0) return false;
+            if (Time.unscaledTime > _reservaHasta)
+            {
+                _seccionesReservadas.Clear();
+                return false;
+            }
+            return _seccionesReservadas.Contains(id);
         }
 
         private void ShowSectionBanner(CiudadSecciones.SeccionInfo sec)
@@ -261,6 +297,7 @@ namespace VillaDelChef.URBAN
         private void EvaluateStreamingNow()
         {
             if (_operationInProgress) return;
+            if (VillaDelChef.NPC.ShopTransitionManager.IsTransitioning) return;
 
             Vector2 playerPos = playerTransform != null
                 ? new Vector2(playerTransform.position.x, playerTransform.position.y)
@@ -304,6 +341,8 @@ namespace VillaDelChef.URBAN
                 if (string.Equals(loadedId, _currentPlayerSectionId, StringComparison.OrdinalIgnoreCase))
                     continue;
                 if (current != null && string.Equals(loadedId, current.Id, StringComparison.OrdinalIgnoreCase))
+                    continue;
+                if (EstaReservada(loadedId))
                     continue;
 
                 if (!desired.Contains(loadedId))
@@ -349,6 +388,9 @@ namespace VillaDelChef.URBAN
             sw.Stop();
             _loadedSections.Add(info.Id);
 
+            StreetLampRuntimeSpawner.EnsureLampsForSection(SceneManager.GetSceneByName(info.NombreEscena), info);
+            CalleDetalleSpawner.EnsureForSection(SceneManager.GetSceneByName(info.NombreEscena), info);
+
             // Re-registrar objetos dinamicos en ciclo dia/noche
             if (DayNightVisualController.Instance != null)
                 DayNightVisualController.Instance.RefreshLoadedObjects();
@@ -359,7 +401,7 @@ namespace VillaDelChef.URBAN
                 var pSec = CiudadSecciones.SeccionEn(new Vector2(playerTransform.position.x, playerTransform.position.y));
                 if (pSec != null && string.Equals(pSec.Id, info.Id, StringComparison.OrdinalIgnoreCase))
                 {
-                    if (VillaDelChef.Core.RestaurantBootstrap.RelocatePlayerIfInsideSolidWall(playerTransform.gameObject))
+                    if (VillaDelChef.Core.RestaurantBootstrap.RelocatePlayerIfInsideSolidWall(playerTransform.gameObject, evitarCalzada: true))
                     {
                         _lastSafePosition = playerTransform.position;
                         _hasSafePosition = true;
@@ -384,16 +426,30 @@ namespace VillaDelChef.URBAN
                 yield break;
             }
 
-            if (_loadedSections.Contains(target.Id))
-            {
-                onDone?.Invoke(true);
-                yield break;
-            }
+            // Reservarla: si no, el jugador sigue lejos y la seccion se descarga antes de que llegue.
+            List<CiudadSecciones.SeccionInfo> visibles = CiudadSecciones.VecinasCerca(posicion, AlcanceVisible);
+            _seccionesReservadas.Clear();
+            _destinoReservado = target.Id;
+            _seccionesReservadas.Add(target.Id);
+            foreach (var info in visibles) _seccionesReservadas.Add(info.Id);
+            _reservaHasta = Time.unscaledTime + SegundosReserva;
 
             while (_operationInProgress)
                 yield return null;
 
-            yield return LoadSectionCoroutine(target);
+            if (!_loadedSections.Contains(target.Id))
+                yield return LoadSectionCoroutine(target);
+
+            foreach (var info in visibles)
+            {
+                while (_operationInProgress)
+                    yield return null;
+                _reservaHasta = Time.unscaledTime + SegundosReserva;
+                if (!_loadedSections.Contains(info.Id))
+                    yield return LoadSectionCoroutine(info);
+            }
+
+            _reservaHasta = Time.unscaledTime + SegundosReserva;
             onDone?.Invoke(_loadedSections.Contains(target.Id));
         }
 

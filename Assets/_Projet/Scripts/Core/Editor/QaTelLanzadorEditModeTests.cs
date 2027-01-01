@@ -172,7 +172,7 @@ namespace VillaDelChef.EditorTests
                 Assert.IsFalse(lowerText.Contains("youtube"), "R29: prohibido YouTube en el lanzador");
             }
 
-            Assert.AreEqual(20, tileCount, "El lanzador tiene 4 menús del restaurante y 16 apps");
+            Assert.AreEqual(21, tileCount, "El lanzador tiene 4 menús del restaurante y 17 apps (con Taxi)");
             Assert.IsNotNull(FindDescendant(grid, "Tile_Radio Elqui"), "R29: Radio Elqui debe estar presente");
         }
 

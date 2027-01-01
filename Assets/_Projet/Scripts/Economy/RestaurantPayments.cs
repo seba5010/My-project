@@ -38,6 +38,18 @@ namespace VillaDelChef.Economy
 
         public static RestaurantPayments Instance { get; private set; }
 
+        private readonly List<CustomerController> fila = new List<CustomerController>();
+
+        public int TomarTurno(CustomerController cliente)
+        {
+            fila.RemoveAll(c => c == null || !c.isActiveAndEnabled ||
+                c.currentState != CustomerState.Eating || c.Bill != CustomerController.BillStage.EnCaja);
+            if (!fila.Contains(cliente)) fila.Add(cliente);
+            return fila.IndexOf(cliente);
+        }
+
+        public void DejarTurno(CustomerController cliente) => fila.Remove(cliente);
+
         private float collectAt;
         private int quickTip;
         private RestaurantOperatingManager attachedManager;
@@ -68,7 +80,7 @@ namespace VillaDelChef.Economy
 
         public static int CardFee(int amount) => Mathf.Max(0, Mathf.RoundToInt(amount * CardFeeRate));
 
-        public static int QuickTipFor(int sale) => Mathf.Max(0, Mathf.RoundToInt(sale * QuickCashTipRate));
+        public static int QuickTipFor(int sale) => CuentasDelMes.AjustarPropinaPorConfianza(Mathf.Max(0, Mathf.RoundToInt(sale * QuickCashTipRate)));
 
         /// <summary>Suma sin desbordar: los montos en pesos son grandes.</summary>
         public static int SafeAdd(int a, int b) => b > int.MaxValue - a ? int.MaxValue : a + b;
@@ -92,6 +104,8 @@ namespace VillaDelChef.Economy
             bool? card = null, bool byPlayer = false)
         {
             if (!IsReady) return false;
+            tip = CuentasDelMes.AjustarPropinaPorConfianza(tip);
+            musicTip = CuentasDelMes.AjustarPropinaPorConfianza(musicTip);
             Instance.Receive(sale, byPlayer ? SafeAdd(tip, QuickTipFor(sale)) : tip, musicTip, bonus, customer, dish, groupId, position,
                 FindGroupReceipt(CurrentSave, groupId)?.card ?? card ?? RollCard(), byPlayer);
             return true;
@@ -281,6 +295,7 @@ namespace VillaDelChef.Economy
 
         private void Start()
         {
+            if (GetComponent<EscenaCorteLuz>() == null) gameObject.AddComponent<EscenaCorteLuz>();
             tapArea = gameObject.AddComponent<BoxCollider2D>();
             tapArea.isTrigger = true;
             ((BoxCollider2D)tapArea).size = new Vector2(2f, 2f);
@@ -303,25 +318,68 @@ namespace VillaDelChef.Economy
         }
 
         /// <summary>
-        /// Al minimizar o cerrar el juego, quien ya comió y esperaba la cuenta paga antes de guardar:
-        /// esa mesa no se restaura y su venta se perdería.
+        /// Cobra a todo el que ya recibió su comida (comiendo, con la cuenta pedida o escribiéndose) y lo
+        /// despide. Esas mesas no se restauran: hay que llamarlo antes de guardar al salir del restaurante.
+        /// El cliente queda saliendo, así que llamarlo otra vez no cobra de nuevo.
         /// </summary>
-        private void ChargeWaitingTables()
+        public static int CobrarMesasServidas()
         {
-            if (!IsReady) return;
+            if (Network.Modes.ArenaVsRuntimeZone.IsArenaMatchActive) return 0;
+            int cobrados = 0;
             foreach (CustomerController customer in FindObjectsByType<CustomerController>(FindObjectsInactive.Exclude))
-                if (customer.Bill == CustomerController.BillStage.Waiting || customer.Bill == CustomerController.BillStage.Writing)
-                    customer.RequestClosingExit();
+            {
+                if (customer.currentState != CustomerState.Eating) continue;
+                customer.RequestClosingExit();
+                cobrados++;
+            }
+            return cobrados;
+        }
+
+        /// <summary>
+        /// Segundo plano y cierre: cobra y guarda aquí mismo, así da igual si SaveManager
+        /// recibió el aviso antes o después.
+        /// </summary>
+        private static void CobrarYGuardar()
+        {
+            // Con la partida ya cerrada o sin empezar, el cobro no quedaría guardado.
+            var manager = SaveManager.ExistingInstance;
+            if (manager == null || manager.CurrentSave == null || !manager.CurrentSave.hasStartedGame) return;
+            if (CobrarMesasServidas() == 0) return;
+            // Igual que SaveManager: un mueble a medio mover vuelve a su sitio antes de guardar.
+            var build = Building.BuildManager.Instance;
+            if (build != null && build.IsMovingExistingObject) build.CancelSelection();
+            manager.SaveGame();
         }
 
         private void OnApplicationPause(bool paused)
         {
-            if (paused) ChargeWaitingTables();
+            if (paused) CobrarYGuardar();
         }
 
-        private void OnApplicationQuit() => ChargeWaitingTables();
+        // Perder solo el foco (cambiar de ventana, bajar la barra de avisos) no despide a nadie:
+        // en segundo plano de verdad siempre llega OnApplicationPause.
 
-        private void OnDisable() => LimpiarLuzTitila();
+        // wantsToQuit llega antes que cualquier OnApplicationQuit, cuando SaveManager todavía puede guardar.
+        private static bool CobrarAntesDeCerrar()
+        {
+            CobrarYGuardar();
+            return true;
+        }
+
+        private void OnApplicationQuit() => CobrarYGuardar();
+
+        private void OnEnable()
+        {
+            Application.wantsToQuit -= CobrarAntesDeCerrar;
+            Application.wantsToQuit += CobrarAntesDeCerrar;
+        }
+
+        private void OnDisable()
+        {
+            fila.Clear();
+            Application.wantsToQuit -= CobrarAntesDeCerrar;
+            LimpiarLuzTitila();
+        }
 
         private void OnDestroy()
         {
@@ -384,6 +442,7 @@ namespace VillaDelChef.Economy
         {
             if (phase == RestaurantOperatingState.Open && CuentasDelMes.Atrasada && flickerOverlay == null && flickerRoutine == null)
                 flickerRoutine = StartCoroutine(ParpadeaLaLuz());
+            if (phase == RestaurantOperatingState.Open) SueldoAyudante.ReclamarHoySiCorresponde();
             if (phase != RestaurantOperatingState.Closed) return;
             CollectCash(false);
             DepositBank();
@@ -391,7 +450,20 @@ namespace VillaDelChef.Economy
             int interes = BancoAhorro.PagarDia();
             if (interes > 0) HUDController.NotifyPlayer($"{BankName}: tu ahorro ganó {ChileanCurrency.Format(interes)}.", 5f);
             bool nuevaBoleta = CuentasDelMes.CerrarDia();
+            var resumenSueldo = SueldoAyudante.CerrarDia();
+            if (resumenSueldo.QuedoAburrido)
+                HUDController.NotifyPlayer("Tu ayudante se aburrió: dejó de trabajar hasta que le pagues su sueldo. Págalo en Personal.", 7f);
+            else if (resumenSueldo.MontoPorQuincena > 0)
+                HUDController.NotifyPlayer($"Quincena del ayudante: {ChileanCurrency.Format(resumenSueldo.MontoPorQuincena)} por pagar. Revísalo en Personal.", 6f);
+            else if (resumenSueldo.MontoPorFinDeMes > 0)
+                HUDController.NotifyPlayer($"Fin de mes del ayudante: {ChileanCurrency.Format(resumenSueldo.MontoPorFinDeMes)} por pagar. Revísalo en Personal.", 6f);
+            if (CuentasDelMes.AvisoCorte)
+                HUDController.NotifyPlayer("Segundo día de atraso. Si no pagas, mañana cortan la luz. Revisa Banco.", 8f);
+            if (CuentasDelMes.AvisoCorteAgua)
+                HUDController.NotifyPlayer("Si no pagas, mañana Aguas Clarita te corta el agua. Revisa Banco.", 8f);
             var resumenTarjeta = TarjetaCtm.CerrarDia();
+            var resumenPlazo = DepositoPlazo.CerrarDia();
+            var resumenSucursal = PrestamoSucursal.CerrarDia();
             if (nuevaBoleta)
             {
                 string bienvenida = CuentasDelMes.EsPrimeraBoleta ? " (¡Mitad de precio de bienvenida!)" : "";
@@ -443,6 +515,35 @@ namespace VillaDelChef.Economy
             else if (resumenTarjeta.cobrado > 0)
             {
                 HUDController.NotifyPlayer($"Tarjeta CTM: se pagó tu cuota de {ChileanCurrency.Format(resumenTarjeta.cobrado)}.", 5f);
+            }
+
+            if (resumenPlazo.vencidos > 0)
+            {
+                HUDController.NotifyPlayer(
+                    $"Plazo fijo vencido: pasaron {ChileanCurrency.Format(resumenPlazo.totalPagado)} a tu ahorro (ganaste {ChileanCurrency.Format(resumenPlazo.gananciaPagada)}).",
+                    6f);
+            }
+
+            if (resumenSucursal.atrasado > 0)
+            {
+                int recargoSuc = resumenSucursal.recargoNuevo > 0 ? resumenSucursal.recargoNuevo : resumenSucursal.recargoTotal;
+                HUDController.NotifyPlayer(
+                    $"Préstamo del local: no alcanzó para la cuota. Quedó atrasada con recargo de {ChileanCurrency.Format(recargoSuc)}.",
+                    6f);
+            }
+            else if (resumenSucursal.cobradoDebito > 0)
+            {
+                HUDController.NotifyPlayer(
+                    $"Préstamo del local: se pagó tu cuota de {ChileanCurrency.Format(resumenSucursal.cobradoDebito)} desde tu ahorro.",
+                    5f);
+            }
+            else if (resumenSucursal.terminados > 0)
+            {
+                HUDController.NotifyPlayer("Préstamo del local: terminaste de pagar todo.", 5f);
+            }
+            else if (resumenSucursal.cobrado > 0)
+            {
+                HUDController.NotifyPlayer($"Préstamo del local: se pagó tu cuota de {ChileanCurrency.Format(resumenSucursal.cobrado)}.", 5f);
             }
         }
 

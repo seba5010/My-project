@@ -20,6 +20,7 @@ namespace VillaDelChef.EditorTools
         public void Editor_PermiteActivarYDesactivarPruebaVs()
         {
             bool previous = ChefVsChefController.QaPlaytestUnlockEnabled;
+            var nivel = new NivelDePrueba(4);
             try
             {
                 Assert.IsTrue(ChefVsChefController.CanPlaytestVs);
@@ -27,9 +28,12 @@ namespace VillaDelChef.EditorTools
                 Assert.IsTrue(ChefVsChefController.IsVsModeUnlocked);
                 ChefVsChefController.QaPlaytestUnlockEnabled = false;
                 Assert.IsFalse(ChefVsChefController.IsVsModeUnlocked);
+                nivel.Nivel = 5;
+                Assert.IsTrue(ChefVsChefController.IsVsModeUnlocked, "Nivel 5 abre el VS sin prueba.");
             }
             finally
             {
+                nivel.Dispose();
                 ChefVsChefController.QaPlaytestUnlockEnabled = previous;
             }
         }

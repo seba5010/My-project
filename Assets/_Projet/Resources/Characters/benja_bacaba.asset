@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: benja_bacaba
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CharacterSO
   characterID: benja_bacaba
-  displayName: Benja Bacaba
+  displayName: Benja Caba
   selectableAsPlayer: 1
   selectableAsHelper: 1
   canAppearAsCustomer: 1
@@ -93,7 +93,7 @@ MonoBehaviour:
   normalAnimator: {fileID: 9100000, guid: 15d543bcc2955334ca3a89a60341e04b, type: 2}
   blackChefAnimator: {fileID: 9100000, guid: 7e938549b86703c4282d0ecc36704212, type: 2}
   whiteChefAnimator: {fileID: 9100000, guid: 737874d78552d9348959ed015700ac75, type: 2}
-  description: 'Chef y amigo de la villa: Benja Bacaba.'
+  description: 'Chef y amigo de la villa: Benja Caba.'
   selectionVoiceClip: {fileID: 0}
   celebrateVoiceClip: {fileID: 0}
   hasStoryArc: 0

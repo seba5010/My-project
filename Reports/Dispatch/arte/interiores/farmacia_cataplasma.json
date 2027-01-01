@@ -1,200 +1,194 @@
 {
  "id": "farmacia_cataplasma",
  "nombre": "Farmacia La Cataplasma",
- "anchoPx": 512,
- "altoPx": 384,
+ "anchoPx": 640,
+ "altoPx": 416,
  "fondo": "Interiores/farmacia_cataplasma_fondo",
- "entradaX": 256,
- "entradaY": 34,
+ "entradaX": 320,
+ "entradaY": 44,
  "salida": {
-  "x": 230,
+  "x": 298,
   "y": 0,
-  "ancho": 52,
+  "ancho": 44,
   "alto": 14
  },
  "muros": [
   {
    "x": 0,
-   "y": 278,
-   "ancho": 512,
-   "alto": 106
+   "y": 248,
+   "ancho": 640,
+   "alto": 168
   },
   {
    "x": 0,
    "y": 0,
    "ancho": 8,
-   "alto": 384
+   "alto": 416
   },
   {
-   "x": 504,
+   "x": 632,
    "y": 0,
    "ancho": 8,
-   "alto": 384
+   "alto": 416
   },
   {
    "x": 0,
    "y": 0,
-   "ancho": 228,
+   "ancho": 298,
    "alto": 18
   },
   {
-   "x": 284,
+   "x": 342,
    "y": 0,
-   "ancho": 228,
+   "ancho": 298,
    "alto": 18
   }
  ],
  "muebles": [
   {
    "sprite": "Interiores/farmacia_cataplasma_meson",
-   "x": 122,
-   "pieY": 172,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 3,
-    "y": 0,
-    "ancho": 270,
-    "alto": 28
-   }
-  },
-  {
-   "sprite": "Interiores/farmacia_cataplasma_estante_a",
    "x": 14,
-   "pieY": 208,
+   "pieY": 164,
    "desdePieSprite": 6,
    "colisionador": {
-    "x": 4,
+    "x": 5,
     "y": 0,
-    "ancho": 98,
-    "alto": 14
+    "ancho": 187,
+    "alto": 32
    }
   },
   {
-   "sprite": "Interiores/farmacia_cataplasma_estante_b",
-   "x": 398,
-   "pieY": 208,
+   "sprite": "Interiores/farmacia_cataplasma_papel",
+   "x": 228,
+   "pieY": 176,
    "desdePieSprite": 6,
    "colisionador": {
-    "x": 4,
+    "x": 7,
     "y": 0,
-    "ancho": 98,
-    "alto": 14
+    "ancho": 66,
+    "alto": 20
    }
   },
   {
-   "sprite": "Interiores/farmacia_cataplasma_gondola_a",
-   "x": 62,
-   "pieY": 98,
-   "desdePieSprite": 5,
+   "sprite": "Interiores/farmacia_cataplasma_basurero",
+   "x": 314,
+   "pieY": 192,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 4,
+    "x": 8,
     "y": 0,
-    "ancho": 104,
-    "alto": 30
+    "ancho": 21,
+    "alto": 12
    }
   },
   {
-   "sprite": "Interiores/farmacia_cataplasma_gondola_b",
-   "x": 196,
-   "pieY": 98,
-   "desdePieSprite": 5,
+   "sprite": "Interiores/farmacia_cataplasma_rosa",
+   "x": 540,
+   "pieY": 176,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 4,
+    "x": 8,
     "y": 0,
-    "ancho": 104,
-    "alto": 30
+    "ancho": 57,
+    "alto": 18
    }
   },
   {
-   "sprite": "Interiores/farmacia_cataplasma_gondola_a",
-   "x": 330,
-   "pieY": 98,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 104,
-    "alto": 30
-   }
-  },
-  {
-   "sprite": "Interiores/farmacia_cataplasma_gondola_b",
-   "x": 62,
-   "pieY": 32,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 104,
-    "alto": 30
-   }
-  },
-  {
-   "sprite": "Interiores/farmacia_cataplasma_balanza",
-   "x": 452,
+   "sprite": "Interiores/farmacia_cataplasma_canastos",
+   "x": 262,
    "pieY": 134,
-   "desdePieSprite": 5,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 6,
+    "x": 7,
     "y": 0,
     "ancho": 33,
     "alto": 14
    }
   },
   {
+   "sprite": "Interiores/farmacia_cataplasma_gond_a",
+   "x": 382,
+   "pieY": 160,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 134,
+    "alto": 28
+   }
+  },
+  {
+   "sprite": "Interiores/farmacia_cataplasma_gond_b",
+   "x": 382,
+   "pieY": 62,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 134,
+    "alto": 28
+   }
+  },
+  {
    "sprite": "Interiores/farmacia_cataplasma_banca",
-   "x": 368,
-   "pieY": 28,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 70,
-    "alto": 18
-   }
-  },
-  {
-   "sprite": "Interiores/farmacia_cataplasma_verde",
-   "x": 14,
-   "pieY": 170,
-   "desdePieSprite": 4,
+   "x": 30,
+   "pieY": 70,
+   "desdePieSprite": 6,
    "colisionador": {
     "x": 8,
     "y": 0,
-    "ancho": 25,
-    "alto": 12
+    "ancho": 95,
+    "alto": 16
    }
   },
   {
-   "sprite": "Interiores/farmacia_cataplasma_verde",
-   "x": 462,
-   "pieY": 18,
-   "desdePieSprite": 4,
+   "sprite": "Interiores/farmacia_cataplasma_gomero",
+   "x": 150,
+   "pieY": 66,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 8,
+    "x": 22,
     "y": 0,
-    "ancho": 25,
-    "alto": 12
+    "ancho": 21,
+    "alto": 8
    }
   }
  ],
  "personas": [
   {
    "personaje": "recepcionista",
-   "x": 330,
-   "pieY": 206,
+   "x": 220,
+   "pieY": 152,
    "mirada": "abajo"
   }
  ],
  "puntos": [
   {
    "id": "caja",
-   "x": 374,
-   "y": 158,
-   "radio": 30,
+   "x": 222,
+   "y": 130,
+   "radio": 38,
    "texto": "Hablar",
    "accion": "decir",
-   "dice": "Saque número y tome asiento. Aquí se atiende con calma."
+   "dice": "Tome número. No hay nadie más, pero tome número."
+  },
+  {
+   "id": "auxilios",
+   "x": 268,
+   "y": 240,
+   "radio": 22,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Parches, gasa y una crema que lo cura todo, según la crema."
+  },
+  {
+   "id": "cremas",
+   "x": 576,
+   "y": 160,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Muestra gratis. El frasco dice: no comer."
   }
  ]
 }

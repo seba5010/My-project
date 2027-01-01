@@ -19,13 +19,13 @@ def veh(id,lado,eje):
             for suf,j in(('',0),('_night',4)): guarda(f[j].crop(c0),f'{V}{id}_{vista}_{i}{suf}.png',PE); n+=1
 def auto(id,mod,col,let=None,ej=None,**kw): veh(id,lambda g,i:A.lado(mod,col,g,let,izq=i),lambda g,fr:A.eje(col,letrero=ej,frente=fr,giro=g,**kw))
 def bus(id,a,b,dos,nom,let,L): veh(id,lambda g,i:A.bus_lado(a,b,g,dos,nom,L,izq=i),lambda g,fr:A.bus_eje(a,b,fr,dos,let if fr else '',giro=g))
-auto('taxi',A.SED,'amarillo','TAXI','TAXI'); auto('colectivo',A.SED,'negro','COLECTIVO','COL'); auto('colectivo_rural',A.SED,'negro','COLECTIVO','COL'); auto('auto_blanco',A.SED,'blanco'); auto('auto_gris',A.SED,'gris'); auto('auto_rojo',A.HAT,'rojo',W=34); auto('camioneta_azul',A.CAM,'azul')
-bus('micro','rojo','blanco',0,'MICRO CENTRO','CENTRO',136); bus('bus_costa','lila','azul',1,'ULTIMO ASIENTO','LA COSTA',156); bus('bus_norte','verde','blanco',1,'EL NORTE','EL NORTE',156)
+auto('taxi',A.SED,'amarillo','TAXI','TAXI'); auto('colectivo',A.SED,'negro','COLECTIVO','COL'); auto('colectivo_rural',A.SED,'amarillo','COLECTIVO','COL'); auto('auto_blanco',A.SED,'blanco'); auto('auto_gris',A.SED,'gris'); auto('auto_rojo',A.HAT,'rojo',W=34); auto('camioneta_azul',A.CAM,'azul')
+bus('micro','rojo','blanco',0,'MICRO CENTRO','CENTRO',136); bus('bus_costa','lila','azul',1,'ULTIMO ASIENTO','LA SERENA',156); bus('bus_norte','verde','blanco',1,'EL NORTE','EL NORTE',156)
 def poste(t,ks,letra):                                              # letrero de paradero
     w0=max(34,Fa(8,8).ancho(t,L3)+9) if False else 44; f=Fa(w0,60,760); c0=w0//2; f.G(c0-1,24,c0+1,54,NEG,.0,.4,.5); f.R(c0-1,24,c0-1,54,NEG[0]); f.R(c0-4,53,c0+4,55,GRC[2]); f.R(c0-4,53,c0+4,53,'ffffff')
     f.R(1,3,w0-2,26,NEG[4]); f.G(2,4,w0-3,25,ks,.1,.35,.3,.01); f.R(2,4,w0-3,4,ks[0]); f.R(2,17,w0-3,25,NEG[3]); f.txt(letra,c0-f.ancho(letra)//2,8,'2a2d34' if ks is AMA else 'ffffff',None); f.txt(t,c0-f.ancho(t,L3)//2,19,'ffffff',None,L3); f.LUZ|={(x,y) for x in range(2,w0-2) for y in range(4,26)}
     f.piso(c0-6,c0+6,57); return f
-for id,t,k,l in(('letrero_taxis','$3.000',AMA,'TAXI'),('letrero_colectivos','$1.000',NEG,'COLEC.')):
+for id,t,k,l in(('letrero_taxis','$3.000',AMA,'TAXI'),('letrero_colectivos','$1.000',NEG,'COLETO')):
     q=poste(t,k,l).variantes(TMP)
     for suf,j in(('',0),('_night',4)): guarda(q[j],f'{V}{id}{suf}.png',PE); n+=1
 print('vehiculos',n)

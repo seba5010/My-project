@@ -12,7 +12,8 @@ def piel(q):
 def encargo(n):
     L.F = importlib.reload(fichas_pelea).F            # las fichas se pueden corregir con la fila andando
     q, k = n.rsplit('_', 1); k = int(k); t, refs = L.pedido(q, k); refs = [rel(r) for r in refs]
-    if k == 2 and not os.path.exists(refs[0]):          # sin aprobar todavía: sigue con la que acaba de dibujar, así salen las 24 poses juntas
+    if q.endswith('_blanco') and not all(os.path.isfile(r) for r in refs): return None
+    if k == 2 and not q.endswith('_blanco') and not os.path.exists(refs[0]):          # sin aprobar todavía: sigue con la que acaba de dibujar, así salen las 24 poses juntas
         refs[0] = f'{S}/{q}_1.png'
         if not os.path.exists(refs[0]): return None
     open(f'{R}/pedidos/{n}.txt', 'w', encoding='utf-8').write(t + '\n')
@@ -36,6 +37,10 @@ def pareja(n):
     p = encargo(n); q, k = n.rsplit('_', 1); m = f'{q}_2'
     if not p or k != '1' or os.path.exists(f'{S}/{m}.png'): return p
     t, refs = L.pedido(q, 2); open(f'{R}/pedidos/{m}.txt', 'w', encoding='utf-8').write(t + '\n')
+    if q.endswith('_blanco'):
+        return p + f'''
+
+SEGUNDA PARTE, en esta misma sesion y sin preguntar: cuando {S}/{n}.png ya este entregada y revisada, dibuja la lamina 2 del MISMO personaje: {m}, otra imagen aparte con 12 cuadros (nunca las 24 poses en una sola imagen). Repite los pasos 2 a 7 con {R}/pedidos/{m}.txt y estas referencias: IMAGE 1 = {rel(refs[0])} (lamina negra aprobada, manda en las 12 poses, la cara y el pelo), IMAGE 2 = {rel(refs[1])} (el uniforme blanco), IMAGE 3 = {S}/{n}.png recien entregada (el uniforme blanco ya dibujado debe quedar identico). Entrega {S}/{m}.png y {S}/{m}_revision.png, con las mismas exigencias y hasta 3 intentos. Guarda cada lamina apenas la apruebes, por si se corta la sesion.'''
     return p + f'''
 
 SEGUNDA PARTE, en esta misma sesion y sin preguntar: cuando {S}/{n}.png ya este entregada y revisada, dibuja la lamina 2 del MISMO personaje: {m}, otra imagen aparte con 12 cuadros mas (nunca las 24 poses en una sola imagen). Repite los pasos 2 a 7 con {R}/pedidos/{m}.txt, usando como IMAGE 1 la lamina {S}/{n}.png recien entregada para que cara, pelo, piel, uniforme, tamano y estilo sean identicos, mas la ilustracion original, y como ejemplo de estilo {R}/hojas/camilo_negro_2.jpg . Entrega {S}/{m}.png y {S}/{m}_revision.png, con las mismas exigencias y hasta 3 intentos. Guarda cada lamina apenas la apruebes, por si se corta la sesion.'''

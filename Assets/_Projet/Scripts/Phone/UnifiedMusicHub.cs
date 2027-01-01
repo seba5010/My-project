@@ -120,6 +120,10 @@ namespace VillaDelChef.Phone
             ? library.queue[library.currentIndex] : null;
 
         private string SavePath => Path.Combine(Application.persistentDataPath, "RadioElqui", "musica_usuario.json");
+        private const string ShareListeningPrefKey = "VDC_RadioShareListening";
+        private const string MusicTelemetryPath = "/api/v1/telemetry/music";
+        private float nextMusicReportAt;
+        private string lastMusicReportKey;
 
         private void Awake()
         {
@@ -161,6 +165,12 @@ namespace VillaDelChef.Phone
                 radio.OnStatusMessage -= OnRadioStatusMessage;
                 radio.OnStatusMessage += OnRadioStatusMessage;
             }
+            var device = DeviceNowPlayingService.Instance;
+            if (device != null)
+            {
+                device.Changed -= OnDeviceMusicChanged;
+                device.Changed += OnDeviceMusicChanged;
+            }
         }
 
         private void Update()
@@ -185,6 +195,8 @@ namespace VillaDelChef.Phone
             pendingPlaybackTrack = null;
             if (importMatchRoutine != null) StopCoroutine(importMatchRoutine);
             resolvingImports = false;
+            var device = DeviceNowPlayingService.Instance;
+            if (device != null) device.Changed -= OnDeviceMusicChanged;
             if (radio != null)
             {
                 radio.OnUnifiedTrackEnded -= OnTrackEnded;
@@ -223,9 +235,18 @@ namespace VillaDelChef.Phone
             if (library.history.Count >= 100) library.history.RemoveAt(0);
             library.history.Add(Clone(track));
             PlaybackSequence++;
+            ReportListening(track);
             NotifyGenreChanged(track.genre);
             Persist();
             Notify();
+        }
+
+        private void OnDeviceMusicChanged()
+        {
+            var device = DeviceNowPlayingService.Instance;
+            if (device == null) return;
+            var track = device.Current;
+            if (track != null) ReportListening(track);
         }
 
         private void OnRadioStatusMessage(string message)
@@ -320,6 +341,58 @@ namespace VillaDelChef.Phone
                     Debug.LogWarning($"[UnifiedMusicHub] Excepcion aislada en suscriptor de {name}: {ex.Message}");
                 }
             }
+        }
+
+        public static bool ShareListeningEnabled => PlayerPrefs.GetInt(ShareListeningPrefKey, 0) == 1;
+
+        public static void SetShareListeningEnabled(bool enabled)
+        {
+            PlayerPrefs.SetInt(ShareListeningPrefKey, enabled ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+
+        private void ReportListening(VillaMusicTrack track)
+        {
+            if (!ShareListeningEnabled || track == null) return;
+            if (!VillaDelChef.Network.Transport.BackendConfig.HayServidor) return;
+
+            string title = (track.title ?? string.Empty).Trim();
+            string artist = (track.artist ?? string.Empty).Trim();
+            string genre = Economy.MusicTasteTipPolicy.CanonicalGenres(track.genre);
+            if (string.IsNullOrEmpty(title) || title.Length > 200) title = title.Length > 200 ? title.Substring(0, 200) : title;
+            if (string.IsNullOrEmpty(title)) return;
+            if (artist.Length > 200) artist = artist.Substring(0, 200);
+            if (genre.Length > 80) genre = genre.Substring(0, 80);
+
+            string key = title + "\n" + artist + "\n" + genre;
+            if (key == lastMusicReportKey && Time.unscaledTime < nextMusicReportAt) return;
+            lastMusicReportKey = key;
+            nextMusicReportAt = Time.unscaledTime + 30f;
+
+            StartCoroutine(SendMusicReport(title, artist, genre));
+        }
+
+        private IEnumerator SendMusicReport(string title, string artist, string genre)
+        {
+            string url = VillaDelChef.Network.Transport.BackendConfig.UrlBase + MusicTelemetryPath;
+            string json = "{\"title\":" + JsonString(title) + ",\"artist\":" + JsonString(artist) + ",\"genre\":" + JsonString(genre) + "}";
+            byte[] body = System.Text.Encoding.UTF8.GetBytes(json);
+            using (UnityWebRequest request = new UnityWebRequest(url, UnityWebRequest.kHttpVerbPOST))
+            {
+                request.uploadHandler = new UploadHandlerRaw(body);
+                request.downloadHandler = new DownloadHandlerBuffer();
+                request.SetRequestHeader("Content-Type", "application/json");
+                request.timeout = 8;
+                yield return request.SendWebRequest();
+                // Silencioso: si no hay internet o falla, el juego sigue normal.
+            }
+        }
+
+        private static string JsonString(string value)
+        {
+            if (value == null) return "\"\"";
+            return "\"" + value.Replace("\\", "\\\\").Replace("\"", "\\\"")
+                .Replace("\n", " ").Replace("\r", " ").Replace("\t", " ") + "\"";
         }
 
         private bool libraryReadFailed;

@@ -31,6 +31,7 @@ RUN pip install --no-cache-dir -r requirements.txt /wheels/*.whl \
 COPY . .
 
 RUN useradd --create-home --shell /usr/sbin/nologin app \
+    && mkdir -p /app/media \
     && chown -R app:app /app
 
 USER app

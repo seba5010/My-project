@@ -1,0 +1,18 @@
+<div class="table-scroll">
+  <table class="tabla-historial">
+    <thead><tr><th>Cuándo</th><th>Quién</th><th>Qué</th><th>Qué cambió</th><th>Revisión</th></tr></thead>
+    <tbody>
+      {% for p in filas %}
+      <tr>
+        <td>{{ p.fecha|date:"d/m/Y H:i" }}</td>
+        <td>{{ p.usuario.username|default:"—" }}</td>
+        <td>{{ p.tipo }} {{ p.codigo }}: {{ p.accion }}</td>
+        <td class="detalle">{{ p.detalle|default:"—" }}</td>
+        <td>{{ p.revision }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="empty-cell">Todavía no hay cambios.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

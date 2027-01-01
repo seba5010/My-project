@@ -1,0 +1,188 @@
+{
+  "id": "hostal_sabana_pieza",
+  "nombre": "Hostal Sábana Corta: pieza 1",
+  "anchoPx": 512,
+  "altoPx": 400,
+  "fondo": "Interiores/hostal_sabana_pieza_fondo",
+  "entradaX": 256,
+  "entradaY": 46,
+  "salida": {
+    "x": 0,
+    "y": 400,
+    "ancho": 0,
+    "alto": 0
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 262,
+      "ancho": 512,
+      "alto": 138
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 400
+    },
+    {
+      "x": 504,
+      "y": 0,
+      "ancho": 8,
+      "alto": 400
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 228,
+      "alto": 18
+    },
+    {
+      "x": 284,
+      "y": 0,
+      "ancho": 228,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/hostal_sabana_pieza_cama",
+      "x": 312,
+      "pieY": 132,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 129,
+        "alto": 118
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_sabana_pieza_banca",
+      "x": 128,
+      "pieY": 226,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 86,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_sabana_pieza_ventil",
+      "x": 30,
+      "pieY": 190,
+      "desdePieSprite": 7,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 35,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_sabana_pieza_maleta",
+      "x": 24,
+      "pieY": 52,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 45,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_sabana_pieza_pantuflas",
+      "x": 268,
+      "pieY": 150,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 0,
+        "alto": 0
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_sabana_pieza_cinta",
+      "x": 444,
+      "pieY": 24,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_sabana_pieza_velador",
+      "x": 268,
+      "pieY": 230,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 31,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_sabana_pieza_silla",
+      "x": 452,
+      "pieY": 76,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 7,
+        "y": 0,
+        "ancho": 26,
+        "alto": 14
+      }
+    }
+  ],
+  "personas": [],
+  "puntos": [
+    {
+      "id": "cama",
+      "x": 300,
+      "y": 170,
+      "radio": 34,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "El plumón azul es enorme. La sábana, en cambio, llega hasta la rodilla."
+    },
+    {
+      "id": "techo",
+      "x": 420,
+      "y": 112,
+      "radio": 28,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Cuidado con la cabeza: el techo baja por ese lado."
+    },
+    {
+      "id": "ventil",
+      "x": 56,
+      "y": 174,
+      "radio": 28,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "El ventilador verde. Tiene tres velocidades: poco, bastante y despeinado."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "puerta",
+      "x": 256,
+      "y": 24,
+      "radio": 26,
+      "destino": "hostal_sabana",
+      "destinoPaso": "pieza",
+      "texto": "Salir al patio",
+      "llegadaX": 256,
+      "llegadaY": 52
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+PEDIDO DEL DUENO: hay disenos cuadrados y muy redondos en los minijuegos; hay que corregirlos y subirles la calidad. Norma permanente: nada que parezca rectangulo ni circulo liso, nada super plano, nada de personas dibujadas por codigo. Aspecto actual, no viejo.
+
+MIRA PRIMERO (abre las imagenes): Reports/QA_Capturas/MINIJUEGOS.png y las capturas sueltas de Reports/QA_Capturas/ciudad_letreros. Referencia de calidad que al dueno le gusto: Reports/QA_Capturas/interiores (liceo y banco), la palmera, las monsteras y la alfombra del casino.
+
+QUE CORREGIR, en este orden:
+A. Sala del pool (interior pool_taco): piso gris de cuadros casi liso (darle material real, juntas gastadas, reflejos de lamparas, alfombra o tablas si calza); sofas rojos que son bloques (cojines hundidos, costuras curvas, brazos, patas torneadas); meson verde de cajones iguales con discos de color (molduras, vetas, tiradores, botellas y vasos encima); taburetes como ovalos (asiento de cuero con costura, aro, base trabajada); refrigerador; paredes; lamparas colgantes sobre cada mesa; patas y sombra de las mesas; rincones vacios con vida (tizas, taqueras, cuadros, basurero).
+B. Sala del casino (interior casino_peso_perdido): caja de fichas y bar como cajas; taburetes ovalados; mesa redonda lisa; postes; letrero SUERTE; marco de las maquinas.
+C. Ventanas del juego Junta y Gana y paneles crema lisos de pool y casino: marco tallado y panel con borde trabajado. Las piezas de comida NO se tocan.
+D. Mesa de pool de la ventana de juego y Super Pichanga: solo detalles de borde, madera y brillo. Las bolas del pool, los hoyos y la ruleta SON redondos de verdad: no los deformes; dales volumen, brillo y aro, sin cambiar tamano ni posicion.
+
+REGLAS TECNICAS:
+- Se dibuja con los generadores en Python que ya existen (piezas organicas, texturas, ruido, luces). Mismo tamano de lienzo, mismas medidas, mismo punto de apoyo y mismos nombres de pieza que hoy. No cambian choques, puertas, puntos de accion, gente ni coordenadas de los .json (pool_mesa.json y pinball_mesa.json definen la fisica: intocables).
+- Pixel de 32 por casilla en interiores, sin suavizado raro ni bordes con halo. Letras con las fuentes de pixeles que ya usa el proyecto.
+- Trabaja en copias: guarda los dibujos nuevos en Reports/Dispatch/arte/minijuegos_v2/ (y sus generadores alli). NO escribas en Assets, no pises ni borres arte existente.
+- Cada pieza: comparala con la anterior a tamano real y a 3x; si se ve igual de cuadrada o plana, rehacela.
+ENTREGA: Reports/QA_Capturas/minijuegos_v2/ANTES_Y_DESPUES.png (cada sala completa y cada ventana, antes a la izquierda, despues a la derecha, con titulo) y Reports/L4_12/ARTE_MINIJUEGOS_291.md con la lista de piezas y que archivo del juego reemplaza cada una.

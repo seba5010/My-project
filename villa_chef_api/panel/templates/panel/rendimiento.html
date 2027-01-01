@@ -1,0 +1,36 @@
+{% extends 'panel/base.html' %}
+{% load static %}
+
+{% block title %}Centro de rendimiento — Villa del Chef · Panel{% endblock %}
+
+{% block content %}
+<div id="rendimiento" data-url="{% url 'panel:rendimiento_datos' %}">
+  <div class="rend-cabeza">
+    <div>
+      <h1>Centro de rendimiento</h1>
+      <p class="muted">Se actualiza solo cada 5 segundos mientras miras esta página.</p>
+    </div>
+    <p id="r-estado" class="rend-estado" role="status">Midiendo…</p>
+  </div>
+
+  <div class="rend-grilla">
+    <section class="card"><h2>Procesador</h2><p class="rend-numero" id="r-cpu">—</p><div class="rend-barra"><span id="b-cpu"></span></div><p class="muted">Conviene que esté bajo 70 %.</p></section>
+    <section class="card"><h2>Memoria</h2><p class="rend-numero" id="r-ram">—</p><div class="rend-barra"><span id="b-ram"></span></div><p class="muted" id="d-ram"></p></section>
+    <section class="card"><h2>Disco</h2><p class="rend-numero" id="r-disco">—</p><div class="rend-barra"><span id="b-disco"></span></div><p class="muted" id="d-disco"></p></section>
+    <section class="card"><h2>Tiempo de respuesta</h2><p class="rend-numero" id="r-p95">—</p><p class="muted" id="d-p95"></p></section>
+    <section class="card"><h2>Pedidos</h2><p class="rend-numero" id="r-segundo">—</p><p class="muted" id="d-segundo"></p></section>
+    <section class="card"><h2>Errores</h2><p class="rend-numero" id="r-errores">—</p><p class="muted" id="d-errores"></p></section>
+    <section class="card"><h2>Jugadores</h2><p class="rend-numero" id="r-activos">—</p><p class="muted">Activos en los últimos 5 minutos.</p></section>
+    <section class="card"><h2>Salas abiertas</h2><p class="rend-numero" id="r-salas">—</p><p class="muted">Partidas entre jugadores.</p></section>
+    <section class="card"><h2>Base de datos</h2><p class="rend-numero" id="r-base">—</p><p class="muted" id="d-respaldo"></p></section>
+  </div>
+
+  <section class="card">
+    <h2>Pedidos por minuto en la última hora</h2>
+    <canvas id="r-grafico" class="rend-grafico" aria-label="Pedidos por minuto en la última hora"></canvas>
+    <p class="muted" id="d-grafico"></p>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'panel/rendimiento.js' %}"></script>{% endblock %}

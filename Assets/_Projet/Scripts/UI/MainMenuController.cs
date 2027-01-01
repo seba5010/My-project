@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using VillaDelChef.Core;
 using VillaDelChef.Managers;
+using VillaDelChef.Network.Registro;
 
 namespace VillaDelChef.UI
 {
@@ -832,10 +833,112 @@ namespace VillaDelChef.UI
         {
             if (sceneTransitionRunning) return;
             if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayButtonClick();
+            InstalarInterruptorErrores();
             if (optionsPanel != null) optionsPanel.SetActive(true);
             if (creditsPanel != null) creditsPanel.SetActive(false);
             if (confirmNewGamePanel != null) confirmNewGamePanel.SetActive(false);
             SelectUiButton(closeOptionsButton, fullscreenToggleButton);
+        }
+
+        /// <summary>Agranda Opciones y le pone abajo controles extra (texto e informes).</summary>
+        public void InstalarInterruptorErrores()
+        {
+            if (optionsPanel == null || optionsPanel.transform.Find("ErrorReportsBtn") != null) return;
+            EnsureFullscreenSelector();
+            var panel = optionsPanel.transform as RectTransform;
+            if (panel == null) return;
+            panel.sizeDelta += new Vector2(0f, 170f);
+            foreach (RectTransform hijo in panel)
+                if (hijo.anchorMin.y == 0.5f && hijo.anchorMax.y == 0.5f)
+                    hijo.anchoredPosition += new Vector2(0f, 85f);
+
+            Text explicacion = CrearTextoOpciones(panel, "ErrorReportsDesc", RegistroErrores.Explicacion, 15, new Color(0.20f, 0.12f, 0.08f));
+            ColocarEnOpciones(explicacion.rectTransform, -170f, new Vector2(600f, 44f));
+
+            var go = new GameObject("ErrorReportsBtn", typeof(RectTransform), typeof(Image), typeof(Button));
+            go.transform.SetParent(panel, false);
+            ColocarEnOpciones((RectTransform)go.transform, -227f, new Vector2(420f, 44f));
+            var fondo = go.GetComponent<Image>();
+            var referencia = closeOptionsButton != null ? closeOptionsButton.image : null;
+            if (referencia != null)
+            {
+                fondo.sprite = referencia.sprite;
+                fondo.type = referencia.type;
+            }
+            fondo.color = referencia != null && referencia.sprite != null ? referencia.color : new Color(0.42f, 0.33f, 0.22f);
+            Text etiqueta = CrearTextoOpciones(go.transform, "Label", "", 16, Color.white);
+            etiqueta.rectTransform.anchorMin = Vector2.zero;
+            etiqueta.rectTransform.anchorMax = Vector2.one;
+            etiqueta.rectTransform.offsetMin = etiqueta.rectTransform.offsetMax = Vector2.zero;
+            System.Action pintar = () => etiqueta.text = "Enviar informes de errores: " + (RegistroErrores.Activo ? "Sí" : "No");
+            pintar();
+            go.GetComponent<Button>().onClick.AddListener(() =>
+            {
+                RegistroErrores.Activo = !RegistroErrores.Activo;
+                pintar();
+            });
+
+            InstalarSelectorTamanoTexto(panel, referencia);
+        }
+
+        private void InstalarSelectorTamanoTexto(RectTransform panel, Image referencia)
+        {
+            if (panel == null || panel.Find("TextScaleBtn") != null) return;
+
+            Text titulo = CrearTextoOpciones(panel, "TextScaleTitle", "Tamaño de letra e interfaz", 15, new Color(0.20f, 0.12f, 0.08f));
+            ColocarEnOpciones(titulo.rectTransform, -282f, new Vector2(420f, 28f));
+
+            var go = new GameObject("TextScaleBtn", typeof(RectTransform), typeof(Image), typeof(Button));
+            go.transform.SetParent(panel, false);
+            ColocarEnOpciones((RectTransform)go.transform, -322f, new Vector2(420f, 44f));
+            var fondo = go.GetComponent<Image>();
+            if (referencia != null)
+            {
+                fondo.sprite = referencia.sprite;
+                fondo.type = referencia.type;
+            }
+            fondo.color = referencia != null && referencia.sprite != null ? referencia.color : new Color(0.42f, 0.33f, 0.22f);
+
+            Text etiqueta = CrearTextoOpciones(go.transform, "Label", "", 16, Color.white);
+            etiqueta.rectTransform.anchorMin = Vector2.zero;
+            etiqueta.rectTransform.anchorMax = Vector2.one;
+            etiqueta.rectTransform.offsetMin = etiqueta.rectTransform.offsetMax = Vector2.zero;
+            System.Action pintar = () =>
+            {
+                string modo = UIFontHelper.IsVeryLargeTextEnabled() ? "Muy grande"
+                    : (UIFontHelper.IsLargeTextEnabled() ? "Grande" : "Normal");
+                etiqueta.text = "Tamaño: " + modo;
+            };
+            pintar();
+            go.GetComponent<Button>().onClick.AddListener(() =>
+            {
+                if (!UIFontHelper.IsLargeTextEnabled())
+                    UIFontHelper.SetLargeTextEnabled(true);
+                else if (!UIFontHelper.IsVeryLargeTextEnabled())
+                    UIFontHelper.SetVeryLargeTextEnabled(true);
+                else
+                    UIFontHelper.SetLargeTextEnabled(false);
+                pintar();
+            });
+        }
+
+        private static Text CrearTextoOpciones(Transform padre, string nombre, string texto, int tamano, Color color)
+        {
+            var go = new GameObject(nombre, typeof(RectTransform), typeof(Text));
+            go.transform.SetParent(padre, false);
+            var label = go.GetComponent<Text>();
+            UIFontHelper.ApplyCozyStyle(label, tamano, color, true);
+            label.text = texto;
+            label.alignment = TextAnchor.MiddleCenter;
+            label.raycastTarget = false;
+            return label;
+        }
+
+        private static void ColocarEnOpciones(RectTransform rt, float y, Vector2 tamano)
+        {
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = tamano;
+            rt.anchoredPosition = new Vector2(0f, y);
         }
 
         private void OnCloseOptionsClicked()

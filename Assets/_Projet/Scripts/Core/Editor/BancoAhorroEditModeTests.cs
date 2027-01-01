@@ -175,7 +175,10 @@ namespace VillaDelChef.EditorTests
 
             var savingsCard = sc.Find("BankSavings") as RectTransform;
             Assert.IsNotNull(savingsCard);
-            Assert.AreEqual(388f, savingsCard.GetComponent<LayoutElement>().preferredHeight, 0.01f);
+            // El teléfono está cerrado en EditMode. LayoutUtility omite sus componentes inactivos.
+            var layout = savingsCard.GetComponent<LayoutElement>();
+            Assert.AreEqual(388f, layout.minHeight, 0.01f);
+            Assert.AreEqual(-1f, layout.preferredHeight, "La tarjeta debe crecer con el contenido.");
 
             var vlg = savingsCard.GetComponent<VerticalLayoutGroup>();
             Assert.IsNotNull(vlg);

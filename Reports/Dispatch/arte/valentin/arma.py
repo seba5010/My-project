@@ -1,6 +1,7 @@
 # Arma las hojas del juego (512x2048, 4x16 celdas de 128) con los bloques de Codex. Uso: arma.py negro [blanco normal extra]
 import sys,os,numpy as np
 from PIL import Image
+SUAVE=1 if os.environ.get("SUAVE","0")=="1" else 0
 sys.path.insert(0,'Reports/Dispatch/arte'); import _nd as nd
 def dil(m,n=1):
     for _ in range(n): p=np.pad(m,1); m=p[1:-1,1:-1]|p[:-2,1:-1]|p[2:,1:-1]|p[1:-1,:-2]|p[1:-1,2:]
@@ -34,7 +35,7 @@ def arma(r):
         for (f,col),(x0,y0,x1,y1,ids) in caja.items():
             pie=max(caja[(f,c)][3] for c in range(4) if (f,c) in caja and c!=2) if r=='extra' and b==1 else (max(caja[(f,c)][3] for c in range(4) if (f,c) in caja) if b==3 and f==3 and r!='extra' and col==2 else y1)
             z=A[y0:y1,x0:x1].copy(); z[~np.isin(L[y0:y1,x0:x1],ids),3]=0; i=Image.fromarray(z).convert('RGBa'); w,h=max(1,round((x1-x0)*k)),max(1,round((y1-y0)*k)); i=i.resize((w,h),Image.LANCZOS).convert('RGBA')
-            q=np.array(i); q[...,3]=np.where(q[...,3]>118,255,0); i=Image.fromarray(q)
+            q=np.array(i); q[...,3]=np.where(q[...,3]>118,255,0) if not SUAVE else np.where(q[...,3]<14,0,q[...,3]); i=Image.fromarray(q)
             m=q[...,3]>0; cab=m[:max(1,int(min(h,ALTO)*.38))]; xs=np.where(cab)[1]; cx=int(round((xs.min()+xs.max())/2)) if len(xs) else w//2      # centra por la cabeza
             X=max(1,min(127-w,64-cx)) if w<126 else 0; Y=PIE-round((pie-y1)*k)-h; Y=max(0,Y)
             hoja.alpha_composite(i,(col*128+max(0,X),(b*4+f)*128+Y))

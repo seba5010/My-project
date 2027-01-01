@@ -1,0 +1,24 @@
+﻿using VillaDelChef.Pool; class Medicion {static void Main()
+        {
+            int[] victorias = new int[3];
+            for (int a = 0; a < 2; a++)
+            for (int b = a + 1; b < 3; b++)
+            for (int i = 0; i < 12; i++)
+            {
+                var reglas = new PoolReglas(new PoolFisica(PoolFisica.CrearMesaPorDefecto()));
+                reglas.IniciarPartida(i % 2);
+                var rng = new System.Random(1000 + i);
+                for (int t = 0; reglas.Estado == EstadoPartidaPool.Jugando && t < 240; t++)
+                {
+                    var rival = (NivelBotPool)(reglas.TurnoActual == 0 ? a : b);
+                    var tiro = PoolRival.ElegirTiroSync(reglas, rival, rng);
+                    if (tiro.ColocoBlanca) if (!reglas.ColocarBlanca(tiro.PosicionBlanca)) throw new System.Exception("Posición");
+                    reglas.EjecutarTiroCompleto(tiro.AnguloRad, tiro.Fuerza);
+                }
+                if (reglas.Estado != EstadoPartidaPool.Terminada) throw new System.Exception("Tiempo");
+                victorias[reglas.Ganador == 0 ? a : b]++;
+            }
+            for (int i = 0; i < 3; i++) System.Console.WriteLine($"{(NivelBotPool)i} ganó {victorias[i]} de 24");
+        }
+
+        }

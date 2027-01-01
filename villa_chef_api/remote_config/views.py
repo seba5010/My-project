@@ -13,6 +13,7 @@ class ConfigView(APIView):
         config = RemoteConfig.load()
         return Response({
             'vs_mode_enabled': config.vs_mode_enabled,
+            'ciudad_activa': config.ciudad_activa,
             'maintenance_message': config.maintenance_message,
             'min_client_version': config.min_client_version,
         })

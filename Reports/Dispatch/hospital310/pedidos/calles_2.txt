@@ -1,0 +1,5 @@
+Hand-made 2D pixel art asset sheet of PARKED CARS for a cozy town game, top-down three-quarter view. Crisp square pixels, thin dark outline, 5 to 8 tones per material, rounded believable car shapes, windows with reflections, wheels, mirrors, lights, soft contact shadow only under the car. Generic invented models, NO brand logos, NO letters, NO text, empty number plates. One square image, exactly 4 columns x 3 rows, same scale, wide empty gaps, no grid lines. Background perfectly flat solid magenta #FF00FF.
+The four columns are four cars: A red small hatchback; B white pickup truck with a little dust; C silver family sedan; D light blue old small car.
+Row 1: each car seen from the FRONT, driving toward the viewer (down), roof and bonnet visible.
+Row 2: each car seen from BEHIND, driving away (up), roof and rear visible.
+Row 3: each car in SIDE view looking to the RIGHT, roof slightly visible.

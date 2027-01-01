@@ -10,13 +10,13 @@ hay = lambda q, k: next((os.path.abspath(f'Reports/Dispatch/pelea_arte/hojas/{q}
 rasgo = lambda i: '; '.join(f'{k}: {F[i][c]}' for k, c in (('HAIR', 'pelo'), ('FACE', 'cara'), ('ACCESSORIES', 'acc'), ('SHOES', 'zapatos'), ('NEVER', 'nunca')))
 POSES = {1: """Row 1: (1) fighting guard, knees bent, both fists up. (2) low crouching guard, very low. (3) punch wind-up, rear fist pulled back. (4) straight punch, arm fully extended to the right.
 Row 2: (5) kick wind-up, front knee raised. (6) high kick, leg stretched to the right, only one foot on the floor. (7) jump with both knees tucked. (8) flying kick going down to the right.
-Row 3: (9) block, both forearms crossed in front of the face. (10) getting hit, head and torso thrown back, eyes shut. (11) lying on the back on the floor, eyes closed. (12) victory, one fist high, happy open smile.""",
+Row 3: (9) block, both forearms crossed in front of the face. (10) getting hit, head and torso thrown back, eyes shut, visible grimace of pain. (11) lying on the back on the floor, eyes closed, pained expression. (12) victory, one fist high, happy open smile.""",
 2: """Row 1: (1) step in guard, fists up, front leg lifting. (2) step in guard, fists up, legs crossing while walking. (3) sweep wind-up, crouching. (4) sweep kick, crouching, one leg stretched along the floor to the right.
 Row 2: (5) uppercut wind-up, crouching, fist low. (6) uppercut rising. (7) uppercut finish, fist high above the head, body stretched, leaving the floor. (8) falling down after the uppercut.
-Row 3: (9) spinning kick start, torso twisted. (10) BACK VIEW in the middle of the spin, we see the back of the head and the apron knot, no face. (11) spinning kick, leg stretched very high to the right. (12) flying backwards through the air after a strong hit."""}
+Row 3: (9) spinning kick start, torso twisted. (10) BACK VIEW in the middle of the spin, we see the back of the head and the apron knot, no face. (11) spinning kick, leg stretched very high to the right. (12) flying backwards through the air after a strong hit, eyes squeezed shut and mouth grimacing in pain, never smiling."""}
 def ropa(i, traje):
     d = F[i]; r = d['ribete']
-    if traje == 'blanco': return 'WHITE chef uniform copied exactly from the uniform reference: white double-breasted jacket, white apron, and the same piping, buttons, trousers and shoes that the uniform reference shows'
+    if traje == 'blanco': return 'WHITE chef uniform copied exactly from the uniform reference: white double-breasted jacket, the apron in the same colour and length as the reference (or no apron if it has none), and the same piping, buttons, trousers and shoes that the uniform reference shows'
     boton = 'glossy round RED buttons' if r == 'red' else 'round BLACK buttons'
     delantal = '' if 'NO apron' in d['ropa'] else ', long plain black waist apron tied with a knot at the hip (present in ALL 12 figures), black baggy trousers'
     return f"pure BLACK double-breasted chef jacket with stand-up collar, short or rolled sleeves, {r} piping on the collar, the front edge and the cuffs, two rows of {boton}{delantal}" + (f". Special: {d['ropa']}" if d['ropa'] else '')
@@ -25,7 +25,7 @@ def pedido(q, k):
     i, traje = q.rsplit('_', 1); d = F[i]; L = f'{R}\\ref_limpia\\{i}_{traje}'; negra = hay(i + '_negro', k)
     if traje == 'blanco' and negra:
         refs = [negra, L + '_cuerpo.png']
-        guia = 'IMAGE 1 is the approved sheet of this same character in the black uniform: copy it EXACTLY (same 12 poses, positions, scale, face, hair, accessories) and change ONLY the uniform. IMAGE 2 shows the white uniform to copy.'
+        guia = 'IMAGE 1 is the approved sheet of this same character in the black uniform: copy it EXACTLY (same 12 poses, positions, scale, face, hair, accessories) and change ONLY the uniform: jacket, apron, trousers and shoes become those of IMAGE 2 (trousers white or black exactly as IMAGE 2 shows). IMAGE 2 shows the white uniform to copy; ignore its pose, phone and backpack. White cloth needs visible soft grey-blue shading and dark outline so it never looks flat.'
     elif k == 1:
         refs = [L + '_cuerpo.png', L + '_cara.png', f'{R}\\guia\\maniqui_1.png']
         guia = 'IMAGE 1 is the official full-body design of the character. IMAGE 2 is a close-up of the same face and hair. These two are the ONLY source for identity: hair, face, skin, accessories, uniform and shoes. IMAGE 3 is a grey faceless mannequin: use it ONLY for the 12 body poses, the grid, the size and the head-to-body proportion; never copy its blank grey head, its grey colour, its necklace, bracelets, buttons or shoes.'
@@ -41,7 +41,7 @@ CHARACTER IDENTITY, identical in all 12 figures:
 - FACE: {d['cara']}. Same eye shape and eyebrow shape as the reference; keep also the face shape (width, cheeks, jaw and chin) and the calm natural expression of the reference in every figure except (10), (11) and (12) when they ask for another one: no angry V-shaped eyebrows, no big round cartoon eyes, no generic chibi face.
 - ACCESSORIES: {d['acc']}.
 - UNIFORM: {ropa(i, traje)}.
-- SHOES: {d['zapatos']}.
+- SHOES: {d['zapatos'] if traje != 'blanco' else 'exactly the shoes of the white uniform reference, same model and colours'}.
 - NEVER DRAW: {d['nunca']}. Also never draw the phone, the backpack or the hand gesture seen in the reference: both hands are bare fists.
 
 SHEET: one square 1:1 image, exactly 4 columns x 3 rows = 12 full-body figures of this one character, evenly spaced, wide empty gaps, nothing touching, nothing cropped, same scale everywhere. All figures face RIGHT in profile or three-quarter view (except the back view if listed).

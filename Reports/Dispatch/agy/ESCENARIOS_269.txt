@@ -1,0 +1,14 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres archivos, no instales nada. Solo lee y edita archivos con tus herramientas. No toques arte (.png ni .meta), archivos .json, escenas .unity, QuestSO.cs, SaveData.cs, SaveManager.cs ni formulas del juego. Ningun .cs puede quedar sin compilar. Los textos que ve el jugador van con tildes y enies, en espaniol de Chile simple.
+
+Proyecto: D:\escritorio\juego creado\My project (Unity 6, C#). Ya dibuje tres escenarios nuevos para las peleas del VS: Assets/_Projet/Resources/UI/VS/fondo_casino.png, fondo_rio.png y fondo_terminal.png, del mismo formato que fondo_plaza.png.
+
+A. ESCENARIOS
+A1. En Assets/_Projet/Scripts/Network/Modes/EscenarioPelea.cs agrega Casino = 4, Rio = 5 y Terminal = 6 al final del enum, sin cambiar los numeros que ya existen. Dibujo: fondo_casino, fondo_rio, fondo_terminal. Nombre: EL CASINO, EL PUENTE, EL TERMINAL. Parse: casino, rio y puente, terminal.
+A2. Elegir reparte parejo entre los siete. Cambia el & 3u por un resto entre siete sobre el valor ya mezclado. Los dos jugadores calculan el escenario con la misma semilla: si la version de la sala fuera distinta verian fondos distintos, asi que revisa si el protocolo tiene numero de version y subelo si corresponde; si no hay, dilo en el informe.
+A3. En Junta3UI.Efectos.cs, TintePublico: Casino (0.80, 0.68, 0.70), Rio (0.86, 0.70, 0.66), Terminal (0.66, 0.68, 0.80). Dales un brillo de ambiente como el de la cocina: Casino dorado suave, Terminal blanco azulado muy suave, Rio naranjo del atardecer. Siempre detras de los chefs.
+A4. Si algun lugar recorre o cuenta cuatro escenarios (seleccion, precarga, pantalla de VS, pruebas), actualizalo.
+A5. Pruebas en EscenarioPeleaEditModeTests.cs: reparto parejo de los siete con 7000 semillas (entre 10 y 19 por ciento cada uno), semillas negativas, los siete dibujos cargan desde Resources, Parse de todos los nombres, y los numeros viejos del enum no cambiaron.
+
+B. EL PUENTE. El dueno decidio que el puente que rompio el rio es el de Pelicana (con tilde: Pelícana), camino a La Serena, y por eso todavia no se puede viajar. Cambia los textos de Assets/_Projet/Scripts/Urban/SalidasTerminal.cs y de cualquier otro NPC del terminal, paradero, colectivo, taxi o boleteria que hable del puente o de viajar a otra ciudad, para que digan de forma natural que el puente de Pelícana esta cortado y no se puede llegar a La Serena. No cambies precios. Que no suene repetido: cada persona lo dice a su manera. Ajusta TransporteCiudadEditModeTests.cs a los textos nuevos. Si algun texto o cartel nombra el destino como La Costa, cambialo a La Serena.
+
+Al terminar escribe Reports/L4_12/ESCENARIOS_269.md con los archivos tocados y los textos nuevos completos.

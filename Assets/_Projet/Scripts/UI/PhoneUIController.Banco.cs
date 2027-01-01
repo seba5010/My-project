@@ -30,9 +30,19 @@ namespace VillaDelChef.UI
             vlg.childForceExpandHeight = false;
             vlg.spacing = 2;
             vlg.padding = new RectOffset(24, 24, 10, 10);
-            AddLabel(header, "Por depositar", 15, TextAnchor.MiddleLeft, BankText, false, 22);
-            AddLabel(header, ChileanCurrency.Format(save != null ? save.bankPending : 0), 28, TextAnchor.MiddleLeft, BankTitle, true, 38);
-            AddLabel(header, "Llega a tu caja al cerrar el restaurante.", 15, TextAnchor.MiddleLeft, BankText, false, 22);
+            AjustarTarjetaAlContenido(header, 118f);
+            Text bankKicker = AddLabel(header, "Por depositar", 15, TextAnchor.MiddleLeft, BankText, false, 22);
+            bankKicker.verticalOverflow = VerticalWrapMode.Overflow;
+            LayoutElement bankKickerLe = bankKicker.GetComponent<LayoutElement>();
+            if (bankKickerLe != null) bankKickerLe.preferredHeight = -1f;
+            Text bankAmount = AddLabel(header, ChileanCurrency.Format(save != null ? save.bankPending : 0), 28, TextAnchor.MiddleLeft, BankTitle, true, 38);
+            bankAmount.verticalOverflow = VerticalWrapMode.Overflow;
+            LayoutElement bankAmountLe = bankAmount.GetComponent<LayoutElement>();
+            if (bankAmountLe != null) bankAmountLe.preferredHeight = -1f;
+            Text bankHint = AddLabel(header, "Llega a tu caja al cerrar el restaurante.", 15, TextAnchor.MiddleLeft, BankText, false, 22);
+            bankHint.verticalOverflow = VerticalWrapMode.Overflow;
+            LayoutElement bankHintLe = bankHint.GetComponent<LayoutElement>();
+            if (bankHintLe != null) bankHintLe.preferredHeight = -1f;
 
             RectTransform logoRt = NewUIObject("BankLogo", header).GetComponent<RectTransform>();
             LayoutElement logoLe = logoRt.gameObject.AddComponent<LayoutElement>();
@@ -52,7 +62,9 @@ namespace VillaDelChef.UI
             BuildTarjetaCtmBlock(save);
             BuildPresupuestoBlock(save);
             if (save != null) BuildSavings(save);
+            BuildSucursalP2Block(save);
             BuildUtilityBills(save);
+            CreateButton("TRANSFERIR PLATA A UN AMIGO", EmeraldGreen, ShowTransferencias, 48);
 
             if (!CardUnlocked)
                 AddInfoText($"Tus clientes podrán pagar con tarjeta desde el nivel {RestaurantPayments.CardUnlockLevel}. Por ahora pagan en efectivo: ¡cóbralo rápido y gana un extra!", 90);
@@ -103,6 +115,7 @@ namespace VillaDelChef.UI
             vlg.childForceExpandHeight = false;
             vlg.spacing = spacing;
             vlg.padding = new RectOffset(24, 24, 10, 14);
+            AjustarTarjetaAlContenido(card, cardHeight);
             AddLabel(card, "Tu débito y ahorro", 16, TextAnchor.MiddleLeft, BankTitle, true, 24);
             BuildBankCardVisual(card, save, "UI/Phone/tarjeta_debito", CardDarkGreen, "DÉBITO", false, "TarjetaDebitoVisual", DebitHolderNavy);
             AddLabel(card, "Tienes guardado", 15, TextAnchor.MiddleLeft, BankText, false, 22);
@@ -145,6 +158,58 @@ namespace VillaDelChef.UI
             CreateSmallPillButton(actions, "SACAR", () => MoveSavings(false), WarmAmber, 50f, true, true);
         }
 
+        /// <summary>Resumen de solo lectura de ahorro a plazo y préstamo del segundo piso del banco.</summary>
+        private void BuildSucursalP2Block(SaveData save)
+        {
+            if (save == null) return;
+
+            // Con la ciudad cerrada no se puede ir a la sucursal: no se promete algo que no existe.
+            bool tieneAlgo = DepositoPlazo.Cantidad > 0 || PrestamoSucursal.Cantidad > 0;
+            if (!tieneAlgo && !VillaDelChef.Core.CityAccessConfig.IsCityAccessAllowed(out _)) return;
+
+            int invertido = DepositoPlazo.TotalInvertido;
+            int diasVence = DepositoPlazo.ProximoVencimientoDias;
+            string lineaPlazo;
+            if (invertido > 0)
+            {
+                string diasTxt = diasVence == 1 ? "1 día" : $"{diasVence} días";
+                lineaPlazo = $"Ahorro a plazo: {ChileanCurrency.Format(invertido)} (vence en {diasTxt}).";
+            }
+            else
+            {
+                lineaPlazo = "Ahorro a plazo: sin depósitos activos.";
+            }
+
+            string lineaPrestamo;
+            var sucursal = PrestamoSucursal.Prestamos;
+            if (sucursal.Count > 0)
+            {
+                var p = sucursal[0];
+                int idxCuota = System.Math.Min(p.cuotas, p.pagadas + 1);
+                long cuota = PrestamoSucursal.CuotaNumero(p, idxCuota);
+                lineaPrestamo = p.vencidas > 0
+                    ? $"Préstamo local: atraso de {ChileanCurrency.Format(PrestamoSucursal.MontoAtraso(0))}."
+                    : $"Préstamo local: cuota de {ChileanCurrency.Format((int)System.Math.Min(int.MaxValue, cuota))} ({p.pagadas}/{p.cuotas}).";
+            }
+            else
+            {
+                lineaPrestamo = "Préstamo local: sin préstamo activo.";
+            }
+
+            RectTransform card = AddCard("BankSucursalP2", 122f, new Color(0.11f, 0.21f, 0.34f, 1f));
+            VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
+            vlg.childAlignment = TextAnchor.MiddleLeft;
+            vlg.childControlWidth = vlg.childControlHeight = vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
+            vlg.spacing = 4f;
+            vlg.padding = new RectOffset(24, 24, 10, 10);
+
+            AddLabel(card, "Sucursal · Piso 2", 16, TextAnchor.MiddleLeft, BankTitle, true, 24);
+            AddLabel(card, lineaPlazo, 15, TextAnchor.MiddleLeft, BankText, false, 22);
+            AddLabel(card, lineaPrestamo, 15, TextAnchor.MiddleLeft, BankText, false, 22);
+            AddLabel(card, "Pasa al segundo piso del Banco Patito.", 15, TextAnchor.MiddleLeft, BankTitle, true, 22);
+        }
+
         private RectTransform SavingsRow(string name, float height)
         {
             RectTransform row = AddCard(name, height, Color.clear);
@@ -181,7 +246,12 @@ namespace VillaDelChef.UI
             bool tutorialListo = save != null && save.tutorialCompleted;
             bool hayBoleta = tutorialListo && CuentasDelMes.HayPorPagar;
             int recargo = hayBoleta ? CuentasDelMes.RecargoActual : 0;
-            float alto = !tutorialListo ? 90f : !hayBoleta ? 100f : (recargo > 0 ? 276f : 248f);
+            int cargos = hayBoleta ? CuentasDelMes.CargosPendientes : 0;
+            float alto = !tutorialListo ? 90f : !hayBoleta ? 120f : 320f;
+            if (hayBoleta && recargo > 0) alto += 24f;
+            if (hayBoleta && cargos > 0) alto += 56f;
+            if (hayBoleta && CuentasDelMes.SinLuz) alto += 120f;
+            if (hayBoleta && CuentasDelMes.SinAgua) alto += 24f;
 
             RectTransform card = AddCard("BankBills", alto, new Color(0.16f, 0.27f, 0.37f, 1f));
             VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
@@ -190,6 +260,7 @@ namespace VillaDelChef.UI
             vlg.childForceExpandHeight = false;
             vlg.spacing = 4;
             vlg.padding = new RectOffset(24, 24, 10, 10);
+            AjustarTarjetaAlContenido(card, alto);
             AddLabel(card, "Luz, agua y gas", 15, TextAnchor.MiddleLeft, BankText, false, 22);
 
             if (!tutorialListo)
@@ -203,6 +274,7 @@ namespace VillaDelChef.UI
                 int faltan = CuentasDelMes.DiasParaProximaBoleta;
                 string dias = faltan == 1 ? "1 día de trabajo" : $"{faltan} días de trabajo";
                 AddLabel(card, $"Llevas {ChileanCurrency.Format(CuentasDelMes.LlevasGastado)} en este período.\nLa boleta llega en {dias}.", 15, TextAnchor.MiddleLeft, BankText, false, 48);
+                AddLabel(card, "Luz: al día. Agua: al día.", 15, TextAnchor.MiddleLeft, BankText, false, 24);
                 return;
             }
 
@@ -216,16 +288,56 @@ namespace VillaDelChef.UI
             }
             if (recargo > 0)
                 AddLabel(card, $"Incluye recargo por atraso: {ChileanCurrency.Format(recargo)}", 15, TextAnchor.MiddleLeft, new Color(1f, 0.72f, 0.65f, 1f), false, 24);
+            if (CuentasDelMes.CargoReposicionLuz > 0)
+                AddLabel(card, $"Cargo por reponer la luz: {ChileanCurrency.Format(CuentasDelMes.CargoReposicionLuz)}", 15, TextAnchor.MiddleLeft, new Color(1f, 0.72f, 0.65f, 1f), false, 24);
+            if (CuentasDelMes.CargoParcheCurita > 0)
+                AddLabel(card, $"Parche curita de Don Voltio: {ChileanCurrency.Format(CuentasDelMes.CargoParcheCurita)}", 15, TextAnchor.MiddleLeft, new Color(1f, 0.72f, 0.65f, 1f), false, 24);
+            if (CuentasDelMes.CargoReposicionAgua > 0)
+                AddLabel(card, $"Cargo por reponer el agua: {ChileanCurrency.Format(CuentasDelMes.CargoReposicionAgua)}", 15, TextAnchor.MiddleLeft, new Color(1f, 0.72f, 0.65f, 1f), false, 24);
 
+            if (!CuentasDelMes.SinLuz)
+                AddLabel(card, $"Días para corte de luz: {CuentasDelMes.DiasParaCorteLuz}. Días para corte de agua: {CuentasDelMes.DiasParaCorteAgua}.", 15, TextAnchor.MiddleLeft, BankText, false, 24);
+            string estadoLuz = CuentasDelMes.SinLuz ? "Luz: cortada." : CuentasDelMes.AvisoCorte ? "Luz: la cortan mañana si no pagas." : "Luz: con deuda, pero todavía activa.";
+            string estadoAgua = CuentasDelMes.SinAgua ? "Agua: cortada. Puedes usar el bidón." : CuentasDelMes.AvisoCorteAgua ? "Agua: la cortan mañana si no pagas." : "Agua: al día por ahora.";
+            AddLabel(card, estadoLuz + "\n" + estadoAgua, 15, TextAnchor.MiddleLeft, BankText, false, 46);
+            if (CuentasDelMes.SinAgua)
+                AddLabel(card, "Sin agua: el fregadero demora el doble y cobra $200 por lavado. Cocinar no se bloquea.", 15, TextAnchor.MiddleLeft, new Color(1f, 0.90f, 0.72f, 1f), false, 44);
+            AddLabel(card, "Para salir del problema: paga la cuenta, abona la mitad, o pide ayuda si no te alcanza.", 15, TextAnchor.MiddleLeft, BankText, false, 44);
+
+            if (CuentasDelMes.AvisoCorte)
+                SetStatus("Mañana cortan la luz si no pagas la boleta.");
+            if (CuentasDelMes.AvisoCorteAgua)
+                SetStatus("Mañana cortan el agua si no pagas la boleta.");
+            if (CuentasDelMes.SinLuz)
+            {
+                var aviso = SavingsRow("AvisoSinLuz", 58);
+                AddLabel(aviso, $"Sin luz. Abona {ChileanCurrency.Format(CuentasDelMes.Mitad)} y el resto pasa a la próxima boleta.",
+                    16, TextAnchor.MiddleLeft, BankTitle, true, 56);
+                var mitad = SavingsRow("AbonoLuz", 54);
+                CreateSmallPillButton(mitad, "MITAD CAJA", () => PayUtilityBills(false, true), EmeraldGreen, 50f, true, true);
+                CreateSmallPillButton(mitad, "MITAD DÉBITO", () => PayUtilityBills(true, true), CardDarkGreen, 50f, true, true);
+                if (BancoAhorro.Saldo < CuentasDelMes.Mitad && EconomyManager.Instance != null &&
+                    EconomyManager.Instance.Coins < CuentasDelMes.Mitad)
+                {
+                    bool prestamo = CuentasDelMes.PuedePedirGenerador;
+                    var ayuda = SavingsRow("AyudaLuz", 54);
+                    CreateSmallPillButton(ayuda, prestamo ? "PEDIR GENERADOR POR UN DÍA" : "PEDIR UN DÍA DE PLAZO", () =>
+                    {
+                        if (!(prestamo ? CuentasDelMes.PedirGenerador() : CuentasDelMes.SolicitarProrroga())) return;
+                        ShowBank();
+                        SetStatus("Hay luz por un día de trabajo. La deuda sigue pendiente.");
+                    }, EmeraldGreen, 50f, true, true);
+                }
+            }
             RectTransform actions = SavingsRow("BankBillsActions", 54);
             CreateSmallPillButton(actions, "PAGAR CON CAJA", () => PayUtilityBills(false), EmeraldGreen, 50f, true, true);
             CreateSmallPillButton(actions, "CON DÉBITO", () => PayUtilityBills(true), CardDarkGreen, 50f, true, true);
         }
 
-        private void PayUtilityBills(bool conDebito)
+        private void PayUtilityBills(bool conDebito, bool parcial = false)
         {
-            int monto = CuentasDelMes.Total;
-            if (CuentasDelMes.Pagar(conDebito))
+            int monto = parcial ? CuentasDelMes.Mitad : CuentasDelMes.Total;
+            if (parcial ? CuentasDelMes.PagarMitad(conDebito) : CuentasDelMes.Pagar(conDebito))
             {
                 ShowBank();
                 string origen = conDebito ? " con débito" : "";

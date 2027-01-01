@@ -119,7 +119,7 @@
     },
     {
       "sprite": "Interiores/colegio_aplicados_banca",
-      "x": 266,
+      "x": 286,
       "pieY": 246,
       "desdePieSprite": 4,
       "colisionador": {
@@ -131,7 +131,7 @@
     },
     {
       "sprite": "Interiores/colegio_aplicados_banca",
-      "x": 364,
+      "x": 370,
       "pieY": 246,
       "desdePieSprite": 4,
       "colisionador": {
@@ -179,7 +179,7 @@
     },
     {
       "sprite": "Interiores/colegio_aplicados_asta",
-      "x": 178,
+      "x": 248,
       "pieY": 240,
       "desdePieSprite": 6,
       "colisionador": {
@@ -264,6 +264,30 @@
       "texto": "Mirar",
       "accion": "decir",
       "dice": "Diario mural: CAMPEONATO DE LUCHE. Van ganando las de tercero."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "escala",
+      "x": 229,
+      "y": 264,
+      "radio": 30,
+      "destino": "aplicados_p2",
+      "destinoPaso": "escala",
+      "texto": "Subir al segundo piso",
+      "llegadaX": 229,
+      "llegadaY": 240
+    },
+    {
+      "id": "sala1",
+      "x": 619,
+      "y": 264,
+      "radio": 26,
+      "destino": "aplicados_sala",
+      "destinoPaso": "puerta",
+      "texto": "Entrar a la sala 1",
+      "llegadaX": 619,
+      "llegadaY": 238
     }
   ]
 }

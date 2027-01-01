@@ -24,7 +24,7 @@ namespace VillaDelChef.EditorTools
             "luis", "luis_oscar",
             "mario", "maty_hermano", "mauricio", "millaray", "nico", "nikol",
             "reinaldo",
-            "rafa", "seba", "sebas", "tori", "zack"
+            "rafa", "seba", "sebas", "tori", "valentin", "yisus", "zack"
         };
 
         public const string ResourcesRoot = "Assets/_Projet/Resources/CharacterExtendedAnimations";

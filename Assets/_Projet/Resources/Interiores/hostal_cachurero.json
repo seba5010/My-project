@@ -348,6 +348,28 @@
       "texto": "Mirar",
       "accion": "decir",
       "dice": "Una radio, un reloj parado y tres teteras. Nada se bota."
+    },
+    {
+      "id": "pieza4",
+      "x": 336,
+      "y": 274,
+      "radio": 20,
+      "texto": "Tocar la puerta",
+      "accion": "decir",
+      "dice": "Adentro alguien afina una guitarra. Lleva así desde el martes."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "pieza",
+      "x": 36,
+      "y": 276,
+      "radio": 20,
+      "destino": "hostal_cachurero_pieza",
+      "destinoPaso": "puerta",
+      "texto": "Entrar a la pieza",
+      "llegadaX": 36,
+      "llegadaY": 254
     }
   ]
 }

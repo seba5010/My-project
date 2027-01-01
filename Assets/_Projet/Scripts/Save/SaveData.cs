@@ -641,6 +641,8 @@ namespace VillaDelChef.Save
             if (bankInterestDay < 0) bankInterestDay = 0;
             if (bankMovements == null) bankMovements = new List<BankMovementSaveEntry>();
             if (creditLoans == null) creditLoans = new List<CreditLoanSaveEntry>();
+            if (termDeposits == null) termDeposits = new List<TermDepositSaveEntry>();
+            if (branchLoans == null) branchLoans = new List<CreditLoanSaveEntry>();
             if (recuerdosVistos == null) recuerdosVistos = new List<RecuerdoVistoEntry>();
             if (savingsGoalId == null) savingsGoalId = "";
             if (utilityBills == null) utilityBills = new UtilityBillsSaveEntry();

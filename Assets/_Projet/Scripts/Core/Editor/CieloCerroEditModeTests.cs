@@ -219,7 +219,7 @@ namespace VillaDelChef.Core.Editor
         public void Elegir_NoCambioParaListaDeSemillas()
         {
             Assert.AreEqual(EscenarioVs.Cocina, EscenarioPelea.Elegir(0));
-            Assert.AreEqual(EscenarioVs.Cerro, EscenarioPelea.Elegir(1));
+            Assert.AreEqual(EscenarioVs.Terminal, EscenarioPelea.Elegir(1));
 
             int[] semillas = { 0, 1, 2, 3, 7, 42, 999, -1, -42, 123456 };
             foreach (int s in semillas)
@@ -267,10 +267,10 @@ namespace VillaDelChef.Core.Editor
             _creados.Add(hostGo);
             var host = hostGo.AddComponent<CieloCerroHostStub>();
 
-            foreach (EscenarioVs escenario in new[] { EscenarioVs.Cocina, EscenarioVs.Comedor, EscenarioVs.Plaza })
+            foreach (EscenarioVs escenario in new[] { EscenarioVs.Cocina, EscenarioVs.Comedor, EscenarioVs.Plaza, EscenarioVs.Casino, EscenarioVs.Rio, EscenarioVs.Terminal })
             {
                 RectTransform mundo = CrearMundo();
-                object arena = arenaCtor.Invoke(new object[] { host, 12345, "camilo", "camilo", escenario, false });
+                object arena = arenaCtor.Invoke(new object[] { host, 12345, "camilo", "camilo", escenario, false, null, true });
                 escenarioMethod.Invoke(arena, new object[] { mundo, 1 });
                 Assert.IsNull(mundo.Find("CieloCerro"), $"{escenario} no debe crear CieloCerro");
                 Assert.IsNull(mundo.GetComponentInChildren<CieloCerro>(true), $"{escenario} no debe tener componente CieloCerro");

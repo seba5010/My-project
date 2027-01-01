@@ -429,7 +429,7 @@ namespace VillaDelChef.Narrative
                 string fullPath = Path.Combine(dir, fileName);
 
                 // Capturar pantalla actual
-                ScreenCapture.CaptureScreenshot(fullPath, 1); // Superresolución 1x (nativa)
+                VillaDelChef.Core.QaCaptura.Guardar(fullPath); // Resolución nativa
 
                 Debug.Log($"[AlbumService] Screenshot guardado: {fullPath}");
                 return fullPath;

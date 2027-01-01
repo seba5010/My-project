@@ -111,6 +111,7 @@ namespace VillaDelChef.UI
             frt.offsetMax = new Vector2(-2f, -2f);
             progressFill = fill.GetComponent<Image>();
             progressFill.color = new Color(0.95f, 0.66f, 0.20f, 1f);
+            progressFill.sprite = VillaDelChef.UI.Casino.CasinoUICommon.Liso; // sin sprite, Filled se ve siempre lleno
             progressFill.type = Image.Type.Filled;
             progressFill.fillMethod = Image.FillMethod.Horizontal;
             progressFill.fillAmount = 0f;

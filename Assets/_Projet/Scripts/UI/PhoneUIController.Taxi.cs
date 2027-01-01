@@ -57,6 +57,14 @@ namespace VillaDelChef.UI
                 return;
             }
 
+            foreach (string tipo in new[] { "bicicleta", "scooter" })
+            {
+                if (!BicicletaCiudad.Disponible(tipo)) continue;
+                string precio = BicicletaCiudad.Comprado(tipo) ? "Elegir" : ChileanCurrency.Format(BicicletaCiudad.Precio(tipo));
+                CreateButton(tipo.ToUpperInvariant() + " · " + precio, SageLight, () =>
+                    SetStatus(BicicletaCiudad.Comprar(tipo) ? "Elegido. Súbete en la ciudad con B o el botón." : "No alcanza la plata."), 52);
+            }
+
             if (EconomyManager.Instance != null && !EconomyManager.Instance.HasCoins(ChileEconomyPrices.TarifaTaxiClp))
             {
                 AddInfoText($"No te alcanza la plata. El taxi cuesta {ChileanCurrency.Format(ChileEconomyPrices.TarifaTaxiClp)}.", 84);
@@ -250,7 +258,7 @@ namespace VillaDelChef.UI
             string q = GuiaCiudad.SinTildes(_taxiSearchQuery);
             var destinos = GuiaCiudad.Destinos;
             int mostrados = 0;
-            for (int i = 0; i < destinos.Count && mostrados < 30; i++)
+            for (int i = 0; i < destinos.Count; i++)
             {
                 GuiaCiudad.DestinoCiudad d = destinos[i];
                 if (!TraficoCiudad.EsDestinoDentroDeCiudad(d)) continue;

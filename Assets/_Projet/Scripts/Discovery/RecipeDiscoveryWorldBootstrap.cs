@@ -97,7 +97,7 @@ namespace VillaDelChef.Discovery
         {
             var specs = new List<SpotSpec>();
             bool isRestaurant = sceneName == RestaurantSceneName || sceneName == "Restaurant";
-            bool isCity = sceneName == CitySceneName;
+            bool isCity = VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(sceneName);
             if (!isRestaurant && !isCity) return specs;
 
             if (isRestaurant)

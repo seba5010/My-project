@@ -302,6 +302,7 @@ namespace VillaDelChef.Core.Editor
             Assert.AreEqual(0f, Time.timeScale);
 
             EscapeRouter.ResetForTests();
+            VillaDelChef.UI.MobileTouchControlsUI.simulateMobileInEditor = true;
             InvokePrivateMethod(pause, "OpenTouchSettingsModal");
             var touchModal = GetInstanceField<GameObject>(pause, "touchSettingsModalRoot");
             Assert.IsNotNull(touchModal);
@@ -310,6 +311,8 @@ namespace VillaDelChef.Core.Editor
             Assert.IsTrue(pause.ProcessEscapeAndBack(backPressedOverride: true));
             Assert.IsFalse(touchModal.activeSelf);
             Assert.IsTrue(PauseMenuUI.IsPaused);
+            VillaDelChef.UI.MobileTouchControlsUI.simulateMobileInEditor = false;
+            UnityEngine.Object.DestroyImmediate(touchModal);
 
             EscapeRouter.ResetForTests();
             Assert.IsTrue(pause.ProcessEscapeAndBack(backPressedOverride: true));

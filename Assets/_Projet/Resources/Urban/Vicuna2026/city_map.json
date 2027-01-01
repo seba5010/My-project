@@ -444,6 +444,15 @@
       "status": "punto_documental_NO_huella_edificio",
       "x": 50.0,
       "y": -82.0
+    },
+    {
+      "id": "EXT-POOL",
+      "name": "Pool El Taco Chueco",
+      "category": "comercio_servicios",
+      "evidence": "Propietario",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": -51.2,
+      "y": 131.5
     }
   ],
   "roads": [

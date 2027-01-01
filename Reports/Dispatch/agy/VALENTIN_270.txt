@@ -1,0 +1,25 @@
+MUY IMPORTANTE: la consola, PowerShell y cualquier comando estan PROHIBIDOS. Trabaja solo leyendo y editando archivos con tus herramientas de archivos. Prohibido git, borrar archivos, instalar paquetes, abrir Unity, tocar .meta, QuestSO.cs, SaveData.cs, SaveManager.cs, formulas de economia o cualquier PNG. No toques los assets de los demas personajes.
+
+TAREA: dejar a VALENTIN (id valentin, nombre Valentín) como personaje jugable igual que conny: elegible como jugador, como ayudante y como cliente, con ropa normal, chef negra y chef blanca, y con sentarse, saltar, comer y conversar.
+
+ARTE (lo deja Claude antes de correr el instalador, no lo generes):
+- Assets/_Projet/Art/Characters/Friends/valentin/valentin_rnormal.png, valentin_rnchef.png (negra), valentin_rbchef.png (blanca), 1 figura cada uno.
+- Assets/_Projet/Generated/CharacterSprites/valentin/movimientos_rnormal_reconstructed.png, movimientos_rnchef_reconstructed.png, movimientos_rbchef_reconstructed.png, 512x2048, 4 columnas x 16 filas, celdas de 128.
+- Assets/_Projet/Generated/CharacterSprites/valentin/Extended/movimientos_extended_reconstructed.png, 512x2048.
+- Assets/_Projet/Resources/UI/Phone/Avatars/valentin.png y Assets/_Projet/Resources/NarrativeV8/Portraits/valentin.png, 256x256.
+
+PARTE A. Archivo nuevo Assets/_Projet/Scripts/Core/Editor/InstaladorPersonaje.cs, namespace VillaDelChef.EditorTools, con:
+1. public static bool InstalarValentinBatch() y public static bool Instalar(string id, string nombreVisible). NO llama EditorApplication.Exit (regla R30); deja un Debug.Log con InstaladorPersonaje: LISTO valentin al terminar bien, y Debug.LogError con el motivo si falta algo. Hacelo tambien accesible por menu Tools/Villa del Chef/Characters/Instalar Valentin.
+2. Configura los importadores: Sprite, PPU 16, Point, sin compresion, alphaIsTransparency, sin mipmaps. Hojas: Multiple con 64 recortes de 128x128, rect (col*128, (15-fila)*128, 128, 128), pivote BottomCenter, nombre archivo_indice. Usa el mismo metodo que ya usa el proyecto para las hojas _reconstructed de conny (mira UniversalCharacterReconstructionEditor.cs, CharacterPipelineEditor.cs y CanonicalCharacterSheetRelinker.cs) y copia los valores del .meta de conny para que quede identico, incluidas las fotos sueltas y los avatares.
+3. Crea o actualiza Assets/_Projet/Resources/Characters/valentin.asset reutilizando CharacterPipelineEditor.BuildOutfitAnimator y CharacterAnimationUtility.GetCanonicalSprites, con las MISMAS propiedades que tiene conny.asset (abrelo y compara campo por campo: previews, portrait, sprites de movimiento, los tres animadores, extractionProfile por AmbientCharacterProfileRepairEditor.TryBuildProfile, selectableAsPlayer, selectableAsHelper, canAppearAsCustomer, escala y desplazamientos). usesCustomLayout queda en false porque la hoja sigue el orden normal.
+4. Importa la hoja extendida solo de valentin con el mismo resultado que CharacterExtendedAnimationImporter (si el metodo por personaje es privado, hacelo internal, sin cambiar lo que hace con los demas) y agrega valentin a su lista de personajes.
+5. Nunca recorre ni vuelve a guardar a los otros personajes.
+
+PARTE B. Registrar a valentin donde el juego enumera personajes por codigo: busca en Assets/_Projet/Scripts las listas donde aparecen luis_oscar, reinaldo o jerry (los ultimos agregados) y agrega valentin donde corresponda: catalogo, seleccion de personaje, ficha, afinidad y romance si es lista de datos, avatares, gustos musicales. En listas que exigen un perfil V8 existente (pruebas con 23 ids) NO lo agregues. Si un sistema pide perfil V8 y no existe, valentin debe usar el respaldo general sin errores ni avisos repetidos.
+En la pelea del VS todavia no tiene laminas: comprueba en el codigo que un personaje sin Resources/Characters/Pelea/{id}_negro.png no rompe nada (debe usar el mismo respaldo que jorge y mauricio) y anotalo en el informe.
+En FrasesVs.cs no inventes frases suyas: que use el respaldo general.
+
+PARTE C. Pruebas EditMode en Assets/_Projet/Scripts/Core/Editor/ValentinEditModeTests.cs: carga Resources Characters/valentin; id y nombre; las 3 fotos, los 3 animadores y 64 sprites; que conny y valentin coincidan en PPU, tamano de celda y pivote; las 4 familias extendidas con 4 direcciones; que aparece en la lista de elegibles como jugador, ayudante y cliente; que no esta en TemporarilyDisabledCharacters. Ajusta las pruebas que cuentan personajes de forma fija si ahora hay uno mas (dime cuales).
+
+Todo comentario y texto en espanol, sin comillas raras. Codigo simple y corto.
+Al final escribe el informe Reports/L4_12/VALENTIN_270.md: archivos tocados, como correr el instalador, que quedo dudoso. No digas que compila si no lo comprobaste.

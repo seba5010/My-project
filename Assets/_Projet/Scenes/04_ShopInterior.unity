@@ -1671,7 +1671,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 102176001}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1094521381}
+  m_Script: {fileID: 11500000, guid: ee803841929ea97fdf7431b3b52c0388, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.NPC.ShopExitDoorTrigger
 --- !u!61 &102176004
@@ -2087,7 +2087,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 124674174}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 174299168}
+  m_Script: {fileID: 11500000, guid: 4ec033eb07fe2b760f39717b03240fd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.NPC.ShopCounterInteraction
   controller: {fileID: 50100003}
@@ -2505,21 +2505,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!115 &174299168
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: ShopCounterInteraction
-  m_Namespace: VillaDelChef.NPC
-  m_AssemblyName: Assembly-CSharp
 --- !u!1 &177238885
 GameObject:
   m_ObjectHideFlags: 0
@@ -4528,7 +4513,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 299630796}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1094521381}
+  m_Script: {fileID: 11500000, guid: ee803841929ea97fdf7431b3b52c0388, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.NPC.ShopExitDoorTrigger
 --- !u!61 &299630799
@@ -4911,7 +4896,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 340370766}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 174299168}
+  m_Script: {fileID: 11500000, guid: 4ec033eb07fe2b760f39717b03240fd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.NPC.ShopCounterInteraction
   controller: {fileID: 50100003}
@@ -11458,7 +11443,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 730427877}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1094521381}
+  m_Script: {fileID: 11500000, guid: ee803841929ea97fdf7431b3b52c0388, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.NPC.ShopExitDoorTrigger
 --- !u!61 &730427880
@@ -12260,7 +12245,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 782704673}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 174299168}
+  m_Script: {fileID: 11500000, guid: 4ec033eb07fe2b760f39717b03240fd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.NPC.ShopCounterInteraction
   controller: {fileID: 50100003}
@@ -12797,7 +12782,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 816317805}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1094521381}
+  m_Script: {fileID: 11500000, guid: ee803841929ea97fdf7431b3b52c0388, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.NPC.ShopExitDoorTrigger
 --- !u!61 &816317808
@@ -16362,21 +16347,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!115 &1094521381
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: ShopExitDoorTrigger
-  m_Namespace: VillaDelChef.NPC
-  m_AssemblyName: Assembly-CSharp
 --- !u!1 &1095167340
 GameObject:
   m_ObjectHideFlags: 0
@@ -18515,7 +18485,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1265537719}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1094521381}
+  m_Script: {fileID: 11500000, guid: ee803841929ea97fdf7431b3b52c0388, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.NPC.ShopExitDoorTrigger
 --- !u!61 &1265537722
@@ -18747,7 +18717,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1278139126}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 174299168}
+  m_Script: {fileID: 11500000, guid: 4ec033eb07fe2b760f39717b03240fd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.NPC.ShopCounterInteraction
   controller: {fileID: 50100003}
@@ -20350,7 +20320,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1406519104}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 174299168}
+  m_Script: {fileID: 11500000, guid: 4ec033eb07fe2b760f39717b03240fd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.NPC.ShopCounterInteraction
   controller: {fileID: 50100003}
@@ -20971,7 +20941,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1450206061}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 174299168}
+  m_Script: {fileID: 11500000, guid: 4ec033eb07fe2b760f39717b03240fd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.NPC.ShopCounterInteraction
   controller: {fileID: 50100003}
@@ -24560,7 +24530,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1635296193}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1094521381}
+  m_Script: {fileID: 11500000, guid: ee803841929ea97fdf7431b3b52c0388, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.NPC.ShopExitDoorTrigger
 --- !u!61 &1635296196
@@ -27062,7 +27032,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1836674707}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1094521381}
+  m_Script: {fileID: 11500000, guid: ee803841929ea97fdf7431b3b52c0388, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.NPC.ShopExitDoorTrigger
 --- !u!61 &1836674710
@@ -28355,7 +28325,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1921844239}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1094521381}
+  m_Script: {fileID: 11500000, guid: ee803841929ea97fdf7431b3b52c0388, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.NPC.ShopExitDoorTrigger
 --- !u!61 &1921844242
@@ -29733,7 +29703,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2009672133}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 174299168}
+  m_Script: {fileID: 11500000, guid: 4ec033eb07fe2b760f39717b03240fd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.NPC.ShopCounterInteraction
   controller: {fileID: 50100003}
@@ -31123,7 +31093,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2099333303}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 174299168}
+  m_Script: {fileID: 11500000, guid: 4ec033eb07fe2b760f39717b03240fd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.NPC.ShopCounterInteraction
   controller: {fileID: 50100003}

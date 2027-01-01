@@ -7,6 +7,10 @@ class Player(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='player')
     google_sub = models.CharField(max_length=255, null=True, blank=True, unique=True)
     display_name = models.CharField(max_length=24, blank=True, default='')
+    # Saldo de plata del juego que el servidor mueve con las transferencias entre
+    # amigos. El teléfono lo sincroniza con su caja al enviar y al recibir; el
+    # servidor lo descuenta/acredita una sola vez por transferencia (ver social).
+    game_balance = models.PositiveBigIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     last_seen_at = models.DateTimeField(auto_now=True)
 

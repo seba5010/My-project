@@ -122,6 +122,21 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
+        public void FilaDeCaja_NoDuplicaTurnosYLiberaAlSiguiente()
+        {
+            var caja = Make<RestaurantPayments>("Caja");
+            var a = Diner(null, null);
+            var b = Diner(null, null);
+            foreach (var cliente in new[] { a, b })
+                typeof(CustomerController).GetProperty("Bill", Any).SetValue(cliente, CustomerController.BillStage.EnCaja);
+            Assert.AreEqual(0, caja.TomarTurno(a));
+            Assert.AreEqual(0, caja.TomarTurno(a));
+            Assert.AreEqual(1, caja.TomarTurno(b));
+            caja.DejarTurno(a);
+            Assert.AreEqual(0, caja.TomarTurno(b));
+        }
+
+        [Test]
         public void SillaRetirada_NoDejaAlClienteEsperando()
         {
             var diner = Diner(null, null);

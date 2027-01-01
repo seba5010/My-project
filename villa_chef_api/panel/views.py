@@ -3,6 +3,7 @@
 from datetime import timedelta
 from functools import wraps
 import hashlib
+import os
 import re
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
@@ -23,6 +24,7 @@ from django.views.decorators.http import require_POST
 from matches.models import Match, MatchPlayer
 from progress.models import Progress
 from stats.models import DailyActivity, PlayerStats
+from web.models import Descarga
 
 CHILE_TZ = ZoneInfo('America/Santiago')
 MAX_INTENTOS_LOGIN = 5
@@ -292,6 +294,52 @@ def _construir_tarjetas(ahora, hoy_chile):
     }
 
 
+def _construir_metricas_personajes():
+    """Métricas de personajes para panel/página de personajes."""
+    top_jugador = (
+        PlayerStats.objects.exclude(character_id='')
+        .values('character_id')
+        .annotate(total=Count('id'))
+        .order_by('-total', 'character_id')
+        .first()
+    )
+    top_ayudante = (
+        PlayerStats.objects.exclude(helper_character_id='')
+        .values('helper_character_id')
+        .annotate(total=Count('id'))
+        .order_by('-total', 'helper_character_id')
+        .first()
+    )
+    outfit_rows = PlayerStats.objects.exclude(chef_outfit='').values('chef_outfit').annotate(total=Count('id'))
+    outfit_map = {row['chef_outfit']: row['total'] for row in outfit_rows}
+
+    def _top_con_uniforme(uniforme):
+        fila = (
+            PlayerStats.objects.filter(chef_outfit=uniforme)
+            .exclude(character_id='')
+            .values('character_id')
+            .annotate(total=Count('id'))
+            .order_by('-total', 'character_id')
+            .first()
+        )
+        return (fila['character_id'], fila['total']) if fila else ('', 0)
+
+    top_negro_id, top_negro_total = _top_con_uniforme('ChefBlack')
+    top_blanco_id, top_blanco_total = _top_con_uniforme('ChefWhite')
+    return {
+        'top_jugador_id': top_jugador['character_id'] if top_jugador else '',
+        'top_jugador_total': top_jugador['total'] if top_jugador else 0,
+        'top_ayudante_id': top_ayudante['helper_character_id'] if top_ayudante else '',
+        'top_ayudante_total': top_ayudante['total'] if top_ayudante else 0,
+        'uniforme_negro': outfit_map.get('ChefBlack', 0),
+        'uniforme_blanco': outfit_map.get('ChefWhite', 0),
+        'top_negro_id': top_negro_id,
+        'top_negro_total': top_negro_total,
+        'top_blanco_id': top_blanco_id,
+        'top_blanco_total': top_blanco_total,
+    }
+
+
 def _construir_serie_14_dias(hoy_chile):
     inicio = hoy_chile - timedelta(days=13)
     filas = (
@@ -511,6 +559,7 @@ def resumen(request):
     tarjetas = _construir_tarjetas(ahora, hoy_chile)
     serie = _construir_serie_14_dias(hoy_chile)
     tabla = _construir_tabla_jugadores(request, ahora)
+    personajes = _construir_metricas_personajes()
     columnas_principales = [
         ('alias', 'Alias'),
         ('level', 'Nivel'),
@@ -553,6 +602,7 @@ def resumen(request):
             'tarjetas': tarjetas,
             'serie': serie,
             'tabla': tabla,
+            'personajes': personajes,
             'columnas_principales': columnas_principales,
             'columnas_vs': columnas_vs,
             'columnas_cpu': columnas_cpu,
@@ -571,6 +621,73 @@ def datos(request):
         'tarjetas': _construir_tarjetas(ahora, hoy_chile),
         'serie': _construir_serie_14_dias(hoy_chile),
         'tabla': _construir_tabla_jugadores(request, ahora),
+        'personajes': _construir_metricas_personajes(),
+    })
+
+
+DESCARGA_EXTS = {
+    Descarga.PLATAFORMA_PC: {'.zip', '.exe', '.msi'},
+    Descarga.PLATAFORMA_ANDROID: {'.apk', '.aab'},
+    Descarga.PLATAFORMA_IPHONE: set(),
+}
+DESCARGA_MAX_BYTES = 700 * 1024 * 1024
+
+
+@panel_admin_required
+def descargas(request):
+    """Panel para subir versión y archivo de descarga por plataforma."""
+    # Asegura filas por plataforma.
+    existentes = {d.plataforma: d for d in Descarga.objects.all()}
+    items = []
+    for clave, nombre in Descarga.PLATAFORMAS:
+        d = existentes.get(clave)
+        if d is None:
+            d = existentes[clave] = Descarga.objects.create(plataforma=clave)
+        items.append(d)
+
+    error = ''
+    ok = ''
+    if request.method == 'POST':
+        plataforma = (request.POST.get('plataforma') or '').strip()
+        version = (request.POST.get('version') or '').strip()[:40]
+        archivo = request.FILES.get('archivo')
+        target = existentes.get(plataforma)
+        if target is None:
+            error = 'Plataforma no válida.'
+        elif plataforma == Descarga.PLATAFORMA_IPHONE:
+            error = 'iPhone todavía no acepta archivo. Se publicará más adelante.'
+        elif not archivo:
+            error = 'Selecciona un archivo para subir.'
+        else:
+            ext = os.path.splitext(archivo.name)[1].lower()
+            permitidas = DESCARGA_EXTS.get(plataforma, set())
+            if ext not in permitidas:
+                error = f'Extensión no permitida para {target.get_plataforma_display()}. Usa: {", ".join(sorted(permitidas))}.'
+            elif archivo.size > DESCARGA_MAX_BYTES:
+                error = 'El archivo es muy grande (máximo 700 MB).'
+            elif not version:
+                error = 'Ingresa la versión.'
+            else:
+                anterior = target.archivo.name if target.archivo else ''
+                target.version = version
+                target.archivo = archivo
+                target.tamano_bytes = archivo.size
+                target.actualizado_en = timezone.now()
+                target.save()
+                if anterior and anterior != target.archivo.name:
+                    target.archivo.storage.delete(anterior)
+                ok = f'Archivo de {target.get_plataforma_display()} actualizado.'
+
+    # Refresca
+    items = list(Descarga.objects.order_by('id'))
+    # orden estable por plataforma conocida
+    orden = {k: i for i, (k, _) in enumerate(Descarga.PLATAFORMAS)}
+    items.sort(key=lambda d: orden.get(d.plataforma, 99))
+    return render(request, 'panel/descargas.html', {
+        'items': items,
+        'error': error,
+        'ok': ok,
+        'max_mb': 700,
     })
 
 
@@ -674,6 +791,8 @@ def jugador(request, user_id):
         'vs_cpu_losses': stats.vs_cpu_losses if stats else 0,
         'vs_cpu_draws': stats.vs_cpu_draws if stats else 0,
         'character_id': (stats.character_id if stats and stats.character_id else '—'),
+        'helper_character_id': (stats.helper_character_id if stats and stats.helper_character_id else '—'),
+        'chef_outfit': (stats.chef_outfit if stats and stats.chef_outfit else '—'),
         'client_version': (stats.client_version if stats and stats.client_version else '—'),
         'platform': (stats.platform if stats and stats.platform else '—'),
         'estado': estado_txt,

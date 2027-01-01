@@ -1,0 +1,84 @@
+{% extends "panel/base.html" %}
+{% block title %}Música escuchada — Panel Villa del Chef{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="table-toolbar">
+    <h2>Música que escuchan los jugadores</h2>
+    <a class="btn btn-primary" href="{% url 'panel:musica_descargar' %}">Descargar CSV</a>
+  </div>
+  <p class="muted" style="margin-top:0;">
+    Registro anónimo y opcional. Solo guarda título, artista y género de lo que sonó cuando el jugador activó
+    "Compartir lo que escucho". No guarda archivos, rutas ni cuentas. Los datos se borran a los 90 días.
+  </p>
+  <p><strong>{{ total_registros }}</strong> canciones registradas · <strong>{{ total_escuchas }}</strong> escuchas en total.</p>
+</section>
+
+<section class="card">
+  <h2>Canciones más escuchadas</h2>
+  <div class="table-scroll">
+    <table class="tabla-errores">
+      <thead>
+        <tr><th>Título</th><th>Artista</th><th>Género</th><th>Escuchas</th><th>Última vez</th></tr>
+      </thead>
+      <tbody>
+        {% for c in canciones %}
+        <tr>
+          <td class="detalle">{{ c.title }}</td>
+          <td>{{ c.artist }}</td>
+          <td>{{ c.genre }}</td>
+          <td>{{ c.escuchas }}</td>
+          <td>{{ c.ultima }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">Aún no hay datos. Aparecerán cuando los jugadores activen "Compartir lo que escucho".</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Artistas más escuchados</h2>
+  <div class="table-scroll">
+    <table class="tabla-errores">
+      <thead>
+        <tr><th>Artista</th><th>Escuchas</th><th>Canciones</th></tr>
+      </thead>
+      <tbody>
+        {% for a in artistas %}
+        <tr>
+          <td class="detalle">{{ a.artist|default:"Artista desconocido" }}</td>
+          <td>{{ a.escuchas }}</td>
+          <td>{{ a.canciones }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">Sin datos todavía.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Géneros más escuchados</h2>
+  <div class="table-scroll">
+    <table class="tabla-errores">
+      <thead>
+        <tr><th>Género</th><th>Escuchas</th><th>Canciones</th></tr>
+      </thead>
+      <tbody>
+        {% for g in generos %}
+        <tr>
+          <td class="detalle">{{ g.genre|default:"Sin género" }}</td>
+          <td>{{ g.escuchas }}</td>
+          <td>{{ g.canciones }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">Sin datos todavía.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

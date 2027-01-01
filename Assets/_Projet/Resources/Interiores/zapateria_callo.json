@@ -1,188 +1,240 @@
 {
   "id": "zapateria_callo",
   "nombre": "Zapatería El Callo",
-  "anchoPx": 512,
-  "altoPx": 384,
+  "anchoPx": 672,
+  "altoPx": 448,
   "fondo": "Interiores/zapateria_callo_fondo",
-  "entradaX": 256,
-  "entradaY": 34,
+  "entradaX": 336,
+  "entradaY": 44,
   "salida": {
-    "x": 230,
+    "x": 314,
     "y": 0,
-    "ancho": 52,
+    "ancho": 44,
     "alto": 14
   },
   "muros": [
     {
       "x": 0,
-      "y": 278,
-      "ancho": 512,
-      "alto": 106
+      "y": 268,
+      "ancho": 672,
+      "alto": 180
     },
     {
       "x": 0,
       "y": 0,
       "ancho": 8,
-      "alto": 384
+      "alto": 448
     },
     {
-      "x": 504,
+      "x": 664,
       "y": 0,
       "ancho": 8,
-      "alto": 384
+      "alto": 448
     },
     {
       "x": 0,
       "y": 0,
-      "ancho": 228,
+      "ancho": 314,
       "alto": 18
     },
     {
-      "x": 284,
+      "x": 358,
       "y": 0,
-      "ancho": 228,
+      "ancho": 314,
       "alto": 18
     }
   ],
   "muebles": [
     {
-      "sprite": "Interiores/zapateria_callo_meson",
-      "x": 142,
-      "pieY": 178,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 3,
-        "y": 0,
-        "ancho": 230,
-        "alto": 28
-      }
-    },
-    {
-      "sprite": "Interiores/zapateria_callo_muro_a",
-      "x": 14,
-      "pieY": 178,
-      "desdePieSprite": 6,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 98,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/zapateria_callo_muro_b",
-      "x": 398,
-      "pieY": 178,
-      "desdePieSprite": 6,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 98,
-        "alto": 14
-      }
-    },
-    {
       "sprite": "Interiores/zapateria_callo_isla_a",
-      "x": 54,
-      "pieY": 94,
-      "desdePieSprite": 5,
+      "x": 44,
+      "pieY": 162,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 6,
         "y": 0,
-        "ancho": 104,
-        "alto": 30
+        "ancho": 115,
+        "alto": 26
       }
     },
     {
       "sprite": "Interiores/zapateria_callo_isla_b",
-      "x": 202,
-      "pieY": 100,
-      "desdePieSprite": 5,
+      "x": 188,
+      "pieY": 162,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 6,
         "y": 0,
-        "ancho": 104,
+        "ancho": 115,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/zapateria_callo_caja",
+      "x": 486,
+      "pieY": 180,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 141,
         "alto": 30
       }
     },
     {
-      "sprite": "Interiores/zapateria_callo_isla_a",
-      "x": 350,
-      "pieY": 94,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/zapateria_callo_isla_c",
+      "x": 44,
+      "pieY": 60,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 6,
         "y": 0,
-        "ancho": 104,
-        "alto": 30
+        "ancho": 115,
+        "alto": 26
       }
     },
     {
-      "sprite": "Interiores/zapateria_callo_banqueta",
-      "x": 74,
-      "pieY": 38,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/zapateria_callo_isla_b",
+      "x": 188,
+      "pieY": 60,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 6,
         "y": 0,
-        "ancho": 63,
-        "alto": 14
+        "ancho": 115,
+        "alto": 26
       }
     },
     {
-      "sprite": "Interiores/zapateria_callo_banqueta",
-      "x": 368,
-      "pieY": 38,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/zapateria_callo_piso",
+      "x": 356,
+      "pieY": 180,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 7,
         "y": 0,
-        "ancho": 63,
-        "alto": 14
+        "ancho": 49,
+        "alto": 16
       }
     },
     {
-      "sprite": "Interiores/zapateria_callo_verde",
-      "x": 14,
-      "pieY": 18,
-      "desdePieSprite": 4,
+      "sprite": "Interiores/zapateria_callo_piso",
+      "x": 416,
+      "pieY": 96,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 8,
+        "x": 7,
         "y": 0,
-        "ancho": 25,
+        "ancho": 49,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/zapateria_callo_piso",
+      "x": 356,
+      "pieY": 96,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 7,
+        "y": 0,
+        "ancho": 49,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/zapateria_callo_espejo",
+      "x": 420,
+      "pieY": 226,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 29,
         "alto": 12
       }
     },
     {
-      "sprite": "Interiores/zapateria_callo_verde",
-      "x": 462,
-      "pieY": 18,
-      "desdePieSprite": 4,
+      "sprite": "Interiores/zapateria_callo_gomero",
+      "x": 568,
+      "pieY": 36,
+      "desdePieSprite": 8,
       "colisionador": {
-        "x": 8,
+        "x": 40,
         "y": 0,
         "ancho": 25,
-        "alto": 12
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/zapateria_callo_verde",
+      "x": 8,
+      "pieY": 24,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
       }
     }
   ],
   "personas": [
     {
       "personaje": "garzon_joven",
-      "x": 314,
-      "pieY": 212,
+      "x": 560,
+      "pieY": 220,
       "mirada": "abajo"
     }
   ],
   "puntos": [
     {
       "id": "caja",
-      "x": 352,
-      "y": 164,
-      "radio": 30,
+      "x": 560,
+      "y": 162,
+      "radio": 40,
       "texto": "Hablar",
       "accion": "decir",
-      "dice": "Si le aprieta, es porque es de los buenos."
+      "dice": "Si le aprieta, es porque es de los buenos. Con el tiempo cede... el pie."
+    },
+    {
+      "id": "zapatillas",
+      "x": 296,
+      "y": 258,
+      "radio": 40,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Cuatro paredes de zapatillas y ninguna de su número."
+    },
+    {
+      "id": "espejo",
+      "x": 442,
+      "y": 210,
+      "radio": 28,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "De la rodilla para abajo se ve estupendo."
+    },
+    {
+      "id": "oferta",
+      "x": 106,
+      "y": 146,
+      "radio": 36,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Este par: 9.990. El otro se vende aparte."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "escala",
+      "x": 58,
+      "y": 260,
+      "radio": 28,
+      "destino": "zapateria_callo_p2",
+      "destinoPaso": "escala",
+      "texto": "Subir al taller",
+      "llegadaX": 58,
+      "llegadaY": 232
     }
   ]
 }

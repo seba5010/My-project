@@ -38,7 +38,9 @@ namespace VillaDelChef.UI.MainMenu
         public bool debugAmbientCharacters = false;
         public bool drawGizmosInEditor = true;
 
+        // Solo los ya cargados; los demás esperan como id hasta que les toque salir.
         private List<CharacterSO> availableFriends = new List<CharacterSO>();
+        private readonly List<string> idsDisponibles = new List<string>();
         private HashSet<string> activeFriendIDs = new HashSet<string>();
         private List<AmbientCharacterActor> activeActors = new List<AmbientCharacterActor>();
         private Queue<AmbientCharacterActor> actorPool = new Queue<AmbientCharacterActor>();
@@ -47,7 +49,7 @@ namespace VillaDelChef.UI.MainMenu
         public int ActiveCount => activeActors.Count;
         public int PoolCount => actorPool.Count;
         public HashSet<string> ActiveFriendIDs => activeFriendIDs;
-        public IReadOnlyList<CharacterSO> AvailableFriends => availableFriends;
+        public IReadOnlyList<CharacterSO> AvailableFriends { get { CargarTodos(); return availableFriends; } }
         public IReadOnlyList<AmbientCharacterActor> ActiveActors => activeActors;
 
         public void InitializeSpawner()
@@ -170,29 +172,52 @@ namespace VillaDelChef.UI.MainMenu
         private void LoadAvailableFriends()
         {
             availableFriends.Clear();
+            idsDisponibles.Clear();
             var ids = VillaDelChef.Characters.CharacterCatalog.GetIds(VillaDelChef.Characters.CharacterFilter.All);
             foreach (var id in ids)
             {
                 if (string.IsNullOrEmpty(id) || string.Equals(id, "juan", System.StringComparison.OrdinalIgnoreCase)) continue;
-                if (VillaDelChef.Characters.TemporarilyDisabledCharacters.IsDisabled(id)) continue; // luis/nikol en revisión (2026-12-24)
-                var ch = VillaDelChef.Characters.CharacterCatalog.Load(id);
-                if (ch == null || ch.characterID == "juan") continue;
-
-                // Tarea A y B: Personajes elegibles para ambientación (canónicos 64 o personalizados verificados)
-                if (AmbientCharacterActor.HasMenuFrames(ch))
-                {
-                    availableFriends.Add(ch);
-                }
-                else
-                {
-                    Debug.Log($"[AmbientCharacterSpawner] '{ch.characterID}' omitido del Main Menu: frames insuficientes o no elegible.");
-                }
+                if (VillaDelChef.Characters.TemporarilyDisabledCharacters.IsDisabled(id)) continue;
+                idsDisponibles.Add(id);
             }
 
-            if (availableFriends.Count == 0)
+            if (idsDisponibles.Count == 0)
             {
-                Debug.LogWarning("[AmbientCharacterSpawner] No se encontraron CharacterSO elegibles en Resources/Characters.");
+                Debug.LogWarning("[AmbientCharacterSpawner] No se encontraron personajes en el índice.");
             }
+        }
+
+        // Tarea A y B: Personajes elegibles para ambientación (canónicos 64 o personalizados verificados)
+        private static bool SirveParaElMenu(CharacterSO ch) =>
+            ch != null && ch.characterID != "juan" && AmbientCharacterActor.HasMenuFrames(ch);
+
+        private void CargarTodos()
+        {
+            for (int i = idsDisponibles.Count - 1; i >= 0; i--)
+            {
+                var ch = VillaDelChef.Characters.CharacterCatalog.Load(idsDisponibles[i]);
+                if (!SirveParaElMenu(ch)) idsDisponibles.RemoveAt(i);
+                else if (!availableFriends.Contains(ch)) availableFriends.Add(ch);
+            }
+        }
+
+        private CharacterSO ElegirCandidato()
+        {
+            var libres = idsDisponibles.FindAll(id => !activeFriendIDs.Contains(id));
+            int antes = libres.Count;
+            var probados = new List<string>(libres);
+            var elegido = VillaDelChef.Characters.CharacterCatalog.TomarAlAzar(libres, SirveParaElMenu);
+            if (libres.Count < antes)
+            {
+                foreach (var id in probados)
+                {
+                    if (libres.Contains(id)) continue;
+                    idsDisponibles.Remove(id);
+                    Debug.Log($"[AmbientCharacterSpawner] '{id}' omitido del Main Menu: frames insuficientes o no elegible.");
+                }
+            }
+            if (elegido != null && !availableFriends.Contains(elegido)) availableFriends.Add(elegido);
+            return elegido;
         }
 
         private void PrewarmPool(int count)
@@ -227,13 +252,12 @@ namespace VillaDelChef.UI.MainMenu
 
         private void SpawnInitialCharactersImmediately()
         {
-            int toSpawn = Mathf.Min(initialAmbientCharacters, availableFriends.Count);
+            int toSpawn = Mathf.Min(initialAmbientCharacters, idsDisponibles.Count);
             for (int i = 0; i < toSpawn; i++)
             {
-                var candidates = GetAvailableCandidates();
-                if (candidates.Count == 0) break;
+                CharacterSO chosen = ElegirCandidato();
+                if (chosen == null) break;
 
-                CharacterSO chosen = candidates[Random.Range(0, candidates.Count)];
                 AmbientPath path = predefinedPaths[i % predefinedPaths.Count];
 
                 // Distribuir en diferentes waypoints para que salgan distribuidos con vida en la plaza
@@ -266,25 +290,9 @@ namespace VillaDelChef.UI.MainMenu
             }
         }
 
-        private List<CharacterSO> GetAvailableCandidates()
-        {
-            var candidates = new List<CharacterSO>();
-            foreach (var f in availableFriends)
-            {
-                if (f != null && !activeFriendIDs.Contains(f.characterID) && AmbientCharacterActor.HasMenuFrames(f))
-                {
-                    candidates.Add(f);
-                }
-            }
-            return candidates;
-        }
-
         public bool TrySpawnAmbientCharacter()
         {
-            if (availableFriends.Count == 0 || predefinedPaths.Count == 0) return false;
-
-            var candidates = GetAvailableCandidates();
-            if (candidates.Count == 0) return false;
+            if (idsDisponibles.Count == 0 || predefinedPaths.Count == 0) return false;
 
             // Buscar una ruta válida que no supere su capacidad ni tenga el punto de spawn ocupado
             List<AmbientPath> viablePaths = new List<AmbientPath>();
@@ -321,7 +329,8 @@ namespace VillaDelChef.UI.MainMenu
 
             if (viablePaths.Count == 0) return false;
 
-            CharacterSO chosenFriend = candidates[Random.Range(0, candidates.Count)];
+            CharacterSO chosenFriend = ElegirCandidato();
+            if (chosenFriend == null) return false;
             AmbientPath chosenPath = viablePaths[Random.Range(0, viablePaths.Count)];
 
             SpawnActorOnPath(chosenFriend, chosenPath, 0);

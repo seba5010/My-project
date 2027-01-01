@@ -72,6 +72,8 @@ namespace VillaDelChef.UI
             GameEvents.OnQuestProgressMade += HandleQuestProgressMade;
             GameEvents.OnQuestCompleted += HandleQuestCompleted;
             GameEvents.OnQuestReadyToClaim += HandleQuestReadyToClaim;
+            QuestManager.OnQuestsChanged -= HandleQuestsChanged;
+            QuestManager.OnQuestsChanged += HandleQuestsChanged;
         }
 
         private void OnDisable()
@@ -85,6 +87,7 @@ namespace VillaDelChef.UI
             GameEvents.OnQuestProgressMade -= HandleQuestProgressMade;
             GameEvents.OnQuestCompleted -= HandleQuestCompleted;
             GameEvents.OnQuestReadyToClaim -= HandleQuestReadyToClaim;
+            QuestManager.OnQuestsChanged -= HandleQuestsChanged;
             if (_instance == this) _instance = null;
         }
 
@@ -105,6 +108,14 @@ namespace VillaDelChef.UI
         }
 
         private void HandleQuestReadyToClaim(QuestSO quest)
+        {
+            if (IsOpen())
+            {
+                RefreshQuests();
+            }
+        }
+
+        private void HandleQuestsChanged()
         {
             if (IsOpen())
             {
@@ -376,7 +387,8 @@ namespace VillaDelChef.UI
             {
                 string merchantName = GetMerchantDisplayName(aq.questData.merchantID);
                 int chapter = QuestManager.Instance.GetMerchantStoryChapter(aq.questData.parentArcID);
-                merchantLine = $"\n<color=#9FD8FF>{merchantName} · Relación +{aq.relationshipChange} · Historia {chapter}/3</color>";
+                string relSign = aq.relationshipChange > 0 ? "+" : "";
+                merchantLine = $"\n<color=#9FD8FF>{merchantName} · Relación {relSign}{aq.relationshipChange} · Historia {chapter}/3</color>";
             }
             descText.text = $"{QuestManager.GetObjectiveText(aq.questData)}{merchantLine}\n<color=#FFD700>Recompensa: +{Economy.ChileanCurrency.Format(aq.questData.rewardCoins)}  +{aq.questData.rewardXP} XP</color>";
             UIFontHelper.ApplyCozyStyle(descText, 14, new Color(0.85f, 0.85f, 0.9f), true);
@@ -406,9 +418,11 @@ namespace VillaDelChef.UI
             stRT.offsetMin = Vector2.zero;
             stRT.offsetMax = Vector2.zero;
             Text stText = statusTextGO.AddComponent<Text>();
+            int requiredAmount = Mathf.Max(1, aq.questData.requiredAmount);
+            int shownProgress = Mathf.Clamp(aq.currentProgress, 0, requiredAmount);
             stText.text = aq.isCompleted
                 ? "HECHA"
-                : readyToClaim ? "COBRAR" : $"{aq.currentProgress}/{aq.questData.requiredAmount}";
+                : readyToClaim ? "COBRAR" : $"{shownProgress}/{requiredAmount}";
             UIFontHelper.ApplyCozyStyle(stText, 14, Color.white, true);
             stText.alignment = TextAnchor.MiddleCenter;
             stText.raycastTarget = false;
@@ -417,9 +431,15 @@ namespace VillaDelChef.UI
             {
                 Button claimButton = cardGO.AddComponent<Button>();
                 claimButton.targetGraphic = bg;
+                bool claimTriggered = false;
                 claimButton.onClick.AddListener(() =>
                 {
-                    if (QuestManager.Instance is var questManagerRef && questManagerRef != null) questManagerRef.CompleteQuest(aq);
+                    if (claimTriggered) return;
+                    QuestManager manager = QuestManager.Instance;
+                    if (manager == null || !manager.IsReadyToClaim(aq)) return;
+                    claimTriggered = true;
+                    claimButton.interactable = false;
+                    manager.CompleteQuest(aq);
                     RefreshQuests();
                 });
                 UIFontHelper.SetupButton(claimButton, 1.02f, 0.97f);

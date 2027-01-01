@@ -15,6 +15,7 @@ namespace VillaDelChef.UI
         public const string TextScalePrefsKey = "VDC_TextScale";
         public const float NormalTextScale = 1.0f;
         public const float LargeTextScale = 1.18f;
+        public const float VeryLargeTextScale = 1.35f;
         private const float MaxTextScale = 1.35f;
 
         private static Font cachedCozyFont;
@@ -53,6 +54,11 @@ namespace VillaDelChef.UI
             return GetTextScale() > 1.05f;
         }
 
+        public static bool IsVeryLargeTextEnabled()
+        {
+            return GetTextScale() >= VeryLargeTextScale - 0.01f;
+        }
+
         public static void SetTextScale(float scale)
         {
             float clamped = (float.IsNaN(scale) || float.IsInfinity(scale))
@@ -67,6 +73,11 @@ namespace VillaDelChef.UI
         public static void SetLargeTextEnabled(bool large)
         {
             SetTextScale(large ? LargeTextScale : NormalTextScale);
+        }
+
+        public static void SetVeryLargeTextEnabled(bool veryLarge)
+        {
+            SetTextScale(veryLarge ? VeryLargeTextScale : NormalTextScale);
         }
 
         /// <summary>

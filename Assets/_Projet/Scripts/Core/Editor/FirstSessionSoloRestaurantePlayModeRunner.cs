@@ -60,7 +60,7 @@ namespace VillaDelChef.EditorTools
                   TutorialUI.Instance != null && TutorialUI.Instance.isActiveAndEnabled &&
                   save != null && !save.tutorialCompleted && save.tutorialStep == 0 &&
                   tutorial.isTutorialActive && tutorial.currentStep == TutorialStep.Bienvenida &&
-                  !QuestManager.IsCropsExpansionUnlocked() && CityAccessConfig.Instance.mode == CityAccessMode.Bloqueada,
+                  !QuestManager.IsCropsExpansionUnlocked() && !CityAccessConfig.IsCityAccessAllowed(out _),
                   "02_Restaurant, partida nueva, ciudad y huerto bloqueados");
 
             Begin("Bienvenida y movimiento");

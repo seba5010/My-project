@@ -6,13 +6,24 @@
   <meta name="robots" content="noindex,nofollow">
   <title>{% block title %}Panel de Administración — Villa del Chef{% endblock %}</title>
   <link rel="icon" type="image/svg+xml" href="{% static 'panel/favicon.svg' %}">
-  <link rel="stylesheet" href="{% static 'panel/panel.css' %}">
+  <link rel="stylesheet" href="{% static 'panel/panel.css' %}?v=3">
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand-group">
         <a class="brand" href="{% url 'panel:resumen' %}">Villa del Chef · Panel</a>
+        {% if request.user.is_staff or request.user.is_superuser %}
+        <nav class="panel-nav" aria-label="Secciones">
+          <a href="{% url 'panel:resumen' %}">Resumen</a>
+          <a href="{% url 'panel:contenido:inicio' %}">CONTENIDO</a>
+          <a href="{% url 'panel:descargas' %}">Descargas</a>
+          {% load errores %}{% errores_nuevos as n_errores %}
+          <a href="{% url 'panel:errores' %}">Errores{% if n_errores %} ({{ n_errores }}){% endif %}</a>
+          <a href="{% url 'panel:musica' %}">Música</a>
+          <a href="{% url 'panel:rendimiento' %}">Rendimiento</a>
+        </nav>
+        {% endif %}
         {% block top_meta %}{% endblock %}
       </div>
       {% if request.user.is_authenticated %}
@@ -26,6 +37,9 @@
   </header>
 
   <main class="container main-content">
+    {% for message in messages %}
+    <div class="alert {% if message.tags == 'error' %}alert-error{% else %}alert-ok{% endif %}" role="status">{{ message }}</div>
+    {% endfor %}
     {% block content %}{% endblock %}
   </main>
 

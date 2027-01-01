@@ -1,317 +1,347 @@
 {
  "id": "casa_cultura",
  "nombre": "Casa de la Cultura y Biblioteca",
- "anchoPx": 576,
- "altoPx": 416,
+ "anchoPx": 672,
+ "altoPx": 448,
  "fondo": "Interiores/casa_cultura_fondo",
- "entradaX": 288,
- "entradaY": 34,
+ "entradaX": 336,
+ "entradaY": 44,
  "salida": {
-  "x": 262,
+  "x": 314,
   "y": 0,
-  "ancho": 52,
+  "ancho": 44,
   "alto": 14
  },
  "muros": [
   {
    "x": 0,
-   "y": 310,
-   "ancho": 576,
-   "alto": 106
+   "y": 260,
+   "ancho": 672,
+   "alto": 188
   },
   {
    "x": 0,
    "y": 0,
    "ancho": 8,
-   "alto": 416
+   "alto": 448
   },
   {
-   "x": 568,
+   "x": 664,
    "y": 0,
    "ancho": 8,
-   "alto": 416
+   "alto": 448
   },
   {
    "x": 0,
    "y": 0,
-   "ancho": 260,
+   "ancho": 314,
    "alto": 18
   },
   {
-   "x": 316,
+   "x": 358,
    "y": 0,
-   "ancho": 260,
+   "ancho": 314,
    "alto": 18
   }
  ],
  "muebles": [
   {
-   "sprite": "Interiores/casa_cultura_meson",
-   "x": 216,
-   "pieY": 210,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 3,
-    "y": 0,
-    "ancho": 148,
-    "alto": 26
-   }
-  },
-  {
-   "sprite": "Interiores/casa_cultura_libros0",
-   "x": 22,
-   "pieY": 198,
+   "sprite": "Interiores/casa_cultura_recep",
+   "x": 252,
+   "pieY": 172,
    "desdePieSprite": 6,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 118,
-    "alto": 14
-   }
-  },
-  {
-   "sprite": "Interiores/casa_cultura_libros1",
-   "x": 430,
-   "pieY": 198,
-   "desdePieSprite": 6,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 118,
-    "alto": 14
-   }
-  },
-  {
-   "sprite": "Interiores/casa_cultura_libros2",
-   "x": 22,
-   "pieY": 116,
-   "desdePieSprite": 6,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 118,
-    "alto": 14
-   }
-  },
-  {
-   "sprite": "Interiores/casa_cultura_libros0",
-   "x": 430,
-   "pieY": 116,
-   "desdePieSprite": 6,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 118,
-    "alto": 14
-   }
-  },
-  {
-   "sprite": "Interiores/casa_cultura_silla_sur",
-   "x": 178,
-   "pieY": 160,
-   "desdePieSprite": 4,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 22,
-    "alto": 14
-   }
-  },
-  {
-   "sprite": "Interiores/casa_cultura_silla_sur",
-   "x": 216,
-   "pieY": 160,
-   "desdePieSprite": 4,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 22,
-    "alto": 14
-   }
-  },
-  {
-   "sprite": "Interiores/casa_cultura_mesa",
-   "x": 170,
-   "pieY": 130,
-   "desdePieSprite": 5,
    "colisionador": {
     "x": 5,
     "y": 0,
-    "ancho": 84,
-    "alto": 26
+    "ancho": 157,
+    "alto": 28
    }
   },
   {
-   "sprite": "Interiores/casa_cultura_silla_norte",
-   "x": 178,
-   "pieY": 112,
-   "desdePieSprite": 4,
+   "sprite": "Interiores/casa_cultura_fichero",
+   "x": 20,
+   "pieY": 190,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 4,
+    "x": 6,
     "y": 0,
-    "ancho": 22,
-    "alto": 14
+    "ancho": 49,
+    "alto": 16
    }
   },
   {
-   "sprite": "Interiores/casa_cultura_silla_norte",
-   "x": 216,
-   "pieY": 112,
-   "desdePieSprite": 4,
+   "sprite": "Interiores/casa_cultura_piano",
+   "x": 538,
+   "pieY": 166,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 4,
+    "x": 7,
     "y": 0,
-    "ancho": 22,
-    "alto": 14
-   }
-  },
-  {
-   "sprite": "Interiores/casa_cultura_silla_sur",
-   "x": 308,
-   "pieY": 160,
-   "desdePieSprite": 4,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 22,
-    "alto": 14
-   }
-  },
-  {
-   "sprite": "Interiores/casa_cultura_silla_sur",
-   "x": 346,
-   "pieY": 160,
-   "desdePieSprite": 4,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 22,
-    "alto": 14
-   }
-  },
-  {
-   "sprite": "Interiores/casa_cultura_mesa",
-   "x": 300,
-   "pieY": 130,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 5,
-    "y": 0,
-    "ancho": 84,
-    "alto": 26
-   }
-  },
-  {
-   "sprite": "Interiores/casa_cultura_silla_norte",
-   "x": 308,
-   "pieY": 112,
-   "desdePieSprite": 4,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 22,
-    "alto": 14
-   }
-  },
-  {
-   "sprite": "Interiores/casa_cultura_silla_norte",
-   "x": 346,
-   "pieY": 112,
-   "desdePieSprite": 4,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 22,
-    "alto": 14
-   }
-  },
-  {
-   "sprite": "Interiores/casa_cultura_sofa",
-   "x": 30,
-   "pieY": 32,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 66,
-    "alto": 18
-   }
-  },
-  {
-   "sprite": "Interiores/casa_cultura_sofa",
-   "x": 470,
-   "pieY": 32,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 4,
-    "y": 0,
-    "ancho": 66,
-    "alto": 18
+    "ancho": 99,
+    "alto": 24
    }
   },
   {
    "sprite": "Interiores/casa_cultura_globo",
-   "x": 118,
-   "pieY": 28,
-   "desdePieSprite": 5,
+   "x": 470,
+   "pieY": 194,
+   "desdePieSprite": 6,
    "colisionador": {
-    "x": 8,
+    "x": 10,
     "y": 0,
-    "ancho": 31,
+    "ancho": 37,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/casa_cultura_sur",
+   "x": 286,
+   "pieY": 126,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 29,
     "alto": 14
    }
   },
   {
-   "sprite": "Interiores/casa_cultura_verde",
-   "x": 390,
-   "pieY": 18,
-   "desdePieSprite": 4,
+   "sprite": "Interiores/casa_cultura_sur",
+   "x": 340,
+   "pieY": 126,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 29,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/casa_cultura_mesa_a",
+   "x": 264,
+   "pieY": 80,
+   "desdePieSprite": 6,
    "colisionador": {
     "x": 8,
     "y": 0,
-    "ancho": 25,
-    "alto": 12
+    "ancho": 127,
+    "alto": 28
+   }
+  },
+  {
+   "sprite": "Interiores/casa_cultura_norte",
+   "x": 286,
+   "pieY": 50,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 29,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/casa_cultura_norte",
+   "x": 340,
+   "pieY": 50,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 29,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/casa_cultura_sur",
+   "x": 492,
+   "pieY": 104,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 29,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/casa_cultura_sur",
+   "x": 546,
+   "pieY": 104,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 29,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/casa_cultura_mesa_b",
+   "x": 470,
+   "pieY": 58,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 127,
+    "alto": 28
+   }
+  },
+  {
+   "sprite": "Interiores/casa_cultura_norte",
+   "x": 492,
+   "pieY": 28,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 29,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/casa_cultura_norte",
+   "x": 546,
+   "pieY": 28,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 29,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/casa_cultura_coj_a",
+   "x": 54,
+   "pieY": 98,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 31,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/casa_cultura_coj_b",
+   "x": 104,
+   "pieY": 112,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 31,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/casa_cultura_coj_c",
+   "x": 156,
+   "pieY": 96,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 31,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/casa_cultura_coj_b",
+   "x": 62,
+   "pieY": 52,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 31,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/casa_cultura_coj_a",
+   "x": 146,
+   "pieY": 50,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 31,
+    "alto": 10
    }
   },
   {
    "sprite": "Interiores/casa_cultura_verde",
-   "x": 180,
+   "x": 574,
    "pieY": 18,
-   "desdePieSprite": 4,
+   "desdePieSprite": 8,
    "colisionador": {
-    "x": 8,
+    "x": 40,
     "y": 0,
     "ancho": 25,
-    "alto": 12
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/casa_cultura_potus",
+   "x": 424,
+   "pieY": 26,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 22,
+    "y": 0,
+    "ancho": 21,
+    "alto": 8
    }
   }
  ],
  "personas": [
   {
    "personaje": "guia_museo",
-   "x": 300,
-   "pieY": 240,
+   "x": 434,
+   "pieY": 176,
    "mirada": "abajo"
   }
  ],
  "puntos": [
   {
    "id": "meson",
-   "x": 290,
-   "y": 196,
-   "radio": 30,
+   "x": 434,
+   "y": 150,
+   "radio": 34,
    "texto": "Hablar",
    "accion": "decir",
    "dice": "Shhh... Puede leer lo que quiera, pero sin migas."
   },
   {
    "id": "globo",
-   "x": 140,
-   "y": 14,
-   "radio": 30,
+   "x": 498,
+   "y": 178,
+   "radio": 26,
    "texto": "Mirar",
    "accion": "decir",
    "dice": "Un globo del mundo. Alguien marcó el pueblo con lápiz."
+  },
+  {
+   "id": "piano",
+   "x": 594,
+   "y": 150,
+   "radio": 34,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Le falta una tecla. Igual suena bonito."
+  },
+  {
+   "id": "cuentos",
+   "x": 126,
+   "y": 78,
+   "radio": 40,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Rincón de los cuentos. Hoy toca el del zorro que aprendió a cocinar."
   }
  ]
 }

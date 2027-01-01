@@ -112,3 +112,36 @@ class StatsApiTests(TestCase):
         self.assertEqual(resp.status_code, 204)
         self.assertEqual(PlayerStats.objects.count(), 0)
         self.assertEqual(DailyActivity.objects.count(), 0)
+
+    def test_acepta_campos_nuevos_de_personaje_y_uniforme(self):
+        self.client.force_authenticate(self.user)
+        r = self.client.post(
+            '/api/v1/stats',
+            {
+                'session_id': 's1',
+                'play_seconds': 10,
+                'character_id': 'alex',
+                'helper_character_id': 'conny',
+                'chef_outfit': 'ChefBlack',
+            },
+            format='json',
+        )
+        self.assertEqual(r.status_code, 200)
+        stats = PlayerStats.objects.get(user=self.user)
+        self.assertEqual(stats.character_id, 'alex')
+        self.assertEqual(stats.helper_character_id, 'conny')
+        self.assertEqual(stats.chef_outfit, 'ChefBlack')
+
+    def test_compatibilidad_sin_campos_nuevos(self):
+        # Clientes viejos no envían helper/uniforme: debe seguir funcionando.
+        self.client.force_authenticate(self.user)
+        r = self.client.post(
+            '/api/v1/stats',
+            {'session_id': 's1', 'play_seconds': 5, 'character_id': 'zack'},
+            format='json',
+        )
+        self.assertEqual(r.status_code, 200)
+        stats = PlayerStats.objects.get(user=self.user)
+        self.assertEqual(stats.character_id, 'zack')
+        self.assertEqual(stats.helper_character_id, '')
+        self.assertEqual(stats.chef_outfit, '')

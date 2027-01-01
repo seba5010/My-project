@@ -44,8 +44,18 @@ namespace VillaDelChef.URBAN
         
         private readonly List<GameObject> _activePedestrians = new List<GameObject>();
         private float _spawnTimer = 0f;
-        private List<CharacterSO> _availableCharacters = new List<CharacterSO>();
+        // Ids que pueden salir a la calle; cada hoja se carga cuando le toca a su dueño.
+        private List<string> _idsPeatones = new List<string>();
         private int _totalSpawned = 0;
+        // Material estático compartido por todos los peatones; se crea perezosamente la primera vez que se necesita.
+        private static Material _sharedPedestrianMaterial;
+
+        internal static Material SharedPedestrianMaterial(Shader shader)
+        {
+            if (_sharedPedestrianMaterial == null && shader != null)
+                _sharedPedestrianMaterial = new Material(shader);
+            return _sharedPedestrianMaterial;
+        }
         
         private void Awake()
         {
@@ -55,22 +65,15 @@ namespace VillaDelChef.URBAN
         
         private void LoadCharacters()
         {
-            CharacterSO[] characters = Resources.LoadAll<CharacterSO>("Characters");
-            if (characters != null && characters.Length > 0)
+            _idsPeatones = VillaDelChef.Characters.CharacterCatalog.GetIds(entry => entry.selectableAsCustomer);
+            if (_idsPeatones.Count == 0)
             {
-                foreach (CharacterSO character in characters)
-                {
-                    if (character != null && character.canAppearAsCustomer && !character.isMerchant &&
-                        character.HasValidWalkAndIdle())
-                        _availableCharacters.Add(character);
-                }
-            }
-            
-            if (_availableCharacters.Count == 0)
-            {
-                Debug.LogWarning("[VicunaPedestrianSpawner] No hay CharacterSO válidos con animaciones Walk/Idle en Resources/Characters");
+                Debug.LogWarning("[VicunaPedestrianSpawner] No hay personajes en el índice que puedan salir a la calle");
             }
         }
+
+        private static bool SirveDePeaton(CharacterSO character) =>
+            character.canAppearAsCustomer && !character.isMerchant && character.HasValidWalkAndIdle();
         
         private void InitializeDefaultWaypoints()
         {
@@ -152,7 +155,7 @@ namespace VillaDelChef.URBAN
         
         public void SpawnPedestrian()
         {
-            if (_availableCharacters.Count == 0) return;
+            if (_idsPeatones.Count == 0) return;
             
             List<Vector3> route;
             Vector3 startPos;
@@ -194,16 +197,20 @@ namespace VillaDelChef.URBAN
             
             SpriteRenderer sr = ped.AddComponent<SpriteRenderer>();
             sr.sortingOrder = 20;
+            sr.spriteSortPoint = SpriteSortPoint.Pivot;
             Shader unlitShader = (Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") is var shaderRef && shaderRef != null ? shaderRef : Shader.Find("Sprites/Default"));
-            if (unlitShader != null) sr.sharedMaterial = new Material(unlitShader);
+            if (unlitShader != null) sr.sharedMaterial = SharedPedestrianMaterial(unlitShader);
             
-            List<CharacterSO> candidates = GetUnreservedCharacters();
-            if (candidates.Count == 0)
+            List<string> candidates = GetUnreservedIds();
+            var probados = new List<string>(candidates);
+            CharacterSO character = VillaDelChef.Characters.CharacterCatalog.TomarAlAzar(candidates, SirveDePeaton);
+            foreach (string id in probados)
+                if (!candidates.Contains(id)) _idsPeatones.Remove(id);
+            if (character == null)
             {
                 Destroy(ped);
                 return;
             }
-            CharacterSO character = candidates[Random.Range(0, candidates.Count)];
             PedestrianWalker walker = ped.AddComponent<PedestrianWalker>();
             walker.Configure(character, route, behaviorType, this);
             walker.speed = walkSpeed + Random.Range(-0.3f, 0.3f);
@@ -212,7 +219,7 @@ namespace VillaDelChef.URBAN
             _activePedestrians.Add(ped);
         }
 
-        private List<CharacterSO> GetUnreservedCharacters()
+        private List<string> GetUnreservedIds()
         {
             string playerID = SaveManager.Instance != null && SaveManager.Instance.SaveData != null
                 ? SaveManager.Instance.SaveData.selectedPlayerCharacterID : string.Empty;
@@ -230,8 +237,7 @@ namespace VillaDelChef.URBAN
                     reserved.Add(activeCharacter.characterID);
             }
 
-            return _availableCharacters.FindAll(character =>
-                character != null && !reserved.Contains(character.characterID));
+            return _idsPeatones.FindAll(id => !reserved.Contains(id));
         }
         
         public Vector3 GetRandomBenchSpot()
@@ -377,8 +383,9 @@ namespace VillaDelChef.URBAN
             _sr = GetComponent<SpriteRenderer>();
             if (_sr == null) _sr = gameObject.AddComponent<SpriteRenderer>();
             _sr.sortingOrder = 20;
+            _sr.spriteSortPoint = SpriteSortPoint.Pivot;
             Shader unlitShader = (Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") is var shaderRef && shaderRef != null ? shaderRef : Shader.Find("Sprites/Default"));
-            if (unlitShader != null) _sr.sharedMaterial = new Material(unlitShader);
+            if (unlitShader != null) _sr.sharedMaterial = VicunaPedestrianSpawner.SharedPedestrianMaterial(unlitShader);
         }
         
         private bool IsBlocked(Vector3 from, Vector3 to)

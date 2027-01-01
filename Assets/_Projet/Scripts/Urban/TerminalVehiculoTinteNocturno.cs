@@ -16,6 +16,7 @@ namespace VillaDelChef.URBAN
         private void Awake()
         {
             _sr = GetComponent<SpriteRenderer>();
+            if (_sr != null) _sr.spriteSortPoint = SpriteSortPoint.Pivot;
         }
 
         private void OnEnable()

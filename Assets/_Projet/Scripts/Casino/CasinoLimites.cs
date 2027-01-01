@@ -15,6 +15,9 @@ namespace VillaDelChef.Casino
         public int partidasPagadasHoy;
         public int mejorPremio;
         public int mejorPuntaje;
+        public int pozoPichanga = 2000;
+        public int pozoCentavos;
+        public int mejorPuntajePichanga;
     }
 
     /// <summary>
@@ -69,6 +72,9 @@ namespace VillaDelChef.Casino
         public int PartidasRestantesHoy => Math.Max(0, JuntaYGanaMetas.MaxPartidasPagadasPorDia - _datos.partidasPagadasHoy);
         public int MejorPremio => _datos.mejorPremio;
         public int MejorPuntaje => _datos.mejorPuntaje;
+        public int PozoPichanga => Math.Max(PichangaLogica.PozoInicial, _datos.pozoPichanga);
+        public int PozoCentavosPichanga => Mathf.Clamp(_datos.pozoCentavos, 0, 99);
+        public int MejorPuntajePichanga => _datos.mejorPuntajePichanga;
         public bool HuboJuegoHoy => _datos.gastadoHoy > 0 || _datos.ganadoHoy > 0 || _datos.partidasPagadasHoy > 0;
 
         public static int DiaActualDelJuego()
@@ -164,6 +170,54 @@ namespace VillaDelChef.Casino
             }
         }
 
+        public void AportarPozoPichanga(int apuestaPagada, int? diaOverride = null)
+        {
+            SincronizarDia(diaOverride);
+            if (apuestaPagada <= 0) return;
+            if (_datos.pozoPichanga < PichangaLogica.PozoInicial)
+                _datos.pozoPichanga = PichangaLogica.PozoInicial;
+
+            // 1% de apuestaPagada en pesos equivale exactamente a apuestaPagada en centavos.
+            int totalCentavos = Math.Max(0, _datos.pozoCentavos) + apuestaPagada;
+            _datos.pozoPichanga += totalCentavos / 100;
+            _datos.pozoCentavos = totalCentavos % 100;
+            Guardar();
+        }
+
+        public int CobrarPozoPichanga(int? diaOverride = null)
+        {
+            SincronizarDia(diaOverride);
+            int pozo = PozoPichanga;
+            _datos.pozoPichanga = PichangaLogica.PozoInicial;
+            _datos.pozoCentavos = 0;
+            Guardar();
+            return pozo;
+        }
+
+        public void RegistrarPuntajePichanga(int puntaje, int? diaOverride = null)
+        {
+            SincronizarDia(diaOverride);
+            if (puntaje > _datos.mejorPuntajePichanga)
+            {
+                _datos.mejorPuntajePichanga = puntaje;
+                Guardar();
+            }
+        }
+
+        /// <summary>
+        /// Borra lo que pertenece a la partida anterior (topes del día y pozo). Los récords se conservan.
+        /// </summary>
+        public void ReiniciarParaPartidaNueva()
+        {
+            _datos.dia = DiaActualDelJuego();
+            _datos.gastadoHoy = 0;
+            _datos.ganadoHoy = 0;
+            _datos.partidasPagadasHoy = 0;
+            _datos.pozoPichanga = PichangaLogica.PozoInicial;
+            _datos.pozoCentavos = 0;
+            Guardar();
+        }
+
         public void Cargar()
         {
             _datos = new CasinoEstadoArchivo { dia = DiaActualDelJuego() };
@@ -181,6 +235,14 @@ namespace VillaDelChef.Casino
                     if (_datos.partidasPagadasHoy < 0) _datos.partidasPagadasHoy = 0;
                     if (_datos.mejorPremio < 0) _datos.mejorPremio = 0;
                     if (_datos.mejorPuntaje < 0) _datos.mejorPuntaje = 0;
+                    if (_datos.pozoPichanga < PichangaLogica.PozoInicial)
+                    {
+                        _datos.pozoPichanga = PichangaLogica.PozoInicial;
+                        _datos.pozoCentavos = 0;
+                    }
+                    if (_datos.pozoCentavos < 0 || _datos.pozoCentavos >= 100)
+                        _datos.pozoCentavos = Mathf.Clamp(_datos.pozoCentavos, 0, 99);
+                    if (_datos.mejorPuntajePichanga < 0) _datos.mejorPuntajePichanga = 0;
                 }
             }
             catch (Exception)

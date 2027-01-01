@@ -161,6 +161,7 @@ namespace VillaDelChef.UI.MainMenu
                     (Input.mousePosition.y / Mathf.Max(Screen.height, 1f)) - 0.5f
                 );
                 Vector2 targetPos = initialBackgroundPos + normMouse * parallaxStrength;
+                targetPos.y = initialBackgroundPos.y; // el fondo va pegado arriba: sin paralaje vertical
                 backgroundTransform.anchoredPosition = Vector2.Lerp(backgroundTransform.anchoredPosition, targetPos, dt * 2.5f);
             }
 
@@ -690,8 +691,9 @@ namespace VillaDelChef.UI.MainMenu
                     rt.anchorMin = new Vector2(0.5f, 0f);
                     rt.anchorMax = new Vector2(0.5f, 0f);
                     rt.pivot = new Vector2(0.5f, 0.5f);
-                    rt.anchoredPosition = new Vector2(0f, 0f);
-                    rt.sizeDelta = new Vector2(460f, 62f);
+                    // Entero sobre el borde y encima del aviso pintado en el fondo.
+                    rt.anchoredPosition = new Vector2(0f, 82f);
+                    rt.sizeDelta = new Vector2(500f, 72f);
 
                     var bannerImg = bannerObj.GetComponent<Image>();
                     bannerImg.sprite = woodPanelSprite;
@@ -709,7 +711,7 @@ namespace VillaDelChef.UI.MainMenu
 
                     var txt = txtObj.GetComponent<Text>();
                     txt.font = UIFontHelper.GetCozyFont();
-                    txt.fontSize = 22;
+                    txt.fontSize = 28;
                     txt.fontStyle = FontStyle.Bold;
                     txt.alignment = TextAnchor.MiddleCenter;
                     txt.text = "✦  TOCA PARA COMENZAR  ✦";

@@ -1,0 +1,19 @@
+TAREA W5_CORREO: terminar el ingreso con correo para guardar la partida en el servidor. Trabaja solo dentro de tu copia. Cambios chicos.
+
+Ya existe (no lo rehagas): EmailAuthView en servidor/accounts/views.py, CloudSaveClient.EntrarConCorreoAsync, CloudSaveController.EntrarConCorreoAsync y la ventana Scripts/Save/CloudSaveConflictUI.cs con el boton "Entrar con Google" (cerca de la linea 214).
+
+1. SERVIDOR, servidor/accounts/views.py, EmailAuthView:
+ a) Nunca dar tokens a cuentas is_staff o is_superuser ni a cuentas inactivas (is_active False). Responder el mismo 401 credenciales_invalidas que con clave mala, sin decir el motivo.
+ b) Solo aceptar cuentas creadas por este mismo camino (username que empieza con 'correo:'). Buscar por ese username calculado, no por email, asi nunca se toca una cuenta creada de otra forma.
+ c) Bajar el limite a 10 por minuto por IP y agregar un segundo limite por correo: 10 intentos fallidos por correo cada 15 minutos usando django.core.cache (clave con hash del correo, nunca el correo en texto). Al pasarse, 429 con codigo demasiados_intentos.
+ d) email o password que no sean texto deben dar 400, no error 500. Limitar la clave a 128 caracteres.
+ e) Usar validate_password de Django solo al crear la cuenta; si falla, 400 clave_debil con un texto simple.
+ f) Separar entrar de crear: campo opcional "crear" (true/false, por defecto false). Si la cuenta no existe y crear es false, 404 cuenta_no_existe. Si existe y crear es true, 409 cuenta_ya_existe.
+ g) Pruebas en servidor/accounts/tests.py de cada letra.
+2. JUEGO, CloudSaveConflictUI.cs: boton "Entrar con correo" al lado del de Google. Abre un cuadro con dos campos (Correo y Clave, la clave oculta con InputField.ContentType.Password), botones "Entrar", "Crear cuenta" y "Volver". Letra minima 18, botones de alto minimo 56, usar los mismos sprites y colores de la ventana, tambien debe funcionar con teclado, mando y tactil. Mostrar el error dentro del cuadro. La clave no se guarda en PlayerPrefs, ni en registros, ni en la partida; se borra del campo al cerrar o al entrar.
+ Mostrar esta frase debajo: "Anota tu clave: por ahora no se puede recuperar."
+ Pasar "crear" desde el juego (agrega el parametro a los dos metodos EntrarConCorreoAsync).
+ No dejar enviar la clave si la direccion del servidor no empieza con https://, salvo 127.0.0.1, localhost o redes de casa (10., 192.168., 172.16 a 172.31). Avisar "Este servidor no es seguro para escribir tu clave".
+3. Di en el informe desde que pantalla se abre esa ventana cuando NO hay conflicto (menu principal, pausa o telefono). Si no se puede abrir, agrega un boton "Guardar en la nube" en la app Ajustes del telefono (Scripts/UI/PhoneUIController.Apps.cs).
+4. Pruebas EditMode de la regla de direccion segura (funcion pura en CloudSaveLogic).
+No tocar SaveData.cs, SaveManager.cs ni el formato de guardado. Escribe INFORME.md al final con archivo y linea de cada cosa, y lo que no comprobaste.

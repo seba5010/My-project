@@ -84,6 +84,7 @@ namespace VillaDelChef.NPC
             {
                 characterRenderer.sprite = worldSprite;
                 characterRenderer.enabled = worldSprite != null;
+                characterRenderer.spriteSortPoint = SpriteSortPoint.Pivot;
             }
 
             if (npcData.GetAnimator() != null)

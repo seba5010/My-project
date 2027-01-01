@@ -8,7 +8,8 @@ namespace VillaDelChef.UI.Multiplayer
     /// <summary>Pad táctil de la pelea: izquierda y derecha para moverse, arriba para saltar y abajo para agacharse.</summary>
     public sealed class PadPelea : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
     {
-        private const float Radio = 95f;
+        /// <summary>Recorrido de la perilla; crece con el tamaño del pad.</summary>
+        public float Radio = 95f;
         public RectTransform Perilla;
         public Vector2 Valor { get; private set; }
 
@@ -77,6 +78,9 @@ namespace VillaDelChef.UI.Multiplayer
         private readonly GameObject _raiz;
         private readonly RectTransform[] _vistas = new RectTransform[3]; // una por tipo de entrada, armada al usarla
         private bool _mostrarCombos = true;
+        private RectTransform _seguro;
+        private int _versionAplicada;
+        private Vector2 _areaAplicada;
         private bool _arribaAntes, _saltar, _pegar, _patear, _correr;
         private int _ladoAntes, _ultimoLado;
         private float _ultimoToque = -9f;
@@ -125,27 +129,70 @@ namespace VillaDelChef.UI.Multiplayer
 
         private void CrearPad(RectTransform raiz)
         {
-            var baseCanvas = Junta3UI.Imagen("Pad", raiz, Resources.Load<Sprite>("UI/Touch/ui_touch_joystick_base"), new Color(1f, 1f, 1f, 0.9f), Vector2.zero, new Vector2(310f, 310f));
-            Anclar(baseCanvas.rectTransform, Vector2.zero, new Vector2(230f, 215f));
+            _seguro = new GameObject("Seguro", typeof(RectTransform)).GetComponent<RectTransform>();
+            _seguro.SetParent(raiz, false);
+            Junta3UI.Estirar(_seguro);
+            _seguro.gameObject.AddComponent<SafeAreaFitter>().ApplySafeArea(Screen.safeArea, Screen.width, Screen.height);
+
+            var baseCanvas = Junta3UI.Imagen("Pad", _seguro, Resources.Load<Sprite>("UI/Touch/ui_touch_joystick_base"), new Color(1f, 1f, 1f, 0.9f), Vector2.zero, new Vector2(310f, 310f));
             baseCanvas.raycastTarget = true;
             _pad = baseCanvas.gameObject.AddComponent<PadPelea>();
             _pad.Perilla = Junta3UI.Imagen("Perilla", baseCanvas.rectTransform, Resources.Load<Sprite>("UI/Touch/ui_touch_joystick_knob"), Color.white, Vector2.zero, new Vector2(140f, 140f)).rectTransform;
-            _puno = Redondo(raiz, "BotonPuno", "PUÑO", "boton_puno", new Vector2(-405f, 180f), 190f);
-            _patada = Redondo(raiz, "BotonPatada", "PATADA", "boton_patada", new Vector2(-200f, 270f), 190f);
-            _defensa = Redondo(raiz, "BotonDefensa", "DEFENSA", "boton_defensa", new Vector2(-400f, 380f), 165f);
-            _salto = Redondo(raiz, "BotonSalto", "SALTO", "boton_salto", new Vector2(-190f, 88f), 165f);
+            _puno = Redondo(_seguro, "BotonPuno", "PUÑO", "boton_puno", 190f);
+            _patada = Redondo(_seguro, "BotonPatada", "PATADA", "boton_patada", 190f);
+            _defensa = Redondo(_seguro, "BotonDefensa", "DEFENSA", "boton_defensa", 165f);
+            _salto = Redondo(_seguro, "BotonSalto", "SALTO", "boton_salto", 165f);
             var combosPad = CrearCombos(raiz, new Vector2(-40f, 34f), "PUÑO PUÑO PATADA   ·   ABAJO + PUÑO: gancho   ·   ABAJO + PATADA: barrida").rectTransform;
             combosPad.anchorMin = combosPad.anchorMax = new Vector2(0.5f, 0f);
+            AplicarDisposicion();
         }
 
-        private static BotonPelea Redondo(RectTransform raiz, string nombre, string rotulo, string dibujo, Vector2 lugar, float medida)
+        private static BotonPelea Redondo(RectTransform raiz, string nombre, string rotulo, string dibujo, float medida)
         {
             var fondo = Junta3UI.Imagen(nombre, raiz, VsPiezas.Una(dibujo), Color.white, Vector2.zero, Vector2.one * medida);
-            Anclar(fondo.rectTransform, new Vector2(1f, 0f), lugar);
             fondo.raycastTarget = true;
             var texto = Junta3UI.Texto("Texto", fondo.rectTransform, rotulo, 22, Color.white, new Vector2(0f, -medida * 0.36f), new Vector2(medida, 40f));
             Junta3UI.Contorno(texto, 3f);
             return fondo.gameObject.AddComponent<BotonPelea>();
+        }
+
+        /// <summary>Pone el pad y los botones como se eligió en "MIS CONTROLES".</summary>
+        private void AplicarDisposicion()
+        {
+            Vector2 area = _seguro.rect.size;
+            _versionAplicada = DisposicionControles.Version;
+            _areaAplicada = area;
+            if (area.x < 200f || area.y < 200f) area = new Vector2(1920f, 1080f);
+
+            float lado = Colocar(_pad, IdControl.Pad, area);
+            _pad.Radio = 95f * lado / 310f;
+            _pad.Perilla.sizeDelta = Vector2.one * (140f * lado / 310f);
+            Colocar(_puno, IdControl.Puno, area);
+            Colocar(_patada, IdControl.Patada, area);
+            Colocar(_defensa, IdControl.Defensa, area);
+            Colocar(_salto, IdControl.Salto, area);
+        }
+
+        private static float Colocar(Component control, IdControl id, Vector2 area)
+        {
+            var ajuste = DisposicionControles.Leer(id);
+            Rect lugar = DisposicionControles.Resolver(id, ajuste, area);
+            var rt = (RectTransform)control.transform;
+            rt.anchorMin = rt.anchorMax = Vector2.zero;
+            rt.anchoredPosition = lugar.center;
+            rt.sizeDelta = lugar.size;
+            var grupo = control.GetComponent<CanvasGroup>();
+            if (grupo == null) grupo = control.gameObject.AddComponent<CanvasGroup>();
+            grupo.alpha = ajuste.Alfa;
+
+            var texto = rt.Find("Texto") as RectTransform;
+            if (texto != null)
+            {
+                texto.anchoredPosition = new Vector2(0f, -lugar.height * 0.36f);
+                texto.sizeDelta = new Vector2(lugar.width, 40f);
+                texto.GetComponent<Text>().fontSize = Mathf.Max(14, Mathf.RoundToInt(22f * lugar.width / DisposicionControles.TamanoBase(id, area)));
+            }
+            return lugar.width;
         }
 
         private static void Anclar(RectTransform rt, Vector2 esquina, Vector2 lugar)
@@ -183,6 +230,7 @@ namespace VillaDelChef.UI.Multiplayer
         public ControlPelea Leer()
         {
             MostrarLaQueSeUsa();
+            if (_seguro != null && (_versionAplicada != DisposicionControles.Version || _areaAplicada != _seguro.rect.size)) AplicarDisposicion();
             float x = 0f;
             bool arriba = false, abajo = Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow), defensa = false;
             if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) x -= 1f;

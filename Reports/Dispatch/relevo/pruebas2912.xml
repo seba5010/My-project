@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Failed(Child)" total="6" passed="4" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 15:36:26Z" end-time="2026-12-29 15:36:30Z" duration="4,2627833">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="3789" result="Failed" site="Child" start-time="2026-12-29 15:36:26Z" end-time="2026-12-29 15:36:30Z" duration="4.262783" total="6" passed="4" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="5467" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/juego creado/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="3789" result="Failed" site="Child" start-time="2026-12-29 15:36:26Z" end-time="2026-12-29 15:36:30Z" duration="4.093419" total="6" passed="4" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="25500" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="5468" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="3789" result="Failed" site="Child" start-time="2026-12-29 15:36:26Z" end-time="2026-12-29 15:36:30Z" duration="4.042156" total="6" passed="4" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="5477" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="2774" result="Failed" site="Child" start-time="2026-12-29 15:36:26Z" end-time="2026-12-29 15:36:30Z" duration="3.852754" total="6" passed="4" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="2109" name="BancoAhorroEditModeTests" fullname="VillaDelChef.EditorTests.BancoAhorroEditModeTests" classname="VillaDelChef.EditorTests.BancoAhorroEditModeTests" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-12-29 15:36:27Z" end-time="2026-12-29 15:36:27Z" duration="0.559648" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="2118" name="UI_AhorroEnBanco_AltoExactoTextoIzquierdaYPlaceholderCentrado" fullname="VillaDelChef.EditorTests.BancoAhorroEditModeTests.UI_AhorroEnBanco_AltoExactoTextoIzquierdaYPlaceholderCentrado" methodname="UI_AhorroEnBanco_AltoExactoTextoIzquierdaYPlaceholderCentrado" classname="VillaDelChef.EditorTests.BancoAhorroEditModeTests" runstate="Runnable" seed="1139080501" result="Failed" start-time="2026-12-29 15:36:27Z" end-time="2026-12-29 15:36:27Z" duration="0.513335" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: 388.0d +/- 0.0099999997764825821d
+  But was:  0.0d
+]]></message>
+                <stack-trace><![CDATA[at VillaDelChef.EditorTests.BancoAhorroEditModeTests.UI_AhorroEnBanco_AltoExactoTextoIzquierdaYPlaceholderCentrado () [0x00058] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\BancoAhorroEditModeTests.cs:178
+]]></stack-trace>
+              </failure>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="4078" name="ProductCardLayoutEditModeTests" fullname="VillaDelChef.EditorTests.ProductCardLayoutEditModeTests" classname="VillaDelChef.EditorTests.ProductCardLayoutEditModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-29 15:36:27Z" end-time="2026-12-29 15:36:29Z" duration="1.722077" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_L4_12_R27_PRODUCT_CARDS" />
+            </properties>
+            <test-case id="4081" name="Build_WrapsName_BetweenIconAndPrice" fullname="VillaDelChef.EditorTests.ProductCardLayoutEditModeTests.Build_WrapsName_BetweenIconAndPrice" methodname="Build_WrapsName_BetweenIconAndPrice" classname="VillaDelChef.EditorTests.ProductCardLayoutEditModeTests" runstate="Runnable" seed="719750363" result="Passed" start-time="2026-12-29 15:36:27Z" end-time="2026-12-29 15:36:29Z" duration="1.669022" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="4079" name="Inventory_WrapsBothNames_AndReflowsAtOneColumn" fullname="VillaDelChef.EditorTests.ProductCardLayoutEditModeTests.Inventory_WrapsBothNames_AndReflowsAtOneColumn" methodname="Inventory_WrapsBothNames_AndReflowsAtOneColumn" classname="VillaDelChef.EditorTests.ProductCardLayoutEditModeTests" runstate="Runnable" seed="540470844" result="Passed" start-time="2026-12-29 15:36:29Z" end-time="2026-12-29 15:36:29Z" duration="0.019431" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="4080" name="Market_WrapsName_AboveFullWidthStock" fullname="VillaDelChef.EditorTests.ProductCardLayoutEditModeTests.Market_WrapsName_AboveFullWidthStock" methodname="Market_WrapsName_AboveFullWidthStock" classname="VillaDelChef.EditorTests.ProductCardLayoutEditModeTests" runstate="Runnable" seed="224124719" result="Passed" start-time="2026-12-29 15:36:29Z" end-time="2026-12-29 15:36:29Z" duration="0.012758" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="4339" name="QaTextoGrandeEditModeTests" fullname="VillaDelChef.EditorTests.QaTextoGrandeEditModeTests" classname="VillaDelChef.EditorTests.QaTextoGrandeEditModeTests" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-12-29 15:36:29Z" end-time="2026-12-29 15:36:29Z" duration="0.129938" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_QA_TEXTO_GRANDE" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="4344" name="SettingsTextScaleCard_At1280x720_LargeText_UsesWrapAndExpandedHeights" fullname="VillaDelChef.EditorTests.QaTextoGrandeEditModeTests.SettingsTextScaleCard_At1280x720_LargeText_UsesWrapAndExpandedHeights" methodname="SettingsTextScaleCard_At1280x720_LargeText_UsesWrapAndExpandedHeights" classname="VillaDelChef.EditorTests.QaTextoGrandeEditModeTests" runstate="Runnable" seed="447575218" result="Failed" start-time="2026-12-29 15:36:29Z" end-time="2026-12-29 15:36:29Z" duration="0.078139" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  En Texto Grande la tarjeta SettingsTextScaleCard debe ampliar su altura para evitar cortes.
+  Expected: greater than or equal to 188.0f
+  But was:  0.0f
+]]></message>
+                <stack-trace><![CDATA[at VillaDelChef.EditorTests.QaTextoGrandeEditModeTests.SettingsTextScaleCard_At1280x720_LargeText_UsesWrapAndExpandedHeights () [0x0012a] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTextoGrandeEditModeTests.cs:194
+]]></stack-trace>
+              </failure>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="4800" name="SecretosEditModeTests" fullname="VillaDelChef.EditorTests.SecretosEditModeTests" classname="VillaDelChef.EditorTests.SecretosEditModeTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-29 15:36:29Z" end-time="2026-12-29 15:36:30Z" duration="0.897200" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_SECRETOS" />
+            </properties>
+            <test-case id="4806" name="NombreReal_NoApareceAntesDeDescubrir_EnPantallaTelefonoNiMaestria" fullname="VillaDelChef.EditorTests.SecretosEditModeTests.NombreReal_NoApareceAntesDeDescubrir_EnPantallaTelefonoNiMaestria" methodname="NombreReal_NoApareceAntesDeDescubrir_EnPantallaTelefonoNiMaestria" classname="VillaDelChef.EditorTests.SecretosEditModeTests" runstate="Runnable" seed="275847444" result="Passed" start-time="2026-12-29 15:36:29Z" end-time="2026-12-29 15:36:30Z" duration="0.803099" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

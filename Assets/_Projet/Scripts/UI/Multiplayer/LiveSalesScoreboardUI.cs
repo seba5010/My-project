@@ -341,6 +341,7 @@ namespace VillaDelChef.UI.Multiplayer
             frt.offsetMin = Vector2.zero;
             frt.offsetMax = Vector2.zero;
             fillImg = barFill.GetComponent<Image>();
+            fillImg.sprite = VillaDelChef.UI.Casino.CasinoUICommon.Liso; // sin sprite, Filled se ve siempre lleno
             fillImg.type = Image.Type.Filled;
             fillImg.fillMethod = Image.FillMethod.Horizontal;
             fillImg.color = new Color(1f, 0.85f, 0.30f, 1f);

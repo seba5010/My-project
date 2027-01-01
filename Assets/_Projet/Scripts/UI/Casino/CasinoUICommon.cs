@@ -16,6 +16,24 @@ namespace VillaDelChef.UI.Casino
         private static Sprite _circulo;
         private static Sprite _moneda;
 
+        private static Sprite _liso;
+
+        /// <summary>
+        /// Sprite blanco liso. Un Image de tipo Filled sin sprite se dibuja siempre lleno.
+        /// </summary>
+        public static Sprite Liso
+        {
+            get
+            {
+                if (_liso == null)
+                {
+                    var tex = Texture2D.whiteTexture;
+                    _liso = Sprite.Create(tex, new Rect(0f, 0f, tex.width, tex.height), new Vector2(0.5f, 0.5f));
+                }
+                return _liso;
+            }
+        }
+
         public static Sprite CirculoSuave
         {
             get
@@ -100,7 +118,8 @@ namespace VillaDelChef.UI.Casino
             {
                 img.sprite = sp;
                 img.type = Image.Type.Sliced;
-                img.color = Color.white;
+                // el panel de madera trae el centro claro y encima van letras claras: se oscurece
+                img.color = spriteRuta.EndsWith("ui_wood_panel_9slice") ? MaderaOscura : Color.white;
             }
             else
             {
@@ -108,8 +127,79 @@ namespace VillaDelChef.UI.Casino
                 img.type = Image.Type.Sliced;
                 img.color = colorFallback;
             }
+            if (sp != null) AdelgazarMarco(img, size);
             img.raycastTarget = false;
             return img;
+        }
+
+        /// <summary>
+        /// Marco tallado nuevo, con sus esquinas a tamaño completo (no pasa por AdelgazarMarco).
+        /// Si el dibujo no carga, arma el panel de siempre con la pieza vieja y su medida vieja.
+        /// </summary>
+        public static Image CrearMarco(string nombre, Transform padre, string rutaNueva, string rutaVieja,
+            Color colorFallback, Vector2 pos, Vector2 size, Vector2? sizeViejo = null)
+        {
+            var sp = CargarOpcional(rutaNueva);
+            if (sp == null)
+                return CrearPanel(nombre, padre, rutaVieja, colorFallback, pos, sizeViejo ?? size);
+
+            var img = CrearPanel(nombre, padre, null, Color.white, pos, size);
+            img.sprite = sp;
+            return img;
+        }
+
+        /// <summary>
+        /// Panel crema grande del casino con su copete. La medida nueva deja el botón de abajo
+        /// fuera del tallado; los textos no se mueven porque el centro es el mismo.
+        /// </summary>
+        public static Image CrearPanelCremaCasino(string nombre, Transform padre, Vector2 size, Vector2 sizeViejo)
+        {
+            const string ruta = "UI/Casino/panel_casino_9slice";
+            var panel = CrearMarco(nombre, padre, ruta, "UI/Panels/ui_parchment_9slice",
+                UIDesignTheme.ColorParchment, Vector2.zero, size, sizeViejo);
+            if (Usa(panel, ruta)) PonerRemate(panel, "UI/Casino/remate_panel_casino", 15f);
+            return panel;
+        }
+
+        /// <summary>True si el dibujo cargó y es el que la imagen está usando.</summary>
+        public static bool Usa(Image img, string ruta)
+        {
+            var sp = CargarOpcional(ruta);
+            return sp != null && img != null && img.sprite == sp;
+        }
+
+        /// <summary>
+        /// Copete centrado sobre el borde de arriba, a 3 unidades por pixel y sin estirar.
+        /// Sin dibujo no crea nada.
+        /// </summary>
+        public static Image PonerRemate(Image marco, string ruta, float sobreBorde)
+        {
+            var sp = CargarOpcional(ruta);
+            if (sp == null || marco == null) return null;
+
+            var go = new GameObject("Remate", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(marco.transform, false);
+            var rt = (RectTransform)go.transform;
+            rt.anchoredPosition = new Vector2(0f, marco.rectTransform.sizeDelta.y * 0.5f + sobreBorde);
+            rt.sizeDelta = sp.rect.size * 3f;
+
+            var img = go.GetComponent<Image>();
+            img.sprite = sp;
+            img.raycastTarget = false;
+            return img;
+        }
+
+        public static readonly Color MaderaOscura = new Color(0.44f, 0.28f, 0.18f, 1f);
+
+        /// <summary>En paneles bajos el marco de madera se come el centro: se adelgaza hasta un cuarto del lado menor.</summary>
+        public static void AdelgazarMarco(Image img, Vector2 size)
+        {
+            if (img == null || img.sprite == null) return;
+            Vector4 b = img.sprite.border;
+            float borde = Mathf.Max(Mathf.Max(b.x, b.y), Mathf.Max(b.z, b.w)) / img.sprite.pixelsPerUnit * 100f;
+            float permitido = Mathf.Min(size.x, size.y) * 0.25f;
+            if (permitido <= 0f || borde <= permitido) return;
+            img.pixelsPerUnitMultiplier = Mathf.Max(img.pixelsPerUnitMultiplier, borde / permitido);
         }
 
         public static Button CrearBotonCerrar(Transform padre, UnityEngine.Events.UnityAction onClick)
@@ -184,6 +274,15 @@ namespace VillaDelChef.UI.Casino
         {
             if (AudioManager.Instance != null)
                 AudioManager.Instance.PlayTouchPop(0.55f, tono);
+        }
+
+        public static void Quitar(Object o)
+        {
+            if (o == null) return;
+            if (Application.isPlaying)
+                Object.Destroy(o);
+            else
+                Object.DestroyImmediate(o);
         }
 
         public static void TocarMoneda()

@@ -1,5 +1,5 @@
 {% extends "panel/base.html" %}
-{% load static %}
+{% load static errores %}
 {% block title %}Resumen — Panel Villa del Chef{% endblock %}
 
 {% block top_meta %}
@@ -44,6 +44,10 @@
     <strong class="kpi-value" id="kpi-gastada">{{ tarjetas.plata_gastada_fmt }}</strong>
   </article>
   <article class="kpi-card">
+    <span class="kpi-label">Errores nuevos</span>
+    <strong class="kpi-value"><a href="{% url 'panel:errores' %}">{% errores_nuevos %}</a></strong>
+  </article>
+  <article class="kpi-card">
     <span class="kpi-label">Peleas</span>
     <strong class="kpi-value" id="kpi-peleas">{{ tarjetas.peleas }}</strong>
   </article>
@@ -53,6 +57,26 @@
     <span class="kpi-sub" id="kpi-vs-detalle">
       Con ganador: {{ tarjetas.vs_ganadas }} · Empates: {{ tarjetas.vs_empatadas }}
     </span>
+  </article>
+</section>
+
+<section class="cards-grid cards-grid--3" aria-label="Personajes">
+  <article class="kpi-card">
+    <span class="kpi-label">Personaje más usado (jugador)</span>
+    <strong class="kpi-value" id="kpi-top-jugador">{{ personajes.top_jugador_id|default:"—" }}</strong>
+    <span class="kpi-sub" id="kpi-top-jugador-n">{{ personajes.top_jugador_total }} chef(s)</span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Personaje más usado (ayudante)</span>
+    <strong class="kpi-value" id="kpi-top-ayudante">{{ personajes.top_ayudante_id|default:"—" }}</strong>
+    <span class="kpi-sub" id="kpi-top-ayudante-n">{{ personajes.top_ayudante_total }} chef(s)</span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Uniforme de chef</span>
+    <strong class="kpi-value" id="kpi-uniformes">{{ personajes.uniforme_negro }} / {{ personajes.uniforme_blanco }}</strong>
+    <span class="kpi-sub">Negro / Blanco</span>
+    <span class="kpi-sub" id="kpi-top-negro">Con negro: {{ personajes.top_negro_id|default:"—" }} ({{ personajes.top_negro_total }})</span>
+    <span class="kpi-sub" id="kpi-top-blanco">Con blanco: {{ personajes.top_blanco_id|default:"—" }} ({{ personajes.top_blanco_total }})</span>
   </article>
 </section>
 

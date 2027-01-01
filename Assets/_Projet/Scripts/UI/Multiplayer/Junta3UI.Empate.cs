@@ -46,7 +46,7 @@ namespace VillaDelChef.UI.Multiplayer
 
             // 1. Cinemática corta (~3 s): penumbra, chefs cansados frente a frente, acercamiento, billetes y ¡EMPATE!
             var cine = Vacio("CinematicaEmpate", _raiz);
-            var fondoEmpateSprite = SpriteEscenario(_escenario);
+            var fondoEmpateSprite = FondoEscenario();
             var fondoEmpateImg = Imagen("CocinaEmpate", cine, fondoEmpateSprite, fondoEmpateSprite != null ? Color.white : Color.clear, new Vector2(0f, -40f), new Vector2(3200f, 1520f));
             if (fondoEmpateSprite == null) fondoEmpateImg.enabled = false;
             var penumbra = Imagen("PenumbraEmpate", cine, null, new Color(0.05f, 0.02f, 0.03f, 0f), Vector2.zero, new Vector2(4000f, 2400f));

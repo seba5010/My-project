@@ -22,6 +22,18 @@ namespace VillaDelChef.UI
         private readonly List<RoadSegmentLine> _routeSegments = new List<RoadSegmentLine>(64);
         private float _zoom = 1f;
         private Vector2 _panNorm = new Vector2(0.5f, 0.5f);
+        private bool _drawBorders = true;
+
+        public bool DrawBorders
+        {
+            get => _drawBorders;
+            set
+            {
+                if (_drawBorders == value) return;
+                _drawBorders = value;
+                SetVerticesDirty();
+            }
+        }
 
         public void SetSegments(List<RoadSegmentLine> segments)
         {
@@ -53,7 +65,9 @@ namespace VillaDelChef.UI
         public Vector2 MapNormToLocalPoint(Vector2 norm)
         {
             Rect r = GetPixelAdjustedRect();
-            Vector2 rel = (norm - _panNorm) * _zoom + new Vector2(0.5f, 0.5f);
+            RectInt centro = URBAN.CiudadSecciones.LimitesCentro;
+            Vector2 rel = PhoneUIController.MapNormToAnchor(norm, _panNorm, _zoom,
+                r.width, r.height, centro.width, centro.height);
             return new Vector2(r.x + rel.x * r.width, r.y + rel.y * r.height);
         }
 
@@ -65,11 +79,11 @@ namespace VillaDelChef.UI
             Rect rect = GetPixelAdjustedRect();
             int vertBase = 0;
 
-            AddSegmentList(vh, rect, _segments, ref vertBase);
-            AddSegmentList(vh, rect, _routeSegments, ref vertBase);
+            AddSegmentList(vh, rect, _segments, ref vertBase, true);
+            AddSegmentList(vh, rect, _routeSegments, ref vertBase, true);
         }
 
-        private void AddSegmentList(VertexHelper vh, Rect rect, List<RoadSegmentLine> list, ref int vertBase)
+        private void AddSegmentList(VertexHelper vh, Rect rect, List<RoadSegmentLine> list, ref int vertBase, bool withBorder)
         {
             for (int i = 0; i < list.Count; i++)
             {
@@ -77,7 +91,7 @@ namespace VillaDelChef.UI
                 Vector2 p0 = MapNormToLocalPoint(seg.aNorm);
                 Vector2 p1 = MapNormToLocalPoint(seg.bNorm);
 
-                // Descartar segmentos totalmente fuera del área visible
+                // Descartar segmentos totalmente fuera del area visible
                 if ((p0.x < rect.xMin && p1.x < rect.xMin) || (p0.x > rect.xMax && p1.x > rect.xMax) ||
                     (p0.y < rect.yMin && p1.y < rect.yMin) || (p0.y > rect.yMax && p1.y > rect.yMax))
                 {
@@ -88,18 +102,42 @@ namespace VillaDelChef.UI
                 float len = dir.magnitude;
                 if (len < 0.01f) continue;
 
-                Vector2 perp = new Vector2(-dir.y / len, dir.x / len) * (seg.widthPx * 0.5f);
+                Vector2 dirN = dir / len;
+
+                if (_drawBorders && withBorder)
+                {
+                    float borderExtra = Mathf.Clamp(seg.widthPx * 0.45f, 1.2f, 2.4f);
+                    Vector2 perpB = new Vector2(-dirN.y, dirN.x) * ((seg.widthPx + borderExtra) * 0.5f);
+                    Color32 border = Darken(seg.lineColor, 0.45f);
+                    border.a = (byte)Mathf.Clamp(seg.lineColor.a + 10, 0, 255);
+                    AddQuad(vh, p0, p1, perpB, border, ref vertBase);
+                }
+
+                Vector2 perp = new Vector2(-dirN.y, dirN.x) * (seg.widthPx * 0.5f);
                 Color32 c = seg.lineColor;
-
-                vh.AddVert(p0 - perp, c, Vector2.zero);
-                vh.AddVert(p0 + perp, c, Vector2.zero);
-                vh.AddVert(p1 + perp, c, Vector2.zero);
-                vh.AddVert(p1 - perp, c, Vector2.zero);
-
-                vh.AddTriangle(vertBase, vertBase + 1, vertBase + 2);
-                vh.AddTriangle(vertBase, vertBase + 2, vertBase + 3);
-                vertBase += 4;
+                AddQuad(vh, p0, p1, perp, c, ref vertBase);
             }
+        }
+
+        private static void AddQuad(VertexHelper vh, Vector2 p0, Vector2 p1, Vector2 perp, Color32 c, ref int vertBase)
+        {
+            vh.AddVert(p0 - perp, c, Vector2.zero);
+            vh.AddVert(p0 + perp, c, Vector2.zero);
+            vh.AddVert(p1 + perp, c, Vector2.zero);
+            vh.AddVert(p1 - perp, c, Vector2.zero);
+
+            vh.AddTriangle(vertBase, vertBase + 1, vertBase + 2);
+            vh.AddTriangle(vertBase, vertBase + 2, vertBase + 3);
+            vertBase += 4;
+        }
+
+        private static Color32 Darken(Color32 c, float factor)
+        {
+            return new Color32(
+                (byte)Mathf.Clamp(Mathf.RoundToInt(c.r * factor), 0, 255),
+                (byte)Mathf.Clamp(Mathf.RoundToInt(c.g * factor), 0, 255),
+                (byte)Mathf.Clamp(Mathf.RoundToInt(c.b * factor), 0, 255),
+                c.a);
         }
     }
 }

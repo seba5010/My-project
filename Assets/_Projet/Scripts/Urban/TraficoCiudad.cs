@@ -48,7 +48,7 @@ namespace VillaDelChef.URBAN
         {
             new ParaderoLineaInfo("paradero_plaza", "Plaza Gabriela Mistral", new Vector2(88.25f, 14f)),
             new ParaderoLineaInfo("paradero_terminal", "Terminal de Buses (vereda Prat)", new Vector2(86f, -25f)),
-            new ParaderoLineaInfo("paradero_hospital", "Hospital San Juan de Dios", new Vector2(72f, 180f))
+            new ParaderoLineaInfo("paradero_hospital", "Hospital San Juan de Dios de Vicuña", new Vector2(72f, 180f))
         };
 
         public static readonly ParaderoLineaInfo[] Linea2Paraderos =
@@ -326,6 +326,7 @@ namespace VillaDelChef.URBAN
 
         private void Update()
         {
+            ProcesarAtrasColectivo();
             ActualizarVehiculosActivos();
             ActualizarTaxi();
             ActualizarColectivoDetenido();
@@ -666,8 +667,9 @@ namespace VillaDelChef.URBAN
                     if (!EstaEnVistaCamara(_taxiPuntoRecogida, cam))
                     {
                         RedVialCiudad.PuntoDePistaMasCercano(_taxiPuntoRecogida, Vector2.zero, out Vector2 dirPista);
-                        _taxiActivo.AsignarRuta(new[] { _taxiPuntoRecogida });
-                        _taxiActivo.transform.position = new Vector3(_taxiPuntoRecogida.x, _taxiPuntoRecogida.y, 0f);
+                        Vector2 puntoEnPista = RedVialCiudad.PuntoDePistaMasCercano(_taxiPuntoRecogida, dirPista, out _);
+                        _taxiActivo.AsignarRuta(new[] { puntoEnPista });
+                        _taxiActivo.transform.position = new Vector3(puntoEnPista.x, puntoEnPista.y, 0f);
                         _taxiActivo.ForzarDireccionVisual(dirPista);
                         _taxiEsperando = true;
                         _taxiEsperaRestante = TiempoEsperaTaxiSegundos;
@@ -806,7 +808,7 @@ namespace VillaDelChef.URBAN
             string sufijo = tipo == TipoEntrada.Mando
                 ? " [A]"
                 : tipo == TipoEntrada.Pantalla ? " [Tocar]" : " [E]";
-            _textoPromptColectivo = $"Hacer parar el colectivo ({ChileanCurrency.Format(ChileEconomyPrices.TarifaColectivoClp)}){sufijo}";
+            _textoPromptColectivo = $"Hacer parar el coleto ({ChileanCurrency.Format(ChileEconomyPrices.TarifaColectivoClp)}){sufijo}";
             _textoPromptTaxi = $"Subir al taxi ({ChileanCurrency.Format(ChileEconomyPrices.TarifaTaxiClp)}){sufijo}";
             return true;
         }
@@ -1033,7 +1035,7 @@ namespace VillaDelChef.URBAN
         {
             if (_colectivoMenuPanel == null) return;
             _menuColectivoAbierto = true;
-            _colectivoMenuTitle.text = $"Colectivo Línea {linea} · {ChileanCurrency.Format(ChileEconomyPrices.TarifaColectivoClp)}";
+            _colectivoMenuTitle.text = $"Coleto Línea {linea} · {ChileanCurrency.Format(ChileEconomyPrices.TarifaColectivoClp)}";
 
             for (int i = _colectivoMenuList.childCount - 1; i >= 0; i--)
                 Destroy(_colectivoMenuList.GetChild(i).gameObject);
@@ -1072,6 +1074,21 @@ namespace VillaDelChef.URBAN
                 CerrarMenuColectivo();
             });
             UIInputFocusGuard.EnsureModalSelection(_colectivoMenuPanel);
+        }
+
+        public bool MenuColectivoAbierto => _menuColectivoAbierto && _colectivoMenuPanel != null && _colectivoMenuPanel.activeInHierarchy;
+
+        /// <summary>Atrás hace lo mismo que la X: suelta el colectivo detenido y cierra la lista.</summary>
+        public bool ProcesarAtrasColectivo(bool? pulsado = null)
+        {
+            if (!MenuColectivoAbierto || UIInputFocusGuard.IsPhoneBlockingWorld || !UIInputFocusGuard.TomarAtras(pulsado)) return false;
+            if (_colectivoDetenido != null)
+            {
+                _colectivoDetenido.EstablecerDetencionServicio(false);
+                _colectivoDetenido = null;
+            }
+            CerrarMenuColectivo();
+            return true;
         }
 
         private void CerrarMenuColectivo()

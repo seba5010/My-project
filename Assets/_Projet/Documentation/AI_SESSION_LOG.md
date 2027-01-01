@@ -5849,3 +5849,372 @@ Tests:
 
 **Tests:**
 - Unity EditMode/PlayMode: `NOT_RUN` (consola y apertura de Unity prohibidas en esta sesión).
+
+
+### 2026-12-27 - Antigravity (Gemini Hydrogen Medium): PLAZA_268 -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados:**
+- `Assets/_Projet/Scripts/Core/Editor/PlazaCompositionBuilder.PlazaNueva.cs` (NUEVO): lectura de `plaza_piezas_nuevas.json` con `@base`, configuración de importadores de `Art/Environment/PlazaNueva/` (PPU 16, Point, sin compresión, pivote `BottomCenter` para piezas y `Center` para `plaza_pileta`), construcción de `Plaza_pileta` (orden `-4`, `PolygonCollider2D` ovalado 24 pts `7.2x5.6`), `Plaza_{pieza}_{indice:D2}` en su grupo con hijo `Visual` en `(0, -@base)`, `SortingGroup` orden `6` en piezas con altura, orden `5` en piezas planas/palomas, `BoxCollider2D` sólido `(ancho, fondo)` en `(0, fondo/2)`, `WireTimeOfDayVariants` y `StreetLampController` en `farol_alto`.
+- `Assets/_Projet/Scripts/Core/Editor/PlazaCompositionBuilder.PlazaV3AndSectors.cs` (EDITADO): en `BuildPlazaV3InScene`, cuando existen el JSON y los sprites de `PlazaNueva`, omite `Pedestal_Mistral` y reemplaza `BuildPlazaV3MeadowTrees`, las buganvilias de esquina, `BuildPlazaV3BenchesAndUtilities` y `BuildPlazaV3RingLamps` por `BuildPlazaNuevaInScene`, conservando los métodos antiguos como respaldo.
+- `Assets/Settings/Renderer2D.asset` (EDITADO): `m_TransparencySortMode: 3` (`CustomAxis`) con eje `(0, 1, 0)`.
+- `Assets/_Projet/Scripts/Urban/StreetLampController.cs` (EDITADO): `NightGlow` con orden detrás del poste y sin sobrescribir `WindowLightController`.
+- `Assets/_Projet/Scripts/Characters/PlayerController.cs`, `Assets/_Projet/Scripts/Urban/VicunaPedestrianSpawner.cs`, `Assets/_Projet/Scripts/NPC/NPCController.cs`, `Assets/_Projet/Scripts/Urban/VehiculoCiudad.cs`, `Assets/_Projet/Scripts/Urban/TerminalVehiculoTinteNocturno.cs`, `Assets/_Projet/Scripts/Core/Editor/PlazaCompositionBuilder.Terminal.cs` (EDITADOS): `spriteSortPoint = SpriteSortPoint.Pivot` en jugador, peatones/clientes en ciudad, NPCs de calle y vehículos sin cambiar `GetDepthSortingOrder` ni el restaurante.
+- `Assets/_Projet/Scripts/UI/Casino/CasinoUICommon.cs`, `TragamonedasUI.cs`, `JuntaYGanaUI.cs` (EDITADOS): agregado `CasinoUICommon.Quitar(Object o)` (`Destroy` en juego, `DestroyImmediate` fuera) y aplicado a todas las llamadas a `Destroy` de ambas pantallas.
+- `Assets/_Projet/Scripts/Core/Editor/PlazaV3AndSectorsEditModeTests.cs` (EDITADO): ajustado `PlazaV3_NoDecorativeSpriteRenderer_InsideOvalRingsOrDiagonalsWidth` para el hijo `Visual`, halos de farol y `Plaza_palomas_`, y agregada `PlazaNueva_TodasLasPiezasDelJson_SinColisionEnSenderos_MemorialYVariantes`.
+- `Reports/L4_12/PLAZA_268.md` (NUEVO): informe de entrega.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Se implementó la integración de las 29 piezas nuevas y la pileta de la Plaza Gabriela Mistral, el ordenamiento por profundidad en eje Y (`Renderer2D.asset`, `SortingGroup` en padre y `SpriteSortPoint.Pivot` en personajes/vehículos), el ajuste y nueva prueba en `PlazaV3AndSectorsEditModeTests.cs`, y la corrección de `Destroy`/`DestroyImmediate` en `TragamonedasUI` y `JuntaYGanaUI` sin ejecutar consola, Unity ni git, y sin tocar `.png`, `.meta`, `.json`, escenas `.unity`, `QuestSO.cs`, `SaveData.cs` ni `SaveManager.cs`.
+
+**Supuestos:**
+- En `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no figura tarjeta específica `PLAZA_268`; se registra con ese identificador.
+- Al estar prohibida la consola y abrir Unity en esta sesión, no se ejecutó Unity ni se re-horneó `05_Vicuna.unity`.
+
+**Pendientes:**
+- Compilar en Unity, ejecutar `BuildVicunaCity2026Batch()` y correr `PlazaV3AndSectorsEditModeTests`, `CiudadCallesEditModeTests`, `CiudadVivaEditModeTests`, `VicunaCity2026EditModeTests` y `CasinoEditModeTests`.
+
+**Tests:**
+- Unity EditMode/PlayMode: `NOT_RUN` (consola y apertura de Unity prohibidas en esta sesión).
+
+
+### 2026-12-27 - Antigravity (Gemini Hydrogen Medium): ESCENARIOS_269 -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados:**
+- `Assets/_Projet/Scripts/Network/Modes/EscenarioPelea.cs` (EDITADO): agregados `Casino = 4`, `Rio = 5`, `Terminal = 6` al enum `EscenarioVs`; `Elegir` actualizado a `h % 7u`; actualizados `Dibujo`, `Nombre` y `Parse` (`casino`, `rio`/`río`/`puente`, `terminal`).
+- `Assets/_Projet/Scripts/Network/Protocol/NetworkPacket.cs` (EDITADO): `HandshakePayload.protocolVersion` subido de `1` a `2`.
+- `Assets/_Projet/Scripts/Network/MultiplayerManager.cs` (EDITADO): `protocolVersion = 2` en `SendHandshake()`.
+- `Assets/_Projet/Scripts/UI/Multiplayer/Junta3UI.Efectos.cs` (EDITADO): agregados `TintePublico` para `Casino` `(0.80, 0.68, 0.70)`, `Rio` `(0.86, 0.70, 0.66)` y `Terminal` `(0.66, 0.68, 0.80)`, y brillos de ambiente en `ArenaPelea.Escenario` detrás de público y chefs.
+- `Assets/_Projet/Scripts/Core/Editor/EscenarioPeleaEditModeTests.cs` (EDITADO): pruebas actualizadas para los 7 escenarios (7.000 semillas entre 10 % y 19 %, semillas negativas, enumeración sin cambiar valores viejos, carga desde `Resources`, `Parse`).
+- `Assets/_Projet/Scripts/Core/Editor/CieloCerroEditModeTests.cs` (EDITADO): ajustado `Elegir_NoCambioParaListaDeSemillas` (`Elegir(1) == Terminal`) y agregados `Casino`, `Rio` y `Terminal` en `OtrosEscenarios_NoCreanCielo`.
+- `Assets/_Projet/Scripts/Urban/SalidasTerminal.cs` (EDITADO): actualizados los 7 textos del terminal con el puente de Pelícana cortado y destino a La Serena, conservando precios.
+- `Assets/_Projet/Scripts/Core/Editor/TransporteCiudadEditModeTests.cs` (EDITADO): actualizadas las aserciones de `Terminal_Horario06a22_YTodosLosTextosExisten`.
+- `Reports/L4_12/ESCENARIOS_269.md` (NUEVO): informe de entrega con archivos tocados, nota de protocolo y textos completos.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Se integraron los 3 nuevos escenarios de pelea VS (`Casino`, `Rio`/`EL PUENTE`, `Terminal`), el reparto parejo `% 7u`, el incremento de `HandshakePayload.protocolVersion` a `2`, los tintes de público y brillos de ambiente detrás de los chefs, la actualización de las pruebas EditMode y los nuevos textos del terminal sobre el puente de Pelícana hacia La Serena, sin usar consola, Unity ni git, y sin tocar arte `.png`, `.meta`, `.json`, escenas `.unity`, `QuestSO.cs`, `SaveData.cs`, `SaveManager.cs` ni fórmulas.
+
+**Supuestos:**
+- En `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no figura tarjeta específica `ESCENARIOS_269`; se registra con ese identificador.
+- `MultiplayerManager.ProcessPacket` no valida todavía `HandshakePayload.protocolVersion` al recibirlo; queda documentado en el informe.
+- Al estar prohibida la consola y abrir Unity en esta sesión, la compilación C# y la ejecución de `EscenarioPeleaEditModeTests`, `CieloCerroEditModeTests` y `TransporteCiudadEditModeTests` quedan pendientes para Unity.
+
+**Pendientes:**
+- Compilar en Unity y ejecutar `EscenarioPeleaEditModeTests`, `CieloCerroEditModeTests` y `TransporteCiudadEditModeTests`.
+
+**Tests:**
+- Unity EditMode/PlayMode: `NOT_RUN` (consola y apertura de Unity prohibidas en esta sesión).
+
+
+### 2026-12-27 - Antigravity (Gemini Hydrogen Medium): VALENTIN_270 -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados:**
+- `Assets/_Projet/Scripts/Core/Editor/InstaladorPersonaje.cs` (NUEVO): instalador individual para `valentin` (`InstalarValentinBatch()`, `Instalar(string, string)` y menu `Tools/Villa del Chef/Characters/Instalar Valentin`), sin `EditorApplication.Exit` ni recorrido de otros personajes; copia importadores de `conny`, crea/actualiza `valentin.asset`, construye los 3 animadores, genera `extractionProfile` e importa la hoja extendida.
+- `Assets/_Projet/Resources/Characters/character_index.json` (EDITADO): agregada la entrada de `valentin`.
+- `Assets/_Projet/Scripts/Core/Editor/CharacterExtendedAnimationImporter.cs` (EDITADO): agregado `"valentin"` a `CharacterIds`.
+- `Assets/_Projet/Scripts/Core/Editor/ValentinEditModeTests.cs` (NUEVO): 6 pruebas EditMode en `[Category("VDC_VALENTIN")]`.
+- `Reports/L4_12/VALENTIN_270.md` (NUEVO): informe de entrega.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Se implemento `InstaladorPersonaje.cs`, el registro de `valentin` en `character_index.json` y `CharacterExtendedAnimationImporter.CharacterIds`, y la suite `ValentinEditModeTests.cs`, verificando los respaldos de V8, `FrasesVs.cs` y `HojaPelea`/`Junta3Chef` sin usar consola, Unity ni git, y sin tocar `.png`, `.meta`, escenas `.unity`, `QuestSO.cs`, `SaveData.cs`, `SaveManager.cs` ni otros personajes.
+
+**Supuestos:**
+- En `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no existe tarjeta fisica; se registra con el identificador `VALENTIN_270`.
+- El arte de `valentin` lo deja Claude antes de ejecutar `InstalarValentinBatch()` y las pruebas EditMode.
+- Al estar prohibida la consola y abrir Unity en esta sesion, la compilacion C# y la ejecucion del instalador y de `ValentinEditModeTests` quedan pendientes para Unity.
+
+**Pendientes:**
+- Dejar el arte de `valentin`, compilar en Unity, ejecutar `InstaladorPersonaje.InstalarValentinBatch()` y correr `ValentinEditModeTests`, `CharacterExtendedAnimationEditModeTests`, `PersonajesRecursosEditModeTests` y `CharacterAndRestaurantVisualRegressionTests`.
+
+**Tests:**
+- Unity EditMode/PlayMode: `NOT_RUN` (consola y apertura de Unity prohibidas en esta sesion).
+
+
+### 2026-12-27 - Antigravity (Gemini Hydrogen Medium): PINBALL_271 -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados:**
+- `Assets/_Projet/Scripts/Casino/PichangaLogica.cs` (NUEVO): lógica pura de Súper Pichanga (8 equipos, anillo 0..19 en sentido del reloj, apuestas de $250/crédito, sorteo parejo `40 + k` con `System.Random` y semilla criptográfica, premios `8x` equipo / `2x` LA COPA / `TIRA DE NUEVO` / `ACUMULADO`, y `RetornoTeorico(apuestaTotal, pozo)` exacto).
+- `Assets/_Projet/Scripts/Casino/PichangaFisica.cs` (NUEVO): física 2D pura a `1/240 s` en píxeles (Y hacia abajo) leyendo `Resources/UI/Casino/pinball_mesa.json` con parser propio para `muros.puntos`, gravedad, rebotes, compuerta unidireccional, hoyos, paletas, empuje con `FALTA` a la 4.ª vez, seguro anti-traba y puntaje de adorno.
+- `Assets/_Projet/Scripts/Casino/CasinoLimites.cs` (EDITADO): agregados `pozoPichanga`, `pozoCentavos` y `mejorPuntajePichanga` a `CasinoEstadoArchivo`, tolerancia a `casino.json` antiguos, y métodos de aporte/cobro de pozo y récord.
+- `Assets/_Projet/Scripts/UI/Casino/SuperPichangaUI.cs` (NUEVO): pantalla `640x360` x3 a `1920x1080`, sprites opcionales en `Resources/UI/Casino/` (desactivados si faltan), multi-toque en paletas y lanzamiento, teclado y mando, animación del anillo (~2,4 s), lluvia de billetes, `PREMIOS` y `PROBAR GRATIS`.
+- `Assets/_Projet/Scripts/UI/UIInputFocusGuard.cs` (EDITADO): agregado `Casino.SuperPichangaUI.Abierta` en `IsModalBlockingWorld`.
+- `Assets/_Projet/Scripts/URBAN/Interiores/InteriorLocalInteraccion.cs` (EDITADO): agregada acción `"pichanga"` en `EjecutarAccion`.
+- `Assets/_Projet/Scripts/Core/QaTransporte.cs` (EDITADO): agregado recorrido de Súper Pichanga en modo gratis dentro de `PasoCasino` (`casino_5_pichanga`, `casino_6_anillo`).
+- `Assets/_Projet/Scripts/Core/Editor/PichangaEditModeTests.cs` (NUEVO): suite `[Category("VDC_CASINO")]` con pruebas de anillo, retorno teórico, simulación de 200.000 jugadas, pozo, JSON antiguo, cierre a mitad, límites, física (300 lanzamientos, carga mínima, compuerta) y acción.
+- `Reports/L4_12/PINBALL_271.md` (NUEVO): informe corto de entrega.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Se implementó completa la máquina **SÚPER PICHANGA** (lógica pura, física 2D pura, persistencia del pozo en `CasinoLimites`, UI 640x360x3, acción de interior, paso QA en `QaTransporte.cs` y pruebas EditMode `PichangaEditModeTests`) sin usar consola, Unity ni git, y sin tocar arte `.png`, `.meta`, `.json` de `Resources`, escenas `.unity`, `QuestSO.cs`, `SaveData.cs`, `SaveManager.cs` ni fórmulas.
+
+**Supuestos:**
+- En `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no figura tarjeta específica `PINBALL_271`; se registra con ese identificador.
+- Los sprites `Resources/UI/Casino/pinball_*.png` y `Resources/UI/Casino/pinball_mesa.json` quedan pendientes de entrega por arte; el código desactiva las `Image` sin sprite y `PichangaEditModeTests` lee `Reports/Dispatch/arte/casino2/salida/pinball_mesa.json` si falta en `Resources/`.
+- Al estar prohibida la consola y abrir Unity en esta sesión, la compilación C# y la ejecución de `PichangaEditModeTests` y `CasinoEditModeTests` quedan pendientes para Unity.
+
+**Pendientes:**
+- Colocar los `.png` y `pinball_mesa.json` en `Assets/_Projet/Resources/UI/Casino/`.
+- Compilar en Unity y ejecutar `PichangaEditModeTests` y `CasinoEditModeTests` (`[Category("VDC_CASINO")]`).
+
+**Tests:**
+- Unity EditMode/PlayMode: `NOT_RUN` (consola y apertura de Unity prohibidas en esta sesión).
+
+
+### 2026-12-27 - Antigravity (Gemini Hydrogen Medium): POOL_272 -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados:**
+- `Assets/_Projet/Scripts/Pool/PoolFisica.cs` (NUEVO): física 2D determinista de 16 bolas a `1/240 s` con subpasos continuos, lectura de `Resources/UI/Pool/pool_mesa.json` (con lector propio para `troneras`), restitución `0.95`/`0.75`, abertura de bandas en troneras, efecto `efectoX`/`efectoY` y `Clonar()`/`SimularTiro()`.
+- `Assets/_Projet/Scripts/Pool/PoolReglas.cs` (NUEVO): reglas de Bola 8 (saque desde cabecera, triángulo en `pieX` con 8 al centro, asignación tras saque, todas las faltas con bola en mano, reposición de la 8 en saque, finales y exportación/aplicación de estado).
+- `Assets/_Projet/Scripts/Pool/PoolRival.cs` (NUEVO): bot con niveles `Fácil`, `Normal` (defecto) y `Difícil` desde una sola tabla de constantes, cálculo incremental `< 4 ms/cuadro`, selección de rival de `CharacterCatalog.GetIds(CharacterFilter.Customer)` sin el jugador ni deshabilitados.
+- `Assets/_Projet/Scripts/Pool/PoolRegistro.cs` (NUEVO): persistencia atómica de ganadas por rival en `Application.persistentDataPath/Pool/pool.json` con ruta configurable para pruebas y tolerancia a JSON roto.
+- `Assets/_Projet/Scripts/Pool/PoolRed.cs` (NUEVO): controlador de red para Pool (turnos, descarte de paquetes repetidos/viejos/fuera de turno/no finitos, corrección suave por `PoolEstado`, apuntado ~8 Hz, reloj de 45 s, revancha mutua con saque del perdedor y continuación con bot Normal al desconectarse).
+- `Assets/_Projet/Scripts/Network/MultiplayerManager.cs` (EDITADO): agregado `MultiplayerGameMode.Pool` al final del enum, despacho de paquetes Pool sin exigir desbloqueo del VS y aviso de desconexión.
+- `Assets/_Projet/Scripts/Network/Protocol/NetworkPacket.cs` (EDITADO): agregados `PoolTiro`, `PoolApunta`, `PoolEstado`, `PoolOtra` y sus payloads al final de `NetworkPacketType`.
+- `Assets/_Projet/Scripts/UI/Pool/PoolUI.cs` (NUEVO): pantalla `640x360` x3 (`1920x1080`), recorte de `pool_bolas` (16x16 celdas de 18x18, vuelta cada 50 px), guías de apunte, fuerza, efecto, teclado/mando/táctil, menú de inicio, lobby propio (Crear sala, Entrar con código, Wi-Fi), cobro único de `$1.000` y cartel de fin/desconexión.
+- `Assets/_Projet/Scripts/UI/UIInputFocusGuard.cs` (EDITADO): agregado `Pool.PoolUI.Abierta` en `IsModalBlockingWorld`.
+- `Assets/_Projet/Scripts/URBAN/Interiores/InteriorLocalInteraccion.cs` (EDITADO): agregada acción `"pool"` en `EjecutarAccion`.
+- `Assets/_Projet/Scripts/Core/Editor/PoolEditModeTests.cs` (NUEVO): pruebas `[Category("VDC_POOL")]` de física, 200 saques, determinismo, tronera, faltas/finales, bot (incluyendo 300 posiciones con `Debug.Log`), partida Difícil vs Fácil < 200 tiros, cobro único, JSON roto, red simulada y acción `"pool"`.
+- `Reports/L4_12/POOL_272.md` (NUEVO): informe de entrega.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Se implementó completo el minijuego de Pool Bola 8 (*Pool El Taco Chueco*) con física pura, reglas, bot calibrado, persistencia atómica, multijugador Wi-Fi/Online independiente del VS, pantalla uGUI `640x360` x3, acción `"pool"` y pruebas EditMode, sin ejecutar consola, Unity ni git, y sin tocar arte `.png`, `.meta`, `.json` de `Resources`, escenas `.unity`, `QuestSO.cs`, `SaveData.cs` ni `SaveManager.cs`.
+
+**Supuestos:**
+- En `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no figura tarjeta específica `POOL_272`; se registra con ese identificador.
+- Los sprites y `pool_mesa.json` en `Assets/_Projet/Resources/UI/Pool/` los entrega arte posteriormente; cuando faltan, las `Image` quedan desactivadas y `PoolFisica`/`PoolEditModeTests` usan la muestra de `Reports/Dispatch/arte/casino2/salida/pool_mesa.json` o la mesa por defecto.
+- Al estar prohibida la consola y abrir Unity en esta sesión, la compilación C# y la ejecución de `PoolEditModeTests` quedan pendientes para Unity.
+
+**Pendientes:**
+- Colocar los `.png` y `pool_mesa.json` en `Assets/_Projet/Resources/UI/Pool/`.
+- Compilar en Unity y ejecutar `PoolEditModeTests` (`[Category("VDC_POOL")]`).
+- Ubicar el local en la ciudad cuando el dueño indique la calle.
+
+**Tests:**
+- Unity EditMode/PlayMode: `NOT_RUN` (consola y apertura de Unity prohibidas en esta sesión).
+
+
+### 2026-12-27 - Antigravity (Gemini Hydrogen Medium): POOL_273 -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados:**
+- `Assets/_Projet/Scripts/Pool/PoolReglas.cs` (EDITADO): enum `SucesoPool`, `UltimoSuceso`, `ActorUltimoSuceso`, `FormatearEstado`, `FormatearSuceso` (perspectiva tú/rival y Jugador 1/Jugador 2 en un solo lugar) y serialización del suceso en `EstadoSincronizado`.
+- `Assets/_Projet/Scripts/Pool/PoolRed.cs` (EDITADO): envío de `ultimoSuceso`/`actorSuceso` sin frase, envío/recepción de `tacoId` en `PoolApunta`, cola de `PoolTiro` durante animación, aplazamiento de `PoolEstado` hasta terminar de rodar (`NotificarBolasDetenidas`), y timeout de 6 s con evaluación propia.
+- `Assets/_Projet/Scripts/Network/Protocol/NetworkPacket.cs` (EDITADO): agregados `tacoId` en `PoolApuntaPayload` y `ultimoSuceso`/`actorSuceso` en `PoolEstadoPayload`.
+- `Assets/_Projet/Scripts/Pool/PoolRegistro.cs` (EDITADO): campos `ultimoDiaEntrada`, `ultimoDiaEquipo`, `tacosComprados`, `tacoElegido` en `PoolArchivoDatos` con carga retrocompatible de `pool.json` antiguos.
+- `Assets/_Projet/Scripts/Pool/PoolCuenta.cs` (NUEVO): lógica pura de entrada diaria (`$1.500`), arriendo de equipo (`$5.000`, `$0` con taco propio), cobro único con `SpendCoins`, sin cobro sin partida cargada, y compra/selección de tacos.
+- `Assets/_Projet/Scripts/UI/Pool/PoolUI.cs` (EDITADO): panel de pago diario al abrir (`PAGAR`/`SALIR`), eliminación de ficha `$1.000` en `IniciarUnJugador`, uso de `FormatearEstado`, `NotificarBolasDetenidas`, sprite de taco propio/remoto y helpers QA.
+- `Assets/_Projet/Scripts/UI/Pool/TiendaTacosUI.cs` (NUEVO): tienda de tacos propios (`Taco de Pino $25.000`, `Taco de Lenga $60.000`, `Taco del Maestro $150.000`) estilo `CasinoUICommon` con confirmación y selección.
+- `Assets/_Projet/Scripts/URBAN/Interiores/InteriorLocalInteraccion.cs` (EDITADO): acción `"tienda_tacos"` en `EjecutarAccion`.
+- `Assets/_Projet/Scripts/UI/UIInputFocusGuard.cs` (EDITADO): agregado `Pool.TiendaTacosUI.Abierta` en `IsModalBlockingWorld`.
+- `Assets/_Projet/Scripts/Core/Editor/PlazaCompositionBuilder.CiudadViva.cs` (EDITADO): ubicado `EXT-POOL` (`Pool El Taco Chueco`) en vereda norte de Yungay casi San Martín `(10.5, 102)` con respaldo `casa_hoy_porton.png`.
+- `Assets/_Projet/Scripts/Core/Editor/PlazaCompositionBuilder.VicunaCity2026.cs` (EDITADO): agregado `EXT-POOL` en `PoiInteriorDoorSpecs` (`pool_taco`, `0.6f`, `2.0f`) y corregido `BlockPlan.Locate` para priorizar la primera calle de la dirección.
+- `Assets/_Projet/Scripts/Core/Editor/GuiaCiudadEditModeTests.cs` (EDITADO): conteo de pines/lugares actualizado de `47` a `49`.
+- `Assets/_Projet/Scripts/Core/Editor/VicunaCity2026EditModeTests.cs` (EDITADO): conteo `expectedTodoMarkers` ajustado si falta `facade_pool_taco_vicuna.png`.
+- `Assets/_Projet/Scripts/Core/QaTransporte.cs` (EDITADO): agregados `PasoPool` (aislando `PoolRegistro` y restaurando monedas) y `PasoHotelViento` (`RESUMEN x de 12`).
+- `Assets/_Projet/Scripts/Core/Editor/PoolEditModeTests.cs` (EDITADO): pruebas completas para pago diario, taco propio, `pool.json` viejo, perspectivas de `SucesoPool`, `PoolRed` (mitad de tiro, antes, timeout 6 s), `EXT-POOL` en Yungay norte y `tienda_tacos`.
+- `Reports/L4_12/POOL_273.md` (NUEVO): informe corto de entrega.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Se corrigieron las dos fallas de `PoolReglas` y `PoolRed`, se reemplazó la ficha de `$1.000` por el cobro diario de entrada y arriendo en `PoolCuenta`/`PoolUI`, se implementó `TiendaTacosUI` con 3 tacos propios y sincronización visual en red, se ubicó `EXT-POOL` en Vicuña corrigiendo `BlockPlan.Locate`, y se agregaron los pasos QA y pruebas EditMode sin usar consola, Unity ni git, y sin tocar arte `.png`, `.meta`, `.json` de `Resources`, escenas `.unity`, `QuestSO.cs`, `SaveData.cs` ni `SaveManager.cs`.
+
+**Supuestos:**
+- En `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no figura tarjeta específica `POOL_273`; se registra con ese identificador.
+- El usuario agregará `EXT-POOL` en `city_map.json` y el arte `facade_pool_taco_vicuna.png` / `pool_taco_*.png` posteriormente.
+- Al estar prohibida la consola y abrir Unity en esta sesión, la compilación C#, el re-horneado `BuildVicunaCity2026Batch()` y la ejecución de las pruebas quedan pendientes para Unity.
+
+**Pendientes:**
+- Agregar `EXT-POOL` en `city_map.json` y los sprites pendientes.
+- Compilar en Unity, ejecutar `BuildVicunaCity2026Batch()` y correr `PoolEditModeTests`, `GuiaCiudadEditModeTests`, `CiudadVivaEditModeTests`, `VicunaCity2026EditModeTests` y `-qaTransporte 1`.
+
+**Tests:**
+- Unity EditMode/PlayMode: `NOT_RUN` (consola y apertura de Unity prohibidas en esta sesión).
+
+
+### 2026-12-27 - Antigravity (Gemini Hydrogen Medium): POOL_274 -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados:**
+- `Assets/_Projet/Scripts/Pool/PoolRegistro.cs` (EDITADO): agregados `diaApuestasBot` y `apuestasBotHoy` en `PoolArchivoDatos` con carga retrocompatible para `pool.json` antiguos.
+- `Assets/_Projet/Scripts/Pool/PoolApuestaBot.cs` (NUEVO): clase pura con reglas de apuesta contra el bot (máx. 4/día, solo Normal/Difícil, `TarjetaCtm.CajaIntocable`, partida cargada) y motivos de rechazo.
+- `Assets/_Projet/Scripts/Network/Protocol/NetworkPacket.cs` (EDITADO): agregados `PoolApuesta = 20` y `PoolParte = 21` al final de `NetworkPacketType`, y `PoolPartePayload`.
+- `Assets/_Projet/Scripts/Network/MultiplayerManager.cs` (EDITADO): agregado `OnPoolRemoteLeftConMotivo` (`Action<bool>`) manteniendo `OnPoolRemoteLeft` sin romper suscriptores, y registro de `PoolApuesta` y `PoolParte`.
+- `Assets/_Projet/Scripts/UI/Pool/PoolUI.cs` (EDITADO): fila de apuesta contra bot en inicio, nota actualizada, reacomodo para `1280x720`/`1600x720`, cobro/cierre único con `BolsaApuesta` y `SaveManager.SaveGame()`, confirmación al salir con la 8 en juego, panel de acuerdo en red con `ApuestaVs`, validación `Vale` y no doble cobro en `PoolParte`, manejo de falta de plata sin cobro a medias, `POZO $X` en marco superior, resultado de apuesta y revancha volviendo al acuerdo.
+- `Assets/_Projet/Scripts/Core/QaTransporte.cs` (EDITADO): agregada captura `pool_apuesta` con `$2.000` elegidos en `PasoPool`.
+- `Assets/_Projet/Scripts/Core/Editor/PoolEditModeTests.cs` (EDITADO): agregadas 7 pruebas EditMode (`[Category("VDC_POOL")]`) para apuestas bot, red, desconexión, revancha, práctica y dos en aparato.
+- `Reports/L4_12/POOL_274.md` (NUEVO): informe de entrega.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Se implementó el sistema completo de apuestas en Pool (contra el bot y en red Wi-Fi/internet) reutilizando `ApuestaVs` y `BolsaApuesta`, sin usar consola, Unity ni git, y sin tocar arte `.png`, `.meta`, `.json` de `Resources`, escenas `.unity`, `QuestSO.cs`, `SaveData.cs`, `SaveManager.cs` ni fórmulas.
+
+**Supuestos:**
+- En `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no existe tarjeta física `POOL_274`; se registra con ese identificador.
+- Al estar prohibida la consola y abrir Unity en esta sesión, la compilación C#, la ejecución de `PoolEditModeTests` y el recorrido `-qaTransporte 1` quedan pendientes para Unity.
+
+**Pendientes:**
+- Compilar en Unity y ejecutar `PoolEditModeTests` (`[Category("VDC_POOL")]`) y `ApuestaVsEditModeTests`.
+- Verificar `-qaTransporte 1` (`pool_apuesta`) y probar partida en red real.
+
+**Tests:**
+- Unity EditMode/PlayMode: `NOT_RUN` (consola y apertura de Unity prohibidas en esta sesión).
+
+
+### 2026-12-27 - Antigravity (Gemini Hydrogen Medium): BANCO_PLAZO_276 -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados:**
+- `Assets/_Projet/Scripts/Save/SaveData_BancoSucursal.cs` (NUEVO): parte de `SaveData` con `TermDepositSaveEntry`, `termDeposits`, `branchLoans`, `branchLastDay` y `branchLoanLastDay`.
+- `Assets/_Projet/Scripts/Economy/EstadisticasJugador.cs` (EDITADO): agregado `RegistrarIngreso(long monto)`.
+- `Assets/_Projet/Scripts/Economy/DepositoPlazo.cs` (NUEVO): clase estática de Ahorro a Plazo (3/7/14 días, 4 %/10 %/21 %, límites, caja/ahorro sin mezclar, vencimiento, `Romper`).
+- `Assets/_Projet/Scripts/Economy/PrestamoSucursal.cs` (NUEVO): clase estática de Préstamo para el local (nivel 5+, cupo por nivel, 7/14/28 cuotas, bloqueo por CTM atrasada, cobro automático, recargo 3 % con tope 20 %, `PagarAtraso`, `PagarTodo`).
+- `Assets/_Projet/Scripts/Economy/RestaurantPayments.cs` (EDITADO): enganche en `HandlePhase` de `DepositoPlazo.CerrarDia()` y `PrestamoSucursal.CerrarDia()` con avisos propios.
+- `Assets/_Projet/Scripts/Economy/Presupuesto.cs` (EDITADO): `CuotasProximos7Dias` suma cuotas/atrasos de `PrestamoSucursal`.
+- `Assets/_Projet/Scripts/UI/PhoneUIController.Presupuesto.cs` (EDITADO): etiqueta de cuotas cuando hay préstamo de sucursal.
+- `Assets/_Projet/Scripts/UI/DaySummaryUI.cs` (EDITADO): `FormatComingUp()` refleja cuotas de préstamos cuando hay préstamo de sucursal.
+- `Assets/_Projet/Scripts/UI/PhoneUIController.Banco.cs` (EDITADO): bloque de solo lectura `BankSucursalP2` con ahorro a plazo, cuota del préstamo y nota de pasar al segundo piso del Banco Patito.
+- `Assets/_Projet/Scripts/Urban/Interiores/InteriorLocalInteraccion.cs` (EDITADO): acción `"abrir_ejecutivos"` abre `EjecutivosBancoUI.Abrir()`.
+- `Assets/_Projet/Scripts/UI/UIInputFocusGuard.cs` (EDITADO): `EjecutivosBancoUI.Abierta` en `IsModalBlockingWorld`.
+- `Assets/_Projet/Scripts/UI/EjecutivosBancoUI.cs` (NUEVO): ventana uGUI estilo `TiendaTacosUI` en azul y oro del banco con pestañas `AHORRO A PLAZO` y `PRÉSTAMO`, tarjetas en pesos, confirmación, guarda de doble toque, mando/teclado y cierre por X, toque exterior, ESC y B.
+- `Assets/_Projet/Scripts/Core/Editor/BancoSucursalEditModeTests.cs` (NUEVO): pruebas EditMode con `KitchenTestSaveManager`.
+- `Reports/L4_12/BANCO_PLAZO_276.md` (NUEVO): informe de entrega.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Se implementó el segundo piso del Banco Patito (`DepositoPlazo`, `PrestamoSucursal`, `SaveData_BancoSucursal`, `EjecutivosBancoUI`, enganches en `RestaurantPayments`, `Presupuesto`, `PhoneUIController`, `DaySummaryUI`, `InteriorLocalInteraccion`, `UIInputFocusGuard` y pruebas `BancoSucursalEditModeTests`) sin usar consola, Unity ni git, y sin tocar arte `.png`, `.meta`, `.json`, escenas `.unity`, `QuestSO.cs`, `SaveData.cs`, `SaveManager.cs` ni fórmulas de `TarjetaCtm`, `BancoAhorro` o `CuentasDelMes`.
+
+**Supuestos:**
+- En `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no existe tarjeta física `BANCO_PLAZO_276`; se registra con ese identificador.
+- Se agregó `branchLoanLastDay` junto a `branchLastDay` en `SaveData_BancoSucursal.cs` para independizar el control de día trabajado entre plazo fijo y préstamo de sucursal.
+- Al estar prohibida la consola y abrir Unity en esta sesión, la compilación C# y la ejecución de `BancoSucursalEditModeTests`, `TarjetaCtmEditModeTests`, `BancoAhorroEditModeTests` y `PresupuestoEditModeTests` quedan pendientes para Unity.
+
+**Pendientes:**
+- Compilar en Unity y ejecutar `BancoSucursalEditModeTests` (`[Category("VDC_BANCO_SUCURSAL")]`), `TarjetaCtmEditModeTests`, `BancoAhorroEditModeTests` y `PresupuestoEditModeTests`.
+
+**Tests:**
+- Unity EditMode/PlayMode: `NOT_RUN` (consola y apertura de Unity prohibidas en esta sesión).
+
+
+### 2026-12-27 - Antigravity (Gemini Hydrogen Medium): QA_INTERIORES_277 -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados:**
+- `Assets/_Projet/Scripts/Core/QaInteriores.cs` (NUEVO): recorrido automático de QA `-qaInteriores` (`todos` o lista separada por comas), función pura `ResolverListaInteriores`, apertura temporal de `CityAccessConfig`, plata y nivel 5 en memoria sobre save aislado en `-qaDir`, visitas a todos los interiores en `04_ShopInterior` con fotos `int_NN_id.png` e `int_NN_id_arriba.png`, ejecución de acciones sin repetir (`tragamonedas`, `pichanga`, `junta_gana`, `pool`, `tienda_tacos`, `abrir_banco`, `abrir_ejecutivos`), verificación de desbloqueo de movimiento (`UIInputFocusGuard.BlocksWorldMovementAndCamera`), tolerancia a fallas con límite de 12 s por elemento y 380 s total, resumen en log y `qaDir/interiores_resumen.txt`, y código de salida 0/1.
+- `Assets/_Projet/Scripts/Core/QaLaunchOptions.cs` (EDITADO): arranque de `-qaInteriores` en `Run(string dir)` tras `PrepararCiudadSecciones`, cerrando con `Application.Quit(exitCode)`.
+- `Assets/_Projet/Scripts/NPC/ShopInteriorController.cs` (EDITADO): método público `CargarInteriorPorIdParaQa(string id)` para cargar directamente cualquier interior por ID dentro de `04_ShopInterior` sin modificar el comportamiento existente.
+- `Assets/_Projet/Scripts/Core/Editor/QaInterioresEditModeTests.cs` (NUEVO): 3 pruebas EditMode para `QaInteriores.ResolverListaInteriores` (`todos`, vacío/nulo, IDs con espacios y repetidos).
+- `Reports/L4_12/QA_INTERIORES_277.md` (NUEVO): informe corto de archivos tocados y uso.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Se implementó el recorrido automático `-qaInteriores` para builds de desarrollo sin usar consola, Unity ni git, y sin tocar arte `.png`, `.meta`, `.json` de `Resources`, escenas `.unity`, `QuestSO.cs`, `SaveData.cs`, `SaveManager.cs` ni fórmulas de economía.
+
+**Supuestos:**
+- En `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no existe tarjeta física `QA_INTERIORES_277`; se registra con ese identificador.
+- Al estar prohibida la consola y abrir Unity en esta sesión, la compilación C#, la ejecución de `QaInterioresEditModeTests` y la corrida en build de desarrollo quedan pendientes para Unity.
+
+**Pendientes:**
+- Compilar en Unity, ejecutar `QaInterioresEditModeTests` y correr un build de desarrollo con `-qaDir ... -qaInteriores todos`.
+
+**Tests:**
+- Unity EditMode/PlayMode/Build: `NOT_RUN` (consola y apertura de Unity prohibidas en esta sesión).
+
+
+### 2026-12-27 - Claude (agente): ESCENA_CIUDAD_278 -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados:**
+- `Assets/_Projet/Scripts/Characters/PlayerController.cs` (EDITADO): `VelocidadParaEscena` y `Start` usan `CiudadSecciones.EsEscenaCiudad`; nuevo helper puro `ResolverLimitesCaminataEscena` con límites de ciudad (`TryGetCityBounds` o `LimitesCentro`), preservando `limitesPropios` y el ajuste histórico fuera de la ciudad.
+- `Assets/_Projet/Scripts/Input/CameraController2D.cs` (EDITADO): `Start` reconoce `Ciudad_Base` como ciudad y aplica límites de ciudad o respaldo `LimitesCentro` con `useCustomBounds = true`.
+- `Assets/_Projet/Scripts/Managers/CustomerManager.cs` (EDITADO): detección de ciudad con `EsEscenaCiudad`.
+- `Assets/_Projet/Scripts/Save/SaveManager.cs` (EDITADO): únicamente `IsNonRestaurantGameplayScene` (líneas 1324–1330) reconoce `Ciudad_Base`.
+- `Assets/_Projet/Scripts/Discovery/RecipeDiscoveryWorldBootstrap.cs` (EDITADO): `GetSpotSpecs` usa `EsEscenaCiudad`.
+- `Assets/_Projet/Scripts/NPC/ChefMatiasWorldBootstrap.cs` (EDITADO): bootstrap limitado a la escena cargada y válido para cualquier escena de ciudad.
+- `Assets/_Projet/Scripts/Urban/CityPropColliderBootstrap.cs` (EDITADO): recorrido local de la escena y aceptación de ciudad.
+- `Assets/_Projet/Scripts/NPC/ShopTransitionManager.cs` (EDITADO): nuevo `EscenaCiudadParaCargar()`; normalización de ciudad en `SyncCurrentSceneToSave`, `PrepareTransitionToCity`, `ConsumePendingSpawnPosition`, `ExitShop` y `ExitRestaurantToVicuna`; `ResolverEscenaRetorno` intacto.
+- `Assets/_Projet/Scripts/NPC/RestaurantExitDoorTrigger.cs` (EDITADO): verifica `CanLoad(EscenaCiudadParaCargar())`.
+- `Assets/_Projet/Scripts/Core/Editor/EscenaCiudadBaseEditModeTests.cs` (NUEVO): 7 pruebas EditMode `[Category("ESCENA_CIUDAD")]`.
+- `Reports/L4_12/ESCENA_CIUDAD_278.md` (NUEVO): informe de entrega.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Se corrigieron las comparaciones restantes contra `05_Vicuna` para que `Ciudad_Base` funcione como escena de ciudad (velocidad, límites de caminata/cámara, guardado, transiciones, discovery y bootstraps), manteniendo `CityAccessConfig` intacto y sin abrir la ciudad al público, sin usar consola, Unity ni git, y sin tocar arte, escenas, JSON de `Resources`, `QuestSO.cs`, `SaveData.cs` ni fórmulas.
+
+**Supuestos:**
+- En `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no existe tarjeta `ESCENA_CIUDAD_278`; se registra con el identificador solicitado.
+- Al estar prohibida la consola y abrir Unity en esta sesión, la compilación C# y la ejecución de `EscenaCiudadBaseEditModeTests` quedan pendientes para Unity.
+
+**Pendientes:**
+- Compilar en Unity y ejecutar `EscenaCiudadBaseEditModeTests` (`[Category("ESCENA_CIUDAD")]`) junto con las suites de regresión de lanzamiento, transiciones y guardado.
+
+**Tests:**
+- Unity EditMode: `NOT_RUN` (consola y apertura de Unity prohibidas en esta sesión).
+
+
+### 2027-01-01 - Antigravity (Gemini Hydrogen Medium): HOSPITAL_310 -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados:**
+- `Reports/Dispatch/hospital310/INDICE.md` (NUEVO): índice con las rutas absolutas y verificación de las dos imágenes generadas (`hospital_este` y `hospital_oeste`).
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Se generaron en orden `hospital_este` (usando `Reports/Dispatch/hospital310/estilo_x4.png` como referencia de tamaño de píxel y paleta) y `hospital_oeste` (usando la imagen generada de `hospital_este` como referencia 1) mediante el subagente `image-generator` en proporción `16:9` (la más ancha soportada por `generate_image`) con los prompts completos palabra por palabra de `pedidos/hospital_este.txt` y `pedidos/hospital_oeste.txt`.
+- Se inspeccionaron visualmente ambas imágenes contra los criterios a)–j) sin necesidad de reintentos ni errores 503/429.
+- No se usó consola, Unity ni git, y no se modificó ningún archivo dentro de `Assets/` aparte de esta entrada en `AI_SESSION_LOG.md`.
+
+**Supuestos:**
+- `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no tiene tarjeta específica para este encargo de arte; se registra como `HOSPITAL_310`.
+- `generate_image` solo admite hasta `16:9` como relación horizontal más ancha (en lugar de `21:9`), por lo que ambas imágenes se generaron en `16:9`.
+
+**Pendientes:**
+- Revisión del propietario e integración posterior en `Assets/` cuando corresponda.
+
+**Tests:**
+- No aplica (solo generación de imágenes e índice; consola y Unity prohibidos).
+
+
+### 2027-01-01 - Antigravity (Gemini Hydrogen Medium): YISUS_EXT_310 -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados:**
+- `Reports/Dispatch/hospital310/INDICE_YISUS.md` (NUEVO): índice con las rutas absolutas y verificación (`OK`) de las 4 hojas extendidas generadas (`yisus_ext_1`, `yisus_ext_2`, `yisus_ext_3`, `yisus_ext_4`).
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Se generaron una por una y en orden `yisus_ext_1` (sentado), `yisus_ext_2` (saltando), `yisus_ext_3` (comiendo) y `yisus_ext_4` (hablando) mediante el subagente `image-generator` en formato cuadrado `1:1`, pasando completo y palabra por palabra el texto de `Reports/Dispatch/hospital310/pedidos/yisus_ext_1..4.txt` junto con `Reports/Dispatch/hospital310/yisus_chibi_a.png` como referencia 1 y `Reports/Dispatch/arte/valentin/guia_ext_1..4.png` como referencia 2.
+- Se inspeccionó visualmente cada resultado en alta resolución verificando cuadrícula 4x4 (16 figuras completas), consistencia de personaje y estilo chibi con `yisus_chibi_a.png`, orientación por fila (frente, espalda, perfil izquierdo, perfil derecho), ausencia de cortes o extremidades extra, fondo magenta liso `#FF00FF` y ausencia de texto; las cuatro pasaron en el primer intento sin errores 503 ni 429.
+- No se ejecutaron comandos de consola, ni Unity, ni git, y no se modificó ningún archivo de `Assets/` salvo esta entrada en `AI_SESSION_LOG.md`.
+
+**Supuestos:**
+- `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no tiene una tarjeta específica para este encargo de arte; se registra como `YISUS_EXT_310`.
+- Las imágenes generadas se conservan en la carpeta de artefactos de la sesión para su posterior recorte, conversión/postproceso e integración por quien corresponda.
+
+**Pendientes:**
+- Revisión del propietario y posterior procesamiento/integración en `Assets/` cuando corresponda.
+
+**Tests:**
+- No aplica (solo generación de imágenes, índice y bitácora; consola y Unity prohibidos).
+
+
+
+### 2027-01-01 - Antigravity (Gemini Hydrogen Medium): VARIOS_310 -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados:**
+- `Reports/Dispatch/hospital310/INDICE_VARIOS.md` (NUEVO): índice con las rutas absolutas y estado de revisión de `electricista_1`, `electricista_2`, `calles_1` y `calles_2`.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Se generaron en orden mediante el subagente `image-generator` con los prompts completos palabra por palabra y las referencias exactas:
+  1. `electricista_1` (`1:1`, ref 1 `electricista_ref.png`, ref 2 `maniqui_1.png`): `OK` en primer intento (12 poses de Don Voltio en cuadrícula 4x3 mirando a la derecha, fondo `#FF00FF`, sin texto ni objetos prohibidos).
+  2. `electricista_2` (`1:1`, ref 1 `electricista_1` generada, ref 2 `maniqui_2.png`): `OK` en primer intento (12 poses nuevas en cuadrícula 4x3, vista trasera con tirantes cruzados y pelo corto sin coleta, fondo `#FF00FF`, sin texto).
+  3. `calles_1` (`1:1`, ref de estilo `estilo_x4.png`): `OK` en primer intento (12 objetos urbanos chilenos en cuadrícula 4x3, fondo `#FF00FF`, sin texto ni personas).
+  4. `calles_2` (`1:1`, ref de estilo `estilo_x4.png`): primer intento generó cuadrícula 4x3 con los 4 autos y 3 filas, pero las filas 1 (frente) y 2 (espalda) salieron en ángulo diagonal isométrico en vez de vista recta hacia abajo/arriba; al intentar repetir una vez, el servidor devolvió error `429 RESOURCE_EXHAUSTED` (cuota agotada, se restablece en `4h45m57s` desde `2027-01-01T13:30:56Z`), por lo que se detuvo la generación según instrucción.
+- No se ejecutaron comandos de consola, ni Unity, ni git, y no se modificó ningún archivo dentro de `Assets/` salvo esta entrada en `AI_SESSION_LOG.md`.
+
+**Supuestos:**
+- `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no tiene tarjeta específica para este lote; se registra como `VARIOS_310`.
+- Las imágenes generadas se conservan en la carpeta de artefactos de la sesión para su posterior revisión, recorte e integración.
+
+**Pendientes:**
+- Repetir únicamente `calles_2` cuando se restablezca la cuota de `generate_image` (en ~4h 45m 57s desde `2027-01-01T13:30:56Z`) para corregir la orientación frontal/trasera recta de las filas 1 y 2.
+- Revisión del propietario e integración posterior en `Assets/`.
+
+**Tests:**
+- No aplica (solo generación de imágenes, índice y bitácora; consola y Unity prohibidos).

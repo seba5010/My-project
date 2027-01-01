@@ -1,0 +1,15 @@
+TAREA: revisar codigo C# de un juego de Unity. Solo lectura. No cambies ningun archivo de Scripts ni de servidor, no ejecutes programas, no instales nada, no uses git. Usa solo buscar y leer. El unico archivo que puedes escribir es informe/REVISA_NIVEL5_294.md.
+
+CONTEXTO: la ciudad y el multijugador se abren al llegar al nivel 5, cada uno con tutorial una vez por partida. El juego recibe desde un servidor Django escenarios de pelea nuevos, novedades, mensaje de mantenimiento e interruptores (ciudad_activa y vs_activo). Sin servidor o con datos rotos, el juego debe funcionar igual que siempre.
+
+LEE COMPLETOS: Scripts/Core/CityAccessConfig.cs, Scripts/Core/MultijugadorAcceso.cs, Scripts/Managers/TutorialNivel5.cs, Scripts/UI/TutorialNivel5UI.cs, Scripts/NPC/RestaurantExitDoorTrigger.cs, Scripts/Network/Contenido/ContenidoLogica.cs, Scripts/Network/Contenido/ContenidoRemoto.cs, Scripts/Network/Modes/EscenarioPelea.cs, Scripts/UI/PhoneUIController.Novedades.cs, Scripts/UI/PhoneUIController.Multijugador.cs. Del servidor: servidor/views.py, servidor/models.py, servidor/imagenes.py.
+
+BUSCA FALLAS REALES:
+1. Tutoriales que se quedan pegados, dejan el juego en pausa, salen dos veces, no salen nunca o tapan un boton necesario.
+2. Jugador que queda encerrado: en la ciudad, en un local, en una sala o en una pelea.
+3. Subir a nivel 5 en vivo y que algo siga cerrado hasta reiniciar.
+4. Dos jugadores que ven escenarios distintos, o uno con version vieja que falla.
+5. Descarga: archivo malo aceptado, archivo borrado fuera de su carpeta, memoria que no se libera, espera en el hilo principal.
+6. Nombres de campos del servidor que no calzan con los que lee el juego.
+
+REGLAS DEL INFORME: antes de escribir una falla, busca con grep cada nombre que menciones y confirma que existe. Cada falla lleva archivo y linea, que hace el jugador, que pasa mal y como arreglarlo. Maximo 10, ordenadas por gravedad. Aparte, una lista de dudas sin confirmar. Si no hay fallas, dilo. En espanol simple.

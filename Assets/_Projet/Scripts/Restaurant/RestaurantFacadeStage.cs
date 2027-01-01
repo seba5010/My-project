@@ -20,6 +20,8 @@ namespace VillaDelChef.Restaurant
         public const string FallbackSpriteName = "facade_casona_colonial_vicuna";
         public const string FallbackArtAssetPath = "Assets/_Projet/Art/Exterior/Facades/facade_casona_colonial_vicuna.png";
 
+        private const float AltoMuro = 4.75f;
+
         [Header("Visual")]
         public SpriteRenderer targetRenderer;
         [Tooltip("Respaldo temporal mientras Codex entrega restaurant_facade_stage0..3.png.")]
@@ -108,12 +110,14 @@ namespace VillaDelChef.Restaurant
             }
 
             CurrentStage = ComputeStage(unlockedExpansionsCount);
+            AjustarMuro();
             Sprite stageSprite = Resources.Load<Sprite>($"{StageResourcePrefix}{CurrentStage}");
 
             if (stageSprite != null)
             {
                 targetRenderer.sprite = stageSprite;
                 UsingFallbackSprite = false;
+                AjustarHora(stageSprite);
                 return;
             }
 
@@ -123,6 +127,37 @@ namespace VillaDelChef.Restaurant
                 targetRenderer.sprite = fallback;
             }
             UsingFallbackSprite = true;
+        }
+
+        /// <summary>Mañana, tarde y noche de la etapa actual; sin esto la fachada quedaba de día en plena noche.</summary>
+        private void AjustarHora(Sprite dia)
+        {
+            URBAN.WindowLightController luces = targetRenderer.GetComponent<URBAN.WindowLightController>();
+            if (luces == null)
+            {
+                if (!Application.isPlaying) return;
+                luces = targetRenderer.gameObject.AddComponent<URBAN.WindowLightController>();
+            }
+            string ruta = $"{StageResourcePrefix}{CurrentStage}";
+            Sprite noche = Resources.Load<Sprite>(ruta + "_night_lit");
+            luces.CambiarFachada(dia, Resources.Load<Sprite>(ruta + "_dawn"),
+                Resources.Load<Sprite>(ruta + "_sunset"), noche, noche);
+        }
+
+        /// <summary>
+        /// El muro sólido sigue al dibujo. Las alas dejan libre un paso a cada lado para llegar a la puerta del sur.
+        /// </summary>
+        private void AjustarMuro()
+        {
+            BoxCollider2D muro = GetComponent<BoxCollider2D>();
+            if (muro == null || targetRenderer == null || targetRenderer.transform == transform) return;
+
+            float izquierda = CurrentStage >= 1 ? -3f : -2.5f;
+            float derecha = CurrentStage >= 2 ? 3f : 2.5f;
+            float pie = targetRenderer.transform.localPosition.y;
+            muro.isTrigger = false;
+            muro.size = new Vector2(derecha - izquierda, AltoMuro);
+            muro.offset = new Vector2((izquierda + derecha) * 0.5f, pie + AltoMuro * 0.5f);
         }
 
         private Sprite ResolveFallbackSprite()

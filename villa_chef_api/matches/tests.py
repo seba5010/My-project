@@ -2,6 +2,8 @@
 
 import asyncio
 from datetime import timedelta
+import json
+import time
 from unittest import mock
 
 from channels.db import database_sync_to_async
@@ -11,6 +13,9 @@ from django.test import TransactionTestCase
 from django.utils import timezone
 from rest_framework.test import APITestCase
 from rest_framework_simplejwt.tokens import RefreshToken
+
+from social import services as social
+from social.models import Encuentro
 
 from . import consumers
 from .models import Match, MatchPlayer
@@ -299,3 +304,95 @@ class RankingVsTests(APITestCase):
         self.assertEqual(self.client.delete('/api/v1/account').status_code, 204)
         self.assertFalse(get_user_model().objects.filter(username='ana').exists())
         self.assertEqual(MatchPlayer.objects.filter(user=self.beto).count(), 3)
+
+
+class SalaSocialTests(TransactionTestCase):
+    """Encuentros y bloqueos dentro de las salas por internet."""
+
+    def setUp(self):
+        crear = get_user_model().objects.create_user
+        self.ana, self.beto = crear(username='ana'), crear(username='beto')
+
+    async def conectar(self, user):
+        chef = WebsocketCommunicator(application, f'/ws/match/?token={RefreshToken.for_user(user).access_token}')
+        conectado, _ = await chef.connect()
+        self.assertTrue(conectado)
+        return chef
+
+    async def sala(self, modo='Coop'):
+        ana, beto = await self.conectar(self.ana), await self.conectar(self.beto)
+        await ana.send_json_to({'t': 'create', 'mode': modo, 'name': 'Ana'})
+        codigo = (await ana.receive_json_from())['code']
+        await beto.send_json_to({'t': 'join', 'code': codigo, 'name': 'Beto'})
+        entrada = await beto.receive_json_from()
+        self.assertEqual((entrada['t'], entrada['peer_id']), ('joined', self.ana.pk))
+        self.assertEqual((await ana.receive_json_from())['peer_id'], self.beto.pk)
+        return ana, beto, codigo
+
+    async def bloquear(self, quien, a_quien):
+        await database_sync_to_async(social.block_user)(quien, a_quien.pk)
+
+    async def paquete(self, de, para, tipo, carga):
+        datos = json.dumps({'packetType': tipo, 'payloadJson': json.dumps(carga)})
+        await de.send_json_to({'t': 'pkt', 'd': datos})
+        self.assertEqual((await para.receive_json_from())['t'], 'pkt')
+
+    async def cerrar(self, *chefs):
+        for chef in chefs:
+            await chef.disconnect()
+
+    async def test_compartir_sala_anota_un_solo_encuentro(self):
+        for modo in ('Coop', 'Pool'):
+            ana, beto, _ = await self.sala(modo)
+            await ana.send_json_to({'t': 'ping'})
+            await ana.receive_json_from()
+            await beto.send_json_to({'t': 'ping'})
+            await beto.receive_json_from()
+            await self.cerrar(ana, beto)
+        self.assertEqual(await Encuentro.objects.acount(), 1)
+        self.assertEqual((await Encuentro.objects.aget()).mode, 'Pool')
+
+    async def test_bloqueado_recibe_el_mismo_error_que_una_sala_inexistente(self):
+        ana, beto, _ = await self.sala()
+        await self.cerrar(ana, beto)
+        await self.bloquear(self.ana, self.beto)
+        for anfitrion, invitado in ((self.ana, self.beto), (self.beto, self.ana)):
+            a, b = await self.conectar(anfitrion), await self.conectar(invitado)
+            await a.send_json_to({'t': 'create', 'mode': 'Coop', 'name': 'A'})
+            codigo = (await a.receive_json_from())['code']
+            await b.send_json_to({'t': 'join', 'code': codigo.lower(), 'name': 'B'})
+            rechazo = await b.receive_json_from()
+            await b.send_json_to({'t': 'join', 'code': 'ZZZZZZ', 'name': 'B'})
+            self.assertEqual(rechazo, await b.receive_json_from())
+            self.assertTrue(await a.receive_nothing())
+            await self.cerrar(a, b)
+
+    async def test_bloquear_a_mitad_termina_la_sala(self):
+        ana, beto, _ = await self.sala()
+        await self.bloquear(self.ana, self.beto)
+        self.assertEqual(await beto.receive_json_from(), {'t': 'peer_left'})
+        self.assertEqual(await ana.receive_json_from(), {'t': 'peer_left'})
+        await self.cerrar(ana, beto)
+
+    async def test_con_apuesta_en_juego_el_bloqueo_espera_al_final(self):
+        ana, beto, _ = await self.sala('ChefVsChef')
+        await self.paquete(ana, beto, 11, {'bet': 500})
+        await self.bloquear(self.beto, self.ana)
+        self.assertTrue(await ana.receive_nothing())
+        reloj = mock.Mock()
+        reloj.monotonic.return_value = time.monotonic() + 200
+        with mock.patch.object(consumers, 'time', reloj):
+            await ana.send_json_to({'t': 'result', 'mine': [2], 'theirs': [1], 'won': True, 'mode': 'pelea'})
+            await beto.send_json_to({'t': 'result', 'mine': [1], 'theirs': [2], 'won': False, 'mode': 'pelea'})
+            self.assertEqual((await ana.receive_json_from())['t'], 'final')
+            self.assertEqual(await ana.receive_json_from(), {'t': 'peer_left'})
+        await self.cerrar(ana, beto)
+
+    async def test_apuesta_de_pool_se_corta_al_pedir_revancha(self):
+        ana, beto, _ = await self.sala('Pool')
+        await self.paquete(ana, beto, 21, {'monto': 1000})
+        await self.bloquear(self.ana, self.beto)
+        self.assertTrue(await beto.receive_nothing())
+        await self.paquete(beto, ana, 19, {'pideRevancha': True})
+        self.assertEqual(await beto.receive_json_from(), {'t': 'peer_left'})
+        await self.cerrar(ana, beto)

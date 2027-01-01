@@ -1,0 +1,8 @@
+(node:28844) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[codex] Starting Codex task thread.
+[codex] Thread ready (01a2b9fd-7442-7531-b75d-762b3953ac4e).
+[codex] Turn started (01a2b9fd-7939-7c03-acfa-224f29853547).
+[codex] Codex error: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 28th, 2026 12:33 AM.
+[codex] Turn failed.
+You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 28th, 2026 12:33 AM.

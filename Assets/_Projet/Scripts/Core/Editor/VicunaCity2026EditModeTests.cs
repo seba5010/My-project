@@ -142,14 +142,17 @@ namespace VillaDelChef.EditorTests
                 }
             }
 
-            // 2. Restaurante de 10 tiles frente a la plaza con proveedores a ambos lados
+            // 2. El muro inicial ocupa cinco de las ocho casillas del lote.
             GameObject restaurant = FindInScene("RestaurantFacade");
             Assert.IsNotNull(restaurant, "Debe existir RestaurantFacade.");
             Assert.That(restaurant.transform.position.x, Is.EqualTo(56f).Within(0.05f));
             Assert.That(restaurant.transform.position.y, Is.EqualTo(-11f).Within(0.05f));
             BoxCollider2D restCol = restaurant.GetComponent<BoxCollider2D>();
             Assert.IsNotNull(restCol);
-            Assert.That(restCol.size.x, Is.EqualTo(8f).Within(0.1f), "El lote del restaurante debe tener 8 tiles de frente (X 52..60).");
+            Assert.That(restCol.size.x, Is.EqualTo(5f).Within(0.01f));
+            Assert.That(restCol.offset.x, Is.Zero.Within(0.01f));
+            Assert.That(restaurant.transform.position.y + restCol.offset.y - restCol.size.y / 2,
+                Is.EqualTo(-11.75f).Within(0.01f));
             Assert.IsNotNull(restaurant.transform.Find("RestaurantDoor"), "Debe existir RestaurantDoor trigger.");
 
             GameObject panaderia = FindInScene("Tienda_Panaderia_Tomas");
@@ -297,6 +300,8 @@ namespace VillaDelChef.EditorTests
             }
 
             int expectedTodoMarkers = 2; // EXT-CAFE y EXT-ASPAHAY (CiudadViva)
+            if (AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Exterior/Facades/facade_pool_taco_vicuna.png") == null)
+                expectedTodoMarkers++;
             bool hasTerminalPatio = FindInScene("Terminal_Patio_Vicuna") != null;
             PlazaCompositionBuilder.VicunaTramaData trama = PlazaCompositionBuilder.LoadVicunaTrama();
             if (trama?.pois != null)
@@ -1222,7 +1227,10 @@ namespace VillaDelChef.EditorTests
                     Assert.IsTrue(fronts.HasTile(Vector3Int.FloorToInt((Vector3)center)), box.name);
                     count++;
                 }
-                int widthCells = Mathf.CeilToInt(box.size.x);
+                // Contar también la última media casilla del muro (53,5 a 58,5).
+                int widthCells = box.name == "RestaurantFacade"
+                    ? Mathf.CeilToInt(min.x + box.size.x) - Mathf.FloorToInt(min.x)
+                    : Mathf.CeilToInt(box.size.x);
                 int heightCells = Mathf.CeilToInt(box.size.y);
                 int minCellX = Mathf.FloorToInt(min.x);
                 int minCellY = Mathf.FloorToInt(min.y);
@@ -1236,11 +1244,17 @@ namespace VillaDelChef.EditorTests
             }
             Assert.Greater(count, 100);
             Assert.Greater(FindInScene("Tilemap_Patios").GetComponent<Tilemap>().GetUsedTilesCount(), 0);
-            // La hilera de Chacabuco (base Y=-12) solo admite el pasaje declarado de 3 casillas hacia Chacabuco y ningun otro hueco.
+            // Además del pasaje este, los dos lados del lote quedan libres para circular.
             RectInt passage = PlazaCompositionBuilder.ChacabucoEastPassageRect;
             for (int x = 26; x < 87; x++)
             {
                 if (x >= passage.xMin && x < passage.xMax) continue;
+                if (x == 52 || x == 59)
+                {
+                    for (int y = -12; y < -7; y++)
+                        Assert.IsFalse(occupied.Contains(new Vector3Int(x, y, 0)), $"Paso lateral bloqueado en {x},{y}");
+                    continue;
+                }
                 Assert.IsTrue(occupied.Contains(new Vector3Int(x, -10, 0)),
                     "Hueco frente a Chacabuco en X=" + x);
             }

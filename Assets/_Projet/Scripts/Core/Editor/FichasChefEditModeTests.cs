@@ -30,6 +30,8 @@ namespace VillaDelChef.Core.Editor
         [TestCase("nikol")]
         [TestCase("rafa")]
         [TestCase("tori")]
+        [TestCase("valentin")]
+        [TestCase("yisus")]
         [TestCase("millaray")]
         public void FriendsWithUniforms_HaveBothPortraitsAndAllSocialRoles(string id)
         {

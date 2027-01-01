@@ -181,7 +181,7 @@ def bus_eje(k1,k2,frente=1,dos=0,letra='',seed=10,giro=0):
     f.suelo=(a,b); return f
 if __name__=='__main__':
     V=[lado(SED,'amarillo',0,'COLECTIVO'),eje('amarillo',letrero='12'),eje('amarillo',frente=0,letrero='12'),lado(SED,'blanco'),eje('blanco'),eje('blanco',frente=0),lado(HAT,'rojo'),eje('rojo',34),eje('rojo',34,frente=0),lado(CAM,'azul'),eje('azul',38,(10,4,11,8,9,9),1,None,1),eje('azul',38,(8,3,12,7,16,9),0,None,1),
-       bus_lado('rojo','blanco',0,0,'MICRO CENTRO'),bus_eje('rojo','blanco',1,0,'CENTRO'),bus_eje('rojo','blanco',0),bus_lado('lila','azul',0,1,'ÚLTIMO ASIENTO',156),bus_eje('lila','azul',1,1,'LA COSTA'),bus_eje('lila','azul',0,1,'')]
+       bus_lado('rojo','blanco',0,0,'MICRO CENTRO'),bus_eje('rojo','blanco',1,0,'CENTRO'),bus_eje('rojo','blanco',0),bus_lado('lila','azul',0,1,'ÚLTIMO ASIENTO',156),bus_eje('lila','azul',1,1,'LA SERENA'),bus_eje('lila','azul',0,1,'')]
     Z=4; S=Image.new('RGB',(1500,1560),(74,78,84)); pos=[]; x=y=10; fila=0
     for i,f in enumerate(V):
         g=f.im.resize((f.W*Z,f.H*Z),0)

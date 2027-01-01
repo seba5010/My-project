@@ -1,0 +1,12 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres archivos, no instales nada. Solo usa tus herramientas de leer, buscar y escribir archivos. No leas ni copies Resources/NarrativeV8/FullProfiles, Respaldo_PC_*, _Drop_Archive ni partidas guardadas.  No toques arte, .meta existentes, escenas, .json de Resources, QuestSO.cs, SaveData.cs, SaveManager.cs ni formulas de economia. Ningun .cs puede quedar sin compilar.
+
+PROBLEMA CONFIRMADO: el casino y el pool guardan sus datos en archivos propios (Casino/casino.json y Pool/pool.json) que no pertenecen a la partida. Al empezar una partida nueva, el jugador hereda los topes del dia, la entrada ya pagada y los tacos comprados de la partida anterior.
+
+CAMBIOS (rutas dentro de Assets/_Projet/Scripts):
+1. Casino/CasinoLimites.cs: metodo publico ReiniciarParaPartidaNueva() en la instancia. Pone dia al dia actual y en cero gastadoHoy, ganadoHoy y partidasPagadasHoy; vuelve el pozo de la pichanga al inicial (pozoPichanga y pozoCentavos). CONSERVA los records (mejorPremio, mejorPuntaje, mejorPuntajePichanga). Guarda.
+2. Pool/PoolRegistro.cs: metodo publico ReiniciarParaPartidaNueva(). Limpia ultimoDiaEntrada y ultimoDiaEquipo a -1, tacosComprados vacio, tacoElegido vacio, diaApuestasBot a -1 y apuestasBotHoy a 0. CONSERVA rivales (partidas ganadas y jugadas). Guarda.
+   Revisa si PoolCuenta, PoolApuestaBot o las ventanas de casino y pool guardan copias de esos datos en memoria; si las hay, tienen que quedar al dia tambien.
+3. Archivo nuevo Save/PartidaNuevaLimpieza.cs, clase estatica publica con metodo LimpiarDatosDeMinijuegos(). Llama a los dos metodos de arriba sobre CasinoLimites.Actual y PoolRegistro.Actual, cada uno con su try/catch y Debug.LogWarning, para que un fallo nunca impida empezar la partida. Si Application.isPlaying es falso no hace nada, porque las pruebas del editor no deben tocar los archivos reales del dueno. Yo agregare la llamada en SaveManager.
+4. Prueba nueva Core/Editor/PartidaNuevaMinijuegosEditModeTests.cs, con rutas temporales dentro de Path.GetTempPath() y los constructores que reciben la ruta. Comprueba que se reinicia lo indicado, que se conservan los records y los rivales, y que al volver a leer el archivo desde disco sigue igual. Nunca uses la ruta por defecto. Mira antes las pruebas de casino y pool que ya existen y sigue su estilo.
+
+ENTREGA: los archivos y un resumen corto en Reports/L4_12/PARTIDA_NUEVA_283.md en espanol con archivos y lineas cambiadas. No digas que compilaste ni probaste.

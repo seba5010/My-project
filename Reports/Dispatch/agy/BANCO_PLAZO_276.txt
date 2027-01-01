@@ -1,0 +1,32 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres archivos, no instales nada. Solo lee y edita archivos con tus herramientas. No toques arte (.png ni .meta), archivos .json de Resources, escenas .unity, QuestSO.cs, SaveData.cs, SaveManager.cs ni las formulas de TarjetaCtm, BancoAhorro y CuentasDelMes. Ningun .cs puede quedar sin compilar (revisa los using). Los textos que ve el jugador van con tildes y enies, en castellano simple de Chile, frases cortas.
+
+TAREA: el segundo piso del Banco Patito (interior banco_patito_p2, ya dibujado) tiene ejecutivos. Programa lo que se hace ahi: AHORRO A PLAZO y PRESTAMO PARA EL LOCAL. La plata es solo del juego.
+
+LEE ANTES: Economy/BancoAhorro.cs, Economy/TarjetaCtm.cs, Economy/RestaurantPayments.cs (HandlePhase y AnotarMovimiento), Economy/Presupuesto.cs, Economy/EstadisticasJugador.cs, Save/SaveData_TarjetaCtm.cs, UI/PhoneUIController.Banco.cs, UI/PhoneUIController.Presupuesto.cs, UI/DaySummaryUI.cs, UI/Pool/TiendaTacosUI.cs y UI/Casino/CasinoUICommon.cs (estilo de ventana), Urban/Interiores/InteriorLocalInteraccion.cs (EjecutarAccion) y las pruebas Core/Editor de TarjetaCtm y BancoAhorro.
+
+A. DATOS. Archivo nuevo Save/SaveData_BancoSucursal.cs con otra parte de la clase parcial SaveData, igual que hace SaveData_TarjetaCtm.cs:
+ - TermDepositSaveEntry: monto, interes, diasTotal, diasFaltan, diaInicio.
+ - termDeposits (lista), branchLoans (lista de CreditLoanSaveEntry, maximo 1) y branchLastDay.
+ Las partidas viejas no traen esto: toda lectura debe aguantar listas nulas y valores negativos (metodo AsegurarLista como en TarjetaCtm). No cambies SaveData.cs.
+
+B. AHORRO A PLAZO. Clase estatica pura Economy/DepositoPlazo.cs.
+ - Plazos y ganancia fija: 3 dias trabajados 4 %, 7 dias 10 %, 14 dias 21 %. Monto minimo 20.000, multiplos de 1.000, hasta 3 depositos a la vez y hasta 500.000 sumando todos.
+ - Se paga con la plata de la caja (dejando siempre TarjetaCtm.CajaIntocable) o con el ahorro; el jugador elige. Nunca mezcla las dos.
+ - Simular(monto, dias) devuelve ganancia y total. PuedeAbrir devuelve el motivo en una frase clara. Abrir descuenta, anota el movimiento del banco y guarda.
+ - CerrarDia: resta un dia por dia trabajado (con branchLastDay, para no contar dos veces el mismo dia; usa el mismo criterio de dia que TarjetaCtm.CerrarDia). El dia que se abre no cuenta. Al vencer, monto mas ganancia pasan solos al ahorro, se anota el movimiento y se avisa. Solo la ganancia cuenta como ingreso en las estadisticas, nunca el monto propio.
+ - Romper(indice): devuelve el monto completo al ahorro, sin ganancia. Pide confirmacion.
+C. PRESTAMO PARA EL LOCAL. Clase estatica pura Economy/PrestamoSucursal.cs.
+ - Desde nivel 5 y con el tutorial terminado. Uno a la vez. Cupo: 200.000 en nivel 5 y 100.000 mas por nivel, maximo 1.000.000. Minimo 50.000, multiplos de 10.000.
+ - Cuotas de un pago por dia trabajado: 7 cuotas con 4 %, 14 con 8 %, 28 con 15 %. Los centavos sobrantes van en la ultima cuota, como en TarjetaCtm.
+ - No se puede pedir con cuotas atrasadas de la CTM ni con otro prestamo de sucursal pendiente.
+ - Cobro diario automatico: primero la caja respetando CajaIntocable, despues el ahorro. Si no alcanza queda atrasada con 3 % de recargo de esa cuota, una vez por cuota, y los recargos juntos nunca pasan del 20 % del monto pedido. NUNCA se apaga la cocina, ni la maquina de tarjetas, ni baja la reputacion por este prestamo.
+ - PagarAtraso y PagarTodo desde la sucursal, con caja o con debito. Pagar todo antes perdona la comision de las cuotas que faltan, sin dejar nunca un cobro negativo.
+D. ENGANCHES.
+ - RestaurantPayments.HandlePhase: despues de TarjetaCtm.CerrarDia llama a DepositoPlazo.CerrarDia y PrestamoSucursal.CerrarDia, cada uno con su propio aviso corto. Un mismo dia no se procesa dos veces aunque se llame dos veces.
+ - Presupuesto: las cuotas de este prestamo se suman a CuotasProximos7Dias y a Lo que viene. La plata a plazo NO cuenta como libre para gastar.
+ - Banco del telefono: una linea de solo lectura con lo que hay a plazo y en cuantos dias vence, y otra con la cuota del prestamo. Abrir o pedir se hace solo en la sucursal; en el telefono dice: Pasa al segundo piso del Banco Patito.
+ - InteriorLocalInteraccion.EjecutarAccion: accion abrir_ejecutivos abre EjecutivosBancoUI.
+E. VENTANA UI/EjecutivosBancoUI.cs (un MonoBehaviour en un archivo con su mismo nombre), con el estilo de TiendaTacosUI y los colores azul y oro del banco. Dos pestanias grandes: AHORRO A PLAZO y PRESTAMO. En cada una: monto con botones de menos y mas, los tres plazos como tarjetas que muestran cuanto se gana o cuanto se paga EN PESOS (no solo el porcentaje), el total grande y un boton claro que dice lo que va a pasar, por ejemplo GUARDAR $50.000 POR 7 DIAS. Abajo la lista de lo que ya tiene, con dias que faltan y botones ROMPER, PAGAR ATRASO o PAGAR TODO segun corresponda. Siempre se explica en una frase el costo o la condicion antes de confirmar. Cierra con el boton X, tocando afuera, con ESC y con el boton B del mando; se puede manejar entera con mando y teclado; en celular los textos no bajan de 14. Mientras esta abierta bloquea el movimiento como las otras ventanas y al cerrar lo devuelve. Un doble toque no puede abrir dos depositos ni pedir dos prestamos.
+F. PRUEBAS Core/Editor/BancoSucursalEditModeTests.cs con SaveManager de mentira (nunca la partida real): simulacion de cada plazo, limites, pago con caja y con ahorro sin mezclar, vencimiento que paga una sola vez, romper antes, dia repetido, partida vieja con listas nulas, cuotas y ultima cuota, atraso con tope, pagar todo, cupo por nivel, bloqueo por CTM atrasada, y que Presupuesto sume la cuota.
+
+Al terminar escribe Reports/L4_12/BANCO_PLAZO_276.md con archivos tocados, decisiones y lo que quede pendiente.

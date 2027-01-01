@@ -1,0 +1,52 @@
+{% extends "panel/base.html" %}
+{% block title %}Descargas — Panel Villa del Chef{% endblock %}
+
+{% block top_meta %}
+<a class="btn btn-secondary" href="{% url 'panel:resumen' %}">← Volver al resumen</a>
+{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h1>Descargas del juego</h1>
+  <p class="muted">Sube el archivo y la versión para cada plataforma. iPhone se publicará más adelante.</p>
+  {% if error %}<div class="alert alert-error" role="status">{{ error }}</div>{% endif %}
+  {% if ok %}<div class="alert alert-ok" role="status">{{ ok }}</div>{% endif %}
+</section>
+
+<section class="cards-grid cards-grid--3" aria-label="Descargas por plataforma">
+  {% for d in items %}
+  <article class="card">
+    <h2>{{ d.get_plataforma_display }}</h2>
+    {% if d.disponible %}
+      <p><strong>Versión:</strong> {{ d.version|default:"—" }}</p>
+      <p><strong>Archivo:</strong> {{ d.nombre_archivo }}</p>
+      <p><strong>Tamaño:</strong> {{ d.tamano_bytes|filesizeformat }}</p>
+      <p><strong>Actualizado:</strong> {% if d.actualizado_en %}{{ d.actualizado_en|date:"d/m/Y H:i" }}{% else %}—{% endif %}</p>
+    {% else %}
+      <p class="muted">Sin archivo publicado.</p>
+      {% if d.plataforma == 'iphone' %}
+      <p>Pronto. La versión para iPhone saldrá más adelante.</p>
+      {% else %}
+      <p>Pronto.</p>
+      {% endif %}
+    {% endif %}
+
+    {% if d.plataforma != 'iphone' %}
+    <form method="post" enctype="multipart/form-data" class="upload-form" style="margin-top:12px;">
+      {% csrf_token %}
+      <input type="hidden" name="plataforma" value="{{ d.plataforma }}">
+      <label class="field-label">Versión
+        <input type="text" name="version" maxlength="40" value="{{ d.version }}" placeholder="Ej: 1.0.0" required>
+      </label>
+      <label class="field-label">Archivo (máx {{ max_mb }} MB)
+        <input type="file" name="archivo" {% if d.plataforma == 'pc' %}accept=".zip,.exe,.msi"{% elif d.plataforma == 'android' %}accept=".apk,.aab"{% endif %} required>
+      </label>
+      <button type="submit" class="btn btn-primary">Subir archivo</button>
+    </form>
+    {% else %}
+      <p class="muted" style="margin-top:12px;">La descarga para iPhone no está disponible todavía.</p>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

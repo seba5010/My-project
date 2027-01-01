@@ -1,0 +1,32 @@
+(node:7452) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[codex] Starting Codex task thread.
+[codex] Thread ready (01a2bb07-f552-78a1-b30d-055847386468).
+[codex] Turn started (01a2bb08-0b83-70d3-8061-233d536a32b1).
+[codex] Codex error: Reconnecting... 2/5
+[codex] Codex error: Reconnecting... 3/5
+[codex] Codex error: Reconnecting... 4/5
+[codex] Codex error: Reconnecting... 5/5
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network
+[codex] Codex error: Reconnecting... waiting for network

@@ -1,0 +1,13 @@
+# Encargo 295: arreglos vistos en el celular y en las pruebas
+(No toques MobileTouchControlsUI, ControlesPelea, PauseMenuUI ni Ajustes del telefono: los tiene otro agente.)
+
+1. Consola roja en pantalla: en version de prueba (Development Build) Unity muestra la consola con letras rojas encima del juego. Apagala al arrancar en movil (Debug.developerConsoleEnabled=false y developerConsoleVisible=false) sin quitar el registro.
+2. QaLaunchOptions y demas Qa*: en Android ScreenCapture.CaptureScreenshot antepone persistentDataPath, asi que una ruta absoluta falla ("Failed to store screen shot"). Crea un solo ayudante (p. ej. QaCaptura.Guardar(rutaAbsoluta)) que en Android pase la ruta relativa a persistentDataPath, y usalo en todos los Qa*.
+3. Servidor caido o ausente: aparecieron 115 veces "Curl error: Failed to connect" en pocos minutos. Revisa todos los clientes de red (Scripts/Network, ContenidoRemoto, EstadisticasJugador, avisos sociales, AMIGOS): tras fallar deben esperar cada vez mas (p. ej. 30 s, 1, 2, 5, 10 min tope) y compartir ese estado; al abrir una pantalla el jugador puede forzar un intento. AMIGOS, novedades y ranking no pueden quedarse en "Cargando...": en maximo 8 s muestran "Sin conexion con el servidor" y un boton REINTENTAR.
+4. Menu principal en pantalla 20:9 (2400x1080): el titulo "VILLA" sale cortado arriba, el letrero de abajo no se lee y los botones se ven chicos. Que titulo, letrero y botones quepan en 16:9, 20:9 y 4:3 dentro del area segura.
+5. En restaurante 20:9 la etiqueta "SIN PEDIDOS" queda en el borde derecho sobre negro: acomodala dentro del area segura.
+6. La ciudad: aviso "[VendorSchedule] Falta ruta de casona/puesto para shop_*" y error al volver a casa de noche (VendorScheduleController.GoHome). En la ciudad por secciones no existe esa ruta: que el vendedor se oculte sin avisos.
+7. "coletos": en Vicuna a los colectivos NEGROS de la ciudad la gente les dice coletos. En los textos que ve el jugador sobre los negros ($1.000, plaza y calles) usa "coleto/coletos" (boton, menu, avisos, tutorial nivel 5, dialogos). La primera vez en el tutorial explica: "los colectivos negros, que aca les decimos coletos". Los del TERMINAL (La Serena, $5.000) son AMARILLOS y se siguen llamando "colectivo". No cambies nombres de clases, archivos ni objetos.
+8. Tres pruebas caidas: CieloCerroEditModeTests.OtrosEscenarios_NoCreanCielo y VsJunta3EditModeTests.SoloPelea_TrasPreparar_MiMesaYMesaRivalNoEstanActivos (Escenario/Preparar recibieron un parametro mas) y PolishedWorldMultiplayerMapTests linea 366 (LaunchIsolatedArena devuelve null, probable bloqueo nuevo del nivel 5: prepara el nivel en la prueba; si es un bug real, arregla el juego).
+9. Subtitulo de version: nada mas.
+Informe: Reports/L4_12/MOVIL_295.md

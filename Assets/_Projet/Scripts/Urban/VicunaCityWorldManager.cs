@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using VillaDelChef.Environment;
 
 namespace VillaDelChef.URBAN
 {
@@ -1026,45 +1027,45 @@ namespace VillaDelChef.URBAN
             Sprite bollards = LoadSprite("Decorations/street_bollards_vicuna");
             Sprite trashBin = LoadSprite("Decorations/city_trash_bin");
 
-            // Colonial street lamps - EXPANDIDOS: más faroles en calles perimetrales
+            // Postes de luz en bordes de vereda (cada ~12 unidades, alternando lados)
             Vector3[] lampPositions = {
-                // Calle San Martín (Oeste)
-                new Vector3(24.5f, 30f, 0f), new Vector3(24.5f, 26f, 0f), new Vector3(24.5f, 22f, 0f),
-                new Vector3(24.5f, 18f, 0f), new Vector3(24.5f, 14f, 0f), new Vector3(24.5f, 10f, 0f),
-                new Vector3(24.5f, 6f, 0f), new Vector3(24.5f, 2f, 0f), new Vector3(24.5f, -2f, 0f),
-                // Calle Arturo Prat (Este)
-                new Vector3(55.5f, 30f, 0f), new Vector3(55.5f, 26f, 0f), new Vector3(55.5f, 22f, 0f),
-                new Vector3(55.5f, 18f, 0f), new Vector3(55.5f, 14f, 0f), new Vector3(55.5f, 10f, 0f),
-                new Vector3(55.5f, 6f, 0f), new Vector3(55.5f, 6f, 0f), new Vector3(55.5f, 2f, 0f), new Vector3(55.5f, -2f, 0f),
-                // Calle Gabriela Mistral (Norte)
-                new Vector3(30f, 29.5f, 0f), new Vector3(38f, 29.5f, 0f), new Vector3(46f, 29.5f, 0f), new Vector3(54f, 29.5f, 0f),
-                // Calle Chacabuco (Sur)
-                new Vector3(30f, 0.5f, 0f), new Vector3(38f, 0.5f, 0f), new Vector3(46f, 0.5f, 0f), new Vector3(54f, 0.5f, 0f),
-                // Calle Infante (Sur de la manzana cultural)
-                new Vector3(24.5f, -15f, 0f), new Vector3(38f, -15f, 0f), new Vector3(48f, -15f, 0f), new Vector3(55.5f, -15f, 0f),
-                new Vector3(24.5f, -21f, 0f), new Vector3(38f, -21f, 0f), new Vector3(48f, -21f, 0f), new Vector3(55.5f, -21f, 0f),
-                new Vector3(24.5f, -10f, 0f), new Vector3(55.5f, -10f, 0f),
-                // Plaza centro - faroles decorativos
-                new Vector3(35f, 27f, 0f), new Vector3(45f, 27f, 0f),
-                new Vector3(35f, 1f, 0f), new Vector3(45f, 1f, 0f),
-                new Vector3(40f, 22f, 0f), new Vector3(40f, 6f, 0f),
+                // Calle San Martin (borde de vereda, alternando lados)
+                new Vector3(25.5f, -14f, 0f), new Vector3(19f, -2f, 0f), new Vector3(25.5f, 10f, 0f), new Vector3(19f, 22f, 0f), new Vector3(25.5f, 34f, 0f),
+                // Calle Arturo Prat
+                new Vector3(55.5f, -14f, 0f), new Vector3(61.5f, -2f, 0f), new Vector3(55.5f, 10f, 0f), new Vector3(61.5f, 22f, 0f), new Vector3(55.5f, 34f, 0f),
+                // Calle Gabriela Mistral
+                new Vector3(30f, 29.5f, 0f), new Vector3(42f, 35.5f, 0f), new Vector3(54f, 29.5f, 0f), new Vector3(66f, 35.5f, 0f),
+                // Calle Chacabuco
+                new Vector3(30f, 0.5f, 0f), new Vector3(42f, -5.5f, 0f), new Vector3(54f, 0.5f, 0f), new Vector3(66f, -5.5f, 0f),
+                // Calle Infante
+                new Vector3(30f, -15f, 0f), new Vector3(42f, -21f, 0f), new Vector3(54f, -15f, 0f), new Vector3(66f, -21f, 0f),
             };
+            var placedLamps = new HashSet<Vector2>();
             foreach (Vector3 pos in lampPositions)
             {
-                if (lamp != null)
-                {
-                    GameObject l = new GameObject("StreetLamp_Vicuna");
-                    l.transform.parent = streetFurnitureRoot;
-                    l.transform.position = CityToWorld(pos);
-                    l.transform.localScale = Vector3.one * EffectiveGridUnit;
-                    SpriteRenderer sr = l.AddComponent<SpriteRenderer>();
-                    sr.sprite = lamp;
-                    sr.sortingOrder = 9;
+                if (lamp == null) continue;
+                Vector2 key = new Vector2(Mathf.Round(pos.x * 2f), Mathf.Round(pos.y * 2f));
+                if (!placedLamps.Add(key)) continue;
+                if (IsNearStreetLampDoorOrCorner(pos)) continue;
 
-                    CircleCollider2D col = l.AddComponent<CircleCollider2D>();
-                    col.radius = 0.35f;
-                    col.offset = new Vector2(0f, -1.2f);
-                }
+                GameObject l = new GameObject("StreetLamp_Vicuna");
+                l.transform.parent = streetFurnitureRoot;
+                l.transform.position = CityToWorld(pos);
+                l.transform.localScale = Vector3.one * EffectiveGridUnit;
+                SpriteRenderer sr = l.AddComponent<SpriteRenderer>();
+                sr.sprite = lamp;
+                sr.sortingOrder = 9;
+
+                CircleCollider2D col = l.AddComponent<CircleCollider2D>();
+                col.radius = 0.35f;
+                col.offset = new Vector2(0f, -1.2f);
+
+                StreetLampController lampCtrl = l.AddComponent<StreetLampController>();
+                lampCtrl.lampOff = lamp;
+                lampCtrl.lampLit = LoadSprite("Decorations/street_lamp_vicuna_lit");
+                lampCtrl.EnsureNightGlow();
+                lampCtrl.EnsureGroundPuddle();
+                lampCtrl.UpdateLampLighting();
             }
 
             // Colonial benches - EXPANDIDAS: más bancas en plaza, calles y Manzana Sur
@@ -1229,6 +1230,35 @@ namespace VillaDelChef.URBAN
         #endregion
 
         #region 6. Pedestrians & Citizen Life
+
+        private static bool IsNearStreetLampDoorOrCorner(Vector3 pos)
+        {
+            Vector2 p = new Vector2(pos.x, pos.y);
+            Vector2[] doors =
+            {
+                new Vector2(68.5f, -13f), new Vector2(81.5f, -13f), new Vector2(97f, -13f),
+                new Vector2(102f, -13f), new Vector2(107f, -13f), new Vector2(18.5f, 11f),
+                new Vector2(18.5f, 19f), new Vector2(31.5f, -13f), new Vector2(41f, -13f),
+                new Vector2(48.5f, -13f), new Vector2(63f, -13f), new Vector2(75f, -5.5f),
+                new Vector2(18.5f, 48.5f), new Vector2(56f, -5.6f)
+            };
+            for (int i = 0; i < doors.Length; i++)
+            {
+                if (Vector2.Distance(p, doors[i]) < 3.2f) return true;
+            }
+
+            float[] xs = { 22.5f, 56f, 89.5f };
+            float[] ys = { -1.5f, 55.5f, 27f };
+            for (int ix = 0; ix < xs.Length; ix++)
+            {
+                for (int iy = 0; iy < ys.Length; iy++)
+                {
+                    if (Mathf.Abs(p.x - xs[ix]) < 4.5f && Mathf.Abs(p.y - ys[iy]) < 4.5f)
+                        return true;
+                }
+            }
+            return false;
+        }
 
         private void SetupPedestrianLife()
         {

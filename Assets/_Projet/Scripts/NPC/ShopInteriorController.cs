@@ -82,6 +82,25 @@ namespace VillaDelChef.NPC
         public static bool TransicionPasoEnCurso { get; private set; }
         public string InteriorActualId => interiorActualId;
 
+        /// <summary>
+        /// Carga y construye un interior por su ID dentro de 04_ShopInterior (solo para recorridos de QA).
+        /// </summary>
+        public bool CargarInteriorPorIdParaQa(string id)
+        {
+            if (string.IsNullOrWhiteSpace(id)) return false;
+            InteriorLocalDatos cargado = InteriorLocalCatalogo.Cargar(id.Trim());
+            if (cargado == null) return false;
+
+            DeactivateAllBakedRooms();
+            InteriorLocalInteraccion.OcultarGlobo();
+            shopID = cargado.id;
+            shopName = string.IsNullOrWhiteSpace(cargado.nombre) ? cargado.id : cargado.nombre;
+            ConstruirInteriorActual(cargado);
+            PosicionarJugadorEnInterior();
+            ConfigurarCamaraActual();
+            return true;
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetPasoStatics()
         {
@@ -280,7 +299,7 @@ namespace VillaDelChef.NPC
         {
             if (titleBannerText != null)
             {
-                titleBannerText.text = $"🏪 {ObtenerNombreBannerActual().ToUpper()}";
+                titleBannerText.text = ObtenerNombreBannerActual().ToUpper();
             }
         }
 
@@ -1153,7 +1172,7 @@ namespace VillaDelChef.NPC
         private void SpawnAmbientShoppers(GameObject parent)
         {
             HashSet<string> reservedIds = BuildReservedAmbientShopperIds(merchantNpc != null ? merchantNpc.npcData : null);
-            List<CharacterSO> pool = GetEligibleAmbientShopperPool(reservedIds);
+            List<string> pool = GetEligibleAmbientShopperPool(reservedIds);
             if (pool.Count == 0)
             {
                 Debug.Log("[ShopInterior] Pool de compradores ambientales vacío tras excluir protagonista, ayudante y comerciante; no se instancia Shopper_Browsing ni Shopper_InQueue.");
@@ -1244,52 +1263,44 @@ namespace VillaDelChef.NPC
             return candidate.GetAnimator(CharacterOutfit.Normal, false) != null;
         }
 
-        private static List<CharacterSO> GetEligibleAmbientShopperPool(HashSet<string> reservedIds)
+        // Solo ids, en orden: la hoja se carga al tomar a cada comprador.
+        private static List<string> GetEligibleAmbientShopperPool(HashSet<string> reservedIds)
         {
-            List<CharacterSO> pool = new List<CharacterSO>();
-            CharacterSO[] allCharacters = Resources.LoadAll<CharacterSO>("Characters");
-            if (allCharacters == null) return pool;
-
-            HashSet<string> seenIds = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
-            foreach (CharacterSO candidate in allCharacters)
-            {
-                if (!IsEligibleAmbientShopper(candidate, reservedIds)) continue;
-                if (!seenIds.Add(candidate.characterID)) continue;
-                pool.Add(candidate);
-            }
-            pool.Sort((a, b) => string.Compare(a.characterID, b.characterID, System.StringComparison.OrdinalIgnoreCase));
+            List<string> pool = VillaDelChef.Characters.CharacterCatalog.GetIds(entry => entry.selectableAsCustomer &&
+                (reservedIds == null || !reservedIds.Contains(entry.id)));
+            pool.Sort(System.StringComparer.OrdinalIgnoreCase);
             return pool;
         }
 
-        private static CharacterSO TakeAmbientShopper(List<CharacterSO> pool, HashSet<string> usedIds, string preferredId)
+        private static CharacterSO TakeAmbientShopper(List<string> pool, HashSet<string> usedIds, string preferredId)
         {
             if (pool == null || pool.Count == 0) return null;
             if (usedIds == null) usedIds = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
 
-            CharacterSO chosen = null;
-            if (!string.IsNullOrEmpty(preferredId))
+            var orden = new List<string>(pool);
+            int preferido = string.IsNullOrEmpty(preferredId) ? -1
+                : orden.FindIndex(id => string.Equals(id, preferredId, System.StringComparison.OrdinalIgnoreCase));
+            if (preferido > 0)
             {
-                foreach (CharacterSO candidate in pool)
-                {
-                    if (candidate == null || usedIds.Contains(candidate.characterID)) continue;
-                    if (string.Equals(candidate.characterID, preferredId, System.StringComparison.OrdinalIgnoreCase))
-                    {
-                        chosen = candidate;
-                        break;
-                    }
-                }
+                string id = orden[preferido];
+                orden.RemoveAt(preferido);
+                orden.Insert(0, id);
             }
-            if (chosen == null)
+
+            foreach (string id in orden)
             {
-                foreach (CharacterSO candidate in pool)
+                if (usedIds.Contains(id)) continue;
+                CharacterSO chosen = VillaDelChef.Characters.CharacterCatalog.Load(id);
+                if (!IsEligibleAmbientShopper(chosen, null))
                 {
-                    if (candidate == null || usedIds.Contains(candidate.characterID)) continue;
-                    chosen = candidate;
-                    break;
+                    VillaDelChef.Characters.CharacterCatalog.Release(id);
+                    pool.Remove(id);
+                    continue;
                 }
+                usedIds.Add(chosen.characterID);
+                return chosen;
             }
-            if (chosen != null) usedIds.Add(chosen.characterID);
-            return chosen;
+            return null;
         }
 
         /// <summary>
@@ -1303,7 +1314,7 @@ namespace VillaDelChef.NPC
 
             NPCSO merchantData = merchantNpc != null ? merchantNpc.npcData : ResolveNpcData(npcID);
             HashSet<string> reservedIds = BuildReservedAmbientShopperIds(merchantData);
-            List<CharacterSO> pool = GetEligibleAmbientShopperPool(reservedIds);
+            List<string> pool = GetEligibleAmbientShopperPool(reservedIds);
             HashSet<string> usedIds = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
 
             List<GameObject> bakedShoppers = new List<GameObject>();
@@ -1538,8 +1549,8 @@ namespace VillaDelChef.NPC
                     : null;
                 if (charSO == null)
                 {
-                    CharacterSO[] allChars = Resources.LoadAll<CharacterSO>("Characters");
-                    if (allChars != null && allChars.Length > 0) charSO = allChars[0];
+                    var allIds = VillaDelChef.Characters.CharacterCatalog.GetIds(VillaDelChef.Characters.CharacterFilter.All);
+                    if (allIds.Count > 0) charSO = VillaDelChef.Characters.CharacterCatalog.Load(allIds[0]);
                 }
                 if (charSO != null) appearance.ApplyCharacter(charSO, CharacterOutfit.ChefWhite);
                 if (playerObj.GetComponent<PlayerController>() == null)
@@ -1615,15 +1626,19 @@ namespace VillaDelChef.NPC
             if (shopCameraController == null) shopCameraController = CameraController2D.Instance;
             if (shopCameraController == null) shopCameraController = mainCamera.gameObject.AddComponent<CameraController2D>();
             shopCameraController.targetCamera = mainCamera;
+            // fuera de los muros todo es negro, igual que en el restaurante
+            mainCamera.clearFlags = CameraClearFlags.SolidColor;
+            mainCamera.backgroundColor = Color.black;
 
             if (interiorDatosActivos != null)
             {
                 float anchoMundo = interiorDatosActivos.anchoPx / InteriorLocalCatalogo.PxPorCasilla;
                 float altoMundo = interiorDatosActivos.altoPx / InteriorLocalCatalogo.PxPorCasilla;
-                float zoom = Mathf.Min(altoMundo * 0.5f, 7.2f); // los salones grandes se recorren con la camara siguiendo al jugador
+                const float margenCartel = 1f; // aire arriba para que el cartel no tape el muro
+                float zoom = Mathf.Min((altoMundo + margenCartel) * 0.5f, 7.2f); // los salones grandes se recorren con la camara siguiendo al jugador
                 mainCamera.orthographic = true;
                 mainCamera.orthographicSize = zoom;
-                shopCameraController.SetupInteriorCamera(new Vector2(0f, -altoMundo), new Vector2(anchoMundo, 0f), zoom);
+                shopCameraController.SetupInteriorCamera(new Vector2(0f, -altoMundo), new Vector2(anchoMundo, margenCartel), zoom);
                 shopCameraController.followOffset = Vector2.zero;
             }
             else
@@ -1667,6 +1682,8 @@ namespace VillaDelChef.NPC
             {
                 bImg.sprite = woodSprite;
                 bImg.type = Image.Type.Sliced;
+                bImg.color = VillaDelChef.UI.Casino.CasinoUICommon.MaderaOscura; // letras claras sobre madera oscura
+                bImg.pixelsPerUnitMultiplier = 6f; // marco delgado: el cartel mide solo 62 de alto
             }
             else
             {
@@ -1683,7 +1700,7 @@ namespace VillaDelChef.NPC
 
             Text titleTxt = titleTextGO.GetComponent<Text>();
             titleBannerText = titleTxt;
-            titleTxt.text = $"🏪 {ObtenerNombreBannerActual().ToUpper()}";
+            titleTxt.text = ObtenerNombreBannerActual().ToUpper();
             titleTxt.alignment = TextAnchor.MiddleCenter;
             UIFontHelper.ApplyCozyStyle(titleTxt, 22, new Color(0.98f, 0.94f, 0.85f), true);
 
@@ -1892,45 +1909,6 @@ namespace VillaDelChef.NPC
             }
 #endif
             return sp;
-        }
-    }
-
-    /// <summary>
-    /// Interacción al tocar el mostrador principal
-    /// </summary>
-    public class ShopCounterInteraction : MonoBehaviour, IInteractable
-    {
-        public ShopInteriorController controller;
-        public string InteractionPrompt => "🏪 Atender en Mostrador\n[Tocar para Comprar]";
-        public bool CanInteract => true;
-
-        public void Interact()
-        {
-            if (controller != null) controller.OpenTrade();
-        }
-    }
-
-    /// <summary>
-    /// Disparador en la puerta de salida para regresar a la villa exterior
-    /// </summary>
-    public class ShopExitDoorTrigger : MonoBehaviour, IInteractable
-    {
-        public string InteractionPrompt => "🚪 Salir a la Villa\n[Tocar]";
-        public bool CanInteract => true;
-
-        public void Interact()
-        {
-            if (VendorUI.Instance is var vendorUIRef && vendorUIRef != null) vendorUIRef.Close();
-            if (MarketUI.Instance is var marketUIRef && marketUIRef != null) marketUIRef.Close();
-            ShopTransitionManager.ExitShop();
-        }
-
-        private void OnTriggerEnter2D(Collider2D col)
-        {
-            if (col != null && col.CompareTag("Player"))
-            {
-                Interact();
-            }
         }
     }
 }

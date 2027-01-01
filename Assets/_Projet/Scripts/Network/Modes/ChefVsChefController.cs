@@ -33,13 +33,11 @@ namespace VillaDelChef.Network.Modes
         private const float EsperaFinalRival = 4f;
 
         /// <summary>
-        /// DIRECTIVA EXPRESA DEL USUARIO:
-        /// "cuando sea un vs la idea es que sea un modo de atender clientes en si el que venda mas gana en eso
-        /// pero ese vs no se podra implementar hasta que la jugabilidad del juego sea 100% coherente en si porfavor"
-        /// El modo VS está condicionado a la certificación total de coherencia de la jugabilidad base.
+        /// Decisión del dueño 2026-12-27: el VS se abre con el multijugador al nivel 5 (reemplaza el bloqueo de R35).
+        /// CanPlaytestVs solo permite probarlo antes de ese nivel en desarrollo.
         /// </summary>
         public static bool CanPlaytestVs => Application.isEditor || Debug.isDebugBuild || PedidoPorArgumento;
-        // Permite probar el VS en el ejecutable sin abrirlo al público: VillaDelChef.exe -probar-vs
+        // Permite probar el VS en el ejecutable antes del nivel 5: VillaDelChef.exe -probar-vs
         private static bool PedidoPorArgumento =>
             !Application.isMobilePlatform && Array.IndexOf(System.Environment.GetCommandLineArgs(), "-probar-vs") >= 0;
         private static bool qaPlaytestUnlockEnabled;
@@ -48,8 +46,8 @@ namespace VillaDelChef.Network.Modes
             get => CanPlaytestVs && qaPlaytestUnlockEnabled;
             set => qaPlaytestUnlockEnabled = value && CanPlaytestVs;
         }
-        public static bool IsVsModeUnlocked => QaPlaytestUnlockEnabled;
-        public const string VsLockedReason = "El modo competitivo VS (Batalla de Ventas) requiere certificación 100% de la jugabilidad base antes de su habilitación.";
+        public static bool IsVsModeUnlocked => QaPlaytestUnlockEnabled || VillaDelChef.Core.MultijugadorAcceso.Permitido(out _);
+        public static string VsLockedReason => VillaDelChef.Core.MultijugadorAcceso.Permitido(out string motivo) ? string.Empty : motivo;
 
         public static ChefVsChefController Instance { get; private set; }
 

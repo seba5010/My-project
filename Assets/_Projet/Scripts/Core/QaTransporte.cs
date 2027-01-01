@@ -10,9 +10,11 @@ using VillaDelChef.Casino;
 using VillaDelChef.Economy;
 using VillaDelChef.Managers;
 using VillaDelChef.NPC;
+using VillaDelChef.Pool;
 using VillaDelChef.Save;
 using VillaDelChef.UI;
 using VillaDelChef.UI.Casino;
+using VillaDelChef.UI.Pool;
 using VillaDelChef.URBAN;
 using VillaDelChef.URBAN.Interiores;
 
@@ -34,7 +36,7 @@ namespace VillaDelChef.Core
             void Foto(string nombre)
             {
                 if (string.IsNullOrEmpty(dir)) return;
-                ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"transp_{fotoIdx++:00}_{nombre}.png"));
+                QaCaptura.Guardar(Path.Combine(dir, $"transp_{fotoIdx++:00}_{nombre}.png"));
             }
 
             void Registrar(string paso, bool ok, string motivo = "")
@@ -74,6 +76,8 @@ namespace VillaDelChef.Core
                 Registrar("trafico", okPaso, motivoPaso);
             }
             else Registrar("trafico", false, "tiempo total agotado");
+
+            yield return QaNuevos.PasoBicicletaScooter(dir);
 
             // b. taxi_telefono
             if (Time.realtimeSinceStartup - inicioTotal < TiempoMaximoTotal)
@@ -147,7 +151,23 @@ namespace VillaDelChef.Core
             }
             else Registrar("casino", false, "tiempo total agotado");
 
-            Debug.Log($"[QA transporte] RESUMEN {pasosOk} de 10");
+            // k. pool
+            if (Time.realtimeSinceStartup - inicioTotal < TiempoMaximoTotal)
+            {
+                yield return PasoPool(player, Foto, (ok, m) => { okPaso = ok; motivoPaso = m; });
+                Registrar("pool", okPaso, motivoPaso);
+            }
+            else Registrar("pool", false, "tiempo total agotado");
+
+            // l. hotel_viento
+            if (Time.realtimeSinceStartup - inicioTotal < TiempoMaximoTotal)
+            {
+                yield return PasoHotelViento(player, Foto, (ok, m) => { okPaso = ok; motivoPaso = m; });
+                Registrar("hotel_viento", okPaso, motivoPaso);
+            }
+            else Registrar("hotel_viento", false, "tiempo total agotado");
+
+            Debug.Log($"[QA transporte] RESUMEN {pasosOk} de 12");
         }
 
         private static IEnumerator PasoTrafico(GameObject player, Action<string> foto, Action<bool, string> fin)
@@ -629,13 +649,13 @@ namespace VillaDelChef.Core
                         string[] candidatos = pasoIdRaw.Split('|');
                         for (int c = 0; c < candidatos.Length; c++)
                         {
-                            pasoGo = GameObject.Find($"InteriorLocal/Pasos/Paso_{candidatos[c]}");
+                            pasoGo = BuscarPaso(candidatos[c]);
                             if (pasoGo != null) { pasoId = candidatos[c]; break; }
                         }
                     }
                     else
                     {
-                        pasoGo = GameObject.Find($"InteriorLocal/Pasos/Paso_{pasoId}");
+                        pasoGo = BuscarPaso(pasoId);
                     }
                     InteriorLocalInteraccion interaccion = pasoGo != null ? pasoGo.GetComponent<InteriorLocalInteraccion>() : null;
                     if (interaccion == null)
@@ -708,6 +728,11 @@ namespace VillaDelChef.Core
                 resultado(false, Vector3.zero, $"puerta de {id} no encontrada");
                 yield break;
             }
+            if (!string.IsNullOrEmpty(dest.InteriorId) && puerta.shopID != dest.InteriorId)
+            {
+                resultado(false, Vector3.zero, $"la guia de {id} lleva a '{puerta.shopID}' y no a '{dest.InteriorId}'");
+                yield break;
+            }
 
             Vector3 posPuerta = puerta.transform.position;
             string shopIdPuerta = puerta.shopID;
@@ -728,6 +753,10 @@ namespace VillaDelChef.Core
 
             if (SceneManager.GetActiveScene().name == ShopTransitionManager.ShopInteriorSceneName)
             {
+                // la carga puede durar mas que la espera fija: seguir solo cuando el interior ya esta armado
+                float limArmado = Time.realtimeSinceStartup + 8f;
+                while (GameObject.Find("InteriorLocal") == null && Time.realtimeSinceStartup < limArmado)
+                    yield return null;
                 resultado(true, posPuerta, "");
                 yield break;
             }
@@ -753,9 +782,9 @@ namespace VillaDelChef.Core
             GameObject player = ResolverJugador(null);
             if (salida != null && player != null)
             {
-                player.transform.position = salida.transform.position + Vector3.up * 2f;
-                yield return null;
-                player.transform.position = salida.transform.position;
+                CiudadSeccionLoader.MoverCuerpo(player.transform, salida.transform.position + Vector3.up * 2f);
+                yield return new WaitForSecondsRealtime(0.1f);
+                CiudadSeccionLoader.MoverCuerpo(player.transform, salida.transform.position);
                 float limSalidaTrigger = Time.realtimeSinceStartup + 2f;
                 while (SceneManager.GetActiveScene().name == ShopTransitionManager.ShopInteriorSceneName &&
                        Time.realtimeSinceStartup < limSalidaTrigger)
@@ -934,7 +963,8 @@ namespace VillaDelChef.Core
             yield return new WaitForSecondsRealtime(0.4f);
 
             int coinsAntes = EconomyManager.Instance != null ? EconomyManager.Instance.Coins : 0;
-            int ganadoAntes = CasinoLimites.Actual.GanadoHoy;
+            int netoAntes = CasinoLimites.Actual.NetoHoy;
+            int gastadoAntes = CasinoLimites.Actual.GastadoHoy;
 
             // 1. Tragamonedas: 3 giros de 500
             InteriorLocalInteraccion.EjecutarAccion("tragamonedas", "casino_peso_perdido");
@@ -1003,16 +1033,234 @@ namespace VillaDelChef.Core
             if (JuntaYGanaUI.Activa != null) JuntaYGanaUI.Activa.Cerrar();
             yield return new WaitForSecondsRealtime(0.25f);
 
+            // 3. Súper Pichanga en modo gratis: apuesta a 3 equipos, lanza, foto en juego y foto con anillo corriendo
+            InteriorLocalInteraccion.EjecutarAccion("pichanga", "casino_peso_perdido");
+            yield return new WaitForSecondsRealtime(0.25f);
+            if (SuperPichangaUI.Activa == null)
+            {
+                fin(false, "no abrio SuperPichangaUI");
+                yield break;
+            }
+
+            SuperPichangaUI.Activa.ActivarModoGratis(true);
+            SuperPichangaUI.Activa.ApostarEquipo(0);
+            SuperPichangaUI.Activa.ApostarEquipo(2);
+            SuperPichangaUI.Activa.ApostarEquipo(5);
+            SuperPichangaUI.Activa.LanzarConCargaParaQa(0.85f);
+            yield return new WaitForSecondsRealtime(0.55f);
+            foto("casino_5_pichanga");
+
+            float limAnillo = Time.realtimeSinceStartup + 28f;
+            while (SuperPichangaUI.Activa != null && !SuperPichangaUI.Activa.EstaCorriendoAnillo && Time.realtimeSinceStartup < limAnillo)
+            {
+                if (SuperPichangaUI.Activa.Fisica != null && SuperPichangaUI.Activa.Fisica.EnSalida && !SuperPichangaUI.Activa.Fisica.Terminada)
+                    SuperPichangaUI.Activa.LanzarConCargaParaQa(0.85f);
+                yield return null;
+            }
+            yield return new WaitForSecondsRealtime(0.35f);
+            foto("casino_6_anillo");
+            if (SuperPichangaUI.Activa != null) SuperPichangaUI.Activa.Cerrar();
+            yield return new WaitForSecondsRealtime(0.25f);
+
             int coinsDespues = EconomyManager.Instance != null ? EconomyManager.Instance.Coins : 0;
-            int ganadoEnPrueba = CasinoLimites.Actual.GanadoHoy - ganadoAntes;
-            int esperado = coinsAntes - 1500 + ganadoEnPrueba;
+            // un bono puede ocupar los giros siguientes: se compara contra lo que anoto el casino
+            int esperado = coinsAntes + CasinoLimites.Actual.NetoHoy - netoAntes;
+            bool aposto = CasinoLimites.Actual.GastadoHoy > gastadoAntes;
 
             yield return SalirACalleYVerificar(posPuerta, "EXT-CASINO", (okSal, mSal) =>
             {
                 if (!okSal) fin(false, mSal);
+                else if (!aposto) fin(false, "ningun giro cobro la apuesta");
                 else if (coinsDespues != esperado) fin(false, $"plata final {coinsDespues} != esperada {esperado}");
                 else fin(true, "");
             });
+        }
+
+        private static IEnumerator PasoPool(GameObject player, Action<string> foto, Action<bool, string> fin)
+        {
+            FijarHora(14, 0);
+            var dest = GuiaCiudad.BuscarDestino("EXT-POOL");
+            Vector2 posPool = dest != null ? dest.PuertaMundo : new Vector2(10.5f, 99f);
+            yield return MoverYEsperarSeccion(player, posPool);
+
+            ShopDoorTrigger puerta = BuscarPuertaMasCercana(posPool, 16f);
+            if (puerta == null)
+            {
+                fin(false, "puerta de EXT-POOL no encontrada");
+                yield break;
+            }
+
+            Vector3 posPuerta = puerta.transform.position;
+            puerta.Interact();
+
+            float limEntrada = Time.realtimeSinceStartup + 10f;
+            while (SceneManager.GetActiveScene().name != ShopTransitionManager.ShopInteriorSceneName &&
+                   Time.realtimeSinceStartup < limEntrada)
+            {
+                yield return null;
+            }
+
+            if (SceneManager.GetActiveScene().name != ShopTransitionManager.ShopInteriorSceneName)
+            {
+                fin(false, "no entro a EXT-POOL");
+                yield break;
+            }
+
+            yield return new WaitForSecondsRealtime(0.4f);
+            foto("pool_1_sala");
+
+            int coinsAntes = EconomyManager.Instance != null ? EconomyManager.Instance.Coins : 0;
+            string tempDir = Path.Combine(QaLaunchOptions.Arg("-qaDir"), "pool_qa");
+            Directory.CreateDirectory(tempDir);
+            PoolRegistro.UsarParaPruebas(new PoolRegistro(Path.Combine(tempDir, "pool.json")));
+
+            string errorPaso = "";
+            try
+            {
+                InteriorLocalInteraccion.EjecutarAccion("pool", "pool_taco");
+                yield return new WaitForSecondsRealtime(0.25f);
+                if (PoolUI.Activa == null)
+                {
+                    errorPaso = "no abrio PoolUI";
+                }
+                else
+                {
+                    foto("pool_2_pago");
+                    yield return null;
+
+                    if (PoolUI.Activa.TienePanelPagoAbierto && !PoolUI.Activa.PagarIngresoParaQa())
+                    {
+                        errorPaso = "fallo pago de ingreso en PoolUI";
+                    }
+                    else
+                    {
+                        PoolUI.Activa.ElegirApuestaBotParaQa(2000);
+                        yield return null;
+                        foto("pool_apuesta");
+
+                        PoolUI.Activa.IniciarPractica();
+                        yield return new WaitForSecondsRealtime(0.2f);
+                        PoolUI.Activa.LanzarSaqueParaQa(0.85f);
+                        yield return new WaitForSecondsRealtime(0.45f);
+                        foto("pool_3_mesa");
+
+                        float limTiro = Time.realtimeSinceStartup + 15f;
+                        while (PoolUI.Activa != null && PoolUI.Activa.SimulandoTiro && Time.realtimeSinceStartup < limTiro)
+                            yield return null;
+
+                        yield return new WaitForSecondsRealtime(0.25f);
+                        foto("pool_4_final");
+                    }
+
+                    if (PoolUI.Activa != null)
+                        PoolUI.Activa.Cerrar();
+                }
+            }
+            finally
+            {
+                PoolRegistro.UsarParaPruebas(null);
+                if (EconomyManager.Instance != null)
+                    EconomyManager.Instance.RestoreCoinsSnapshot(coinsAntes);
+                try { if (Directory.Exists(tempDir)) Directory.Delete(tempDir, true); } catch (Exception) { }
+            }
+
+            if (!string.IsNullOrEmpty(errorPaso))
+            {
+                yield return SalirACalleYVerificar(posPuerta, "EXT-POOL", (_, __) => { });
+                fin(false, errorPaso);
+                yield break;
+            }
+
+            yield return SalirACalleYVerificar(posPuerta, "EXT-POOL", fin);
+        }
+
+        private static IEnumerator PasoHotelViento(GameObject player, Action<string> foto, Action<bool, string> fin)
+        {
+            FijarHora(14, 0);
+            bool entro = false;
+            Vector3 posPuerta = Vector3.zero;
+            string motivoEntrada = "";
+            yield return EntrarALocalConDiagnostico(player, "VIC-024", (ok, pos, m) =>
+            {
+                entro = ok;
+                posPuerta = pos;
+                motivoEntrada = m;
+            });
+
+            if (!entro)
+            {
+                fin(false, motivoEntrada);
+                yield break;
+            }
+
+            yield return new WaitForSecondsRealtime(0.4f);
+            var pasos = new (string pasoId, string esperado, string nombreFoto)[]
+            {
+                ("ascensor", "hotel_viento_p2", "hotel_viento_p2"),
+                ("pieza201", "hotel_viento_pieza201", "hotel_viento_201"),
+                ("puerta", "hotel_viento_p2", null),
+                ("pieza202", "hotel_viento_pieza202", "hotel_viento_202"),
+                ("puerta", "hotel_viento_p2", null),
+                ("ascensor", "hotel_viento", null)
+            };
+
+            var errores = new List<string>();
+            for (int i = 0; i < pasos.Length; i++)
+            {
+                string pasoId = pasos[i].pasoId;
+                string esperado = pasos[i].esperado;
+                string nombreFoto = pasos[i].nombreFoto;
+
+                GameObject pasoGo = BuscarPaso(pasoId);
+                InteriorLocalInteraccion inter = pasoGo != null ? pasoGo.GetComponent<InteriorLocalInteraccion>() : null;
+                if (inter == null)
+                {
+                    errores.Add($"VIC-024 paso '{pasoId}' no encontrado");
+                    break;
+                }
+
+                player = ResolverJugador(null);
+                if (player != null)
+                {
+                    player.transform.position = new Vector3(pasoGo.transform.position.x, pasoGo.transform.position.y, player.transform.position.z);
+                    var rb = player.GetComponent<Rigidbody2D>();
+                    if (rb != null) rb.linearVelocity = Vector2.zero;
+                }
+                yield return null;
+
+                inter.Interact();
+
+                float limTrans = Time.realtimeSinceStartup + 5f;
+                while (ShopInteriorController.TransicionPasoEnCurso && Time.realtimeSinceStartup < limTrans)
+                    yield return null;
+
+                yield return new WaitForSecondsRealtime(0.4f);
+                if (!string.IsNullOrEmpty(nombreFoto))
+                    foto(nombreFoto);
+
+                var ctrl = UnityEngine.Object.FindAnyObjectByType<ShopInteriorController>(FindObjectsInactive.Exclude);
+                string actualId = ctrl != null ? ctrl.InteriorActualId : string.Empty;
+                if (!string.Equals(actualId, esperado, StringComparison.OrdinalIgnoreCase))
+                    errores.Add($"VIC-024 paso '{pasoId}': esperaba '{esperado}' pero mostró '{actualId}'");
+            }
+
+            yield return SalirACalleYVerificar(posPuerta, "VIC-024", (okSal, mSal) =>
+            {
+                if (!okSal) errores.Add(mSal);
+            });
+
+            if (errores.Count > 0) fin(false, string.Join("; ", errores));
+            else fin(true, "");
+        }
+
+        // InteriorLocal / Interior_{id} / Pasos / Paso_{id}
+        private static GameObject BuscarPaso(string pasoId)
+        {
+            GameObject raiz = GameObject.Find("InteriorLocal");
+            if (raiz == null) return null;
+            foreach (InteriorLocalInteraccion paso in raiz.GetComponentsInChildren<InteriorLocalInteraccion>())
+                if (paso.name == "Paso_" + pasoId) return paso.gameObject;
+            return null;
         }
 
         private static IEnumerator MoverYEsperarSeccion(GameObject player, Vector2 destino)
@@ -1024,9 +1272,7 @@ namespace VillaDelChef.Core
             player = ResolverJugador(player);
             if (player != null)
             {
-                player.transform.position = new Vector3(destino.x, destino.y, player.transform.position.z);
-                var rb = player.GetComponent<Rigidbody2D>();
-                if (rb != null) rb.linearVelocity = Vector2.zero;
+                CiudadSeccionLoader.MoverCuerpo(player.transform, destino);
             }
             yield return new WaitForSecondsRealtime(0.35f);
 

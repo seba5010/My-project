@@ -195,6 +195,48 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
+        public void RedVial_LasRutasNoPasanPorCallesQueNoExisten()
+        {
+            Assert.IsFalse(RedVialCiudad.EstaEnCalzada(new Vector2(-20f, 140f)), "Infante no sigue al norte de Yungay.");
+            Assert.IsFalse(RedVialCiudad.EstaEnCalzada(new Vector2(0f, 163f)), "Carrera Pinto se corta entre Infante y San Martín.");
+            Assert.IsFalse(RedVialCiudad.EstaEnCalzada(new Vector2(150f, 163f)), "Carrera Pinto se corta al oriente de Prat.");
+            Assert.IsTrue(RedVialCiudad.EstaEnCalzada(new Vector2(-20f, 60f)));
+            Assert.IsTrue(RedVialCiudad.EstaEnCalzada(new Vector2(60f, 163f)));
+
+            var vx = RedVialCiudad.EjesVerticalesOrdenados;
+            var hy = RedVialCiudad.EjesHorizontalesOrdenados;
+            var ruta = new List<Vector2>(24);
+            for (int a = 0; a < vx.Count * hy.Count; a++)
+            {
+                for (int b = 0; b < vx.Count * hy.Count; b++)
+                {
+                    if (a == b) continue;
+                    var desde = new Vector2(vx[a % vx.Count], hy[a / vx.Count]);
+                    var hasta = new Vector2(vx[b % vx.Count], hy[b / vx.Count]);
+                    RedVialCiudad.CalcularRuta(desde, hasta, ruta);
+                    for (int i = 1; i < ruta.Count; i++)
+                    {
+                        int pasos = Mathf.CeilToInt(Vector2.Distance(ruta[i - 1], ruta[i]));
+                        for (int p = 0; p <= pasos; p++)
+                        {
+                            Vector2 punto = Vector2.Lerp(ruta[i - 1], ruta[i], pasos == 0 ? 0f : p / (float)pasos);
+                            Assert.IsTrue(RedVialCiudad.EstaEnCalzada(punto), $"El auto sale de la calle en {punto} ({desde} -> {hasta}).");
+                        }
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void SalidaDelRestaurante_QuedaDelanteDeSuPuertaYFueraDeLaCalle()
+        {
+            Vector2 llegada = VillaDelChef.NPC.ShopTransitionManager.DefaultCityRestaurantSpawn;
+            Assert.IsFalse(RedVialCiudad.EstaEnCalzada(llegada));
+            Vector2 puerta = GuiaCiudad.BuscarDestino(GuiaCiudad.IdRestaurante).PuertaMundo;
+            Assert.Less(Vector2.Distance(llegada, puerta), 0.5f);
+        }
+
+        [Test]
         public void RutasColectivosYTaxi_SinContramanoNiGiroEnU()
         {
             var ruta = new List<Vector2>(24);
@@ -370,7 +412,7 @@ namespace VillaDelChef.EditorTests
             var textos = new List<string>
             {
                 FastTravelStop.TutorialLockedMessage,
-                "Hacer parar el colectivo ($1.000)",
+                "Hacer parar el coleto ($1.000)",
                 "Subir al taxi ($3.000)",
                 "Llamando a la central...",
                 "Radiotaxi, buenas, ¿a dónde lo llevamos?",
@@ -457,25 +499,25 @@ namespace VillaDelChef.EditorTests
 
             Assert.AreEqual("El terminal cerró. Abre a las 06:00.", SalidasTerminal.AvisoTerminalCerrado);
             Assert.AreEqual(
-                "Buenas. El bus sale a $3.500, pero hoy no hay salidas: el río creció y rompió el puente.",
+                "Buenas. El bus sale a $3.500, pero no hay salidas: el río cortó el puente de Pelícana y no se puede llegar a La Serena.",
                 SalidasTerminal.TextoParaRol("boletera", false));
             Assert.AreEqual(
-                "Todavía nada, el puente sigue cortado. Cuando lo arreglen le vendo su pasaje al tiro.",
+                "Todavía nada, el puente de Pelícana sigue cortado. Apenas habiliten la pasada a La Serena le vendo su pasaje al tiro.",
                 SalidasTerminal.TextoParaRol("boletera", true));
             Assert.AreEqual(
-                "Aquí estoy, con el bus parado. El río se llevó un pedazo del puente y no pasa nadie.",
+                "Aquí estoy, con el bus parado. El río se llevó un pedazo del puente de Pelícana y no pasa nadie hacia La Serena.",
                 SalidasTerminal.TextoParaRol("chofer_bus"));
             Assert.AreEqual(
-                "El colectivo sale a $5.000 por persona, pero con el puente roto no puedo ir a ninguna parte.",
+                "El colectivo a La Serena sale a $5.000 por persona, pero con el puente de Pelícana roto no podemos llegar para allá.",
                 SalidasTerminal.TextoParaRol("chofer_colectivo"));
             Assert.AreEqual(
-                "El terminal está abierto, pero no hay viajes. El puente está cortado por la crecida del río.",
+                "El terminal está abierto, pero no hay viajes. El puente de Pelícana quedó cortado por la crecida del río y el camino a La Serena está cerrado.",
                 SalidasTerminal.TextoParaRol("guardia"));
             Assert.AreEqual(
-                "Llevo toda la mañana esperando. Dicen que van a demorar harto en arreglar el puente.",
+                "Llevo toda la mañana esperando. Dicen que van a demorar harto en arreglar el puente de Pelícana para poder ir a La Serena.",
                 SalidasTerminal.TextoParaRol("pasajera"));
             Assert.AreEqual(
-                "Mejor me vuelvo caminando a la plaza y me tomo un cafecito.",
+                "Con el puente de Pelícana cortado no se llega a La Serena. Mejor me vuelvo caminando a la plaza y me tomo un cafecito.",
                 SalidasTerminal.TextoParaRol("pasajero"));
         }
 

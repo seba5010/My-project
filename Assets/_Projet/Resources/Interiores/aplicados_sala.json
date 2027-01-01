@@ -1,0 +1,279 @@
+{
+  "id": "aplicados_sala",
+  "nombre": "Colegio Los Aplicados: sala de clases",
+  "anchoPx": 672,
+  "altoPx": 496,
+  "fondo": "Interiores/aplicados_sala_fondo",
+  "entradaX": 96,
+  "entradaY": 40,
+  "salida": {
+    "x": 0,
+    "y": 496,
+    "ancho": 0,
+    "alto": 0
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 340,
+      "ancho": 672,
+      "alto": 156
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 496
+    },
+    {
+      "x": 664,
+      "y": 0,
+      "ancho": 8,
+      "alto": 496
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 72,
+      "alto": 18
+    },
+    {
+      "x": 120,
+      "y": 0,
+      "ancho": 552,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/aplicados_sala_escritorio",
+      "x": 356,
+      "pieY": 264,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 123,
+        "alto": 28
+      }
+    },
+    {
+      "sprite": "Interiores/aplicados_sala_planetario",
+      "x": 206,
+      "pieY": 258,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 28,
+        "y": 0,
+        "ancho": 37,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/aplicados_sala_planta",
+      "x": 566,
+      "pieY": 286,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 40,
+        "y": 0,
+        "ancho": 25,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/aplicados_sala_basureros",
+      "x": 14,
+      "pieY": 298,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 52,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/aplicados_sala_mesa0",
+      "x": 44,
+      "pieY": 182,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 99,
+        "alto": 38
+      }
+    },
+    {
+      "sprite": "Interiores/aplicados_sala_mesa5",
+      "x": 194,
+      "pieY": 182,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 99,
+        "alto": 38
+      }
+    },
+    {
+      "sprite": "Interiores/aplicados_sala_mesa4",
+      "x": 344,
+      "pieY": 182,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 99,
+        "alto": 38
+      }
+    },
+    {
+      "sprite": "Interiores/aplicados_sala_mesa3",
+      "x": 494,
+      "pieY": 182,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 99,
+        "alto": 38
+      }
+    },
+    {
+      "sprite": "Interiores/aplicados_sala_mesa3",
+      "x": 44,
+      "pieY": 100,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 99,
+        "alto": 38
+      }
+    },
+    {
+      "sprite": "Interiores/aplicados_sala_mesa2",
+      "x": 194,
+      "pieY": 100,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 99,
+        "alto": 38
+      }
+    },
+    {
+      "sprite": "Interiores/aplicados_sala_mesa1",
+      "x": 344,
+      "pieY": 100,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 99,
+        "alto": 38
+      }
+    },
+    {
+      "sprite": "Interiores/aplicados_sala_mesa0",
+      "x": 494,
+      "pieY": 100,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 99,
+        "alto": 38
+      }
+    },
+    {
+      "sprite": "Interiores/aplicados_sala_mesa0",
+      "x": 194,
+      "pieY": 18,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 99,
+        "alto": 38
+      }
+    },
+    {
+      "sprite": "Interiores/aplicados_sala_mesa5",
+      "x": 344,
+      "pieY": 18,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 99,
+        "alto": 38
+      }
+    },
+    {
+      "sprite": "Interiores/aplicados_sala_mesa4",
+      "x": 494,
+      "pieY": 18,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 99,
+        "alto": 38
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "profesora_basica",
+      "x": 426,
+      "pieY": 314,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "profe",
+      "x": 426,
+      "y": 252,
+      "radio": 36,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Ocho planetas, y ustedes todavía no encuentran el lápiz."
+    },
+    {
+      "id": "planetario",
+      "x": 252,
+      "y": 246,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "El sol es una pelota de plumavit. Marte lo pintaron con salsa de tomate."
+    },
+    {
+      "id": "mural",
+      "x": 222,
+      "y": 330,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "El mural del curso: hay un planeta de más. Nadie confiesa."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "puerta",
+      "x": 96,
+      "y": 16,
+      "radio": 24,
+      "destino": "@volver",
+      "destinoPaso": "",
+      "texto": "Salir de la sala",
+      "llegadaX": 96,
+      "llegadaY": 40
+    }
+  ]
+}

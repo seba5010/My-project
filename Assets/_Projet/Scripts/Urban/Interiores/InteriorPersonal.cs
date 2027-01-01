@@ -43,6 +43,8 @@ namespace VillaDelChef.URBAN.Interiores
         private float finTrabajo;
         private int ultimoCuadro = -1;
 
+        public static void VaciarCache() => CacheCuadros.Clear();
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {

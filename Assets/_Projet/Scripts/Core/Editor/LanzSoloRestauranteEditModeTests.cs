@@ -96,6 +96,7 @@ namespace VillaDelChef.EditorTests
             phone.EnsureUIBuilt();
 
             config = ScriptableObject.CreateInstance<CityAccessConfig>();
+            config.mode = CityAccessMode.Bloqueada; // cada prueba abre lo que necesita
         }
 
         [TearDown]
@@ -154,7 +155,7 @@ namespace VillaDelChef.EditorTests
         {
             CreateCompletedTutorial();
 
-            // Config por defecto: Bloqueada con aviso «Próximamente».
+            // Modo Bloqueada: el interruptor sigue disponible aunque el defecto sea PorNivel 5.
             CityAccessConfig.SetOverrideForTests(config);
 
             var doorGO = new GameObject("Lanz_Test_ExitDoor");

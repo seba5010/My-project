@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 16:15:05Z" end-time="2026-12-29 16:15:10Z" duration="4,8987832">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="3789" result="Passed" start-time="2026-12-29 16:15:05Z" end-time="2026-12-29 16:15:10Z" duration="4.898783" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="5467" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/juego creado/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="3789" result="Passed" start-time="2026-12-29 16:15:05Z" end-time="2026-12-29 16:15:10Z" duration="4.837862" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="20588" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="5468" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="3789" result="Passed" start-time="2026-12-29 16:15:05Z" end-time="2026-12-29 16:15:10Z" duration="4.784011" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="5472" name="Core" fullname="VillaDelChef.Core" runstate="Runnable" testcasecount="625" result="Passed" start-time="2026-12-29 16:15:05Z" end-time="2026-12-29 16:15:10Z" duration="4.717744" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="5475" name="Editor" fullname="VillaDelChef.Core.Editor" runstate="Runnable" testcasecount="608" result="Passed" start-time="2026-12-29 16:15:05Z" end-time="2026-12-29 16:15:10Z" duration="4.683530" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1768" name="VsJunta3EditModeTests" fullname="VillaDelChef.Core.Editor.VsJunta3EditModeTests" classname="VillaDelChef.Core.Editor.VsJunta3EditModeTests" runstate="Runnable" testcasecount="49" result="Passed" start-time="2026-12-29 16:15:05Z" end-time="2026-12-29 16:15:10Z" duration="4.673057" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1790" name="HojasDePelea_CumplenElFormato" fullname="VillaDelChef.Core.Editor.VsJunta3EditModeTests.HojasDePelea_CumplenElFormato" methodname="HojasDePelea_CumplenElFormato" classname="VillaDelChef.Core.Editor.VsJunta3EditModeTests" runstate="Runnable" seed="81168304" result="Passed" start-time="2026-12-29 16:15:05Z" end-time="2026-12-29 16:15:10Z" duration="4.636107" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

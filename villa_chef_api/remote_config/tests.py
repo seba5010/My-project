@@ -12,7 +12,8 @@ class RemoteConfigTests(TestCase):
         resp = self.client.get('/api/v1/config')
         self.assertEqual(resp.status_code, 200, resp.content)
         data = resp.json()
-        self.assertEqual(data['vs_mode_enabled'], False)
+        self.assertEqual(data['vs_mode_enabled'], True)
+        self.assertEqual(data['ciudad_activa'], True)
         self.assertEqual(data['maintenance_message'], '')
         self.assertEqual(data['min_client_version'], '0.1.0')
 
@@ -27,9 +28,12 @@ class RemoteConfigTests(TestCase):
         self.assertEqual(RemoteConfig.objects.count(), 1)
 
     def test_config_respeta_valores_modificados(self):
-        RemoteConfig.objects.create(vs_mode_enabled=True, min_client_version='1.2.3')
+        RemoteConfig.objects.create(
+            vs_mode_enabled=False, ciudad_activa=False, min_client_version='1.2.3'
+        )
         resp = self.client.get('/api/v1/config')
         self.assertEqual(resp.status_code, 200, resp.content)
         data = resp.json()
-        self.assertTrue(data['vs_mode_enabled'])
+        self.assertFalse(data['vs_mode_enabled'])
+        self.assertFalse(data['ciudad_activa'])
         self.assertEqual(data['min_client_version'], '1.2.3')

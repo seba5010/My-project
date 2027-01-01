@@ -80,9 +80,9 @@ namespace VillaDelChef.Managers
                 exitGridPos = new Vector2Int(16, 15);
             }
 
-            // En 05_Vicuna o 04_ShopInterior no se generan comensales de mesa (solo en el restaurante).
+            // En la ciudad (05_Vicuna o Ciudad_Base) o 04_ShopInterior no se generan comensales de mesa (solo en el restaurante).
             string activeScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
-            if (string.Equals(activeScene, VillaDelChef.NPC.ShopTransitionManager.CitySceneName, System.StringComparison.OrdinalIgnoreCase) ||
+            if (VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(activeScene) ||
                 string.Equals(activeScene, VillaDelChef.NPC.ShopTransitionManager.ShopInteriorSceneName, System.StringComparison.OrdinalIgnoreCase))
             {
                 return;

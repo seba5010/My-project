@@ -78,7 +78,7 @@ namespace VillaDelChef.URBAN
                                     : (Resources.Load<Sprite>($"Exterior/{baseName}_night_unlit") is var spriteRef8 && spriteRef8 != null ? spriteRef8
                                     : (Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_unlit") is var spriteRef12 && spriteRef12 != null ? spriteRef12
                                     : (Resources.Load<Sprite>($"Construction/{baseName}_night_unlit") is var spriteRef16 && spriteRef16 != null ? spriteRef16
-                                    : dayFacade))));
+                                    : nightLitFacade != null ? nightLitFacade : dayFacade))));
                 }
             }
 
@@ -104,6 +104,18 @@ namespace VillaDelChef.URBAN
 
         private void Start()
         {
+            UpdateFacadeState();
+        }
+
+        /// <summary>Cambia el dibujo base (por ejemplo, al crecer el restaurante) y lo muestra según la hora actual.</summary>
+        public void CambiarFachada(Sprite dia, Sprite manana, Sprite tarde, Sprite nocheConLuz, Sprite nocheApagada)
+        {
+            dayFacade = dia;
+            dawnFacade = manana;
+            sunsetFacade = tarde;
+            nightLitFacade = nocheConLuz;
+            nightUnlitFacade = nocheApagada;
+            _hasEvaluated = false;
             UpdateFacadeState();
         }
 

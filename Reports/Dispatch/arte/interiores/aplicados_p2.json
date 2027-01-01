@@ -1,0 +1,276 @@
+{
+ "id": "aplicados_p2",
+ "nombre": "Colegio Los Aplicados: segundo piso",
+ "anchoPx": 1024,
+ "altoPx": 432,
+ "fondo": "Interiores/aplicados_p2_fondo",
+ "entradaX": 935,
+ "entradaY": 238,
+ "salida": {
+  "x": 0,
+  "y": 432,
+  "ancho": 0,
+  "alto": 0
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 276,
+   "ancho": 1024,
+   "alto": 156
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 1024,
+   "alto": 176
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 432
+  },
+  {
+   "x": 1016,
+   "y": 0,
+   "ancho": 8,
+   "alto": 432
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/aplicados_p2_baranda",
+   "x": 8,
+   "pieY": 168,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 0,
+    "y": 0,
+    "ancho": 1008,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/aplicados_p2_poste",
+   "x": 6,
+   "pieY": 166,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 8,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/aplicados_p2_poste",
+   "x": 172,
+   "pieY": 166,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 8,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/aplicados_p2_poste",
+   "x": 338,
+   "pieY": 166,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 8,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/aplicados_p2_poste",
+   "x": 504,
+   "pieY": 166,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 8,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/aplicados_p2_poste",
+   "x": 670,
+   "pieY": 166,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 8,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/aplicados_p2_poste",
+   "x": 836,
+   "pieY": 166,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 8,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/aplicados_p2_poste",
+   "x": 1000,
+   "pieY": 166,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 8,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/aplicados_p2_mochilas",
+   "x": 80,
+   "pieY": 262,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 95,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/aplicados_p2_mochilas",
+   "x": 412,
+   "pieY": 262,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 95,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/aplicados_p2_basureros",
+   "x": 762,
+   "pieY": 258,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 52,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/aplicados_p2_planta",
+   "x": 596,
+   "pieY": 260,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 34,
+    "y": 0,
+    "ancho": 24,
+    "alto": 10
+   }
+  }
+ ],
+ "personas": [],
+ "puntos": [
+  {
+   "id": "campana",
+   "x": 425,
+   "y": 266,
+   "radio": 22,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "La campana de bronce. El que la toca antes de hora barre la sala una semana."
+  },
+  {
+   "id": "baranda",
+   "x": 512,
+   "y": 184,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Abajo se armó la pichanga. Desde acá todos son entrenadores."
+  }
+ ],
+ "pasos": [
+  {
+   "id": "sala2",
+   "x": 57,
+   "y": 268,
+   "radio": 26,
+   "destino": "aplicados_sala",
+   "destinoPaso": "puerta",
+   "texto": "Entrar a la sala 2",
+   "llegadaX": 57,
+   "llegadaY": 246
+  },
+  {
+   "id": "sala3",
+   "x": 223,
+   "y": 268,
+   "radio": 26,
+   "destino": "aplicados_sala",
+   "destinoPaso": "puerta",
+   "texto": "Entrar a la sala 3",
+   "llegadaX": 223,
+   "llegadaY": 246
+  },
+  {
+   "id": "sala4",
+   "x": 389,
+   "y": 268,
+   "radio": 26,
+   "destino": "aplicados_sala",
+   "destinoPaso": "puerta",
+   "texto": "Entrar a la sala 4",
+   "llegadaX": 389,
+   "llegadaY": 246
+  },
+  {
+   "id": "sala5",
+   "x": 555,
+   "y": 268,
+   "radio": 26,
+   "destino": "aplicados_sala",
+   "destinoPaso": "puerta",
+   "texto": "Entrar a la sala 5",
+   "llegadaX": 555,
+   "llegadaY": 246
+  },
+  {
+   "id": "sala6",
+   "x": 721,
+   "y": 268,
+   "radio": 26,
+   "destino": "aplicados_sala",
+   "destinoPaso": "puerta",
+   "texto": "Entrar a la sala 6",
+   "llegadaX": 721,
+   "llegadaY": 246
+  },
+  {
+   "id": "escala",
+   "x": 935,
+   "y": 268,
+   "radio": 30,
+   "destino": "colegio_aplicados",
+   "destinoPaso": "escala",
+   "texto": "Bajar al patio",
+   "llegadaX": 935,
+   "llegadaY": 242
+  }
+ ]
+}

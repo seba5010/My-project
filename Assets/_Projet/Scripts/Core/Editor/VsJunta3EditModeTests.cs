@@ -304,6 +304,16 @@ namespace VillaDelChef.Core.Editor
             Assert.Greater(corre.X + 6f, (camina.X + 6f) * 2f);
         }
 
+        [TestCase(CharacterOutfit.Normal, "normal")]
+        [TestCase(CharacterOutfit.ChefWhite, "blanco")]
+        [TestCase(CharacterOutfit.ChefBlack, "negro")]
+        public void HojasDePelea_RespetanVestuario(CharacterOutfit traje, string sufijo)
+        {
+            var ruta = "Characters/Pelea/sebas_" + sufijo;
+            Assert.AreEqual(ruta, HojaPelea.Ruta("sebas", traje));
+            Assert.IsNotNull(Resources.Load<Texture2D>(ruta));
+        }
+
         [Test]
         public void HojasDePelea_CumplenElFormato()
         {
@@ -311,7 +321,7 @@ namespace VillaDelChef.Core.Editor
             Assert.IsNotEmpty(hojas);
             foreach (var hoja in hojas)
             {
-                StringAssert.IsMatch("^[a-z_]+_(negro|blanco)(_paso)?$", hoja.name);
+                StringAssert.IsMatch("^[a-z_]+_(negro|blanco|normal)(_paso)?$", hoja.name);
                 bool paso = hoja.name.EndsWith("_paso");
                 Assert.AreEqual(paso ? 1920 : 1280, hoja.width, hoja.name);
                 Assert.AreEqual(paso ? 320 : 1920, hoja.height, hoja.name);
@@ -629,7 +639,7 @@ namespace VillaDelChef.Core.Editor
             {
                 var ui = uiGo.GetComponent<Junta3UI>();
                 const BindingFlags privados = BindingFlags.Instance | BindingFlags.NonPublic;
-                typeof(Junta3UI).GetMethod("Preparar", privados).Invoke(ui, new object[] { _vs, 12345, true, new Junta3UI.Rival(), false, 0 });
+                typeof(Junta3UI).GetMethod("Preparar", privados).Invoke(ui, new object[] { _vs, 12345, true, new Junta3UI.Rival(), false, 0, null });
 
                 var miMesa = uiGo.transform.Find("MiMesa");
                 var mesaRival = uiGo.transform.Find("MesaRival");

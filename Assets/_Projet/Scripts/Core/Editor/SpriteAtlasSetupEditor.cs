@@ -1,4 +1,5 @@
 #if UNITY_EDITOR
+using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
@@ -21,6 +22,10 @@ namespace VillaDelChef.EditorTools
             ("Atlas_Furniture", "Assets/_Projet/Art/Furniture"),
             ("Atlas_UI", "Assets/_Projet/Art/UI")
         };
+
+        // Encargo 298: estos atlas quedan sin contenido. Empaquetados, un solo sprite cargaba
+        // el atlas completo (personajes: 270 MB; muebles: 56 MB) aunque casi nada se usara.
+        private static readonly HashSet<string> AtlasVacios = new HashSet<string> { "Atlas_Characters", "Atlas_Furniture" };
 
         [MenuItem("Tools/Villa del Chef/Setup Mobile Sprite Atlases (60 FPS)", false, 3)]
         public static void GenerateAllAtlases()
@@ -75,7 +80,7 @@ namespace VillaDelChef.EditorTools
                         if (!string.IsNullOrEmpty(folderGuid))
                         {
                             string atlasFilePath = $"{atlasesDir}/{def.atlasName}.spriteatlasv2";
-                            string atlasYaml = BuildSpriteAtlasV2Yaml(folderGuid);
+                            string atlasYaml = BuildSpriteAtlasV2Yaml(AtlasVacios.Contains(def.atlasName) ? null : folderGuid);
                             File.WriteAllText(atlasFilePath, atlasYaml);
                             atlasesCreated++;
                         }
@@ -105,8 +110,7 @@ SpriteAtlasAsset:
   serializedVersion: 2
   m_MasterAtlas: {fileID: 0}
   m_ImporterData:
-    packables:
-    - {fileID: 102900000, guid: " + targetFolderGuid + @", type: 3}
+    packables:" + (targetFolderGuid == null ? " []" : "\n    - {fileID: 102900000, guid: " + targetFolderGuid + ", type: 3}") + @"
   m_IsVariant: 0
 ";
         }

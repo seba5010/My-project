@@ -1,0 +1,23 @@
+{% extends "panel/base.html" %}
+{% block title %}{{ objeto.titulo_visible }} — Panel Villa del Chef{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h1>{{ objeto.titulo_visible }} {% include "contenido/_estado.html" with o=objeto %}</h1>
+  <p class="muted">Vista previa · {{ objeto.codigo }}</p>
+  {% include "contenido/_vista_previa.html" %}
+  <div class="acciones">
+    {% if objeto.estado == 'publicado' %}
+    <a class="btn btn-primary" href="{% url 'panel:contenido:retirar' tipo objeto.pk %}">RETIRAR</a>
+    {% else %}
+    <a class="btn btn-primary" href="{% url 'panel:contenido:publicar' tipo objeto.pk %}">{% if objeto.estado == 'retirado' %}VOLVER A PUBLICAR{% else %}PUBLICAR{% endif %}</a>
+    {% endif %}
+    <a class="btn btn-secondary" href="{% url 'panel:contenido:editar' tipo objeto.pk %}">Editar</a>
+    <a class="btn btn-secondary" href="{% url 'panel:contenido:inicio' %}">Volver</a>
+  </div>
+</section>
+<section class="card">
+  <h2>Historial</h2>
+  {% include "contenido/_historial.html" with filas=historial %}
+</section>
+{% endblock %}

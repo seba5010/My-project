@@ -7,6 +7,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using VillaDelChef.EditorTools;
+using VillaDelChef.Environment;
 
 namespace VillaDelChef.EditorTests
 {
@@ -341,12 +342,18 @@ namespace VillaDelChef.EditorTests
                         continue;
 
                     // Excluir puestos de artesanía del borde sur (Y=3.6, en su propia franja)
-                    string objName = sr.transform.parent == group ? sr.gameObject.name : sr.transform.parent.name;
-                    if (objName.StartsWith("feria_", StringComparison.OrdinalIgnoreCase))
+                    // y halos/charcos secundarios de faroles o bandadas de palomas sin colisión.
+                    if (sr.gameObject.name == "NightGlow" || sr.gameObject.name == "GroundPuddle")
+                        continue;
+
+                    Transform pieceRoot = sr.transform.parent == group ? sr.transform : sr.transform.parent;
+                    string objName = pieceRoot.name;
+                    if (objName.StartsWith("feria_", StringComparison.OrdinalIgnoreCase) ||
+                        objName.StartsWith("Plaza_palomas_", StringComparison.OrdinalIgnoreCase))
                         continue;
 
                     checkedDecorative++;
-                    Vector2 pos = new Vector2(sr.transform.position.x, sr.transform.position.y);
+                    Vector2 pos = new Vector2(pieceRoot.position.x, pieceRoot.position.y);
 
                     float distMidRing = PlazaCompositionBuilder.DistanceToEllipse(
                         pos, PlazaCompositionBuilder.PlazaV3Center,
@@ -407,6 +414,96 @@ namespace VillaDelChef.EditorTests
                         "No debe usarse sprite con líneas/bordes en cruz en Plaza V3: " + spriteName + " en " + n);
                 }
             }
+        }
+
+        [Test]
+        public void PlazaNueva_TodasLasPiezasDelJson_SinColisionEnSenderos_MemorialYVariantes()
+        {
+            Assert.IsTrue(PlazaCompositionBuilder.HasPlazaNuevaAssets(out PlazaCompositionBuilder.PlazaNuevaData data),
+                "Deben existir plaza_piezas_nuevas.json y los sprites en Art/Environment/PlazaNueva.");
+
+            GameObject memorial = CreateNamedInScene("Memorial_Plaza_Reviewed_Override", new Vector3(42f, 14f, 0f));
+            memorial.AddComponent<SpriteRenderer>();
+
+            GameObject root = PlazaCompositionBuilder.BuildPlazaV3InScene(testScene);
+            Assert.IsNotNull(root);
+
+            // 1. Memorial sigue en (56, 27)
+            Assert.That(memorial.transform.position.x, Is.EqualTo(56f).Within(PosTol));
+            Assert.That(memorial.transform.position.y, Is.EqualTo(27f).Within(PosTol));
+
+            // 2. Nombres únicos y existencia de todas las piezas del json + pileta
+            HashSet<string> nombresUnicos = new HashSet<string>(StringComparer.Ordinal);
+            Dictionary<string, Transform> piezasPorNombre = new Dictionary<string, Transform>(StringComparer.Ordinal);
+            foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
+            {
+                if (t == null || t == root.transform) continue;
+                if (t.name.StartsWith("Plaza_", StringComparison.Ordinal) &&
+                    !t.name.StartsWith("PlazaTile_", StringComparison.Ordinal) &&
+                    !t.name.StartsWith("PlazaV3_", StringComparison.Ordinal))
+                {
+                    Assert.IsTrue(nombresUnicos.Add(t.name), "Nombre duplicado de pieza nueva: " + t.name);
+                    piezasPorNombre[t.name] = t;
+                }
+            }
+
+            Assert.IsTrue(piezasPorNombre.ContainsKey("Plaza_pileta"), "Falta Plaza_pileta.");
+
+            Dictionary<string, int> countsByPiece = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < data.piezas.Length; i++)
+            {
+                var p = data.piezas[i];
+                string key = p.pieza.Trim();
+                countsByPiece.TryGetValue(key, out int idx);
+                countsByPiece[key] = idx + 1;
+                string expectedName = "Plaza_" + key + "_" + idx.ToString("D2");
+                Assert.IsTrue(piezasPorNombre.TryGetValue(expectedName, out Transform pieceT),
+                    "Falta pieza del json en escena: " + expectedName);
+
+                // 3. Cada pieza tiene sprite y variante de noche
+                Transform visualT = pieceT.Find("Visual");
+                Assert.IsNotNull(visualT, "Falta hijo Visual en " + expectedName);
+                SpriteRenderer sr = visualT.GetComponent<SpriteRenderer>();
+                Assert.IsNotNull(sr, "Falta SpriteRenderer en " + expectedName);
+                Assert.IsNotNull(sr.sprite, "Sprite nulo en " + expectedName);
+                Assert.IsTrue(sr.enabled, "SpriteRenderer deshabilitado en " + expectedName);
+
+                NightVariantController nvc = visualT.GetComponent<NightVariantController>();
+                VillaDelChef.URBAN.WindowLightController wlc = visualT.GetComponent<VillaDelChef.URBAN.WindowLightController>();
+                bool hasNight = (nvc != null && nvc.nightSprite != null) ||
+                                (wlc != null && (wlc.nightLitFacade != null || wlc.nightUnlitFacade != null));
+                Assert.IsTrue(hasNight, "Falta variante de noche en " + expectedName);
+
+                // 4. Ningún colisionador de pieza nueva cae sobre un sendero (esquinas de abajo con margen 0, salvo círculo central)
+                BoxCollider2D box = pieceT.GetComponent<BoxCollider2D>();
+                if (box != null && !box.isTrigger)
+                {
+                    Vector2 center = (Vector2)box.transform.position + Vector2.Scale(box.offset, box.transform.lossyScale);
+                    Vector2 half = Vector2.Scale(box.size, box.transform.lossyScale) * 0.5f;
+                    Vector2[] bottomCorners =
+                    {
+                        new Vector2(center.x - half.x, center.y - half.y),
+                        new Vector2(center.x + half.x, center.y - half.y)
+                    };
+                    for (int c = 0; c < bottomCorners.Length; c++)
+                    {
+                        if (Vector2.Distance(bottomCorners[c], PlazaCompositionBuilder.PlazaV3Center) <= PlazaCompositionBuilder.CenterCircleRadius)
+                            continue;
+                        Assert.IsFalse(PlazaCompositionBuilder.IsPointOnPlazaV3Walkway(bottomCorners[c], 0f),
+                            $"Colisionador de {expectedName} cae sobre sendero en esquina {bottomCorners[c]}.");
+                    }
+                }
+            }
+
+            // Pileta también tiene sprite y variante de noche
+            Transform piletaVisual = piezasPorNombre["Plaza_pileta"].Find("Visual");
+            Assert.IsNotNull(piletaVisual);
+            SpriteRenderer piletaSr = piletaVisual.GetComponent<SpriteRenderer>();
+            Assert.IsNotNull(piletaSr);
+            Assert.IsNotNull(piletaSr.sprite);
+            var piletaNvc = piletaVisual.GetComponent<NightVariantController>();
+            Assert.IsNotNull(piletaNvc);
+            Assert.IsNotNull(piletaNvc.nightSprite, "Plaza_pileta debe tener variante de noche.");
         }
 
         private static float DistancePointToSegment(Vector2 p, Vector2 a, Vector2 b)

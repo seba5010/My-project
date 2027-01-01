@@ -1,20 +1,23 @@
 """Lógica de negocio de la app social: perfiles, amistad, mensajes, bloqueos y reportes."""
 
+from datetime import timedelta
 import secrets
 import unicodedata
 
 from asgiref.sync import async_to_sync
 from channels.layers import get_channel_layer
+from django.contrib.auth import get_user_model
 from django.core.exceptions import ObjectDoesNotExist
 from django.db import IntegrityError, transaction
-from django.db.models import Case, Count, F, IntegerField, Max, Q, When
+from django.db.models import Case, Count, F, IntegerField, Max, Q, Sum, When
 from django.utils import timezone
 
+from accounts.models import Player
 from matches.models import MatchPlayer, record_for
 from progress.models import Progress
 
-from .models import Block, FriendRequest, Friendship, Message, Report, SocialProfile
-from .serializers import serialize_message, serialize_profile, serialize_request
+from .models import Block, Encuentro, FriendRequest, Friendship, Message, Report, SocialProfile, Transferencia
+from .serializers import serialize_message, serialize_profile, serialize_request, serialize_transferencia
 
 CODE_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'
 CODE_LENGTH = 8
@@ -25,7 +28,19 @@ CLIENT_ID_MAX_LEN = 64
 MAX_FRIENDS = 200
 MAX_OUTGOING_REQUESTS = 50
 MESSAGES_PAGE_SIZE = 50
+ENCOUNTER_DAYS = 30
+RECENT_LIMIT = 20
 VALID_REPORT_REASONS = frozenset(choice[0] for choice in Report.REASON_CHOICES)
+# Transferencias de plata del juego entre amigos (nunca se compra con dinero real).
+TRANSFER_MINIMO = 1000
+TRANSFER_MAXIMO = 50000
+TRANSFER_MAXIMO_DIA = 100000
+TRANSFER_SALDO_MINIMO = 10000
+TRANSFER_NIVEL_MINIMO = 5
+TRANSFER_AMISTAD_DIAS = 1
+TRANSFER_DEVOLUCION_DIAS = 7
+TRANSFER_SALDO_MAXIMO = 10**15
+TRANSFERS_PAGE_SIZE = 50
 
 
 class SocialError(Exception):
@@ -92,6 +107,95 @@ def _cut_call_on_commit(user_a_id, user_b_id, reason='colgada'):
         send(f'social_{user_b_id}', {'type': 'social.cut_call', 'peer_id': user_a_id, 'reason': reason})
 
     transaction.on_commit(_cut)
+
+
+def _cut_room_on_commit(blocker_id, blocked_id):
+    """Avisa a la sala de juego del que bloquea; ``matches`` decide cuándo cortarla."""
+
+    def _cut():
+        layer = get_channel_layer()
+        if layer is None:
+            return
+        async_to_sync(layer.group_send)(
+            f'match_{blocker_id}',
+            {'type': 'match.block', 'peer_id': blocked_id},
+        )
+
+    transaction.on_commit(_cut)
+
+
+def _recent_limit():
+    return timezone.now() - timedelta(days=ENCOUNTER_DAYS)
+
+
+def registrar_encuentro(user_a_id, user_b_id, mode):
+    """Anota que dos cuentas compartieron sala. Se actualiza la fila, no se acumula."""
+    if user_a_id == user_b_id:
+        return
+    users = list(get_user_model().objects.filter(pk__in=(user_a_id, user_b_id)))
+    if len(users) != 2:  # cuenta borrada con un pase que aún no vence
+        return
+    for user in users:
+        get_or_create_profile(user)
+    Encuentro.objects.filter(last_at__lt=_recent_limit()).delete()
+    low, high = _sorted_pair(user_a_id, user_b_id)
+    Encuentro.objects.update_or_create(
+        user_low_id=low,
+        user_high_id=high,
+        defaults={'mode': mode[:16], 'last_at': timezone.now()},
+    )
+
+
+def hubo_encuentro(user_a_id, user_b_id):
+    low, high = _sorted_pair(user_a_id, user_b_id)
+    return Encuentro.objects.filter(user_low_id=low, user_high_id=high, last_at__gte=_recent_limit()).exists()
+
+
+def get_recent(user):
+    """Las últimas personas con quienes se compartió sala, sin las bloqueadas en ningún sentido."""
+    Encuentro.objects.filter(last_at__lt=_recent_limit()).delete()
+    blocked = set()
+    for a, b in Block.objects.filter(Q(blocker=user) | Q(blocked=user)).values_list('blocker_id', 'blocked_id'):
+        blocked.add(b if a == user.pk else a)
+    rows = []
+    for enc in Encuentro.objects.filter(Q(user_low=user) | Q(user_high=user)).order_by('-last_at', '-id'):
+        other = enc.user_high_id if enc.user_low_id == user.pk else enc.user_low_id
+        if other not in blocked:
+            rows.append((other, enc))
+        if len(rows) == RECENT_LIMIT:
+            break
+
+    ids = [other for other, _ in rows]
+    profiles = {p.user_id: p for p in SocialProfile.objects.filter(user_id__in=ids)}
+    levels = {
+        row['user_id']: row['level']
+        for row in Progress.latest_per_user().filter(user_id__in=ids).values('user_id', 'level')
+    }
+    friends = set(get_friend_ids(user.pk))
+    sent = set(FriendRequest.objects.filter(from_user=user, to_user_id__in=ids).values_list('to_user_id', flat=True))
+    received = set(FriendRequest.objects.filter(to_user=user, from_user_id__in=ids).values_list('from_user_id', flat=True))
+
+    recent = []
+    for other, enc in rows:
+        profile = profiles.get(other)
+        if profile is None:
+            continue
+        relacion = (
+            'amigos' if other in friends
+            else 'pendiente_enviada' if other in sent
+            else 'pendiente_recibida' if other in received
+            else 'ninguna'
+        )
+        recent.append({
+            'user_id': other,
+            'name': profile.name,
+            'character_id': profile.character_id,
+            'level': levels.get(other, 1),
+            'mode': enc.mode,
+            'played_at': enc.last_at.isoformat(),
+            'relacion': relacion,
+        })
+    return {'recent': recent}
 
 
 def _generate_code():
@@ -213,13 +317,14 @@ def is_blocked(user_a_id, user_b_id):
 
 
 def _se_conocen(user_a_id, user_b_id):
-    """Amigos, con una solicitud o con mensajes. Evita averiguar nombres probando números de usuario."""
+    """Amigos, con una solicitud, con mensajes o que jugaron hace poco. Evita averiguar nombres probando números de usuario."""
     entre_los_dos = Q(from_user_id=user_a_id, to_user_id=user_b_id) | Q(from_user_id=user_b_id, to_user_id=user_a_id)
     return (
         are_friends(user_a_id, user_b_id)
         or FriendRequest.objects.filter(entre_los_dos).exists()
         or Message.objects.filter(entre_los_dos).exists()
         or Block.objects.filter(blocker_id=user_a_id, blocked_id=user_b_id).exists()
+        or hubo_encuentro(user_a_id, user_b_id)
     )
 
 
@@ -334,20 +439,38 @@ def _serialize_req_safe(fr, other_id, attr):
     return serialize_request(fr, prof, other_id)
 
 
-def send_friend_request(user, raw_code):
+def _perfil_por_codigo(user, raw_code):
     code = raw_code.strip().upper() if isinstance(raw_code, str) else ''
     if not code:
         raise SocialError('codigo_requerido', 'Ingresa un código de amigo.', 400)
 
-    target_profile = SocialProfile.objects.select_related('user').filter(code=code).first()
-    if target_profile is None:
+    profile = SocialProfile.objects.select_related('user').filter(code=code).first()
+    if profile is None or (profile.user_id != user.pk and is_blocked(user.pk, profile.user_id)):
         raise SocialError('codigo_no_existe', 'No existe ningún chef con ese código.', 404)
+    return profile
+
+
+def _perfil_de_encuentro(user, target_id):
+    """Sin código solo se puede agregar a alguien con quien se compartió sala."""
+    if not isinstance(target_id, int) or isinstance(target_id, bool):
+        raise SocialError('usuario_invalido', 'Falta user_id válido.', 400)
+    if target_id != user.pk and (not hubo_encuentro(user.pk, target_id) or is_blocked(user.pk, target_id)):
+        raise SocialError('usuario_no_encontrado', 'Usuario no encontrado.', 404)
+    target = get_user_model().objects.filter(pk=target_id).first()
+    if target is None:
+        raise SocialError('usuario_no_encontrado', 'Usuario no encontrado.', 404)
+    return get_or_create_profile(target)
+
+
+def send_friend_request(user, raw_code, user_id=None):
+    if raw_code is None and user_id is not None:
+        target_profile = _perfil_de_encuentro(user, user_id)
+    else:
+        target_profile = _perfil_por_codigo(user, raw_code)
 
     target = target_profile.user
     if target.pk == user.pk:
         raise SocialError('auto_solicitud', 'No puedes agregarte a ti mismo.', 400)
-    if is_blocked(user.pk, target.pk):
-        raise SocialError('codigo_no_existe', 'No existe ningún chef con ese código.', 404)
 
     with transaction.atomic():
         my_profile = get_or_create_profile(user)
@@ -457,12 +580,12 @@ def list_blocks(user):
     return {'blocks': blocks}
 
 
-def block_user(user, target_id):
+def block_user(user, target_id, *, encuentro_ciudad=False):
     if not isinstance(target_id, int) or isinstance(target_id, bool):
         raise SocialError('usuario_invalido', 'Falta user_id válido.', 400)
     if target_id == user.pk:
         raise SocialError('auto_bloqueo', 'No puedes bloquearte a ti mismo.', 400)
-    if not _se_conocen(user.pk, target_id):
+    if not encuentro_ciudad and not _se_conocen(user.pk, target_id):
         raise SocialError('usuario_no_encontrado', 'Usuario no encontrado.', 404)
 
     low, high = _sorted_pair(user.pk, target_id)
@@ -478,6 +601,7 @@ def block_user(user, target_id):
             | Q(from_user_id=target_id, to_user=user)
         ).delete()
         _cut_call_on_commit(user.pk, target_id, reason='colgada')
+        _cut_room_on_commit(user.pk, target_id)
         if eran_amigos:
             notify_user(target_id, {'t': 'removed', 'user_id': user.pk})
 
@@ -633,3 +757,274 @@ def can_call(caller_id, callee_id):
     name = prof.name if prof is not None else f'Chef-{caller_id:04d}'
     char_id = prof.character_id if prof is not None else ''
     return True, {'name': name, 'character_id': char_id}
+
+
+# ---------------------------------------------------------------------------
+# Transferencias de plata del juego entre amigos.
+#
+# El teléfono genera el ``client_id`` al confirmar y lo reusa si pierde la
+# conexión: el servidor guarda una sola fila por (emisor, client_id), descuenta
+# el saldo del emisor una sola vez y devuelve esa misma fila al repetir. El
+# cobro cambia ``pendiente`` a ``recibida`` con una actualización condicional,
+# así dos cobros a la vez acreditan una sola vez. Si nadie cobra en 7 días, la
+# fila pasa a ``devuelta`` y el monto vuelve al emisor (acreditado una vez).
+# ---------------------------------------------------------------------------
+
+
+def _nombres_transferencias(transferencias):
+    ids = set()
+    for tr in transferencias:
+        ids.add(tr.from_user_id)
+        ids.add(tr.to_user_id)
+    nombres = {
+        p.user_id: p.name
+        for p in SocialProfile.objects.filter(user_id__in=ids)
+    }
+    return nombres
+
+
+def _serialize_transferencia(tr, nombres=None):
+    if nombres is None:
+        nombres = _nombres_transferencias([tr])
+    return serialize_transferencia(
+        tr,
+        from_name=nombres.get(tr.from_user_id, ''),
+        to_name=nombres.get(tr.to_user_id, ''),
+    )
+
+
+def _player_bloqueado(user):
+    """Fila de ``accounts.Player`` bloqueada para mover su saldo en esta transacción."""
+    player, _ = Player.objects.get_or_create(user=user)
+    return Player.objects.select_for_update().get(pk=player.pk)
+
+
+def _saldo_player(user_id):
+    player = Player.objects.filter(user_id=user_id).first()
+    return player.game_balance if player is not None else 0
+
+
+def _acreditar_saldo(user_id, amount):
+    """Suma ``amount`` al saldo del servidor de un usuario ya bloqueado por el llamador."""
+    player, _ = Player.objects.get_or_create(user_id=user_id)
+    Player.objects.filter(pk=player.pk).update(game_balance=F('game_balance') + amount)
+
+
+def _vencida(tr, ahora=None):
+    ahora = ahora or timezone.now()
+    return tr.created_at <= ahora - timedelta(days=TRANSFER_DEVOLUCION_DIAS)
+
+
+def _devolver_una(tr, ahora):
+    """Marca una transferencia vencida como devuelta y devuelve el monto al emisor.
+
+    La actualización condicional por estado garantiza que el reembolso ocurre
+    una sola vez aunque dos pedidos la procesen a la vez. Devuelve True si
+    esta llamada hizo la devolución.
+    """
+    cambiadas = (
+        Transferencia.objects.filter(pk=tr.pk, estado='pendiente')
+        .update(estado='devuelta', resolved_at=ahora)
+    )
+    if cambiadas != 1:
+        return False
+    _acreditar_saldo(tr.from_user_id, tr.amount)
+    tr.refresh_from_db()
+    notify_user(tr.from_user_id, {'t': 'transfer', 'transfer': _serialize_transferencia(tr)})
+    return True
+
+
+def devolver_vencidas(user_id):
+    """Devuelve las transferencias sin cobrar de más de 7 días que tocan a este usuario."""
+    ahora = timezone.now()
+    limite = ahora - timedelta(days=TRANSFER_DEVOLUCION_DIAS)
+    ids = list(
+        Transferencia.objects.filter(
+            estado='pendiente',
+            created_at__lte=limite,
+        ).filter(Q(from_user_id=user_id) | Q(to_user_id=user_id))
+        .values_list('pk', flat=True)
+    )
+    devueltas = 0
+    for pk in ids:
+        with transaction.atomic():
+            tr = (
+                Transferencia.objects.select_for_update()
+                .filter(pk=pk, estado='pendiente', created_at__lte=limite)
+                .first()
+            )
+            if tr is not None and _devolver_una(tr, ahora):
+                devueltas += 1
+    return devueltas
+
+
+def _entero_transferencia(valor):
+    return isinstance(valor, int) and not isinstance(valor, bool)
+
+
+def send_transfer(user, data):
+    """Envía plata del juego a un amigo aceptado hace al menos 24 horas.
+
+    ``data``: ``{to_user_id, amount, client_id, balance}``. ``balance`` es la
+    plata en la caja del teléfono al enviar (el servidor la sincroniza a su
+    saldo, descuenta el monto y exige quedar con al menos 10.000). Repetir el
+    mismo ``client_id`` devuelve la transferencia ya creada, sin nuevo descuento.
+    """
+    if not isinstance(data, dict):
+        raise SocialError('datos_invalidos', 'Cuerpo JSON inválido.', 400)
+
+    target_id = data.get('to_user_id')
+    if not _entero_transferencia(target_id) or target_id <= 0:
+        raise SocialError('destino_invalido', 'Elige un amigo para transferir.', 400)
+    if target_id == user.pk:
+        raise SocialError('destino_invalido', 'No puedes transferirte a ti mismo.', 400)
+
+    amount = data.get('amount')
+    if not _entero_transferencia(amount):
+        raise SocialError('monto_invalido', 'El monto debe ser un número entero.', 400)
+    if amount < TRANSFER_MINIMO or amount > TRANSFER_MAXIMO:
+        raise SocialError('monto_invalido', 'El monto debe estar entre $1.000 y $50.000.', 400)
+
+    client_id = clean_text(data.get('client_id'), CLIENT_ID_MAX_LEN)
+    if client_id is None:
+        raise SocialError('client_id_invalido', 'Falta el identificador del envío.', 400)
+
+    balance = data.get('balance')
+    if not _entero_transferencia(balance) or balance < 0 or balance > TRANSFER_SALDO_MAXIMO:
+        raise SocialError('saldo_invalido', 'Falta tu saldo actual para transferir.', 400)
+
+    devolver_vencidas(user.pk)
+
+    with transaction.atomic():
+        player = _player_bloqueado(user)
+
+        # Reintento del mismo envío (p. ej. se cortó la conexión): la misma
+        # fila, sin volver a descontar ni a contar el tope diario.
+        existing = Transferencia.objects.filter(from_user=user, client_id=client_id).first()
+        if existing is not None:
+            if existing.to_user_id != target_id or existing.amount != amount:
+                raise SocialError('client_id_duplicado', 'Ese identificador ya fue usado en otro envío.', 409)
+            return _serialize_transferencia(existing)
+
+        if is_blocked(user.pk, target_id):
+            raise SocialError('bloqueado', 'No pueden transferirse plata ahora.', 403)
+
+        low, high = _sorted_pair(user.pk, target_id)
+        friendship = Friendship.objects.filter(user_low_id=low, user_high_id=high).first()
+        if friendship is None:
+            raise SocialError('no_son_amigos', 'Solo puedes transferir a tus amigos.', 403)
+        if friendship.created_at > timezone.now() - timedelta(days=TRANSFER_AMISTAD_DIAS):
+            raise SocialError('amistad_reciente', 'Deben ser amigos hace al menos 24 horas para transferir.', 403)
+
+        if _user_level(user.pk) < TRANSFER_NIVEL_MINIMO:
+            raise SocialError('nivel_insuficiente', 'Necesitas nivel 5 para transferir.', 403)
+
+        # El teléfono manda su saldo actual; desde ahí descuenta el servidor.
+        player.game_balance = balance
+
+        inicio_dia = timezone.now().replace(hour=0, minute=0, second=0, microsecond=0)
+        enviado_hoy = (
+            Transferencia.objects.filter(from_user=user, created_at__gte=inicio_dia)
+            .aggregate(total=Sum('amount'))['total']
+            or 0
+        )
+        if enviado_hoy + amount > TRANSFER_MAXIMO_DIA:
+            raise SocialError('limite_diario', 'Hoy ya alcanzaste el máximo de $100.000 para enviar.', 409)
+
+        if player.game_balance - amount < TRANSFER_SALDO_MINIMO:
+            raise SocialError('saldo_minimo', 'Debes quedarte con al menos $10.000.', 400)
+
+        player.game_balance -= amount
+        player.save(update_fields=['game_balance'])
+
+        try:
+            with transaction.atomic():
+                tr = Transferencia.objects.create(
+                    from_user=user,
+                    to_user_id=target_id,
+                    amount=amount,
+                    client_id=client_id,
+                )
+        except IntegrityError:
+            # Otro envío con el mismo client_id ganó a la vez: se deshace el
+            # descuento de esta llamada y se devuelve la fila que quedó.
+            Player.objects.filter(pk=player.pk).update(game_balance=F('game_balance') + amount)
+            existing = Transferencia.objects.filter(from_user=user, client_id=client_id).first()
+            if existing is not None and existing.to_user_id == target_id and existing.amount == amount:
+                return _serialize_transferencia(existing)
+            raise SocialError('client_id_duplicado', 'Ese identificador ya fue usado en otro envío.', 409)
+
+        get_or_create_profile(user)
+        notify_user(target_id, {'t': 'transfer', 'transfer': _serialize_transferencia(tr)})
+        return _serialize_transferencia(tr)
+
+
+def receive_transfer(user, transfer_id, data=None):
+    """Cobra una transferencia pendiente: la marca recibida y acredita una sola vez.
+
+    Devuelve ``{transfer, acreditado}``: ``acreditado`` es True solo en la
+    llamada que hizo el cobro. Un segundo cobro (a la vez o después) devuelve
+    la misma fila con ``acreditado`` False y no vuelve a acreditar. Si ya
+    venció, la devuelve al emisor y no acredita al receptor.
+    """
+    if data is not None and not isinstance(data, dict):
+        raise SocialError('datos_invalidos', 'Cuerpo JSON inválido.', 400)
+    balance = None
+    if isinstance(data, dict) and 'balance' in data:
+        balance = data.get('balance')
+        if not _entero_transferencia(balance) or balance < 0 or balance > TRANSFER_SALDO_MAXIMO:
+            raise SocialError('saldo_invalido', 'Tu saldo actual no es válido.', 400)
+
+    devolver_vencidas(user.pk)
+
+    with transaction.atomic():
+        tr = (
+            Transferencia.objects.select_for_update()
+            .filter(pk=transfer_id, to_user=user)
+            .first()
+        )
+        if tr is None:
+            raise SocialError('transferencia_no_encontrada', 'La transferencia no existe.', 404)
+
+        if tr.estado == 'recibida':
+            return {'transfer': _serialize_transferencia(tr), 'acreditado': False}
+        if tr.estado == 'devuelta':
+            return {'transfer': _serialize_transferencia(tr), 'acreditado': False}
+
+        ahora = timezone.now()
+        if _vencida(tr, ahora):
+            _devolver_una(tr, ahora)
+            return {'transfer': _serialize_transferencia(tr), 'acreditado': False}
+
+        # Cobro atómico por estado: solo una llamada puede pasarla a recibida.
+        cambiadas = (
+            Transferencia.objects.filter(pk=tr.pk, estado='pendiente')
+            .update(estado='recibida', resolved_at=ahora)
+        )
+        if cambiadas != 1:
+            tr.refresh_from_db()
+            return {'transfer': _serialize_transferencia(tr), 'acreditado': False}
+
+        receiver = _player_bloqueado(user)
+        if balance is not None:
+            receiver.game_balance = balance
+        receiver.game_balance += tr.amount
+        receiver.save(update_fields=['game_balance'])
+
+        tr.refresh_from_db()
+        notify_user(tr.from_user_id, {'t': 'transfer', 'transfer': _serialize_transferencia(tr)})
+        return {'transfer': _serialize_transferencia(tr), 'acreditado': True}
+
+
+def list_transfers(user):
+    """Historial propio (enviadas y recibidas), con devoluciones ya aplicadas."""
+    devolver_vencidas(user.pk)
+    rows = list(
+        Transferencia.objects.filter(Q(from_user=user) | Q(to_user=user))
+        .order_by('-created_at', '-id')[:TRANSFERS_PAGE_SIZE]
+    )
+    nombres = _nombres_transferencias(rows)
+    return {
+        'transfers': [_serialize_transferencia(tr, nombres) for tr in rows],
+        'saldo': _saldo_player(user.pk),
+    }

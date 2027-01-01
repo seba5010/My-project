@@ -22,7 +22,13 @@ namespace VillaDelChef.Network.Protocol
         ChefVsChefSwap = 12,
         ChefVsChefPunch = 13,
         ChefVsChefBet = 14,
-        ChefVsChefTieVote = 15
+        ChefVsChefTieVote = 15,
+        PoolTiro = 16,
+        PoolApunta = 17,
+        PoolEstado = 18,
+        PoolOtra = 19,
+        PoolApuesta = 20,
+        PoolParte = 21
     }
 
     [Serializable]
@@ -60,7 +66,8 @@ namespace VillaDelChef.Network.Protocol
         public string outfit;
         public string gameMode; // "Coop", "ChefVsChef", "RecipeTrading"
         public int vsMode; // 0 = Completo, 1 = SoloConecta3, 2 = SoloPelea
-        public int protocolVersion = 1;
+        public int protocolVersion = 2;
+        public string[] escenarios; // descargados y listos ("codigo:hash"); las versiones viejas no lo mandan
     }
 
     [Serializable]
@@ -104,6 +111,7 @@ namespace VillaDelChef.Network.Protocol
         public int seed;
         public int bet; // lo que pone cada uno; 0 = sin apuesta
         public int vsMode; // 0 = Completo, 1 = SoloConecta3, 2 = SoloPelea
+        public string[] escenarios; // los que tienen los dos, en el orden del anfitrión
     }
 
     /// <summary>Lo que un equipo propone apostar. El monto es uno solo para los dos.</summary>
@@ -144,6 +152,68 @@ namespace VillaDelChef.Network.Protocol
     public class ChefVsChefTieVotePayload
     {
         public int choice;
+    }
+
+    [Serializable]
+    public class PoolTiroPayload
+    {
+        public float angulo;
+        public float fuerza;
+        public float efectoX;
+        public float efectoY;
+        public float blancaX;
+        public float blancaY;
+        public bool colocoBlanca;
+        public int numeroTiro;
+    }
+
+    [Serializable]
+    public class PoolApuntaPayload
+    {
+        public float angulo;
+        public float efectoX;
+        public float efectoY;
+        public float blancaX;
+        public float blancaY;
+        public bool bolaEnMano;
+        public string tacoId;
+    }
+
+    [Serializable]
+    public class PoolEstadoPayload
+    {
+        public float[] posX;
+        public float[] posY;
+        public bool[] enMesa;
+        public int turnoActual;
+        public int grupo0;
+        public int grupo1;
+        public bool esSaque;
+        public bool bolaEnMano;
+        public int estado;
+        public int ganador;
+        public string mensajeEstado;
+        public string ultimaFalta;
+        public int ultimoSuceso;
+        public int actorSuceso;
+        public int numeroTiro;
+        public int[] metidas0;
+        public int[] metidas1;
+    }
+
+    [Serializable]
+    public class PoolOtraPayload
+    {
+        public bool pideRevancha;
+        public int jugadorQueSaca;
+    }
+
+    [Serializable]
+    public class PoolPartePayload
+    {
+        public int monto;
+        public int jugadorQueSaca;
+        public bool sinPlata;
     }
 
     [Serializable]

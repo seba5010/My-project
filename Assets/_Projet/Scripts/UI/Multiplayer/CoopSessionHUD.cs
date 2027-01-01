@@ -85,6 +85,9 @@ namespace VillaDelChef.UI.Multiplayer
             hostRt.anchorMax = Vector2.one;
             hostRt.offsetMin = Vector2.zero;
             hostRt.offsetMax = Vector2.zero;
+            if (GetComponent<SafeAreaFitter>() == null) gameObject.AddComponent<SafeAreaFitter>();
+            bool movil = MobileTouchControlsUI.IsMobilePlatform();
+            float ancho = movil ? 330f : 286f;
 
             GameObject card = new GameObject("CoopStatusPanel", typeof(RectTransform), typeof(Image));
             card.transform.SetParent(transform, false);
@@ -93,7 +96,7 @@ namespace VillaDelChef.UI.Multiplayer
             rt.anchorMax = new Vector2(0f, 1f);
             rt.pivot = new Vector2(0f, 1f);
             rt.anchoredPosition = new Vector2(14f, -94f);
-            rt.sizeDelta = new Vector2(310f, 134f);
+            rt.sizeDelta = movil ? new Vector2(354f, 176f) : new Vector2(310f, 152f);
 
             Image bg = card.GetComponent<Image>();
             bg.sprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
@@ -102,12 +105,12 @@ namespace VillaDelChef.UI.Multiplayer
             bg.raycastTarget = false;
             panelRoot = card;
 
-            titleText = CreateText(card.transform, "Title", "COCINA COOPERATIVA", 15,
-                new Color(1f, 0.93f, 0.65f), true, new Vector2(0f, 44f), new Vector2(286f, 24f));
-            guestStatusText = CreateText(card.transform, "GuestStatus", "Esperando Chef Invitado...", 13,
-                Color.white, false, new Vector2(0f, 18f), new Vector2(286f, 22f));
-            layoutSummaryText = CreateText(card.transform, "FusionSummary", "Ala Oeste (-13..0): en espera", 12,
-                new Color(0.85f, 0.96f, 0.85f), false, new Vector2(0f, -6f), new Vector2(286f, 24f));
+            titleText = CreateText(card.transform, "Title", "COCINA COOPERATIVA", movil ? 17 : 15,
+                new Color(1f, 0.93f, 0.65f), true, new Vector2(0f, movil ? 66f : 54f), new Vector2(ancho, 24f));
+            guestStatusText = CreateText(card.transform, "GuestStatus", "Esperando Chef Invitado...", movil ? 16 : 13,
+                Color.white, false, new Vector2(0f, movil ? 38f : 28f), new Vector2(ancho, 24f));
+            layoutSummaryText = CreateText(card.transform, "FusionSummary", "Ala Oeste (-13..0): en espera", movil ? 16 : 12,
+                new Color(0.85f, 0.96f, 0.85f), false, new Vector2(0f, movil ? 10f : 2f), new Vector2(ancho, 24f));
 
             GameObject btnGo = new GameObject("DisconnectCoopBtn", typeof(RectTransform), typeof(Image), typeof(Button));
             btnGo.transform.SetParent(card.transform, false);
@@ -116,7 +119,7 @@ namespace VillaDelChef.UI.Multiplayer
             brt.anchorMax = new Vector2(0.5f, 0f);
             brt.pivot = new Vector2(0.5f, 0f);
             brt.anchoredPosition = new Vector2(0f, 10f);
-            brt.sizeDelta = new Vector2(200f, 30f);
+            brt.sizeDelta = movil ? new Vector2(240f, 52f) : new Vector2(200f, 48f);
 
             Image bImg = btnGo.GetComponent<Image>();
             bImg.sprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice") is var spriteRef && spriteRef != null ? spriteRef
@@ -124,7 +127,7 @@ namespace VillaDelChef.UI.Multiplayer
             if (bImg.sprite != null) bImg.type = Image.Type.Sliced;
             bImg.color = new Color(0.75f, 0.25f, 0.22f, 1f);
 
-            Text lbl = CreateText(btnGo.transform, "Text", "Desconectar Coop", 13, Color.white, true, Vector2.zero, new Vector2(200f, 30f));
+            Text lbl = CreateText(btnGo.transform, "Text", "Desconectar Coop", movil ? 17 : 13, Color.white, true, Vector2.zero, new Vector2(200f, 30f));
             lbl.rectTransform.anchorMin = Vector2.zero;
             lbl.rectTransform.anchorMax = Vector2.one;
             lbl.rectTransform.offsetMin = Vector2.zero;

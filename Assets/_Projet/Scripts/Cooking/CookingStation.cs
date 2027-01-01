@@ -28,7 +28,7 @@ namespace VillaDelChef.Cooking
         public void CollectResult()=>CollectFinishedDish();
         public string InteractionPrompt => currentState == StationState.DishReady ? ((currentRecipe != null ? currentRecipe.outputIngredient : null)!=null?"Recoger insumo":"Retirar al mesón") :
             currentState == StationState.Burnt ? "Limpiar estación" : "Cocinar";
-        public bool CanInteract => true;
+        public bool CanInteract => !Economy.CuentasDelMes.SinLuz;
         public void Interact() => OnInteract();
 
         [Header("Station Configuration")]
@@ -64,6 +64,8 @@ namespace VillaDelChef.Cooking
         private bool committing;
         private float savedGraceSeconds;
         private List<string> deferredQuestIDs;
+        // Terminó con el juego cerrado: falta anotarlo en las misiones.
+        private bool cocidoSinAnotar;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => allActiveStations.Clear();
@@ -271,7 +273,12 @@ namespace VillaDelChef.Cooking
                 readyElapsed += Time.deltaTime;
             }
             if (currentState == StationState.DishReady && currentRecipe != null && currentRecipe.canSpoilOnStation && readyElapsed >= GraceSeconds)
-                BurnDish();
+            {
+                if (VillaDelChef.Managers.TutorialManager.IsTutorialInProgress)
+                    readyElapsed = GraceSeconds;
+                else
+                    BurnDish();
+            }
         }
         public void AdvanceSuspendedTime(float seconds)
         {
@@ -283,11 +290,18 @@ namespace VillaDelChef.Cooking
                 { readyElapsed = currentCookTimer - totalCookTime; OnCookingFinished(); }
             }
             else if (currentState == StationState.DishReady) readyElapsed += seconds;
-            if (currentState == StationState.DishReady && currentRecipe != null && currentRecipe.canSpoilOnStation && readyElapsed >= GraceSeconds) BurnDish();
+            if (currentState == StationState.DishReady && currentRecipe != null && currentRecipe.canSpoilOnStation && readyElapsed >= GraceSeconds)
+            {
+                if (VillaDelChef.Managers.TutorialManager.IsTutorialInProgress)
+                    readyElapsed = GraceSeconds;
+                else
+                    BurnDish();
+            }
             Changed();
         }
         public void OnInteract()
         {
+            if (!CanInteract) return;
             if (currentState == StationState.Idle) { if (CookStationUI.Instance is var cookStationUIRef && cookStationUIRef != null) cookStationUIRef.OpenForStation(this); }
             else if (currentState == StationState.DishReady)
                 CollectFinishedDish();
@@ -312,7 +326,8 @@ namespace VillaDelChef.Cooking
         public bool CanCook(RecipeSO recipe, out string reason)
         {
             reason = "";
-            if (recipe == null || currentState != StationState.Idle) reason = "Estación ocupada";
+            if (Economy.CuentasDelMes.SinLuz) reason = "Sin luz. Revisa Banco.";
+            else if (recipe == null || currentState != StationState.Idle) reason = "Estación ocupada";
             else if(!KitchenEquipment.Check(recipe.requiredToolIDs,Action,out reason)){}
             else if (!ProductionRecipeValidation.Valid(recipe)) reason="Receta incompleta";
             else if (!ProductionProfiles.CanCook(stationType, recipe.requiredStation)) reason = $"Esta receta requiere estación {recipe.requiredStation} (estación actual: {stationType})";
@@ -419,6 +434,7 @@ namespace VillaDelChef.Cooking
         private void ResetStation()
         {
             deferredQuestIDs = null;
+            cocidoSinAnotar = false;
             currentState = StationState.Idle; currentRecipe = null; TaskOwner = null;
             IsPreparingAtStation = false; PreparationStep = 0; currentCookTimer = 0; readyElapsed = 0; savedGraceSeconds = 0;
             if (readyIndicator != null) readyIndicator.gameObject.SetActive(false);
@@ -543,10 +559,26 @@ namespace VillaDelChef.Cooking
 
         internal void RestorePendingQuestLinks(QuestManager manager)
         {
-            if (deferredQuestIDs == null || manager == null || !manager.QuestsLoaded) return;
-            if (currentState == StationState.DishReady)
-                manager.RestoreDishLinks(finishedDish, deferredQuestIDs);
+            if (manager == null || !manager.QuestsLoaded) return;
+            var links = deferredQuestIDs;
+            bool anotar = cocidoSinAnotar;
             deferredQuestIDs = null;
+            cocidoSinAnotar = false; // antes de avisar: cada plato se anota una sola vez
+            if (currentState != StationState.DishReady) return;
+            if (links != null) manager.RestoreDishLinks(finishedDish, links);
+            if (anotar) AnotarCocidoConJuegoCerrado(manager);
+        }
+
+        private void AnotarCocidoConJuegoCerrado(QuestManager manager)
+        {
+            if (finishedDish == null || currentRecipe == null) return;
+            var recipe = currentRecipe;
+            string origin = $"dish:{finishedDish.GetEntityId()}";
+            manager.RecordCookedDish(finishedDish);
+            // El plato entra al registro al dejarlo en el mesón (DeliveryCounter.PlaceDish).
+            // El insumo nunca pasa por el mesón, así que se avisa aquí.
+            if (recipe.outputIngredient != null) GameEvents.TriggerDishReady(finishedDish);
+            GameEvents.TriggerQuestProgressMade(QuestType.CookDishes, recipe.recipeID, 1, origin);
         }
 
         public static void PopulateAllStationsSaveData(Save.SaveData data)
@@ -593,13 +625,22 @@ namespace VillaDelChef.Cooking
                 if (e.isReadyToCollect && !e.isBurnt && dish != null && dish.recipeID == recipe.recipeID)
                 {
                     finishedDish.kitchenMasteryCredited = dish.kitchenMasteryCredited;
+                    finishedDish.contadoEnEstadisticas = true; // ya se contó antes de guardar
                     if (dish.preservationState != Save.PreparedDishState.Legacy || dish.stateChangedTimestampSeconds > 0)
                         finishedDish.RestoreThermalState(dish.preservationState, dish.heatLevel,
                             dish.reheatCount, dish.stateChangedTimestampSeconds);
                     if (dish.linkedQuestIDs != null && dish.linkedQuestIDs.Count > 0)
                         deferredQuestIDs = dish.linkedQuestIDs;
                 }
-                if (e.isBurnt || (recipe.canSpoilOnStation && readyElapsed >= GraceSeconds)) BurnDish();
+                if (e.isBurnt || (recipe.canSpoilOnStation && readyElapsed >= GraceSeconds))
+                {
+                    if (VillaDelChef.Managers.TutorialManager.IsTutorialInProgress)
+                        readyElapsed = GraceSeconds;
+                    else
+                        BurnDish();
+                }
+                // Guardado cocinando y ya listo: la estación nunca pasó por OnCookingFinished.
+                cocidoSinAnotar = e.isCooking && currentState == StationState.DishReady;
                 RestorePendingQuestLinks(QuestManager.Instance);
             }
             else { currentState = StationState.Cooking; EnsureCookingFX(); if (cookingFX != null) cookingFX.SetActive(true); SpawnCookingPhaseVisual(recipe); }

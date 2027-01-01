@@ -29,7 +29,7 @@ def fondo():
         for q in range(46): a,b=random.uniform(x0+10,x1-10),random.uniform(y0+16,y1-6); disco(f,a,b,2.4,1.8,lambda x,y,d: 'ffffff' if d<.5 else 'd8f8ff')
         f.R(x0+6,y0+3,x0+14,y0+6,NEG[1]); [f.px(x0+8+q*3,y0+4,('ff6a5a','7aff8a')[q%2]) for q in range(2)]
     # caseta con la puerta del ascensor y letrero
-    f.G(20,36,196,YM-1,CR,.10,.24,.22,.02); f.R(16,30,200,37,CR[0]); f.R(16,38,200,39,CR[4]); f.G(60,62,112,YM-1,CED,.2,.3,.3); [f.G(a,68,b,YM-1,MET,.1,.35,.25) for a,b in ((65,85),(87,107))]; f.R(86,68,86,YM-1,NEG[3]); f.R(76,50,96,58,NEG[3]); f.txt('5',84,52,'ff8a5a',None,L3); f.R(116,92,120,100,NEG[2]); f.px(118,94,'7aff8a'); f.px(118,97,'ff6a5a')
+    f.G(20,36,196,YM-1,CR,.10,.24,.22,.02); f.R(16,30,200,37,CR[0]); f.R(16,38,200,39,CR[4]); f.G(60,62,112,YM-1,CED,.2,.3,.3); [f.G(a,68,b,YM-1,MET,.1,.35,.25) for a,b in ((65,85),(87,107))]; f.R(86,68,86,YM-1,NEG[3]); f.R(76,50,96,58,NEG[3]); f.txt('3',84,52,'ff8a5a',None,L3); f.R(116,92,120,100,NEG[2]); f.px(118,94,'7aff8a'); f.px(118,97,'ff6a5a')
     f.R(126,58,192,94,TUR[4]); f.G(128,60,190,92,TUR,.4,.2,.2); f.txt('VIENTO',159-f.ancho('VIENTO')//2,66,'ffffff',TUR[4]); f.txt('TIBIO',159-f.ancho('TIBIO')//2,79,'ffffff',TUR[4]); farol_muro(f,30,56); [f.mul(x,YM+j,.62+.05*j) for x in range(20,202) for j in range(8)]
     f.R(20,120,59,YM-1,CR[3]); f.R(113,120,196,YM-1,CR[3])
     bordes(f,CR,96,16,TUR[2]); portal(f,250,CED); felpudo(f,250,'VIENTO TIBIO',['28a8b4','147884','0a4c58'])
@@ -57,4 +57,5 @@ S.gente('recepcionista',268,166)
 S.muro(0,0,640,138); S.muro(0,0,8,416); S.muro(632,0,640,416); S.muro(0,398,222,416); S.muro(278,398,640,416); S.muro(364,190,484,300); S.muro(500,190,620,300)
 S.ent=(250,386); S.sal=(226,402,274,416)
 S.punto('recepcion',280,210,'Desde aquí arriba se ve todo el pueblo. Las tinas están calentitas.','Hablar'); S.punto('vista',470,150,'Los cerros se ponen rosados al atardecer.','Mirar')
+S.escalera(86,YM+14,'hotel_viento_p2','Bajar a las piezas',(86,YM+38),24,'ascensor','ascensor')
 S.guarda('Reports/QA_Capturas/interiores/24_hotel_viento.png')

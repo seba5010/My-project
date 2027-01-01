@@ -149,6 +149,15 @@ namespace VillaDelChef.Economy
             save.totalMoneySpent = SafeAddLong(save.totalMoneySpent, monto);
         }
 
+        /// <summary>Registra un ingreso directo sin pasar por caja (p. ej. ganancia de ahorro a plazo).</summary>
+        public static void RegistrarIngreso(long monto)
+        {
+            if (monto <= 0) return;
+            var save = CurrentSave;
+            if (save == null) return;
+            save.totalMoneyEarned = SafeAddLong(save.totalMoneyEarned, monto);
+        }
+
         private static void HandleCustomerServed(object customer, bool satisfied)
         {
             if (!satisfied) return;
@@ -166,6 +175,11 @@ namespace VillaDelChef.Economy
         {
             var save = CurrentSave;
             if (save == null) return;
+            if (dishInstance is VillaDelChef.Cooking.DishInstance plato)
+            {
+                if (plato.contadoEnEstadisticas) return;
+                plato.contadoEnEstadisticas = true;
+            }
             if (save.dishesCookedTotal < int.MaxValue) save.dishesCookedTotal++;
         }
 

@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using System.Runtime.Serialization;
 using NUnit.Framework;
+using VillaDelChef.EditorTools;
 using UnityEngine;
 using VillaDelChef.Network;
 using VillaDelChef.Network.Modes;
@@ -17,9 +18,12 @@ namespace VillaDelChef.Core.Editor
         private ChefVsChefController _previousVsInstance;
         private bool _previousQaUnlock;
 
+        private NivelDePrueba _nivel;
+
         [SetUp]
         public void SetUp()
         {
+            _nivel = new NivelDePrueba(4);
             _holder = new GameObject("VsBloqueoEditModeTests_Holder");
             _previousQaUnlock = ChefVsChefController.QaPlaytestUnlockEnabled;
             ChefVsChefController.QaPlaytestUnlockEnabled = false;
@@ -36,6 +40,8 @@ namespace VillaDelChef.Core.Editor
         public void TearDown()
         {
             ChefVsChefController.QaPlaytestUnlockEnabled = _previousQaUnlock;
+            _nivel?.Dispose();
+            _nivel = null;
 
             SetStaticProperty(typeof(ChefVsChefController), "Instance", _previousVsInstance);
             SetStaticField(typeof(MultiplayerManager), "_instance", _previousMultiplayerInstance);
@@ -62,6 +68,38 @@ namespace VillaDelChef.Core.Editor
             var scoreboard = UnityEngine.Object.FindAnyObjectByType<VillaDelChef.UI.Multiplayer.LiveSalesScoreboardUI>(FindObjectsInactive.Include);
             if (scoreboard != null)
                 UnityEngine.Object.DestroyImmediate(scoreboard.gameObject);
+        }
+
+        [Test]
+        public void MultiplayerManager_SinNivel_NoCreaNiEntraASalas()
+        {
+            var mm = CreateUninitializedManager();
+
+            Assert.IsFalse(mm.HostSession("Sala", MultiplayerGameMode.Coop, 7777));
+            Assert.IsFalse(mm.JoinSession("127.0.0.1", 7777, MultiplayerGameMode.RecipeTrading));
+            Assert.AreEqual(NetworkRole.None, mm.Role);
+        }
+
+        [Test]
+        public void MultiplayerManager_HandshakeVsNivel5_IniciaPartida()
+        {
+            _nivel.Nivel = 5;
+            var controller = _holder.AddComponent<ChefVsChefController>();
+            SetStaticProperty(typeof(ChefVsChefController), "Instance", controller);
+            controller.ResetMatch();
+
+            var mm = CreateUninitializedManager();
+            SetInstanceField(mm, "<Role>k__BackingField", NetworkRole.Host);
+            SetInstanceField(mm, "<ActiveMode>k__BackingField", MultiplayerGameMode.ChefVsChef);
+            var packet = new NetworkPacket(NetworkPacketType.HelloHandshake, "remote", new HandshakePayload
+            {
+                playerName = "ChefRemoto", characterId = "camilo", outfit = "ChefWhite",
+                gameMode = "ChefVsChef", protocolVersion = 1
+            });
+            typeof(MultiplayerManager).GetMethod("ProcessPacket", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(mm, new object[] { packet });
+
+            Assert.AreEqual(ChefVsChefState.InMatch, controller.State);
         }
 
         [Test]

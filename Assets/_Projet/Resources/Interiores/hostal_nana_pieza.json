@@ -1,0 +1,200 @@
+{
+  "id": "hostal_nana_pieza",
+  "nombre": "Hostal La Ñaña: pieza 1",
+  "anchoPx": 512,
+  "altoPx": 400,
+  "fondo": "Interiores/hostal_nana_pieza_fondo",
+  "entradaX": 256,
+  "entradaY": 46,
+  "salida": {
+    "x": 0,
+    "y": 400,
+    "ancho": 0,
+    "alto": 0
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 264,
+      "ancho": 512,
+      "alto": 136
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 400
+    },
+    {
+      "x": 504,
+      "y": 0,
+      "ancho": 8,
+      "alto": 400
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 228,
+      "alto": 18
+    },
+    {
+      "x": 284,
+      "y": 0,
+      "ancho": 228,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/hostal_nana_pieza_cama",
+      "x": 32,
+      "pieY": 138,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 125,
+        "alto": 114
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_pieza_velador",
+      "x": 178,
+      "pieY": 228,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 31,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_pieza_mesa",
+      "x": 284,
+      "pieY": 210,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 12,
+        "y": 0,
+        "ancho": 33,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_pieza_cama_chica",
+      "x": 352,
+      "pieY": 128,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 87,
+        "alto": 106
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_pieza_maleta",
+      "x": 24,
+      "pieY": 72,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 45,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_pieza_pantuflas",
+      "x": 182,
+      "pieY": 142,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 0,
+        "alto": 0
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_pieza_monstera",
+      "x": 404,
+      "pieY": 28,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 34,
+        "y": 0,
+        "ancho": 24,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_pieza_cinta",
+      "x": 14,
+      "pieY": 24,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_nana_pieza_silla",
+      "x": 446,
+      "pieY": 72,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 7,
+        "y": 0,
+        "ancho": 26,
+        "alto": 14
+      }
+    }
+  ],
+  "personas": [],
+  "puntos": [
+    {
+      "id": "closet",
+      "x": 330,
+      "y": 250,
+      "radio": 26,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "El clóset aprovecha el hueco de la escalera. Adentro huele a naftalina y a verano."
+    },
+    {
+      "id": "bano",
+      "x": 225,
+      "y": 250,
+      "radio": 24,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "El baño, con la ducha recién secada. Se nota que aquí mandan."
+    },
+    {
+      "id": "cama",
+      "x": 238,
+      "y": 164,
+      "radio": 34,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "La colcha la tejió la dueña. Pesa como tres frazadas."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "puerta",
+      "x": 256,
+      "y": 24,
+      "radio": 26,
+      "destino": "hostal_nana",
+      "destinoPaso": "pieza",
+      "texto": "Salir al jardín",
+      "llegadaX": 256,
+      "llegadaY": 52
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+ "id": "hotel_viento_pieza202",
+ "nombre": "Hotel Viento Tibio: pieza 202",
+ "anchoPx": 672,
+ "altoPx": 392,
+ "fondo": "Interiores/hotel_viento_pieza202_fondo",
+ "entradaX": 200,
+ "entradaY": 46,
+ "salida": {
+  "x": 0,
+  "y": 392,
+  "ancho": 0,
+  "alto": 0
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 260,
+   "ancho": 672,
+   "alto": 132
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 392
+  },
+  {
+   "x": 664,
+   "y": 0,
+   "ancho": 8,
+   "alto": 392
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 172,
+   "alto": 18
+  },
+  {
+   "x": 228,
+   "y": 0,
+   "ancho": 444,
+   "alto": 18
+  },
+  {
+   "x": 334,
+   "y": 166,
+   "ancho": 20,
+   "alto": 98
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/hotel_viento_pieza202_cama",
+   "x": 440,
+   "pieY": 142,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 93,
+    "alto": 100
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_viento_pieza202_cama_b",
+   "x": 554,
+   "pieY": 142,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 93,
+    "alto": 100
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_viento_pieza202_banqueta",
+   "x": 452,
+   "pieY": 108,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 66,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_viento_pieza202_banqueta_b",
+   "x": 566,
+   "pieY": 108,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 66,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_viento_pieza202_barra",
+   "x": 220,
+   "pieY": 166,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 108,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_viento_pieza202_piso_a",
+   "x": 236,
+   "pieY": 136,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 10,
+    "y": 0,
+    "ancho": 21,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_viento_pieza202_piso_b",
+   "x": 282,
+   "pieY": 136,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 10,
+    "y": 0,
+    "ancho": 21,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_viento_pieza202_butaca",
+   "x": 70,
+   "pieY": 78,
+   "desdePieSprite": 7,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 51,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_viento_pieza202_cinta",
+   "x": 14,
+   "pieY": 194,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 22,
+    "y": 0,
+    "ancho": 21,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_viento_pieza202_cinta",
+   "x": 616,
+   "pieY": 32,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 22,
+    "y": 0,
+    "ancho": 21,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_viento_pieza202_butaca",
+   "x": 360,
+   "pieY": 58,
+   "desdePieSprite": 7,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 51,
+    "alto": 16
+   }
+  }
+ ],
+ "personas": [],
+ "puntos": [
+  {
+   "id": "frigobar",
+   "x": 156,
+   "y": 246,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "El frigobar. Una agüita cuesta lo mismo que un almuerzo."
+  },
+  {
+   "id": "ropero",
+   "x": 402,
+   "y": 246,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Batas blancas, colgadores que no se pueden robar y una frazada extra."
+  },
+  {
+   "id": "cama",
+   "x": 500,
+   "y": 88,
+   "radio": 34,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Dos camas para una sola persona. Difícil decisión."
+  }
+ ],
+ "pasos": [
+  {
+   "id": "puerta",
+   "x": 200,
+   "y": 24,
+   "radio": 26,
+   "destino": "hotel_viento_p2",
+   "destinoPaso": "pieza202",
+   "texto": "Salir al balcón",
+   "llegadaX": 200,
+   "llegadaY": 52
+  }
+ ]
+}

@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="41" result="Passed" total="41" passed="41" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 00:41:27Z" end-time="2026-12-29 00:41:29Z" duration="2,0954553">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="3768" result="Passed" start-time="2026-12-29 00:41:27Z" end-time="2026-12-29 00:41:29Z" duration="2.095455" total="41" passed="41" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="5439" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/juego creado/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="3768" result="Passed" start-time="2026-12-29 00:41:27Z" end-time="2026-12-29 00:41:29Z" duration="2.028646" total="41" passed="41" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="26228" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="5440" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="3768" result="Passed" start-time="2026-12-29 00:41:27Z" end-time="2026-12-29 00:41:29Z" duration="1.986895" total="41" passed="41" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="5444" name="Core" fullname="VillaDelChef.Core" runstate="Runnable" testcasecount="610" result="Passed" start-time="2026-12-29 00:41:27Z" end-time="2026-12-29 00:41:28Z" duration="1.228858" total="38" passed="38" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="5447" name="Editor" fullname="VillaDelChef.Core.Editor" runstate="Runnable" testcasecount="593" result="Passed" start-time="2026-12-29 00:41:27Z" end-time="2026-12-29 00:41:28Z" duration="1.214969" total="38" passed="38" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1571" name="PausaAudioTamanoEditModeTests" fullname="VillaDelChef.Core.Editor.PausaAudioTamanoEditModeTests" classname="VillaDelChef.Core.Editor.PausaAudioTamanoEditModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-29 00:41:27Z" end-time="2026-12-29 00:41:28Z" duration="0.306201" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1575" name="BenjaBacaba_MuestraNombreBenjaCaba_IdNoCambia" fullname="VillaDelChef.Core.Editor.PausaAudioTamanoEditModeTests.BenjaBacaba_MuestraNombreBenjaCaba_IdNoCambia" methodname="BenjaBacaba_MuestraNombreBenjaCaba_IdNoCambia" classname="VillaDelChef.Core.Editor.PausaAudioTamanoEditModeTests" runstate="Runnable" seed="153543962" result="Passed" start-time="2026-12-29 00:41:27Z" end-time="2026-12-29 00:41:27Z" duration="0.030233" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1573" name="PauseMenu_PerillasTienenTamanoNormal" fullname="VillaDelChef.Core.Editor.PausaAudioTamanoEditModeTests.PauseMenu_PerillasTienenTamanoNormal" methodname="PauseMenu_PerillasTienenTamanoNormal" classname="VillaDelChef.Core.Editor.PausaAudioTamanoEditModeTests" runstate="Runnable" seed="1564112477" result="Passed" start-time="2026-12-29 00:41:27Z" end-time="2026-12-29 00:41:27Z" duration="0.225580" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1572" name="PauseMenu_TieneSliderEfectos_YLoSincroniza" fullname="VillaDelChef.Core.Editor.PausaAudioTamanoEditModeTests.PauseMenu_TieneSliderEfectos_YLoSincroniza" methodname="PauseMenu_TieneSliderEfectos_YLoSincroniza" classname="VillaDelChef.Core.Editor.PausaAudioTamanoEditModeTests" runstate="Runnable" seed="1226365129" result="Passed" start-time="2026-12-29 00:41:27Z" end-time="2026-12-29 00:41:28Z" duration="0.020773" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1574" name="TamanoTexto_AdmiteNormalGrandeMuyGrande_YSeGuarda" fullname="VillaDelChef.Core.Editor.PausaAudioTamanoEditModeTests.TamanoTexto_AdmiteNormalGrandeMuyGrande_YSeGuarda" methodname="TamanoTexto_AdmiteNormalGrandeMuyGrande_YSeGuarda" classname="VillaDelChef.Core.Editor.PausaAudioTamanoEditModeTests" runstate="Runnable" seed="663621114" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.001669" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1576" name="VolumenCero_MuteaMusicaYEfectosDeInmediato" fullname="VillaDelChef.Core.Editor.PausaAudioTamanoEditModeTests.VolumenCero_MuteaMusicaYEfectosDeInmediato" methodname="VolumenCero_MuteaMusicaYEfectosDeInmediato" classname="VillaDelChef.Core.Editor.PausaAudioTamanoEditModeTests" runstate="Runnable" seed="128104421" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.000880" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestSuite" id="5448" name="Tests" fullname="VillaDelChef.Core.Editor.Tests" runstate="Runnable" testcasecount="134" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.537424" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1809" name="CrossAuditWave1EditModeTests" fullname="VillaDelChef.Core.Editor.Tests.CrossAuditWave1EditModeTests" classname="VillaDelChef.Core.Editor.Tests.CrossAuditWave1EditModeTests" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.080006" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1812" name="PhoneMessages_CompactLayoutStartsOnList" fullname="VillaDelChef.Core.Editor.Tests.CrossAuditWave1EditModeTests.PhoneMessages_CompactLayoutStartsOnList" methodname="PhoneMessages_CompactLayoutStartsOnList" classname="VillaDelChef.Core.Editor.Tests.CrossAuditWave1EditModeTests" runstate="Runnable" seed="2063321403" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.040794" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1811" name="PhoneMessages_DisableReleasesSingletonForReopen" fullname="VillaDelChef.Core.Editor.Tests.CrossAuditWave1EditModeTests.PhoneMessages_DisableReleasesSingletonForReopen" methodname="PhoneMessages_DisableReleasesSingletonForReopen" classname="VillaDelChef.Core.Editor.Tests.CrossAuditWave1EditModeTests" runstate="Runnable" seed="9054834" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.009505" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1810" name="PhoneMessages_FirstSelectionBuildsBeforeRefresh" fullname="VillaDelChef.Core.Editor.Tests.CrossAuditWave1EditModeTests.PhoneMessages_FirstSelectionBuildsBeforeRefresh" methodname="PhoneMessages_FirstSelectionBuildsBeforeRefresh" classname="VillaDelChef.Core.Editor.Tests.CrossAuditWave1EditModeTests" runstate="Runnable" seed="1749019869" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.010981" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1873" name="PhoneMessagesEditModeTests" fullname="VillaDelChef.Core.Editor.Tests.PhoneMessagesEditModeTests" classname="VillaDelChef.Core.Editor.Tests.PhoneMessagesEditModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.277261" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1875" name="PhoneMessageUI_BotonesAccion_TienenTamanoYFuncionan" fullname="VillaDelChef.Core.Editor.Tests.PhoneMessagesEditModeTests.PhoneMessageUI_BotonesAccion_TienenTamanoYFuncionan" methodname="PhoneMessageUI_BotonesAccion_TienenTamanoYFuncionan" classname="VillaDelChef.Core.Editor.Tests.PhoneMessagesEditModeTests" runstate="Runnable" seed="1724889031" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.247416" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Nuevo mensaje de Elena: Mensaje de prueba para Elena...
+[VillageMessageService] Nuevo mensaje de Elena: Mensaje de prueba para Elena...
+[VillageMessageService] Mensaje m1 marcado como leído.
+[VillageMessageService] Mensaje m1 marcado como leído.
+[VillageMessageService] Mensaje m1 eliminado.
+[VillageMessageService] Mensaje m1 eliminado.
+]]></output>
+                </test-case>
+                <test-case id="1877" name="PhoneMessageUI_EliminarRefrescaListaYQuedaGuardado" fullname="VillaDelChef.Core.Editor.Tests.PhoneMessagesEditModeTests.PhoneMessageUI_EliminarRefrescaListaYQuedaGuardado" methodname="PhoneMessageUI_EliminarRefrescaListaYQuedaGuardado" classname="VillaDelChef.Core.Editor.Tests.PhoneMessagesEditModeTests" runstate="Runnable" seed="286132422" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.015105" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Nuevo mensaje de Elena: Mensaje de prueba para Elena...
+[VillageMessageService] Nuevo mensaje de Elena: Mensaje de prueba para Elena...
+[VillageMessageService] Mensaje m1 eliminado.
+[VillageMessageService] Mensaje m1 eliminado.
+]]></output>
+                </test-case>
+                <test-case id="1876" name="PhoneMessageUI_Layout_ListaOcupaAltoDisponible" fullname="VillaDelChef.Core.Editor.Tests.PhoneMessagesEditModeTests.PhoneMessageUI_Layout_ListaOcupaAltoDisponible" methodname="PhoneMessageUI_Layout_ListaOcupaAltoDisponible" classname="VillaDelChef.Core.Editor.Tests.PhoneMessagesEditModeTests" runstate="Runnable" seed="1394673221" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.007504" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1874" name="VillageMessageService_GetMessagesForPhone_OrdenaNoLeidosYDiaDescendente" fullname="VillaDelChef.Core.Editor.Tests.PhoneMessagesEditModeTests.VillageMessageService_GetMessagesForPhone_OrdenaNoLeidosYDiaDescendente" methodname="VillageMessageService_GetMessagesForPhone_OrdenaNoLeidosYDiaDescendente" classname="VillaDelChef.Core.Editor.Tests.PhoneMessagesEditModeTests" runstate="Runnable" seed="387685378" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.004023" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Nuevo mensaje de Leido viejo: Mensaje de prueba para Leido viejo...
+[VillageMessageService] Nuevo mensaje de Leido viejo: Mensaje de prueba para Leido viejo...
+[VillageMessageService] Nuevo mensaje de No leido viejo: Mensaje de prueba para No leido viejo...
+[VillageMessageService] Nuevo mensaje de No leido viejo: Mensaje de prueba para No leido viejo...
+[VillageMessageService] Nuevo mensaje de Leido nuevo: Mensaje de prueba para Leido nuevo...
+[VillageMessageService] Nuevo mensaje de Leido nuevo: Mensaje de prueba para Leido nuevo...
+[VillageMessageService] Nuevo mensaje de No leido nuevo: Mensaje de prueba para No leido nuevo...
+[VillageMessageService] Nuevo mensaje de No leido nuevo: Mensaje de prueba para No leido nuevo...
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1936" name="VillageMessageServiceEditModeTests" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.158190" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1953" name="PhoneMessageUI_Initializes_SelectsAndMarksMessageRead" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.PhoneMessageUI_Initializes_SelectsAndMarksMessageRead" methodname="PhoneMessageUI_Initializes_SelectsAndMarksMessageRead" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="627859573" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.020663" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Nuevo mensaje de Test Sender: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Test Sender: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Mensaje msg_test_f21604cb10a045aa8ebe8c6d50c71d28 marcado como leído.
+[VillageMessageService] Mensaje msg_test_f21604cb10a045aa8ebe8c6d50c71d28 marcado como leído.
+]]></output>
+                </test-case>
+                <test-case id="1952" name="PhoneMessageUI_WithoutService_ShowsBothEmptyStateLines" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.PhoneMessageUI_WithoutService_ShowsBothEmptyStateLines" methodname="PhoneMessageUI_WithoutService_ShowsBothEmptyStateLines" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="516686904" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.012423" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1955" name="VillageMessageService_DeleteMessage_RemovesFromList" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.VillageMessageService_DeleteMessage_RemovesFromList" methodname="VillageMessageService_DeleteMessage_RemovesFromList" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="22124024" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.006191" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Nuevo mensaje de Sender 1: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Sender 1: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Sender 2: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Sender 2: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Mensaje msg_test_7fd9f8c75df24fdeb3464665c4f3212f eliminado.
+[VillageMessageService] Mensaje msg_test_7fd9f8c75df24fdeb3464665c4f3212f eliminado.
+[Test] DeleteMessage elimina mensaje de la lista
+[Test] DeleteMessage elimina mensaje de la lista
+]]></output>
+                </test-case>
+                <test-case id="1939" name="VillageMessageService_GeneratesMessagesFromRealEvents_PriorityOrdering" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.VillageMessageService_GeneratesMessagesFromRealEvents_PriorityOrdering" methodname="VillageMessageService_GeneratesMessagesFromRealEvents_PriorityOrdering" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="2112359196" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.003399" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Test] Plantillas de prioridad alta presentes para eventos importantes
+[Test] Plantillas de prioridad alta presentes para eventos importantes
+]]></output>
+                </test-case>
+                <test-case id="1938" name="VillageMessageService_GeneratesMessagesFromRealEvents_TemplatesContainRealVariables" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.VillageMessageService_GeneratesMessagesFromRealEvents_TemplatesContainRealVariables" methodname="VillageMessageService_GeneratesMessagesFromRealEvents_TemplatesContainRealVariables" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="207387049" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.002424" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Test] Todas las plantillas contienen variables reales del juego (sin IA runtime)
+[Test] Todas las plantillas contienen variables reales del juego (sin IA runtime)
+]]></output>
+                </test-case>
+                <test-case id="1937" name="VillageMessageService_GeneratesMessagesFromRealEvents_UsesRealGameData" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.VillageMessageService_GeneratesMessagesFromRealEvents_UsesRealGameData" methodname="VillageMessageService_GeneratesMessagesFromRealEvents_UsesRealGameData" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="703244558" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.027181" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Test] Datos reales del día correctamente serializados para generación de mensajes
+[Test] Datos reales del día correctamente serializados para generación de mensajes
+]]></output>
+                </test-case>
+                <test-case id="1954" name="VillageMessageService_MarkAsRead_UpdatesMessageState" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.VillageMessageService_MarkAsRead_UpdatesMessageState" methodname="VillageMessageService_MarkAsRead_UpdatesMessageState" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="666318808" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.003231" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Nuevo mensaje de Test Sender: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Test Sender: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Mensaje msg_test_31c86648020141bb8025d6c8210e9e8f marcado como leído.
+[VillageMessageService] Mensaje msg_test_31c86648020141bb8025d6c8210e9e8f marcado como leído.
+[Test] MarkAsRead actualiza estado correctamente
+[Test] MarkAsRead actualiza estado correctamente
+]]></output>
+                </test-case>
+                <test-case id="1940" name="VillageMessageService_Max10MessagesFIFO_EnforcesLimit" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.VillageMessageService_Max10MessagesFIFO_EnforcesLimit" methodname="VillageMessageService_Max10MessagesFIFO_EnforcesLimit" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="1292204983" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.010364" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Nuevo mensaje de Sender 0: Mensaje número 0...
+[VillageMessageService] Nuevo mensaje de Sender 0: Mensaje número 0...
+[VillageMessageService] Nuevo mensaje de Sender 1: Mensaje número 1...
+[VillageMessageService] Nuevo mensaje de Sender 1: Mensaje número 1...
+[VillageMessageService] Nuevo mensaje de Sender 2: Mensaje número 2...
+[VillageMessageService] Nuevo mensaje de Sender 2: Mensaje número 2...
+[VillageMessageService] Nuevo mensaje de Sender 3: Mensaje número 3...
+[VillageMessageService] Nuevo mensaje de Sender 3: Mensaje número 3...
+[VillageMessageService] Nuevo mensaje de Sender 4: Mensaje número 4...
+[VillageMessageService] Nuevo mensaje de Sender 4: Mensaje número 4...
+[VillageMessageService] Nuevo mensaje de Sender 5: Mensaje número 5...
+[VillageMessageService] Nuevo mensaje de Sender 5: Mensaje número 5...
+[VillageMessageService] Nuevo mensaje de Sender 6: Mensaje número 6...
+[VillageMessageService] Nuevo mensaje de Sender 6: Mensaje número 6...
+[VillageMessageService] Nuevo mensaje de Sender 7: Mensaje número 7...
+[VillageMessageService] Nuevo mensaje de Sender 7: Mensaje número 7...
+[VillageMessageService] Nuevo mensaje de Sender 8: Mensaje número 8...
+[VillageMessageService] Nuevo mensaje de Sender 8: Mensaje número 8...
+[VillageMessageService] Nuevo mensaje de Sender 9: Mensaje número 9...
+[VillageMessageService] Nuevo mensaje de Sender 9: Mensaje número 9...
+[VillageMessageService] Nuevo mensaje de Sender 10: Mensaje número 10...
+[VillageMessageService] Nuevo mensaje de Sender 10: Mensaje número 10...
+[VillageMessageService] Nuevo mensaje de Sender 11: Mensaje número 11...
+[VillageMessageService] Nuevo mensaje de Sender 11: Mensaje número 11...
+[Test] Límite de 10 mensajes FIFO aplicado correctamente
+[Test] Límite de 10 mensajes FIFO aplicado correctamente
+]]></output>
+                </test-case>
+                <test-case id="1942" name="VillageMessageService_Max10MessagesFIFO_PersistsAcrossSaveLoad" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.VillageMessageService_Max10MessagesFIFO_PersistsAcrossSaveLoad" methodname="VillageMessageService_Max10MessagesFIFO_PersistsAcrossSaveLoad" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="1781464926" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.008416" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Nuevo mensaje de Sender 0: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Sender 0: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Sender 1: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Sender 1: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Sender 2: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Sender 2: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Sender 3: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Sender 3: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Sender 4: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Sender 4: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Sender 5: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Sender 5: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Sender 6: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Sender 6: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Sender 7: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Sender 7: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Hidratados 8 mensajes. Hoy generados: 0
+[VillageMessageService] Hidratados 8 mensajes. Hoy generados: 0
+[Test] Mensajes persisten correctamente tras save/load
+[Test] Mensajes persisten correctamente tras save/load
+]]></output>
+                </test-case>
+                <test-case id="1941" name="VillageMessageService_Max10MessagesFIFO_UnreadMessagesFirst" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.VillageMessageService_Max10MessagesFIFO_UnreadMessagesFirst" methodname="VillageMessageService_Max10MessagesFIFO_UnreadMessagesFirst" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="1834931883" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.012238" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Nuevo mensaje de Sender 0: Mensaje 0...
+[VillageMessageService] Nuevo mensaje de Sender 0: Mensaje 0...
+[VillageMessageService] Nuevo mensaje de Sender 1: Mensaje 1...
+[VillageMessageService] Nuevo mensaje de Sender 1: Mensaje 1...
+[VillageMessageService] Nuevo mensaje de Sender 2: Mensaje 2...
+[VillageMessageService] Nuevo mensaje de Sender 2: Mensaje 2...
+[VillageMessageService] Nuevo mensaje de Sender 3: Mensaje 3...
+[VillageMessageService] Nuevo mensaje de Sender 3: Mensaje 3...
+[VillageMessageService] Nuevo mensaje de Sender 4: Mensaje 4...
+[VillageMessageService] Nuevo mensaje de Sender 4: Mensaje 4...
+[VillageMessageService] Nuevo mensaje de Sender 5: Mensaje 5...
+[VillageMessageService] Nuevo mensaje de Sender 5: Mensaje 5...
+[VillageMessageService] Nuevo mensaje de Sender 6: Mensaje 6...
+[VillageMessageService] Nuevo mensaje de Sender 6: Mensaje 6...
+[VillageMessageService] Nuevo mensaje de Sender 7: Mensaje 7...
+[VillageMessageService] Nuevo mensaje de Sender 7: Mensaje 7...
+[VillageMessageService] Nuevo mensaje de Sender 8: Mensaje 8...
+[VillageMessageService] Nuevo mensaje de Sender 8: Mensaje 8...
+[VillageMessageService] Nuevo mensaje de Sender 9: Mensaje 9...
+[VillageMessageService] Nuevo mensaje de Sender 9: Mensaje 9...
+[Test] Mensajes no leídos aparecen primero en la lista
+[Test] Mensajes no leídos aparecen primero en la lista
+]]></output>
+                </test-case>
+                <test-case id="1947" name="VillageMessageService_MigrationV11_PreservesExistingMessages" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.VillageMessageService_MigrationV11_PreservesExistingMessages" methodname="VillageMessageService_MigrationV11_PreservesExistingMessages" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="1017800852" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.003874" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Test] Migración v11 preserva mensajes existentes
+[Test] Migración v11 preserva mensajes existentes
+]]></output>
+                </test-case>
+                <test-case id="1946" name="VillageMessageService_MigrationV11_VillageMessagesInitialized" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.VillageMessageService_MigrationV11_VillageMessagesInitialized" methodname="VillageMessageService_MigrationV11_VillageMessagesInitialized" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="113462924" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.004131" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Test] Migración v11 inicializa villageMessages correctamente
+[Test] Migración v11 inicializa villageMessages correctamente
+]]></output>
+                </test-case>
+                <test-case id="1943" name="VillageMessageService_NoAIRuntimeTemplatesOnly_NoAIReferencesInCode" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.VillageMessageService_NoAIRuntimeTemplatesOnly_NoAIReferencesInCode" methodname="VillageMessageService_NoAIRuntimeTemplatesOnly_NoAIReferencesInCode" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="536508611" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.005927" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Test] Código verificado: Sin IA runtime, solo plantillas authored offline
+[Test] Código verificado: Sin IA runtime, solo plantillas authored offline
+]]></output>
+                </test-case>
+                <test-case id="1944" name="VillageMessageService_NoAIRuntimeTemplatesOnly_TemplatesAreStaticStrings" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.VillageMessageService_NoAIRuntimeTemplatesOnly_TemplatesAreStaticStrings" methodname="VillageMessageService_NoAIRuntimeTemplatesOnly_TemplatesAreStaticStrings" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="1214570614" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.003934" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Test] Todas las plantillas son strings estáticos authored offline
+[Test] Todas las plantillas son strings estáticos authored offline
+]]></output>
+                </test-case>
+                <test-case id="1945" name="VillageMessageService_NoAIRuntimeTemplatesOnly_VariableSubstitutionWorks" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.VillageMessageService_NoAIRuntimeTemplatesOnly_VariableSubstitutionWorks" methodname="VillageMessageService_NoAIRuntimeTemplatesOnly_VariableSubstitutionWorks" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="698222522" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.005174" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Test] Sustitución de variables funciona: '¡3 estrellas en Completo Italiano! Te lo dije: la práctica hace al maestro. ¿Celebramos con una once en la plaza? — Alex'
+[Test] Sustitución de variables funciona: '¡3 estrellas en Completo Italiano! Te lo dije: la práctica hace al maestro. ¿Celebramos con una once en la plaza? — Alex'
+]]></output>
+                </test-case>
+                <test-case id="1951" name="VillageMessageService_QuestAccepted_PersistsOnce" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.VillageMessageService_QuestAccepted_PersistsOnce" methodname="VillageMessageService_QuestAccepted_PersistsOnce" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="974796849" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.001970" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Nuevo mensaje de Test Sender: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Test Sender: Mensaje de prueba para validar el sistem...
+]]></output>
+                </test-case>
+                <test-case id="1950" name="VillageMessageService_QueueSameIdTwice_DoesNotDuplicate" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.VillageMessageService_QueueSameIdTwice_DoesNotDuplicate" methodname="VillageMessageService_QueueSameIdTwice_DoesNotDuplicate" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="470735903" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.001898" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Nuevo mensaje de Test Sender: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Nuevo mensaje de Test Sender: Mensaje de prueba para validar el sistem...
+[VillageMessageService] Mensaje duplicado ignorado: msg_test_294ecd3e043640f8bd7513f429dc270c
+[VillageMessageService] Mensaje duplicado ignorado: msg_test_294ecd3e043640f8bd7513f429dc270c
+]]></output>
+                </test-case>
+                <test-case id="1948" name="VillageMessageService_SaveDataIncludesVillageMessagesField" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.VillageMessageService_SaveDataIncludesVillageMessagesField" methodname="VillageMessageService_SaveDataIncludesVillageMessagesField" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="1744473790" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.001376" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Test] SaveData incluye campo villageMessages correctamente tipado
+[Test] SaveData incluye campo villageMessages correctamente tipado
+]]></output>
+                </test-case>
+                <test-case id="1956" name="VillageMessageService_TriggerCondition_TrackedForDebug" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.VillageMessageService_TriggerCondition_TrackedForDebug" methodname="VillageMessageService_TriggerCondition_TrackedForDebug" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="2147404577" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.001725" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Test] triggerCondition registrado correctamente para debug/UI
+[Test] triggerCondition registrado correctamente para debug/UI
+]]></output>
+                </test-case>
+                <test-case id="1949" name="VillageMessageService_VillageMessageSerializable" fullname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests.VillageMessageService_VillageMessageSerializable" methodname="VillageMessageService_VillageMessageSerializable" classname="VillaDelChef.Core.Editor.Tests.VillageMessageServiceEditModeTests" runstate="Runnable" seed="469534912" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.001747" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Test] VillageMessage se serializa/deserializa correctamente via JsonUtility
+[Test] VillageMessage se serializa/deserializa correctamente via JsonUtility
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1724" name="TransferenciasBancoEditModeTests" fullname="VillaDelChef.Core.Editor.TransferenciasBancoEditModeTests" classname="VillaDelChef.Core.Editor.TransferenciasBancoEditModeTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.267852" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1729" name="AvisoTransferenciaEntrante_LevantaEventoYGuardaEnCache" fullname="VillaDelChef.Core.Editor.TransferenciasBancoEditModeTests.AvisoTransferenciaEntrante_LevantaEventoYGuardaEnCache" methodname="AvisoTransferenciaEntrante_LevantaEventoYGuardaEnCache" classname="VillaDelChef.Core.Editor.TransferenciasBancoEditModeTests" runstate="Runnable" seed="572477435" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.013724" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1728" name="EnviarDosVeces_ReusaElMismoClientIdYConfirmaUnaIntencion" fullname="VillaDelChef.Core.Editor.TransferenciasBancoEditModeTests.EnviarDosVeces_ReusaElMismoClientIdYConfirmaUnaIntencion" methodname="EnviarDosVeces_ReusaElMismoClientIdYConfirmaUnaIntencion" classname="VillaDelChef.Core.Editor.TransferenciasBancoEditModeTests" runstate="Runnable" seed="115518866" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.003191" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1727" name="IntencionPendiente_SeGuardaLeeYSeLimpiaConSuId" fullname="VillaDelChef.Core.Editor.TransferenciasBancoEditModeTests.IntencionPendiente_SeGuardaLeeYSeLimpiaConSuId" methodname="IntencionPendiente_SeGuardaLeeYSeLimpiaConSuId" classname="VillaDelChef.Core.Editor.TransferenciasBancoEditModeTests" runstate="Runnable" seed="1628377772" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.001500" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1726" name="MarcasAplicadas_SoloUnaVezPorTipo" fullname="VillaDelChef.Core.Editor.TransferenciasBancoEditModeTests.MarcasAplicadas_SoloUnaVezPorTipo" methodname="MarcasAplicadas_SoloUnaVezPorTipo" classname="VillaDelChef.Core.Editor.TransferenciasBancoEditModeTests" runstate="Runnable" seed="1876390540" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.000814" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1725" name="ValidarEnvioLocal_AplicaNivelMontosTopeYSaldoMinimo" fullname="VillaDelChef.Core.Editor.TransferenciasBancoEditModeTests.ValidarEnvioLocal_AplicaNivelMontosTopeYSaldoMinimo" methodname="ValidarEnvioLocal_AplicaNivelMontosTopeYSaldoMinimo" classname="VillaDelChef.Core.Editor.TransferenciasBancoEditModeTests" runstate="Runnable" seed="1516360558" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.000692" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1730" name="VentanaSinServidor_MuestraAvisoSinRomperElTelefono" fullname="VillaDelChef.Core.Editor.TransferenciasBancoEditModeTests.VentanaSinServidor_MuestraAvisoSinRomperElTelefono" methodname="VentanaSinServidor_MuestraAvisoSinRomperElTelefono" classname="VillaDelChef.Core.Editor.TransferenciasBancoEditModeTests" runstate="Runnable" seed="1485460624" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:28Z" duration="0.238879" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+        <test-suite type="TestSuite" id="5449" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="2768" result="Passed" start-time="2026-12-29 00:41:28Z" end-time="2026-12-29 00:41:29Z" duration="0.508128" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2372" name="CiudadSpawnSeguroEditModeTests" fullname="VillaDelChef.EditorTests.CiudadSpawnSeguroEditModeTests" classname="VillaDelChef.EditorTests.CiudadSpawnSeguroEditModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-29 00:41:29Z" end-time="2026-12-29 00:41:29Z" duration="0.004321" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_CIUDAD" />
+            </properties>
+            <test-case id="2373" name="ResolverSpawnCiudadSeguro_PosicionEnCalle_VuelveALaPuertaDelRestaurante" fullname="VillaDelChef.EditorTests.CiudadSpawnSeguroEditModeTests.ResolverSpawnCiudadSeguro_PosicionEnCalle_VuelveALaPuertaDelRestaurante" methodname="ResolverSpawnCiudadSeguro_PosicionEnCalle_VuelveALaPuertaDelRestaurante" classname="VillaDelChef.EditorTests.CiudadSpawnSeguroEditModeTests" runstate="Runnable" seed="511916095" result="Passed" start-time="2026-12-29 00:41:29Z" end-time="2026-12-29 00:41:29Z" duration="0.002729" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2374" name="ResolverSpawnCiudadSeguro_PosicionEnVereda_SeMantiene" fullname="VillaDelChef.EditorTests.CiudadSpawnSeguroEditModeTests.ResolverSpawnCiudadSeguro_PosicionEnVereda_SeMantiene" methodname="ResolverSpawnCiudadSeguro_PosicionEnVereda_SeMantiene" classname="VillaDelChef.EditorTests.CiudadSpawnSeguroEditModeTests" runstate="Runnable" seed="1791730776" result="Passed" start-time="2026-12-29 00:41:29Z" end-time="2026-12-29 00:41:29Z" duration="0.000303" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="4918" name="TelefonoAppsEditModeTests" fullname="VillaDelChef.EditorTests.TelefonoAppsEditModeTests" classname="VillaDelChef.EditorTests.TelefonoAppsEditModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-29 00:41:29Z" end-time="2026-12-29 00:41:29Z" duration="0.030037" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="QA_TELEFONO_APPS" />
+            </properties>
+            <test-case id="4921" name="VillageMessageService_DeduplicatesAndPersistsReadAndDeletedAcrossReload" fullname="VillaDelChef.EditorTests.TelefonoAppsEditModeTests.VillageMessageService_DeduplicatesAndPersistsReadAndDeletedAcrossReload" methodname="VillageMessageService_DeduplicatesAndPersistsReadAndDeletedAcrossReload" classname="VillaDelChef.EditorTests.TelefonoAppsEditModeTests" runstate="Runnable" seed="990445823" result="Passed" start-time="2026-12-29 00:41:29Z" end-time="2026-12-29 00:41:29Z" duration="0.027117" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Hidratados 0 mensajes. Hoy generados: 0
+[VillageMessageService] Nuevo mensaje de Bruno: Mensaje 1...
+[VillageMessageService] Nuevo mensaje de Bruno: Mensaje 1...
+[VillageMessageService] Mensaje duplicado ignorado: msg_dup_1
+[VillageMessageService] Mensaje duplicado ignorado: msg_dup_1
+[VillageMessageService] Mensaje msg_dup_1 marcado como leído.
+[VillageMessageService] Mensaje msg_dup_1 marcado como leído.
+[VillageMessageService] Hidratados 1 mensajes. Hoy generados: 0
+[VillageMessageService] Hidratados 1 mensajes. Hoy generados: 0
+[VillageMessageService] Mensaje msg_dup_1 eliminado.
+[VillageMessageService] Mensaje msg_dup_1 eliminado.
+Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

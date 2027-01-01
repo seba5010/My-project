@@ -39,6 +39,8 @@ namespace VillaDelChef.EditorTests
         public void TearDown()
         {
             CuentasDelMes.DejarDeEscuchar();
+            foreach (var dato in new[] { "luz_repo", "luz_parche", "luz_corte_dia", "luz_visita_resuelta", "luz_pelea_boleta", "agua_repo", "agua_corte_dia" })
+                PlayerPrefs.DeleteKey(PartidaNuevaLimpieza.Clave(dato)); // los cargos del corte no pasan a otra prueba
             Object.DestroyImmediate(_host);
             _scope.Dispose();
         }
@@ -159,6 +161,28 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
+        public void Corte_RespetaTutorialYTrasladaSoloElSaldo()
+        {
+            for (int dia = 1; dia <= 9; dia++) CerrarDia(dia);
+            Assert.IsTrue(CuentasDelMes.AvisoCorte);
+            Assert.IsFalse(CuentasDelMes.SinLuz);
+            CerrarDia(10);
+            Assert.IsTrue(CuentasDelMes.SinLuz);
+            _save.tutorialCompleted = false;
+            Assert.IsFalse(CuentasDelMes.SinLuz);
+            _save.tutorialCompleted = true;
+            int saldo = CuentasDelMes.Total / 2;
+            int uso = CuentasDelMes.LlevasGastado;
+            int antes = _caja.Coins;
+            int pago = CuentasDelMes.Mitad;
+            Assert.IsTrue(CuentasDelMes.PagarMitad());
+            Assert.AreEqual(antes - pago, _caja.Coins);
+            Assert.AreEqual(uso + saldo, CuentasDelMes.LlevasGastado);
+            Assert.IsFalse(CuentasDelMes.SinLuz);
+            Assert.IsFalse(CuentasDelMes.PagarMitad());
+        }
+
+        [Test]
         public void DosBoletasSinPagar_SeSuman_YNoRepiteRecargo()
         {
             for (int d = 1; d <= 7; d++) CerrarDia(d);
@@ -169,7 +193,7 @@ namespace VillaDelChef.EditorTests
             Assert.AreEqual(170, recargo);
 
             Assert.IsTrue(CerrarDia(14)); // segunda boleta = 6650
-            Assert.AreEqual(primera + 6650 + recargo, CuentasDelMes.Total);
+            Assert.AreEqual(primera + 6650 + recargo + CuentasDelMes.CargosPendientes, CuentasDelMes.Total); // al quinto día se corta el agua
 
             CerrarDia(15); // el recargo ya aplicado no se vuelve a aplicar
             Assert.AreEqual(recargo, CuentasDelMes.RecargoActual);

@@ -3,6 +3,10 @@
 Respuestas de error con la forma canónica ``{"error": code, "detail": ...}``.
 """
 
+import hashlib
+import re
+
+from django.core.cache import cache
 from django.db import transaction
 from django.utils import timezone
 from rest_framework import status
@@ -11,11 +15,15 @@ from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
 from rest_framework.views import APIView
 
-from .models import ErrorReport, TelemetryEvent, compute_fingerprint
+from .limpieza import limpiar_apariciones
+from .models import (
+    ErrorDevice, ErrorOccurrence, ErrorReport, TelemetryEvent, compute_fingerprint,
+)
 from .serializers import ErrorReportInputSerializer, TelemetryEventInputSerializer
 
 MAX_EVENTS_PER_BATCH = 100
 MAX_ERRORS_PER_BATCH = 20
+MAX_OCCURRENCES_PER_GROUP = 20
 
 
 class TelemetryEventsThrottle(UserRateThrottle):
@@ -141,11 +149,21 @@ class TelemetryErrorsView(APIView):
         with transaction.atomic():
             for fingerprint, reports in groups.items():
                 _upsert_error_group(fingerprint, reports, user, now)
+            if cache.add('telemetry_limpieza', 1, timeout=24 * 60 * 60):
+                limpiar_apariciones(now)
 
         return Response(
             {'accepted': len(items), 'groups': len(groups)},
             status=status.HTTP_201_CREATED,
         )
+
+
+def version_tuple(version):
+    """"1.10.2" -> (1, 10, 2), sin ceros al final para que 1.2 y 1.2.0 sean iguales."""
+    partes = [int(p) for p in re.findall(r'[0-9]{1,9}', version or '')[:6]]
+    while partes and partes[-1] == 0:
+        partes.pop()
+    return tuple(partes)
 
 
 def _upsert_error_group(fingerprint, reports, user, now):
@@ -159,6 +177,7 @@ def _upsert_error_group(fingerprint, reports, user, now):
         'platform': latest.get('platform', ''),
         'device_model': latest.get('device_model', ''),
     }
+    total = sum(item.get('count') or 1 for item in reports)
 
     report = (
         ErrorReport.objects.select_for_update()
@@ -166,26 +185,69 @@ def _upsert_error_group(fingerprint, reports, user, now):
         .first()
     )
     if report is None:
-        ErrorReport.objects.create(
+        report = ErrorReport.objects.create(
             fingerprint=fingerprint,
             user=user,
             ts=latest['ts'],
-            count=len(reports),
+            count=total,
             first_seen=now,
             last_seen=now,
             **values,
         )
-        return
+    else:
+        report.count += total
+        report.last_seen = now
+        report.ts = latest['ts']
+        for field, value in values.items():
+            setattr(report, field, value)
+        if user is not None:
+            report.user = user
+        fields = ['count', 'last_seen', 'ts', 'user', *values.keys()]
+        arreglado = version_tuple(report.version_arreglado)
+        if (
+            report.estado == ErrorReport.ARREGLADO
+            and arreglado
+            and any(version_tuple(i.get('client_version', '')) >= arreglado for i in reports)
+        ):
+            report.estado = ErrorReport.NUEVO
+            report.volvio = True
+            fields += ['estado', 'volvio']
+        report.save(update_fields=fields)
 
-    report.count += len(reports)
-    report.last_seen = now
-    report.ts = latest['ts']
-    for field, value in values.items():
-        setattr(report, field, value)
-    if user is not None:
-        report.user = user
-    report.save(
-        update_fields=[
-            'count', 'last_seen', 'ts', 'user', *values.keys(),
-        ]
+    _guardar_equipos(report, reports)
+    _guardar_apariciones(report, reports, now)
+
+
+def _guardar_equipos(report, reports):
+    nuevos = 0
+    for install_id in {i.get('install_id', '') for i in reports} - {''}:
+        digest = hashlib.sha256(install_id.encode('utf-8')).hexdigest()
+        _, creado = ErrorDevice.objects.get_or_create(report=report, install_hash=digest)
+        nuevos += int(creado)
+    if nuevos:
+        report.equipos += nuevos
+        report.save(update_fields=['equipos'])
+
+
+CAMPOS_APARICION = (
+    'previous_log', 'device_model', 'os', 'ram_mb', 'memory_mb', 'resolution',
+    'session_minutes', 'game_day', 'level', 'scene', 'client_version', 'platform',
+)
+
+
+def _guardar_apariciones(report, reports, now):
+    ErrorOccurrence.objects.bulk_create([
+        ErrorOccurrence(
+            report=report,
+            created_at=now,
+            count=item.get('count') or 1,
+            **{campo: item[campo] for campo in CAMPOS_APARICION if campo in item},
+        )
+        for item in reports[-MAX_OCCURRENCES_PER_GROUP:]
+    ])
+    sobran = list(
+        report.occurrences.order_by('-created_at', '-id')
+        .values_list('id', flat=True)[MAX_OCCURRENCES_PER_GROUP:]
     )
+    if sobran:
+        ErrorOccurrence.objects.filter(id__in=sobran).delete()

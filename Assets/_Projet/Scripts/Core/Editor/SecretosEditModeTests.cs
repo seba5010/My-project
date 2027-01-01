@@ -424,7 +424,7 @@ namespace VillaDelChef.EditorTests
                 mastery.SwitchTab(RecipeMasteryUI.MasteryTab.PistasDescubrimiento);
                 Transform card = mastery.listContainer != null ? mastery.listContainer.Find("ClueCard_rec_oculta_nombre") : null;
                 Assert.IsNotNull(card, "Debe existir la tarjeta de pista en Maestria.");
-                Assert.AreEqual(142f, ((RectTransform)card).sizeDelta.y, 0.01f);
+                Assert.AreEqual(170f, ((RectTransform)card).sizeDelta.y, 0.01f);
                 var iconImg = card.Find("Icon")?.GetComponent<Image>();
                 Assert.IsNotNull(iconImg);
                 Assert.AreEqual(new Color(0.10f, 0.08f, 0.08f, 0.92f), iconImg.color);

@@ -20,7 +20,7 @@ namespace VillaDelChef.NPC
 
         [Header("City Spawn")]
         [Tooltip("Posición en 05_Vicuna frente a RestaurantDoor si no existe una posición exterior previa.")]
-        public Vector3 defaultCitySpawn = new Vector3(0f, -1.25f, 0f);
+        public Vector3 defaultCitySpawn = new Vector3(56f, -13.4f, 0f);
 
         [Header("Feedback & Anti-Reentry")]
         [Min(0f)] public float entryGraceSeconds = 0.6f;
@@ -86,6 +86,13 @@ namespace VillaDelChef.NPC
                 return false;
             }
 
+            // Solo cierra la puerta de salida: quien ya está en la ciudad puede volver o entrar a los locales.
+            if (!VillaDelChef.Network.Contenido.ContenidoRemoto.CiudadActiva)
+            {
+                blockedReason = VillaDelChef.Network.Contenido.ContenidoRemoto.MensajeCiudadCerrada;
+                return false;
+            }
+
             blockedReason = string.Empty;
             return true;
         }
@@ -122,19 +129,19 @@ namespace VillaDelChef.NPC
             }
 
             // Comprobar antes de guardar y de retirar a los clientes del comedor.
-            if (!SceneAvailability.CanLoad(ShopTransitionManager.CitySceneName))
+            if (!SceneAvailability.CanLoad(ShopTransitionManager.EscenaCiudadParaCargar()))
             {
                 blockedReason = "Próximamente";
                 ShowBlockedFeedback(blockedReason);
                 return false;
             }
 
-            Vector3 targetCityPos = ShopTransitionManager.TryGetSavedExteriorPosition(out Vector3 savedCityPos)
-                ? savedCityPos
-                : defaultCitySpawn;
+            // Se sale siempre por la puerta: la última posición guardada puede ser cualquier calle de la ciudad.
+            Vector3 targetCityPos = defaultCitySpawn;
 
             // D20: Guardar estado completo del restaurante (cocina, mesas, cultivos, reloj) antes de descargar 02_Restaurant
             // y devolver clientes activos al pool para evitar fantasmas en 05_Vicuna.
+            Economy.RestaurantPayments.CobrarMesasServidas(); // quien ya recibió su comida paga antes de guardar
             var save = SaveManager.ExistingInstance; if (save != null) save.SaveGame();
             var customer = CustomerManager.Instance; if (customer != null) customer.ReleaseAllActiveCustomersToPool();
 

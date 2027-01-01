@@ -1,0 +1,19 @@
+{% if tipo == 'escenarios' %}
+<figure class="vista-previa">
+  <figcaption>Día</figcaption>
+  <img src="{{ objeto.dia.url }}" alt="Escenario de día">
+</figure>
+{% if objeto.noche %}
+<figure class="vista-previa">
+  <figcaption>Noche</figcaption>
+  <img src="{{ objeto.noche.url }}" alt="Escenario de noche">
+</figure>
+{% else %}<p class="muted">Sin imagen de noche.</p>{% endif %}
+<p>Nombre: <strong>{{ objeto.nombre }}</strong> · Orden: {{ objeto.orden }} · Público mirando: {{ objeto.publico|yesno:"sí,no" }}</p>
+{% else %}
+<h2>{{ objeto.titulo }}</h2>
+{% if objeto.imagen %}<figure class="vista-previa"><img src="{{ objeto.imagen.url }}" alt="Imagen de la novedad"></figure>{% endif %}
+<p class="texto-novedad">{{ objeto.texto|linebreaksbr }}</p>
+<p>Desde {{ objeto.desde|date:"d/m/Y H:i" }}{% if objeto.hasta %} hasta {{ objeto.hasta|date:"d/m/Y H:i" }}{% else %}, sin fecha de término{% endif %}{% if objeto.fijada %} · fijada arriba{% endif %}</p>
+{% endif %}
+<p class="muted">Versiones del juego: {% if objeto.version_min or objeto.version_max %}desde {{ objeto.version_min|default:"la primera" }} hasta {{ objeto.version_max|default:"la última" }}{% else %}todas{% endif %}</p>

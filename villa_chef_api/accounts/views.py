@@ -1,7 +1,12 @@
+import hashlib
 import os
+import re
 
 from django.conf import settings
 from django.contrib.auth.models import User
+from django.contrib.auth.password_validation import validate_password
+from django.core.cache import cache
+from django.core.exceptions import ValidationError
 from django.db import IntegrityError
 from google.auth.transport.requests import Request
 from google.oauth2.id_token import verify_oauth2_token
@@ -164,6 +169,100 @@ class GoogleAuthView(APIView):
                 status=status.HTTP_409_CONFLICT,
             )
         Device.objects.get_or_create(player=player, device_id=device_id, defaults={})
+        return Response(_tokens_for_user(user), status=status.HTTP_200_OK)
+
+
+class EmailAuthThrottle(AnonRateThrottle):
+    """Límite estricto para ingreso con correo (previene probar contraseñas)."""
+    rate = '10/min'
+
+
+class EmailAuthView(APIView):
+    """POST auth/email: {email, password, device_id, crear} -> entra o crea cuenta de correo."""
+
+    permission_classes = [AllowAny]
+    authentication_classes = []  # con token de invitado también cuenta el límite por IP
+    throttle_classes = [EmailAuthThrottle]
+
+    def post(self, request):
+        raw_email = request.data.get('email')
+        raw_password = request.data.get('password')
+        if not isinstance(raw_email, str) or not isinstance(raw_password, str):
+            return Response(
+                {'error': {'code': 'datos_invalidos', 'detail': 'Correo y clave deben ser texto'}},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        email = raw_email.strip().lower()
+        password = raw_password
+        if len(email) > 254 or not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', email):
+            return Response(
+                {'error': {'code': 'correo_invalido', 'detail': 'Escribe un correo válido'}},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        if len(password) < 8:
+            return Response(
+                {'error': {'code': 'clave_corta', 'detail': 'La contraseña debe tener 8 o más caracteres'}},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        if len(password) > 128:
+            return Response(
+                {'error': {'code': 'clave_invalida', 'detail': 'La contraseña es demasiado larga'}},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        device_id = _validar_device_id(request.data.get('device_id'))
+        if device_id is None:
+            return Response(
+                {'error': {'code': 'device_id_invalido', 'detail': 'device_id demasiado corto o inválido'}},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        crear = request.data.get('crear') is True
+
+        username = 'correo:' + hashlib.sha256(email.encode('utf-8')).hexdigest()[:32]
+        fail_key = 'emailauth:fail:' + hashlib.sha256(email.encode('utf-8')).hexdigest()
+        fails = cache.get(fail_key, 0)
+        if isinstance(fails, int) and fails >= 10:
+            return Response(
+                {'error': {'code': 'demasiados_intentos', 'detail': 'Demasiados intentos. Espera un rato e inténtalo de nuevo.'}},
+                status=status.HTTP_429_TOO_MANY_REQUESTS,
+            )
+
+        user = User.objects.filter(username=username).first()
+        if user is not None:
+            if crear:
+                return Response(
+                    {'error': {'code': 'cuenta_ya_existe', 'detail': 'Esta cuenta ya existe. Usa Entrar.'}},
+                    status=status.HTTP_409_CONFLICT,
+                )
+            bloqueado = (not user.is_active) or user.is_staff or user.is_superuser
+            if bloqueado or not user.check_password(password):
+                cache.set(fail_key, (fails if isinstance(fails, int) else 0) + 1, 15 * 60)
+                return Response(
+                    {'error': {'code': 'credenciales_invalidas', 'detail': 'Correo o contraseña incorrectos'}},
+                    status=status.HTTP_401_UNAUTHORIZED,
+                )
+        else:
+            if not crear:
+                return Response(
+                    {'error': {'code': 'cuenta_no_existe', 'detail': 'No existe una cuenta con este correo. Usa Crear cuenta.'}},
+                    status=status.HTTP_404_NOT_FOUND,
+                )
+            try:
+                validate_password(password)
+            except ValidationError:
+                return Response(
+                    {'error': {'code': 'clave_debil', 'detail': 'Esa clave no es segura. Prueba con una más larga.'}},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            try:
+                user = User.objects.create_user(username=username, email=email, password=password)
+            except IntegrityError:
+                return Response(
+                    {'error': {'code': 'cuenta_ya_existe', 'detail': 'Esta cuenta ya existe. Usa Entrar.'}},
+                    status=status.HTTP_409_CONFLICT,
+                )
+
+        Player.objects.get_or_create(user=user)
+        Device.objects.get_or_create(player=user.player, device_id=device_id, defaults={})
         return Response(_tokens_for_user(user), status=status.HTTP_200_OK)
 
 

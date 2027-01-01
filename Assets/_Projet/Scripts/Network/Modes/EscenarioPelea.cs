@@ -7,7 +7,11 @@ namespace VillaDelChef.Network.Modes
         Cocina = 0,
         Comedor = 1,
         Plaza = 2,
-        Cerro = 3
+        Cerro = 3,
+        Casino = 4,
+        Rio = 5,
+        Terminal = 6,
+        Ring = 7
     }
 
     /// <summary>
@@ -19,7 +23,13 @@ namespace VillaDelChef.Network.Modes
         /// Elige un escenario de forma determinista a partir de la semilla de partida,
         /// usando una mezcla propia sin consumir números de ningún System.Random.
         /// </summary>
-        public static EscenarioVs Elegir(int semilla)
+        public static EscenarioVs Elegir(int semilla) => (EscenarioVs)ElegirIndice(semilla, 0);
+
+        /// <summary>
+        /// Igual que <see cref="Elegir"/> sumando escenarios descargados: de 0 a 6 son los propios
+        /// y desde 7 los extra. Con cero extra da lo mismo que siempre.
+        /// </summary>
+        public static int ElegirIndice(int semilla, int extras)
         {
             uint h = unchecked((uint)semilla);
             h ^= h >> 16;
@@ -27,7 +37,7 @@ namespace VillaDelChef.Network.Modes
             h ^= h >> 13;
             h *= 0xC2B2AE35u;
             h ^= h >> 16;
-            return (EscenarioVs)(h & 3u);
+            return (int)(h % (uint)(7 + Math.Max(0, extras)));
         }
 
         public static string Dibujo(EscenarioVs escenario)
@@ -37,9 +47,15 @@ namespace VillaDelChef.Network.Modes
                 case EscenarioVs.Comedor: return "fondo_comedor";
                 case EscenarioVs.Plaza: return "fondo_plaza";
                 case EscenarioVs.Cerro: return "fondo_cerro";
+                case EscenarioVs.Casino: return "fondo_casino";
+                case EscenarioVs.Rio: return "fondo_rio";
+                case EscenarioVs.Terminal: return "fondo_terminal";
+                case EscenarioVs.Ring: return "fondo_ring";
                 default: return "fondo_cocina";
             }
         }
+
+        public const string NombreGimnasio = "Gimnasio Municipal";
 
         public static string Nombre(EscenarioVs escenario)
         {
@@ -48,6 +64,10 @@ namespace VillaDelChef.Network.Modes
                 case EscenarioVs.Comedor: return "EL COMEDOR";
                 case EscenarioVs.Plaza: return "LA PLAZA";
                 case EscenarioVs.Cerro: return "EL CERRO";
+                case EscenarioVs.Casino: return "EL CASINO";
+                case EscenarioVs.Rio: return "EL PUENTE";
+                case EscenarioVs.Terminal: return "EL TERMINAL";
+                case EscenarioVs.Ring: return NombreGimnasio;
                 default: return "LA COCINA";
             }
         }
@@ -61,6 +81,12 @@ namespace VillaDelChef.Network.Modes
                 case "comedor": return EscenarioVs.Comedor;
                 case "plaza": return EscenarioVs.Plaza;
                 case "cerro": return EscenarioVs.Cerro;
+                case "casino": return EscenarioVs.Casino;
+                case "rio":
+                case "río":
+                case "puente": return EscenarioVs.Rio;
+                case "terminal": return EscenarioVs.Terminal;
+                case "ring": return EscenarioVs.Ring;
                 default: return null;
             }
         }

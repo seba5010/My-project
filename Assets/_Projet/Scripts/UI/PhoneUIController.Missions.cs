@@ -293,28 +293,54 @@ namespace VillaDelChef.UI
             hvlg.childForceExpandHeight = false;
             hvlg.spacing = 3;
             hvlg.padding = new RectOffset(16, 16, 10, 10);
+            AjustarTarjetaAlContenido(headerCard, 96f);
 
             string claimMsg = claimableCount > 0 ? $" · <color=#2E7D32><b>¡{claimableCount} para cobrar!</b></color>" : "";
-            AddLabel(headerCard, $"Objetivos del Restaurante ({activeCount} activas{claimMsg})", 18, TextAnchor.MiddleLeft, GoldenTitle, true, 26);
+            Text headerTxt = AddLabel(headerCard, $"Objetivos del Restaurante ({activeCount} activas{claimMsg})", 18, TextAnchor.MiddleLeft, GoldenTitle, true, 26);
+            headerTxt.verticalOverflow = VerticalWrapMode.Overflow;
+            headerTxt.resizeTextForBestFit = true;
+            headerTxt.resizeTextMinSize = 14;
+            headerTxt.resizeTextMaxSize = headerTxt.fontSize;
+            LayoutElement headerTxtLe = headerTxt.GetComponent<LayoutElement>();
+            if (headerTxtLe != null) headerTxtLe.preferredHeight = -1f;
             string attitudeStr = questMgr != null ? QuestManager.GetAttitudeDisplayName(questMgr.playerAttitude) : "Pragmático";
-            AddLabel(headerCard, $"Actitud: <b>{attitudeStr}</b> · Completadas: {completedCount}", 15, TextAnchor.MiddleLeft, MutedText, false, 22);
+            Text attitudeTxt = AddLabel(headerCard, $"Actitud: <b>{attitudeStr}</b> · Completadas: {completedCount}", 15, TextAnchor.MiddleLeft, MutedText, false, 22);
+            attitudeTxt.verticalOverflow = VerticalWrapMode.Overflow;
+            attitudeTxt.resizeTextForBestFit = true;
+            attitudeTxt.resizeTextMinSize = 14;
+            attitudeTxt.resizeTextMaxSize = attitudeTxt.fontSize;
+            LayoutElement attitudeLe = attitudeTxt.GetComponent<LayoutElement>();
+            if (attitudeLe != null) attitudeLe.preferredHeight = -1f;
 
             // 2. Barra de Pestañas de Filtrado: Historia | Comerciantes | Diarias | Hechas
             RectTransform tabRow = AddCard("MissionsFilterTabs", 52);
-            HorizontalLayoutGroup thlg = tabRow.gameObject.AddComponent<HorizontalLayoutGroup>();
-            thlg.spacing = 6;
-            thlg.childControlWidth = true;
-            thlg.childControlHeight = true;
-            thlg.childForceExpandWidth = true;
-            thlg.childForceExpandHeight = true;
-            thlg.padding = new RectOffset(6, 6, 4, 4);
+            // Con letra más grande los cuatro nombres no caben en una línea: van de a dos.
+            bool dosFilas = UIFontHelper.ScaleFontSize(100) > 100;
+            RectTransform filaA = tabRow, filaB = tabRow;
+            if (dosFilas)
+            {
+                CrearColumnaTarjeta(tabRow, 6, 4, 6);
+                filaA = NewUIObject("FilaA", tabRow).GetComponent<RectTransform>();
+                filaB = NewUIObject("FilaB", tabRow).GetComponent<RectTransform>();
+            }
+            foreach (RectTransform fila in dosFilas ? new[] { filaA, filaB } : new[] { tabRow })
+            {
+                HorizontalLayoutGroup thlg = fila.gameObject.AddComponent<HorizontalLayoutGroup>();
+                thlg.spacing = 6;
+                thlg.childControlWidth = true;
+                thlg.childControlHeight = true;
+                thlg.childForceExpandWidth = true;
+                thlg.childForceExpandHeight = false; // si no, la barra se estira y se come la pantalla
+                thlg.padding = dosFilas ? new RectOffset() : new RectOffset(6, 6, 4, 4);
+            }
+            AjustarTarjetaAlContenido(tabRow, 52f);
 
             int pendingDailiesCount = GetPendingDailyMissionsCount(questMgr);
 
-            CreateMissionFilterPill(tabRow, MissionTab.Historia, "Historia", 0.95f);
-            CreateMissionFilterPill(tabRow, MissionTab.Comerciantes, "Comerciantes", 1.48f);
-            CreateMissionFilterPill(tabRow, MissionTab.Diarias, "Diarias", 0.92f, pendingDailiesCount);
-            CreateMissionFilterPill(tabRow, MissionTab.Hechas, "Hechas", 0.90f);
+            CreateMissionFilterPill(filaA, MissionTab.Historia, "Historia", 0.95f);
+            CreateMissionFilterPill(filaA, MissionTab.Comerciantes, "Comerciantes", 1.48f);
+            CreateMissionFilterPill(filaB, MissionTab.Diarias, "Diarias", 0.92f, pendingDailiesCount);
+            CreateMissionFilterPill(filaB, MissionTab.Hechas, "Hechas", 0.90f);
 
             // 2b. Fichas de beneficio por comerciante (VDC-L3-04): relación, descuento
             // actual y siguiente, más receta/ingrediente del cierre del arco.
@@ -595,9 +621,12 @@ namespace VillaDelChef.UI
             btn.onClick.AddListener(() => SelectMissionTab(tab));
 
             Text t = AddFullText(pill, label, 15, TextAnchor.MiddleCenter, textCol, isActive);
+            t.rectTransform.offsetMin = new Vector2(3f, 2f);
+            t.rectTransform.offsetMax = new Vector2(-3f, -2f);
             t.resizeTextForBestFit = true;
             t.resizeTextMinSize = 14;
-            t.resizeTextMaxSize = 15;
+            t.resizeTextMaxSize = t.fontSize;
+            t.verticalOverflow = VerticalWrapMode.Overflow;
             t.raycastTarget = false;
 
             if (badgeCount > 0)
@@ -606,11 +635,14 @@ namespace VillaDelChef.UI
                 badge.anchorMin = badge.anchorMax = new Vector2(1f, 1f);
                 badge.pivot = new Vector2(1f, 1f);
                 badge.anchoredPosition = new Vector2(2f, 4f);
-                badge.sizeDelta = new Vector2(20f, 20f);
+                badge.sizeDelta = new Vector2(24f, 24f);
                 Image bImg = badge.gameObject.AddComponent<Image>();
                 bImg.color = new Color(0.92f, 0.18f, 0.18f, 1f);
                 bImg.raycastTarget = false;
                 Text bTxt = AddFullText(badge, badgeCount.ToString(), 14, TextAnchor.MiddleCenter, Color.white, true);
+                bTxt.resizeTextForBestFit = true;
+                bTxt.resizeTextMinSize = 10;
+                bTxt.resizeTextMaxSize = bTxt.fontSize;
                 bTxt.raycastTarget = false;
             }
         }
@@ -732,7 +764,8 @@ namespace VillaDelChef.UI
             string rewardStr = $"Recompensa: {ChileanCurrency.Format(offer.rewardCoins)} · {offer.rewardXP} XP";
             if (offer.relationshipChange != 0)
             {
-                rewardStr += $" · Relación +{offer.relationshipChange}";
+                string relSign = offer.relationshipChange > 0 ? "+" : "";
+                rewardStr += $" · Relación {relSign}{offer.relationshipChange}";
             }
             Text reward = AddLabel(card, rewardStr, 14, TextAnchor.MiddleLeft, new Color(0.40f, 0.28f, 0.15f), false, 20);
             reward.gameObject.name = "OfferRewardLabel";
@@ -882,7 +915,8 @@ namespace VillaDelChef.UI
             }
             if (quest.relationshipChange != 0)
             {
-                rewardStr += $" · Relación +{quest.relationshipChange}";
+                string relSign = quest.relationshipChange > 0 ? "+" : "";
+                rewardStr += $" · Relación {relSign}{quest.relationshipChange}";
             }
             Text rewardTxt = AddLabel(card, rewardStr, 14, TextAnchor.MiddleLeft, new Color(0.40f, 0.28f, 0.15f), false, 36);
             rewardTxt.gameObject.name = "RewardLabel";

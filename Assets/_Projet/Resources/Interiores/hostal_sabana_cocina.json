@@ -1,0 +1,212 @@
+{
+  "id": "hostal_sabana_cocina",
+  "nombre": "Hostal Sábana Corta: la cocina",
+  "anchoPx": 576,
+  "altoPx": 416,
+  "fondo": "Interiores/hostal_sabana_cocina_fondo",
+  "entradaX": 288,
+  "entradaY": 46,
+  "salida": {
+    "x": 0,
+    "y": 416,
+    "ancho": 0,
+    "alto": 0
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 278,
+      "ancho": 576,
+      "alto": 138
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 416
+    },
+    {
+      "x": 568,
+      "y": 0,
+      "ancho": 8,
+      "alto": 416
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 260,
+      "alto": 18
+    },
+    {
+      "x": 316,
+      "y": 0,
+      "ancho": 260,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/hostal_sabana_cocina_isla",
+      "x": 120,
+      "pieY": 142,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 155,
+        "alto": 38
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_sabana_cocina_refri",
+      "x": 348,
+      "pieY": 252,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 46,
+        "alto": 20
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_sabana_cocina_basurero",
+      "x": 296,
+      "pieY": 140,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 22,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_sabana_cocina_canasto",
+      "x": 524,
+      "pieY": 246,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 28,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_sabana_cocina_mesa",
+      "x": 430,
+      "pieY": 140,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 86,
+        "alto": 29
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_sabana_cocina_silla_este",
+      "x": 404,
+      "pieY": 146,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 7,
+        "y": 0,
+        "ancho": 26,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_sabana_cocina_silla_oeste",
+      "x": 516,
+      "pieY": 146,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 7,
+        "y": 0,
+        "ancho": 26,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_sabana_cocina_silla_norte",
+      "x": 454,
+      "pieY": 112,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 7,
+        "y": 0,
+        "ancho": 26,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_sabana_cocina_monstera",
+      "x": 14,
+      "pieY": 24,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 34,
+        "y": 0,
+        "ancho": 24,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_sabana_cocina_monstera",
+      "x": 488,
+      "pieY": 26,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 34,
+        "y": 0,
+        "ancho": 24,
+        "alto": 10
+      }
+    }
+  ],
+  "personas": [],
+  "puntos": [
+    {
+      "id": "cocina",
+      "x": 190,
+      "y": 264,
+      "radio": 34,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Huele a sofrito. Alguien dejó la tetera puesta y se fue a conversar."
+    },
+    {
+      "id": "isla",
+      "x": 206,
+      "y": 122,
+      "radio": 36,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "La isla de la cocina. Aquí se arregla el mundo en cada desayuno."
+    },
+    {
+      "id": "refri",
+      "x": 376,
+      "y": 238,
+      "radio": 24,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Cada estante tiene nombre. El de abajo dice: de nadie, sírvase."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "puerta",
+      "x": 288,
+      "y": 24,
+      "radio": 26,
+      "destino": "hostal_sabana",
+      "destinoPaso": "cocina",
+      "texto": "Salir al patio",
+      "llegadaX": 288,
+      "llegadaY": 52
+    }
+  ]
+}

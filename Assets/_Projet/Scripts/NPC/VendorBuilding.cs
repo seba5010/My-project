@@ -300,8 +300,8 @@ namespace VillaDelChef.NPC
                 doorTrigger.transform.localPosition = new Vector3(cityOpening.center.x, 0f, 0f);
                 doorTrigger.returnOffset = new Vector3(cityOpening.center.x, -1.25f, 0f);
                 var trigger = doorTrigger.GetComponent<BoxCollider2D>();
-                trigger.size = new Vector2(1.4f, 1.4f);
-                trigger.offset = new Vector2(0f, -0.35f);
+                trigger.size = new Vector2(Mathf.Min(cityOpening.size.x, 1.2f), 0.9f);
+                trigger.offset = new Vector2(0f, -0.45f);
                 DisableDuplicateDoorVisuals(doorTrigger);
                 return;
             }

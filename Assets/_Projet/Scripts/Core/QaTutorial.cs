@@ -28,8 +28,71 @@ namespace VillaDelChef.Core
         private const float StepTimeoutSeconds = 60f;
         private const float PreShotWaitSeconds = 1f;
 
+        /// <summary>
+        /// Un jugador que no sabe qué hacer: solo aprieta "Siguiente" y "Ayúdame" cuando aparecen.
+        /// Uso: -qaTutorial ayuda. Debe llegar al final sin trabarse.
+        /// </summary>
+        private static IEnumerator CorrerConAyuda(string dir)
+        {
+            const float LimiteSegundos = 900f;
+            float inicio = Time.realtimeSinceStartup, inicioPaso = inicio, proximaAyuda = 0f;
+            int fotos = 0;
+            while (TutorialManager.Instance == null || !TutorialUI.IsPanelShowing)
+            {
+                if (TimedOut(inicio)) { AbortStuck(dir, "Inicio", inicio); yield break; }
+                yield return null;
+            }
+
+            var tm = TutorialManager.Instance;
+            TutorialStep paso = tm.currentStep;
+            int pista = -1;
+            while (TutorialManager.IsTutorialInProgress)
+            {
+                if (tm.currentStep != paso)
+                {
+                    LogStep(paso.ToString(), inicioPaso, "con ayuda");
+                    paso = tm.currentStep;
+                    inicioPaso = Time.realtimeSinceStartup;
+                    pista = -1;
+                }
+                if (Time.realtimeSinceStartup - inicio > LimiteSegundos)
+                {
+                    AbortStuck(dir, paso.ToString(), inicioPaso);
+                    yield break;
+                }
+
+                int nivel = tm.HelpAvailable ? 3 : tm.CurrentHintLevel;
+                if (nivel != pista)
+                {
+                    pista = nivel;
+                    yield return Foto(dir, $"ayuda_{fotos++:00}_{paso}_pista{nivel}.png");
+                }
+
+                var ui = TutorialUI.Instance;
+                Button siguiente = ui != null ? ui.nextButton : null, ayuda = ui != null ? ui.helpButton : null;
+                if (siguiente != null && siguiente.gameObject.activeInHierarchy && siguiente.interactable)
+                {
+                    siguiente.onClick.Invoke();
+                }
+                else if (ayuda != null && ayuda.gameObject.activeInHierarchy && Time.realtimeSinceStartup >= proximaAyuda)
+                {
+                    proximaAyuda = Time.realtimeSinceStartup + 6f;
+                    Debug.Log($"[QA tutorial] Ayúdame en {paso} | cliente={GetCustomerDebugState()} | cocina={GetKitchenDebugState()}");
+                    ayuda.onClick.Invoke();
+                }
+                yield return new WaitForSecondsRealtime(0.5f);
+            }
+            yield return Foto(dir, "ayuda_final.png");
+            Debug.Log($"[QA tutorial] TERMINADO solo con ayuda en {Time.realtimeSinceStartup - inicio:0} s");
+        }
+
         internal static IEnumerator Correr(string dir)
         {
+            if (QaLaunchOptions.Arg("-qaTutorial") == "ayuda")
+            {
+                yield return CorrerConAyuda(dir);
+                yield break;
+            }
             if (QaLaunchOptions.Arg("-qaTactil") == "1")
             {
                 UI.Multiplayer.ControlesPelea.MostrarTactil = true;
@@ -523,7 +586,7 @@ namespace VillaDelChef.Core
 
                 // Captura final sin cartel, 2 s después
                 yield return new WaitForSecondsRealtime(2f);
-                ScreenCapture.CaptureScreenshot(Path.Combine(dir, "tutorial_10b_sin_cartel.png"));
+                QaCaptura.Guardar(Path.Combine(dir, "tutorial_10b_sin_cartel.png"));
                 yield return null;
             }
 
@@ -536,7 +599,7 @@ namespace VillaDelChef.Core
         private static IEnumerator Foto(string dir, string filename)
         {
             yield return new WaitForSecondsRealtime(PreShotWaitSeconds);
-            ScreenCapture.CaptureScreenshot(Path.Combine(dir, filename));
+            QaCaptura.Guardar(Path.Combine(dir, filename));
             yield return null;
         }
 
@@ -544,7 +607,7 @@ namespace VillaDelChef.Core
 
         private static void AbortStuck(string dir, string stepName, float stepStart)
         {
-            ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"tutorial_TRABADO_{stepName}.png"));
+            QaCaptura.Guardar(Path.Combine(dir, $"tutorial_TRABADO_{stepName}.png"));
             Debug.LogError($"[QA tutorial] TRABADO en {stepName} tras {Time.realtimeSinceStartup - stepStart:0.0} s | cartel='{ReadCartel()}' | cliente={GetCustomerDebugState()} | cocina={GetKitchenDebugState()}");
         }
 

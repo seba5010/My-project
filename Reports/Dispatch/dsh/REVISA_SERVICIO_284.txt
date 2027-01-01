@@ -1,0 +1,14 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres archivos, no instales nada. Solo usa tus herramientas de leer, buscar y escribir archivos. No leas ni copies Resources/NarrativeV8/FullProfiles, Respaldo_PC_*, _Drop_Archive ni partidas guardadas.  No edites archivos del juego: solo LEE codigo y escribe UN informe nuevo.
+
+TAREA: el juego se publica primero solo con el restaurante. Busca fallas reales en el recorrido completo de un dia de trabajo. Carpetas dentro de Assets/_Projet/Scripts: Customers, Restaurant, Workers, Cooking, Economy (pagos, boletas, caja) y Managers/CustomerManager.cs.
+
+BUSCA SOLO fallas con un caso concreto que las produzca:
+1. mesas, sillas o estaciones que quedan reservadas para siempre (cliente que se va por impaciencia, ayudante despedido o cambiado, mueble movido o vendido durante el servicio, cierre del local con gente adentro).
+2. platos o ingredientes que se pierden o se duplican al cancelar, al llenarse el inventario o al guardar y volver a cargar a mitad de la cocina.
+3. pagos que no llegan, llegan dos veces o quedan sin cobrar cuando el dia termina o se cierra el juego con una cuenta pendiente.
+4. clientes o ayudante trabados: esperas sin salida, corrutinas que no terminan, rutas que fallan sin plan de respaldo.
+5. eventos de GameEvents a los que alguien se suscribe y no se desuscribe al destruirse.
+
+Para cada falla: archivo y linea, caso paso a paso, que pasa y que deberia pasar, y un arreglo minimo. Antes de anotarla vuelve a leer el codigo para comprobar que de verdad ocurre; si algo ya lo impide, no la anotes. Es mejor entregar 3 fallas seguras que 20 dudosas. Si no hay, dilo. La caja si puede bajar de 10.000 cuando el jugador paga algo por decision propia: eso no es falla.
+
+ENTREGA: Reports/L4_12/REVISA_SERVICIO_284.md en espanol. No digas que probaste nada.

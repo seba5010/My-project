@@ -98,6 +98,171 @@ namespace VillaDelChef.Economy
             }
         }
 
+        public const int DiasCorteAgua = 5;
+        public const int CargoRepoLuz = 5000;
+        public const int CargoRepoAgua = 3000;
+        public const int CargoParchePelea = 3000;
+        public const int CostoBidonLavado = 200;
+
+        private static string ClaveLuz(string dato) => PartidaNuevaLimpieza.Clave("luz_" + dato);
+        private static string ClaveAgua(string dato) => PartidaNuevaLimpieza.Clave("agua_" + dato);
+
+        public static int CargoReposicionLuz => Mathf.Max(0, PlayerPrefs.GetInt(ClaveLuz("repo"), 0));
+        public static int CargoParcheCurita => Mathf.Max(0, PlayerPrefs.GetInt(ClaveLuz("parche"), 0));
+        public static int CargoReposicionAgua => Mathf.Max(0, PlayerPrefs.GetInt(ClaveAgua("repo"), 0));
+        public static int CargosPendientes => CargoReposicionLuz + CargoParcheCurita + CargoReposicionAgua;
+        public static bool TieneCargosPendientes => CargosPendientes > 0;
+
+        private static int DiaUltimoCorteLuz => PlayerPrefs.GetInt(ClaveLuz("corte_dia"), -1);
+        private static int DiaUltimoCorteAgua => PlayerPrefs.GetInt(ClaveAgua("corte_dia"), -1);
+
+        private static void MarcarCorteLuz()
+        {
+            var bills = ObtenerBills();
+            int dia = bills != null ? bills.ultimoDia : -1;
+            if (DiaUltimoCorteLuz == dia) return;
+            PlayerPrefs.SetInt(ClaveLuz("corte_dia"), dia);
+            PlayerPrefs.SetInt(ClaveLuz("repo"), CargoRepoLuz);
+            PlayerPrefs.Save();
+        }
+
+        private static void MarcarCorteAgua()
+        {
+            var bills = ObtenerBills();
+            int dia = bills != null ? bills.ultimoDia : -1;
+            if (DiaUltimoCorteAgua == dia) return;
+            PlayerPrefs.SetInt(ClaveAgua("corte_dia"), dia);
+            PlayerPrefs.SetInt(ClaveAgua("repo"), CargoRepoAgua);
+            PlayerPrefs.Save();
+        }
+
+        public static void AplicarParcheCurita()
+        {
+            PlayerPrefs.SetInt(ClaveLuz("parche"), CargoParchePelea);
+            PlayerPrefs.Save();
+        }
+
+        private static void LimpiarCargosYPenitencias()
+        {
+            PlayerPrefs.SetInt(ClaveLuz("repo"), 0);
+            PlayerPrefs.SetInt(ClaveLuz("parche"), 0);
+            PlayerPrefs.SetInt(ClaveAgua("repo"), 0);
+            PlayerPrefs.SetInt(ClaveLuz("visita_resuelta"), -1);
+            PlayerPrefs.SetInt(ClaveLuz("pelea_boleta"), -1);
+            PlayerPrefs.Save();
+        }
+
+        public static bool SinAgua => Partida?.tutorialCompleted == true && HayPorPagar && ObtenerBills().diasAtraso >= DiasCorteAgua &&
+            !Managers.TutorialManager.IsTutorialInProgress && !Network.Modes.ArenaVsRuntimeZone.IsArenaMatchActive;
+
+        public static bool AvisoCorteAgua => Partida?.tutorialCompleted == true && HayPorPagar && ObtenerBills().diasAtraso == DiasCorteAgua - 1;
+
+        public static int DiasParaCorteLuz
+        {
+            get
+            {
+                var bills = ObtenerBills();
+                if (bills == null || !HayPorPagar) return 0;
+                return Mathf.Max(0, (DiasDeGracia + 1) - bills.diasAtraso);
+            }
+        }
+
+        public static int DiasParaCorteAgua
+        {
+            get
+            {
+                var bills = ObtenerBills();
+                if (bills == null || !HayPorPagar) return 0;
+                return Mathf.Max(0, DiasCorteAgua - bills.diasAtraso);
+            }
+        }
+
+        public static bool ServicioCortado => SinLuz || SinAgua;
+
+        /// <summary>Propina que queda para el cliente cuando hay penitencia de confianza.</summary>
+        public static int AjustarPropinaPorConfianza(int propina)
+        {
+            if (propina <= 0 || !ServicioCortado) return propina;
+            return propina / 2;
+        }
+
+        public static bool PagarBidonLavado()
+        {
+            if (!SinAgua) return true;
+            var caja = EconomyManager.Instance;
+            if (caja == null) return true;
+            if (caja.Coins < CostoBidonLavado) return false;
+            return caja.SpendCoins(CostoBidonLavado, CoinSpendSource.Otro);
+        }
+
+        private static string ClaveVisitaResuelta => ClaveLuz("visita_resuelta");
+        private static string ClavePeleaBoleta => ClaveLuz("pelea_boleta");
+
+        public static bool PuedePelearPorLuz()
+        {
+            var bills = ObtenerBills();
+            if (bills == null || bills.emitidas <= 0) return false;
+            return PlayerPrefs.GetInt(ClavePeleaBoleta, -1) != bills.emitidas;
+        }
+
+        public static bool VisitaCorteResuelta()
+        {
+            var bills = ObtenerBills();
+            if (bills == null) return true;
+            return PlayerPrefs.GetInt(ClaveVisitaResuelta, -999) == bills.emitidas; // una visita por boleta, no una por día
+        }
+
+        public static void MarcarVisitaCorteResuelta()
+        {
+            var bills = ObtenerBills();
+            PlayerPrefs.SetInt(ClaveVisitaResuelta, bills != null ? bills.emitidas : -1);
+            PlayerPrefs.Save();
+        }
+
+        public static bool GanarPeleaLuz()
+        {
+            var save = Partida;
+            if (save == null) return false;
+            var bills = AsegurarListas(save);
+            if (bills.emitidas <= 0 || PlayerPrefs.GetInt(ClavePeleaBoleta, -1) == bills.emitidas) return false;
+            PlayerPrefs.SetInt(ClavePeleaBoleta, bills.emitidas);
+            bills.diasAtraso = 0;
+            PlayerPrefs.SetInt(ClaveVisitaResuelta, -1);   // a los tres días vuelve, ya sin opción de pelear
+            PlayerPrefs.Save();
+            if (SaveManager.Instance != null) SaveManager.Instance.RequestSaveSoon("cuentas");
+            return true;
+        }
+
+        public static void RegistrarPerdidaPeleaLuz()
+        {
+            var bills = ObtenerBills();
+            if (bills != null) PlayerPrefs.SetInt(ClavePeleaBoleta, bills.emitidas);
+            MarcarCorteLuz();
+            AplicarParcheCurita();
+            MarcarVisitaCorteResuelta();
+        }
+
+        public static void RegistrarCorteLuzSinPelea()
+        {
+            MarcarCorteLuz();
+            MarcarVisitaCorteResuelta();
+        }
+
+        public static bool DebeMostrarVisitaCorte()
+        {
+            var save = Partida;
+            if (save == null || !save.tutorialCompleted) return false;
+            if (Managers.TutorialManager.IsTutorialInProgress) return false;
+            if (Network.Modes.ArenaVsRuntimeZone.IsArenaMatchActive) return false;
+            if (!SinLuz) return false;
+            return !VisitaCorteResuelta();
+        }
+
+        public static bool TieneLaminasDonVoltio()
+        {
+            return Resources.Load<Texture2D>("Characters/Pelea/" + HistoriaDonVoltio.PersonajePelea + "_normal") != null;
+        }
+
         public static int CostoDeCocinar(StationType tipo, out GastoDeCasa gasto)
         {
             switch (tipo)
@@ -138,8 +303,8 @@ namespace VillaDelChef.Economy
             get
             {
                 var bills = ObtenerBills();
-                if (bills == null) return 0;
-                return SafeAdd(SumarLista(bills.porPagar), Mathf.Max(0, bills.recargo));
+                if (bills == null) return CargosPendientes;
+                return SafeAdd(SafeAdd(SumarLista(bills.porPagar), Mathf.Max(0, bills.recargo)), CargosPendientes);
             }
         }
 
@@ -282,6 +447,7 @@ namespace VillaDelChef.Economy
                     int calculado = (int)(Math.Round(deuda * (double)(decimal)Recargo / 10.0) * 10);
                     bills.recargo = Mathf.Max(0, calculado);
                 }
+                if (bills.diasAtraso >= DiasCorteAgua) MarcarCorteAgua();
             }
 
             bool emitidaHoy = false;
@@ -304,11 +470,42 @@ namespace VillaDelChef.Economy
             return emitidaHoy;
         }
 
-        public static bool Pagar(bool conDebito = false)
+        private static string ClaveGenerador => PartidaNuevaLimpieza.Clave("generador");
+        private static int DiaGenerador => Application.isPlaying ? PlayerPrefs.GetInt(ClaveGenerador, -1) : -1;
+        public static bool AvisoCorte => Partida?.tutorialCompleted == true && HayPorPagar && ObtenerBills().diasAtraso == 2;
+        public static bool SinLuz => Partida?.tutorialCompleted == true && Atrasada &&
+            !Managers.TutorialManager.IsTutorialInProgress && !Network.Modes.ArenaVsRuntimeZone.IsArenaMatchActive &&
+            DiaGenerador != ObtenerBills().ultimoDia;
+        public static int Mitad => Total / 2 + Total % 2;
+        public static bool PuedePedirGenerador => SinLuz && DiaGenerador < 0;
+        public static bool PedirGenerador()
+        {
+            if (!Application.isPlaying || !PuedePedirGenerador) return false;
+            PlayerPrefs.SetInt(ClaveGenerador, ObtenerBills().ultimoDia);
+            PlayerPrefs.Save();
+            return true;
+        }
+
+        // Tras agotar el generador, una prórroga conserva toda la deuda y el recargo.
+        public static bool SolicitarProrroga()
+        {
+            if (!SinLuz || DiaGenerador < 0 || BancoAhorro.Saldo >= Mitad ||
+                EconomyManager.Instance == null || EconomyManager.Instance.Coins >= Mitad) return false;
+            ObtenerBills().diasAtraso = DiasDeGracia;
+            SaveManager.Instance?.RequestSaveSoon("cuentas");
+            return true;
+        }
+
+        public static bool Pagar(bool conDebito = false) => Abonar(conDebito, false);
+        public static bool PagarMitad(bool conDebito = false) => SinLuz && Abonar(conDebito, true);
+
+        private static bool Abonar(bool conDebito, bool parcial)
         {
             var save = Partida;
-            int monto = Total;
+            int monto = parcial ? Mitad : Total;
             if (save == null || monto <= 0) return false;
+            bool atrasadaAntes = Atrasada;
+            bool teniaCorte = SinLuz || CargoReposicionLuz > 0 || CargoParcheCurita > 0;
 
             if (conDebito)
             {
@@ -323,9 +520,34 @@ namespace VillaDelChef.Economy
             }
 
             var bills = AsegurarListas(save);
+            if (parcial)
+            {
+                // El recargo y los cargos se pagan primero. Mantener el saldo en sus rubros originales.
+                int pagado = Mathf.Max(0, monto - bills.recargo - CargosPendientes);
+                for (int i = 0; i < CantidadGastos; i++)
+                {
+                    int parte = Mathf.Min(pagado, bills.porPagar[i]);
+                    pagado -= parte;
+                    bills.uso[i] = SafeAdd(bills.uso[i], bills.porPagar[i] - parte);
+                }
+            }
             for (int i = 0; i < CantidadGastos; i++) bills.porPagar[i] = 0;
             bills.recargo = 0;
             bills.diasAtraso = 0;
+            if (parcial)
+            {
+                // El abono ya incluyó los cargos: no se cobran dos veces. La pelea de esta boleta sigue usada.
+                PlayerPrefs.SetInt(ClaveLuz("repo"), 0);
+                PlayerPrefs.SetInt(ClaveLuz("parche"), 0);
+                PlayerPrefs.SetInt(ClaveAgua("repo"), 0);
+                PlayerPrefs.SetInt(ClaveVisitaResuelta, -1);
+                PlayerPrefs.Save();
+            }
+            else
+            {
+                HistoriaDonVoltio.RegistrarBoletaPagada(!atrasadaAntes && !teniaCorte);
+                LimpiarCargosYPenitencias();
+            }
 
             if (SaveManager.Instance != null) SaveManager.Instance.RequestSaveSoon("cuentas");
             return true;

@@ -1,0 +1,17 @@
+MOST IMPORTANT RULE: this must be the SAME PERSON as in the reference, recognisable at a glance. Do not redesign, simplify or beautify. If a pose and the likeness conflict, keep the likeness.
+IMAGE 1 shows the character as he appears in the game: the ONLY source for identity. IMAGE 2 is a grey faceless mannequin: use it ONLY for the 12 body poses, the grid, the size and the head-to-body proportion; never copy its blank grey head, its grey colour, its necklace, bracelets, buttons or shoes.
+
+CHARACTER IDENTITY, identical in all 12 figures: "Don Voltio", a friendly grumpy neighbourhood electrician, an invented adult man.
+- HAIR AND HEAD: short black hair, sideburns, yellow hard hat with a small ridge, always on his head.
+- FACE: round face, big thick black moustache, thick eyebrows, small dark eyes, tan warm skin.
+- CLOTHES: orange work shirt with rolled sleeves, blue denim bib overalls with brass buckles and a chest pocket with a screwdriver, brown leather tool belt with pliers and a roll of tape, beige leather work gloves.
+- SHOES: brown work boots with thick soles.
+- NEVER DRAW: the grey electric meter box, the red toolbox, chef clothes, apron, letters, logos, cables in the hands, tools in the hands: both hands are gloved fists.
+
+SHEET: one square 1:1 image, exactly 4 columns x 3 rows = 12 full-body figures of this one character, evenly spaced, wide empty gaps, nothing touching, nothing cropped, same scale everywhere. All figures face RIGHT in profile or three-quarter view (except the back view if listed).
+Row 1: (1) fighting guard, knees bent, both fists up. (2) low crouching guard, very low. (3) punch wind-up, rear fist pulled back. (4) straight punch, arm fully extended to the right.
+Row 2: (5) kick wind-up, front knee raised. (6) high kick, leg stretched to the right, only one foot on the floor. (7) jump with both knees tucked. (8) flying kick going down to the right.
+Row 3: (9) block, both forearms crossed in front of the face. (10) getting hit, head and torso thrown back, eyes shut. (11) lying on the back on the floor, eyes closed. (12) victory, one fist high, happy open smile.
+
+STYLE: hand-made pixel art, crisp square pixels, chibi proportion (head about 42% of the height), dark thin outline, light from the upper left, 5 to 8 tones per material, clear hair strands. One face, two arms, two legs, five-finger fists, short work gloves.
+BACKGROUND: perfectly flat solid magenta #FF00FF. No grid lines, no text, no numbers, no floor, no shadows, no glow, no magenta light on the character. Family-friendly cartoon fight: no blood, no wounds, no weapons.

@@ -1,0 +1,8 @@
+IMAGE 1 is the EAST half of this same hospital, already approved: copy exactly its roofs, walls, windows, colours, pixel size, scale and camera, because this image will be placed at its LEFT side and both must look like one continuous building.
+Detailed hand-made 2D pixel art game asset, top-down three-quarter view (camera looks from the south and from above). Wide horizontal image 21:9. Background outside the building: perfectly flat solid magenta #FF00FF.
+SUBJECT: the WEST half of the same one-storey Chilean public hospital: the emergency side.
+STRUCTURE: three parallel long gabled pavilions with cream CORRUGATED roofs and dark BURGUNDY fascia, one behind the other, joined at the right side by the same corridor and the same front pavilion that continues from IMAGE 1. Narrow green courtyards with trees between them.
+FRONT LEFT: emergency yard of grey concrete closed by a grey and white wall with black bars on top and a wide grey metal sliding gate, half open. Inside the yard FOUR parked white ambulances with a thin green and yellow reflective stripe, without letters, seen from the front. Behind them the emergency door: wide double glass door under a simple flat white canopy, with a red lamp over it.
+DETAILS: aluminium windows with clerestory windows above, air conditioning units on the wall, oxygen tank cage in a corner, water tank on a pavilion, white downpipes, small roof vents, leafy trees on the left edge.
+Crisp square pixels, thin dark outline, 5 to 8 tones per material, light from the upper left, contact shadows.
+NO text, NO letters, NO people, NO logos, NO giant cross.

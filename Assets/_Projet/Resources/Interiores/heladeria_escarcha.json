@@ -1,239 +1,251 @@
 {
   "id": "heladeria_escarcha",
   "nombre": "Heladería Doña Escarcha",
-  "anchoPx": 512,
-  "altoPx": 384,
+  "anchoPx": 608,
+  "altoPx": 448,
   "fondo": "Interiores/heladeria_escarcha_fondo",
-  "entradaX": 256,
-  "entradaY": 34,
+  "entradaX": 304,
+  "entradaY": 44,
   "salida": {
-    "x": 230,
+    "x": 282,
     "y": 0,
-    "ancho": 52,
+    "ancho": 44,
     "alto": 14
   },
   "muros": [
     {
       "x": 0,
-      "y": 278,
-      "ancho": 512,
-      "alto": 106
+      "y": 264,
+      "ancho": 608,
+      "alto": 184
     },
     {
       "x": 0,
       "y": 0,
       "ancho": 8,
-      "alto": 384
+      "alto": 448
     },
     {
-      "x": 504,
+      "x": 600,
       "y": 0,
       "ancho": 8,
-      "alto": 384
+      "alto": 448
     },
     {
       "x": 0,
       "y": 0,
-      "ancho": 228,
+      "ancho": 282,
       "alto": 18
     },
     {
-      "x": 284,
+      "x": 326,
       "y": 0,
-      "ancho": 228,
+      "ancho": 282,
       "alto": 18
     }
   ],
   "muebles": [
     {
-      "sprite": "Interiores/heladeria_escarcha_vitrina",
-      "x": 106,
-      "pieY": 178,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 3,
-        "y": 0,
-        "ancho": 300,
-        "alto": 28
-      }
-    },
-    {
-      "sprite": "Interiores/heladeria_escarcha_mesa0",
-      "x": 60,
-      "pieY": 108,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 5,
-        "y": 0,
-        "ancho": 52,
-        "alto": 24
-      }
-    },
-    {
-      "sprite": "Interiores/heladeria_escarcha_silla_este",
-      "x": 34,
-      "pieY": 108,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/heladeria_escarcha_silla_oeste",
-      "x": 118,
-      "pieY": 108,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/heladeria_escarcha_mesa1",
-      "x": 60,
-      "pieY": 40,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 5,
-        "y": 0,
-        "ancho": 52,
-        "alto": 24
-      }
-    },
-    {
-      "sprite": "Interiores/heladeria_escarcha_silla_este",
-      "x": 34,
-      "pieY": 40,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/heladeria_escarcha_silla_oeste",
-      "x": 118,
-      "pieY": 40,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/heladeria_escarcha_mesa0",
-      "x": 396,
-      "pieY": 108,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 5,
-        "y": 0,
-        "ancho": 52,
-        "alto": 24
-      }
-    },
-    {
-      "sprite": "Interiores/heladeria_escarcha_silla_este",
-      "x": 370,
-      "pieY": 108,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/heladeria_escarcha_silla_oeste",
-      "x": 454,
-      "pieY": 108,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/heladeria_escarcha_mesa1",
-      "x": 396,
-      "pieY": 40,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 5,
-        "y": 0,
-        "ancho": 52,
-        "alto": 24
-      }
-    },
-    {
-      "sprite": "Interiores/heladeria_escarcha_silla_este",
-      "x": 370,
-      "pieY": 40,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/heladeria_escarcha_silla_oeste",
-      "x": 454,
-      "pieY": 40,
-      "desdePieSprite": 4,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 22,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/heladeria_escarcha_barril",
+      "sprite": "Interiores/heladeria_escarcha_vit_a",
       "x": 14,
-      "pieY": 194,
-      "desdePieSprite": 4,
+      "pieY": 176,
+      "desdePieSprite": 7,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 165,
+        "alto": 30
+      }
+    },
+    {
+      "sprite": "Interiores/heladeria_escarcha_vit_b",
+      "x": 226,
+      "pieY": 176,
+      "desdePieSprite": 7,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 165,
+        "alto": 30
+      }
+    },
+    {
+      "sprite": "Interiores/heladeria_escarcha_pendon",
+      "x": 402,
+      "pieY": 236,
+      "desdePieSprite": 6,
       "colisionador": {
         "x": 8,
         "y": 0,
-        "ancho": 25,
+        "ancho": 49,
         "alto": 12
       }
     },
     {
-      "sprite": "Interiores/heladeria_escarcha_barril",
-      "x": 458,
-      "pieY": 194,
-      "desdePieSprite": 4,
+      "sprite": "Interiores/heladeria_escarcha_congeladora",
+      "x": 494,
+      "pieY": 210,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 8,
+        "x": 5,
+        "y": 0,
+        "ancho": 95,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/heladeria_escarcha_gomero",
+      "x": 4,
+      "pieY": 24,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 40,
         "y": 0,
         "ancho": 25,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/heladeria_escarcha_mesa",
+      "x": 116,
+      "pieY": 86,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 39,
+        "alto": 20
+      }
+    },
+    {
+      "sprite": "Interiores/heladeria_escarcha_silla_e",
+      "x": 92,
+      "pieY": 85,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 22,
         "alto": 12
       }
     },
     {
-      "sprite": "Interiores/heladeria_escarcha_barril",
-      "x": 346,
-      "pieY": 18,
-      "desdePieSprite": 4,
+      "sprite": "Interiores/heladeria_escarcha_silla_o",
+      "x": 160,
+      "pieY": 85,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 8,
+        "x": 6,
         "y": 0,
-        "ancho": 25,
+        "ancho": 22,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/heladeria_escarcha_mesa",
+      "x": 178,
+      "pieY": 38,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 39,
+        "alto": 20
+      }
+    },
+    {
+      "sprite": "Interiores/heladeria_escarcha_silla_e",
+      "x": 154,
+      "pieY": 37,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 22,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/heladeria_escarcha_silla_o",
+      "x": 222,
+      "pieY": 37,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 22,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/heladeria_escarcha_mesa",
+      "x": 402,
+      "pieY": 86,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 39,
+        "alto": 20
+      }
+    },
+    {
+      "sprite": "Interiores/heladeria_escarcha_silla_e",
+      "x": 378,
+      "pieY": 85,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 22,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/heladeria_escarcha_silla_o",
+      "x": 446,
+      "pieY": 85,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 22,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/heladeria_escarcha_mesa",
+      "x": 500,
+      "pieY": 38,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 39,
+        "alto": 20
+      }
+    },
+    {
+      "sprite": "Interiores/heladeria_escarcha_silla_e",
+      "x": 476,
+      "pieY": 37,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 22,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/heladeria_escarcha_silla_o",
+      "x": 544,
+      "pieY": 37,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 22,
         "alto": 12
       }
     }
@@ -241,29 +253,47 @@
   "personas": [
     {
       "personaje": "garzona",
-      "x": 330,
-      "pieY": 212,
+      "x": 206,
+      "pieY": 188,
       "mirada": "abajo"
     }
   ],
   "puntos": [
     {
       "id": "caja",
-      "x": 372,
-      "y": 164,
-      "radio": 30,
+      "x": 206,
+      "y": 158,
+      "radio": 40,
       "texto": "Hablar",
       "accion": "decir",
       "dice": "¿Un helado de lúcuma? Dos sabores por el precio de tres."
     },
     {
       "id": "helados",
-      "x": 200,
-      "y": 164,
+      "x": 316,
+      "y": 156,
+      "radio": 36,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Lúcuma, chirimoya, papaya y uno celeste que nadie ha sabido explicar."
+    },
+    {
+      "id": "pendon",
+      "x": 434,
+      "y": 224,
+      "radio": 26,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "La pingüina no se llama Escarcha. Escarcha es la dueña."
+    },
+    {
+      "id": "paletas",
+      "x": 546,
+      "y": 194,
       "radio": 30,
       "texto": "Mirar",
       "accion": "decir",
-      "dice": "Lúcuma, chirimoya, manjar y papaya."
+      "dice": "Paletas de agua. Una quedó pegada desde el verano pasado."
     }
   ]
 }

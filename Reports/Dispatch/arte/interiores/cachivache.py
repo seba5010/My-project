@@ -34,6 +34,21 @@ def mural(f,W,YM):
     for cx in (x0+20,x1-22):
         for j in range(30): [f.px(cx+i,y1-j,ramp(VER,.15+.09*(i+4)+(.15 if i%3==0 else 0))) for i in range(-4,5) if j<27 or abs(i)<30-j]
         disco(f,cx,y1-33,5,4,lambda X,Y,d: ['ffffff','ffd0e4','ff8ab8'][min(2,int(d*3))]); f.px(cx,y1-33,'ffd040')
+def exhibidor():                                                 # exhibidor de pie con los tacos de pool en venta
+    from pool_taco import bolita
+    f=Fa(66,112,71); by=106; suelo(f,6,59,by-1,5,125)
+    for y in range(12,by-6):
+        for x in range(6,60):
+            u=(x-33)/27; top=12+round(9*u*u) if y<22 else 0
+            if y>=top: f.px(x,y,ramp(NOG,max(0,min(.99,.26+.05*math.sin(y/9+3*math.sin(x/4.))+.18*(x-6)/54+(-.2 if y==top or x==6 else .3 if x==59 else 0)+r(.03)))))
+    f.G(10,28,55,90,['3a6e6a','245250','12302f'],.2,.3,.4); [f.mul(x,28+j,.6+.12*j) for x in range(10,56) for j in range(3)]
+    f.txt('TACOS',33-f.ancho('TACOS')//2,18,['fffbe0','ffd75a'],'2a1408')
+    for q,(cu,hi) in enumerate(((['ffd79a','d9924a','8a4a20'],'2c9a68'),(['f0906a','b8482c','5c180c'],'3458c0'),(['6a5a9a','30205a','120a28'],'e8ecf4'),(['ffd79a','d9924a','8a4a20'],'2c9a68'),(['6a5a9a','30205a','120a28'],'e8ecf4'))):
+        x=14+q*9
+        for y in range(31,88): t=(y-31)/57; ks=['ffffff','e0d8c8','b0a898'] if t<.04 else ['fff0c8','f0cc88','a87838'] if t<.55 else [hi,hi,'20282e'] if t<.68 else cu; [f.px(x+e,y,ramp(ks,.1+.4*e)) for e in range(2 if t<.45 else 3)]; f.mul(x+3,y,.7)
+        t<.9 and None
+    for y in(38,80): f.G(9,y,56,y+3,NOG,.05,.3,.5); f.R(9,y,56,y,NOG[0])
+    f.G(4,by-14,61,by-4,NOG,.15,.3,.5); f.R(4,by-14,61,by-14,NOG[0]); f.R(4,by-4,61,by-3,NOG[5]); [bolita(f,14+q*9,by-17,(1,2,3,8,6)[q],3) for q in range(5)]; return f,by,(5,60,16)
 def cachivache():
     def deco(f,W,YM):
         f.G(8,10,W-9,YM-28,['f07060','cc3a36','a42428','74141e'],.18,.14,.22,.025); mural(f,W,YM); letrero(f,'EL CACHIVACHE',256,10,'nogal',ORO,0)
@@ -48,5 +63,6 @@ def cachivache():
     S.pon('meson',176,204); S.pon('estante',14,232); S.pon('verde',12,142); S.pon('cactus',452,146)
     for i,(x,y) in enumerate(((392,196),(392,246),(392,296),(392,346))): S.pon(f'bici{i}',x,y)
     S.pon('gondola',30,316); S.pon('postal',224,292); S.pon('verde',336,364) if 0 else None
+    S.pieza('exhibidor',exhibidor()); S.pon('exhibidor',96,168); S.punto('tacos',129,182,'@tienda_tacos','Ver los tacos de pool',28)
     S.gente('dependiente',240,164); S.punto('meson',250,216,'Arriendo bicis, vendo llamitas y regalo consejos: suba el cerro antes del almuerzo, no después.','Hablar'); S.punto('bicis',384,266,'La azul frena. Las otras... tienen personalidad.','Mirar'); S.punto('recuerdos',62,246,'Llamitas de lana. Una lo mira feo.','Mirar'); S.guarda(Q+'38_cachivache.png')
 if __name__=='__main__': cachivache()

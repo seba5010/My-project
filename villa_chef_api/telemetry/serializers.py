@@ -58,6 +58,20 @@ class ErrorReportInputSerializer(serializers.Serializer):
         max_length=128, required=False, allow_blank=True, default=''
     )
     ts = serializers.DateTimeField()
+    # Opcionales: los clientes anteriores no los mandan.
+    install_id = serializers.CharField(max_length=64, required=False, allow_blank=True, default='')
+    os = serializers.CharField(max_length=128, required=False, allow_blank=True, default='')
+    resolution = serializers.CharField(max_length=32, required=False, allow_blank=True, default='')
+    previous_log = serializers.CharField(
+        max_length=12000, required=False, allow_blank=True, default='',
+        trim_whitespace=False,
+    )
+    ram_mb = serializers.IntegerField(required=False, default=None, min_value=0, max_value=10000000)
+    memory_mb = serializers.IntegerField(required=False, default=None, min_value=0, max_value=10000000)
+    session_minutes = serializers.IntegerField(required=False, default=None, min_value=0, max_value=1000000)
+    game_day = serializers.IntegerField(required=False, default=None, min_value=0, max_value=1000000)
+    level = serializers.IntegerField(required=False, default=None, min_value=0, max_value=1000000)
+    count = serializers.IntegerField(required=False, default=1, min_value=1, max_value=10000)
 
     def validate_message(self, value):
         if not value.strip():

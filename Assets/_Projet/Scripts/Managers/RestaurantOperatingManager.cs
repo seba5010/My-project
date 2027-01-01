@@ -172,6 +172,11 @@ namespace VillaDelChef.Managers
 
         public void OpenRestaurant()
         {
+            if (Economy.CuentasDelMes.SinLuz)
+            {
+                UI.HUDController.NotifyPlayer("Sin luz. Abre Banco en el teléfono para pagar o pedir ayuda.", 5f);
+                return;
+            }
             if (State == RestaurantOperatingState.Open || State == RestaurantOperatingState.Opening) return;
 
             serviceCloseCompleted = false;

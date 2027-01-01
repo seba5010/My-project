@@ -48,26 +48,53 @@ namespace VillaDelChef.Economy
                 if (Partida == null) return 0;
 
                 var prestamos = TarjetaCtm.Prestamos;
-                if (prestamos == null || prestamos.Count == 0) return 0;
+                var sucursal = PrestamoSucursal.Prestamos;
+                bool hayTarjeta = prestamos != null && prestamos.Count > 0;
+                bool haySucursal = sucursal != null && sucursal.Count > 0;
+                if (!hayTarjeta && !haySucursal) return 0;
 
                 int ventana = Math.Max(1, CuentasDelMes.DiasPorBoleta);
                 long total = 0L;
 
-                for (int i = 0; i < prestamos.Count; i++)
+                if (hayTarjeta)
                 {
-                    CreditLoanSaveEntry p = prestamos[i];
-                    if (p == null || p.cuotas <= 0) continue;
-
-                    total += Math.Max(0L, (long)TarjetaCtm.MontoAtraso(i));
-
-                    int pagadas = Math.Clamp(p.pagadas, 0, p.cuotas);
-                    int vencidas = Math.Clamp(p.vencidas, 0, p.cuotas - pagadas);
-                    int futuras = Math.Max(0, p.cuotas - pagadas - vencidas);
-                    int aContar = Math.Min(ventana, futuras);
-
-                    for (int k = 1; k <= aContar; k++)
+                    for (int i = 0; i < prestamos.Count; i++)
                     {
-                        total += Math.Max(0L, TarjetaCtm.CuotaNumero(p, pagadas + vencidas + k));
+                        CreditLoanSaveEntry p = prestamos[i];
+                        if (p == null || p.cuotas <= 0) continue;
+
+                        total += Math.Max(0L, (long)TarjetaCtm.MontoAtraso(i));
+
+                        int pagadas = Math.Clamp(p.pagadas, 0, p.cuotas);
+                        int vencidas = Math.Clamp(p.vencidas, 0, p.cuotas - pagadas);
+                        int futuras = Math.Max(0, p.cuotas - pagadas - vencidas);
+                        int aContar = Math.Min(ventana, futuras);
+
+                        for (int k = 1; k <= aContar; k++)
+                        {
+                            total += Math.Max(0L, TarjetaCtm.CuotaNumero(p, pagadas + vencidas + k));
+                        }
+                    }
+                }
+
+                if (haySucursal)
+                {
+                    for (int i = 0; i < sucursal.Count; i++)
+                    {
+                        CreditLoanSaveEntry p = sucursal[i];
+                        if (p == null || p.cuotas <= 0) continue;
+
+                        total += Math.Max(0L, (long)PrestamoSucursal.MontoAtraso(i));
+
+                        int pagadas = Math.Clamp(p.pagadas, 0, p.cuotas);
+                        int vencidas = Math.Clamp(p.vencidas, 0, p.cuotas - pagadas);
+                        int futuras = Math.Max(0, p.cuotas - pagadas - vencidas);
+                        int aContar = Math.Min(ventana, futuras);
+
+                        for (int k = 1; k <= aContar; k++)
+                        {
+                            total += Math.Max(0L, PrestamoSucursal.CuotaNumero(p, pagadas + vencidas + k));
+                        }
                     }
                 }
 
@@ -82,7 +109,8 @@ namespace VillaDelChef.Economy
                 if (Partida == null) return 0;
                 long total = Math.Max(0L, (long)CuentasDelMes.Total)
                     + Math.Max(0L, (long)EstimadoProximaBoleta)
-                    + Math.Max(0L, (long)CuotasProximos7Dias);
+                    + Math.Max(0L, (long)CuotasProximos7Dias)
+                    + Math.Max(0L, (long)SueldoAyudante.PendienteYProximo7Dias);
                 return (int)Math.Min(int.MaxValue, total);
             }
         }

@@ -110,7 +110,7 @@ namespace VillaDelChef.UI
         {
             if (_initialized && messageListContainer != null && detailPanel != null) return true;
 
-            _messageService = VillageMessageService.Instance;
+            ResolverServicioMensajes();
             _canvas = GetComponentInParent<Canvas>();
             if (_canvas != null) _canvasScaler = _canvas.GetComponent<CanvasScaler>();
             LoadResources();
@@ -120,9 +120,16 @@ namespace VillaDelChef.UI
             _lastCompact = IsCompactLayout();
             ApplyResponsiveVisibility();
 
-
             _initialized = messageListContainer != null && detailPanel != null && emptyStatePanel != null;
             return _initialized;
+        }
+
+        private void ResolverServicioMensajes()
+        {
+            if (_messageService != null) return;
+            _messageService = VillageMessageService.Instance;
+            if (_messageService == null)
+                _messageService = FindAnyObjectByType<VillageMessageService>(FindObjectsInactive.Include);
         }
 
         private void BindUnreadBadgeIfNeeded()
@@ -208,6 +215,8 @@ namespace VillaDelChef.UI
             return true;
         }
 
+        private bool _visibilidadPendiente;
+
         private void OnRectTransformDimensionsChange()
         {
             if (!_initialized) return;
@@ -215,8 +224,15 @@ namespace VillaDelChef.UI
             if (compact == _lastCompact) return;
             _lastCompact = compact;
             if (!compact) _compactDetail = false;
-            ApplyResponsiveVisibility();
+            // uGUI avisa el cambio de tamaño mientras arma el diseño; ahí no se puede prender ni apagar nada.
+            _visibilidadPendiente = true;
+        }
 
+        private void Update()
+        {
+            if (!_visibilidadPendiente) return;
+            _visibilidadPendiente = false;
+            ApplyResponsiveVisibility();
         }
 
         private void OnDestroy()
@@ -260,7 +276,7 @@ namespace VillaDelChef.UI
             splitVlg.childControlWidth = true;
             splitVlg.childControlHeight = true;
             splitVlg.childForceExpandWidth = true;
-            splitVlg.childForceExpandHeight = false;
+            splitVlg.childForceExpandHeight = true;
             splitVlg.spacing = 8;
             splitVlg.padding = new RectOffset(8, 8, 8, 8);
 
@@ -281,32 +297,42 @@ namespace VillaDelChef.UI
             listSize.flexibleHeight = 1;
             listSize.minHeight = 180;
 
-            // Header de la lista
+            // Header de la lista (sin repetir el título de la pantalla)
             var listHeader = NewUIObject("ListHeader", listPanel).GetComponent<RectTransform>();
-            listHeader.sizeDelta = new Vector2(0, 40);
+            var headerLe = listHeader.gameObject.AddComponent<LayoutElement>();
+            headerLe.minHeight = 34f;
+            headerLe.preferredHeight = 34f;
+            headerLe.flexibleWidth = 1f;
+            headerLe.flexibleHeight = 0f; // sin esto la fila se estira y empuja la lista
             var headerLayout = listHeader.gameObject.AddComponent<HorizontalLayoutGroup>();
             headerLayout.childAlignment = TextAnchor.MiddleLeft;
             headerLayout.childControlWidth = true;
             headerLayout.childControlHeight = true;
-            headerLayout.childForceExpandWidth = true;
+            headerLayout.childForceExpandWidth = false;
             headerLayout.childForceExpandHeight = true;
             headerLayout.spacing = 8;
-            headerLayout.padding = new RectOffset(8, 8, 4, 4);
+            headerLayout.padding = new RectOffset(18, 12, 4, 4);
 
-            AddFullText(listHeader, "MENSAJES", 20, TextAnchor.MiddleLeft, DarkText, true, font: _titleFont);
-            var unreadBadge = AddFullText(listHeader, "0", 14, TextAnchor.MiddleCenter, DarkText, true);
-            unreadBadge.name = "UnreadBadge";
-            _unreadBadgeText = unreadBadge;
-            _unreadBadgeRoot = unreadBadge.gameObject;
-            var badgeBg = unreadBadge.transform.parent.gameObject.AddComponent<Image>();
-            ApplySprite(badgeBg, _pillActiveSprite, EmeraldGreen);
+            var inboxLabel = AddFullText(listHeader, "Bandeja", 16, TextAnchor.MiddleLeft, DarkText, true, font: _titleFont);
+            var inboxLe = inboxLabel.gameObject.AddComponent<LayoutElement>();
+            inboxLe.flexibleWidth = 1f;
+
+            var badgeGo = NewUIObject("UnreadBadgeRoot", listHeader).GetComponent<RectTransform>();
+            var badgeLe = badgeGo.gameObject.AddComponent<LayoutElement>();
+            badgeLe.minWidth = badgeLe.preferredWidth = 34f;
+            badgeLe.minHeight = badgeLe.preferredHeight = 28f;
+            var badgeBg = badgeGo.gameObject.AddComponent<Image>();
+            ApplySprite(badgeBg, _cardSprite, WarmAmber);
             badgeBg.type = Image.Type.Sliced;
-            var badgeLe = unreadBadge.transform.parent.gameObject.AddComponent<LayoutElement>();
-            badgeLe.minWidth = badgeLe.preferredWidth = 28;
-            badgeLe.minHeight = badgeLe.preferredHeight = 22;
-            unreadBadge.transform.parent.GetComponent<RectTransform>().anchorMin = new Vector2(1, 0.5f);
-            unreadBadge.transform.parent.GetComponent<RectTransform>().anchorMax = new Vector2(1, 0.5f);
-            unreadBadge.transform.parent.GetComponent<RectTransform>().pivot = new Vector2(1, 0.5f);
+            badgeBg.raycastTarget = false;
+            var badgeOutline = badgeGo.gameObject.AddComponent<Outline>();
+            badgeOutline.effectColor = new Color(0.38f, 0.25f, 0.14f, 0.45f);
+            badgeOutline.effectDistance = new Vector2(1f, -1f);
+
+            _unreadBadgeText = AddFullText(badgeGo, "0", 14, TextAnchor.MiddleCenter, DarkText, true);
+            _unreadBadgeText.name = "UnreadBadge";
+            StretchToParent(_unreadBadgeText.rectTransform);
+            _unreadBadgeRoot = badgeGo.gameObject;
 
             // Scroll View para la lista
             var scrollView = NewUIObject("MessageScrollView", listPanel).GetComponent<RectTransform>();
@@ -399,27 +425,42 @@ namespace VillaDelChef.UI
 
             // Remitente
             var senderRow = NewUIObject("SenderRow", detailPanel).GetComponent<RectTransform>();
-            senderRow.sizeDelta = new Vector2(0, 36);
+            var senderRowLe = senderRow.gameObject.AddComponent<LayoutElement>();
+            senderRowLe.minHeight = 40f;
+            senderRowLe.preferredHeight = -1f;
+            senderRowLe.flexibleWidth = 1f;
+            senderRowLe.flexibleHeight = 0f;
             var senderLayout = senderRow.gameObject.AddComponent<HorizontalLayoutGroup>();
             senderLayout.childAlignment = TextAnchor.MiddleLeft;
             senderLayout.childControlWidth = true;
             senderLayout.childControlHeight = true;
-            senderLayout.childForceExpandWidth = true;
+            senderLayout.childForceExpandWidth = false;
             senderLayout.childForceExpandHeight = true;
             senderLayout.spacing = 8;
 
             // Icono / Retrato de rol
             var roleIcon = NewUIObject("RoleIcon", senderRow).GetComponent<RectTransform>();
-            roleIcon.sizeDelta = new Vector2(32, 32);
+            var roleIconLe = roleIcon.gameObject.AddComponent<LayoutElement>();
+            roleIconLe.minWidth = 0f;
+            roleIconLe.preferredWidth = 0f;
+            roleIconLe.minHeight = 0f;
+            roleIconLe.preferredHeight = 0f;
             _detailRoleIconImg = roleIcon.gameObject.AddComponent<Image>();
             _detailRoleIconImg.color = EmeraldGreen;
             // R27: sin retrato no se muestra un cuadro de color vacío.
             _detailRoleIconImg.enabled = false;
             _detailRoleIconImg.raycastTarget = false;
             roleIcon.name = "RoleIcon";
+            roleIcon.gameObject.SetActive(false);
 
             detailSenderText = AddFullText(senderRow, "Selecciona un mensaje", 18, TextAnchor.MiddleLeft, DarkText, true, font: _titleFont);
             detailSenderText.name = "DetailSenderText";
+            detailSenderText.resizeTextForBestFit = true;
+            detailSenderText.resizeTextMinSize = 14;
+            detailSenderText.resizeTextMaxSize = detailSenderText.fontSize;
+            var senderTextLe = detailSenderText.gameObject.AddComponent<LayoutElement>();
+            senderTextLe.flexibleWidth = 1f;
+            senderTextLe.minWidth = 0f;
 
             // Día
             detailDayText = AddFullText(detailPanel, "Día 1", 14, TextAnchor.UpperLeft, MutedText, font: _uiFont);
@@ -427,7 +468,10 @@ namespace VillaDelChef.UI
 
             // Separador
             var separator = NewUIObject("Separator", detailPanel).GetComponent<RectTransform>();
-            separator.sizeDelta = new Vector2(0, 1);
+            var sepLe = separator.gameObject.AddComponent<LayoutElement>();
+            sepLe.minHeight = 2f;
+            sepLe.preferredHeight = 2f;
+            sepLe.flexibleWidth = 1f;
             var sepImg = separator.gameObject.AddComponent<Image>();
             sepImg.color = new Color(0.7f, 0.65f, 0.6f, 0.5f);
             sepImg.raycastTarget = false;
@@ -472,7 +516,11 @@ namespace VillaDelChef.UI
 
             // Botones de acción
             var buttonRow = NewUIObject("ActionButtons", detailPanel).GetComponent<RectTransform>();
-            buttonRow.sizeDelta = new Vector2(0, 48);
+            var buttonRowLe = buttonRow.gameObject.AddComponent<LayoutElement>();
+            buttonRowLe.minHeight = 52f;
+            buttonRowLe.preferredHeight = 52f;
+            buttonRowLe.flexibleWidth = 1f;
+            buttonRowLe.flexibleHeight = 0f;
             var btnLayout = buttonRow.gameObject.AddComponent<HorizontalLayoutGroup>();
             btnLayout.childAlignment = TextAnchor.MiddleCenter;
             btnLayout.childControlWidth = true;
@@ -508,15 +556,34 @@ namespace VillaDelChef.UI
         private Button CreateActionButton(Transform parent, string label, Color color, UnityEngine.Events.UnityAction onClick)
         {
             var btnObj = NewUIObject("Btn_" + label.Replace(" ", ""), parent).GetComponent<RectTransform>();
+            var le = btnObj.gameObject.AddComponent<LayoutElement>();
+            le.minHeight = 44f;
+            le.preferredHeight = 44f;
+            le.flexibleWidth = 1f;
             var img = btnObj.gameObject.AddComponent<Image>();
-            ApplySprite(img, _pillInactiveSprite, color);
+            // La píldora trae 12 px transparentes arriba y abajo: a 44 de alto el fondo desaparecía.
+            ApplySprite(img, _cardSprite, color);
             img.type = Image.Type.Sliced;
+            ApplyButtonFrame(btnObj.gameObject, true);
             var btn = btnObj.gameObject.AddComponent<Button>();
             btn.targetGraphic = img;
+            var colors = btn.colors;
+            colors.normalColor = Color.white;
+            colors.highlightedColor = new Color(1.06f, 1.06f, 1.06f, 1f);
+            colors.pressedColor = new Color(0.88f, 0.88f, 0.88f, 1f);
+            colors.selectedColor = Color.white;
+            colors.disabledColor = new Color(0.75f, 0.75f, 0.75f, 0.65f);
+            colors.fadeDuration = 0.08f;
+            btn.colors = colors;
             btn.onClick.AddListener(onClick);
             var juice = btnObj.gameObject.AddComponent<JuicyButton>();
             juice.Configure(1.04f, 0.95f, true);
-            var txt = AddFullText(btnObj, label, 15, TextAnchor.MiddleCenter, DarkText, true, font: _uiFont);
+            var txt = AddFullText(btnObj, label, 15, TextAnchor.MiddleCenter, Color.white, true, font: _uiFont);
+            StretchToParent(txt.rectTransform);
+            txt.raycastTarget = false;
+            var shadow = txt.gameObject.AddComponent<Shadow>();
+            shadow.effectColor = new Color(0f, 0f, 0f, 0.35f);
+            shadow.effectDistance = new Vector2(1f, -1f);
             return btn;
         }
 
@@ -524,7 +591,7 @@ namespace VillaDelChef.UI
         {
             if (!EnsureInitialized()) return;
 
-            if (_messageService == null) _messageService = VillageMessageService.Instance;
+            ResolverServicioMensajes();
 
             // Sin servicio disponible (p. ej. escena sin VillageMessageService) se
             // muestra el estado vacío en lugar de dejar el panel en blanco.
@@ -567,15 +634,39 @@ namespace VillaDelChef.UI
             // En formato compacto se empieza por la lista; el detalle se abre
             // al tocar una fila. En formato ancho se conserva la auto-selección.
             bool compact = IsCompactLayout();
+            string selectedId = _selectedMessage.HasValue ? _selectedMessage.Value.messageId : null;
+            _selectedMessage = null;
             _compactDetail = false;
+            if (messageListScroll != null) messageListScroll.verticalNormalizedPosition = 1f;
             if (!compact)
             {
-                VillageMessage? firstUnread = null;
+                VillageMessage? toSelect = null;
+                if (!string.IsNullOrEmpty(selectedId))
+                {
+                    foreach (var msg in _currentMessages)
+                    {
+                        if (msg.messageId == selectedId) { toSelect = msg; break; }
+                    }
+                }
+                if (!toSelect.HasValue)
+                {
+                    foreach (var msg in _currentMessages)
+                    {
+                        if (!msg.isRead) { toSelect = msg; break; }
+                    }
+                }
+                SelectMessage(toSelect ?? _currentMessages[0]);
+            }
+            else if (!string.IsNullOrEmpty(selectedId))
+            {
                 foreach (var msg in _currentMessages)
                 {
-                    if (!msg.isRead) { firstUnread = msg; break; }
+                    if (msg.messageId == selectedId)
+                    {
+                        SelectMessage(msg);
+                        break;
+                    }
                 }
-                SelectMessage(firstUnread ?? _currentMessages[0]);
             }
             ApplyResponsiveVisibility();
         }
@@ -583,7 +674,11 @@ namespace VillaDelChef.UI
         private void CreateMessageListItem(VillageMessage msg)
         {
             var itemObj = NewUIObject("MsgItem_" + msg.messageId, messageListContainer).GetComponent<RectTransform>();
-            itemObj.sizeDelta = new Vector2(0, 72);
+            var itemLe = itemObj.gameObject.AddComponent<LayoutElement>();
+            itemLe.minHeight = 74f;
+            itemLe.preferredHeight = -1f;
+            itemLe.flexibleWidth = 1f;
+            itemLe.flexibleHeight = 0f;
 
             var cardImg = itemObj.gameObject.AddComponent<Image>();
             ApplySprite(cardImg, _cardSprite, msg.isRead ? CardBgLight : SageLight);
@@ -599,14 +694,13 @@ namespace VillaDelChef.UI
             itemLayout.childAlignment = TextAnchor.MiddleLeft;
             itemLayout.childControlWidth = true;
             itemLayout.childControlHeight = true;
-            itemLayout.childForceExpandWidth = true;
+            itemLayout.childForceExpandWidth = false;
             itemLayout.childForceExpandHeight = true;
             itemLayout.spacing = 8;
             itemLayout.padding = new RectOffset(10, 10, 8, 8);
 
             // Indicador de estado (círculo: verde=no leído, gris=leído)
             var statusDot = NewUIObject("StatusDot", itemObj).GetComponent<RectTransform>();
-            statusDot.sizeDelta = new Vector2(12, 12);
             var dotImg = statusDot.gameObject.AddComponent<Image>();
             dotImg.color = msg.isRead ? ReadAccent : UnreadAccent;
             dotImg.raycastTarget = false;
@@ -615,43 +709,44 @@ namespace VillaDelChef.UI
             dotLe.minHeight = dotLe.preferredHeight = 12;
 
             // Retrato del remitente (resolución canónica V8)
-            var avObj = NewUIObject("SenderAvatar", itemObj).GetComponent<RectTransform>();
-            avObj.sizeDelta = new Vector2(36, 36);
-            var avImg = avObj.gameObject.AddComponent<Image>();
             Sprite senderPortrait = VillaDelChef.Narrative.V8.V8IdentityResolver.GetPortrait(msg.senderFictionalName);
             if (senderPortrait != null)
             {
+                var avObj = NewUIObject("SenderAvatar", itemObj).GetComponent<RectTransform>();
+                var avImg = avObj.gameObject.AddComponent<Image>();
                 avImg.sprite = senderPortrait;
                 avImg.color = Color.white;
                 avImg.preserveAspect = true;
+                avImg.raycastTarget = false;
+                var avLe = avObj.gameObject.AddComponent<LayoutElement>();
+                avLe.minWidth = avLe.preferredWidth = 36;
+                avLe.minHeight = avLe.preferredHeight = 36;
             }
-            else
-            {
-                // R27: sin retrato no se deja un Image visible sin sprite.
-                avImg.enabled = false;
-            }
-            avImg.raycastTarget = false;
-            var avLe = avObj.gameObject.AddComponent<LayoutElement>();
-            avLe.minWidth = avLe.preferredWidth = 36;
-            avLe.minHeight = avLe.preferredHeight = 36;
 
             // Contenido del mensaje
             var contentCol = NewUIObject("Content", itemObj).GetComponent<RectTransform>();
+            var contentColLe = contentCol.gameObject.AddComponent<LayoutElement>();
+            contentColLe.flexibleWidth = 1f;
+            contentColLe.minHeight = 52f;
             var contentLayout = contentCol.gameObject.AddComponent<VerticalLayoutGroup>();
             contentLayout.childAlignment = TextAnchor.MiddleLeft;
             contentLayout.childControlWidth = true;
             contentLayout.childControlHeight = true;
             contentLayout.childForceExpandWidth = true;
-            contentLayout.childForceExpandHeight = true;
+            contentLayout.childForceExpandHeight = false;
             contentLayout.spacing = 2;
 
             // Remitente + rol
             var senderRow = NewUIObject("SenderRow", contentCol).GetComponent<RectTransform>();
+            var senderRowLe = senderRow.gameObject.AddComponent<LayoutElement>();
+            senderRowLe.minHeight = 24f;
+            senderRowLe.flexibleWidth = 1f;
+            senderRowLe.flexibleHeight = 0f;
             var senderLayout = senderRow.gameObject.AddComponent<HorizontalLayoutGroup>();
             senderLayout.childAlignment = TextAnchor.MiddleLeft;
             senderLayout.childControlWidth = true;
             senderLayout.childControlHeight = true;
-            senderLayout.childForceExpandWidth = true;
+            senderLayout.childForceExpandWidth = false;
             senderLayout.childForceExpandHeight = true;
             senderLayout.spacing = 6;
 
@@ -663,15 +758,30 @@ namespace VillaDelChef.UI
                 _ => "📩"
             };
 
-            AddFullText(senderRow, roleIconChar + " " + msg.senderFictionalName, 14, TextAnchor.MiddleLeft, DarkText, true, font: _uiFont);
+            var nameText = AddFullText(senderRow, roleIconChar + " " + msg.senderFictionalName, 15, TextAnchor.MiddleLeft, DarkText, true, font: _uiFont);
+            nameText.verticalOverflow = VerticalWrapMode.Truncate;
+            nameText.resizeTextForBestFit = true;
+            nameText.resizeTextMinSize = 14;
+            nameText.resizeTextMaxSize = nameText.fontSize;
+            var nameLe = nameText.gameObject.AddComponent<LayoutElement>();
+            nameLe.flexibleWidth = 1f;
+            nameLe.minWidth = 0f;
             var dayText = AddFullText(senderRow, "Día " + msg.dayGenerated, 14, TextAnchor.MiddleRight, MutedText, font: _uiFont);
-            var dayLe = dayText.transform.parent.gameObject.AddComponent<LayoutElement>();
-            dayLe.flexibleWidth = 1;
+            dayText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            dayText.verticalOverflow = VerticalWrapMode.Truncate;
+            dayText.resizeTextForBestFit = true;
+            dayText.resizeTextMinSize = 14;
+            dayText.resizeTextMaxSize = dayText.fontSize;
+            var dayLe = dayText.gameObject.AddComponent<LayoutElement>();
+            dayLe.minWidth = 58f;
+            dayLe.preferredWidth = 72f;
+            dayLe.flexibleWidth = 0f;
 
-            // Preview del texto (1 línea)
+            // Preview corto en lista; el texto completo se lee al abrir el mensaje.
             string safeText = msg.text ?? string.Empty;
             string preview = safeText.Length > 50 ? safeText.Substring(0, 47) + "..." : safeText;
             var previewText = AddFullText(contentCol, preview, 14, TextAnchor.UpperLeft, msg.isRead ? MutedText : DarkText, font: _uiFont);
+            previewText.verticalOverflow = VerticalWrapMode.Truncate;
         }
 
         private void SelectMessage(VillageMessage msg)
@@ -699,19 +809,18 @@ namespace VillaDelChef.UI
             if (_detailRoleIconImg != null)
             {
                 Sprite portrait = VillaDelChef.Narrative.V8.V8IdentityResolver.GetPortrait(msg.senderFictionalName);
-                if (portrait != null)
+                bool hasPortrait = portrait != null;
+                _detailRoleIconImg.sprite = portrait;
+                _detailRoleIconImg.color = Color.white;
+                _detailRoleIconImg.preserveAspect = true;
+                _detailRoleIconImg.enabled = hasPortrait;
+                LayoutElement iconLe = _detailRoleIconImg.GetComponent<LayoutElement>();
+                if (iconLe != null)
                 {
-                    _detailRoleIconImg.sprite = portrait;
-                    _detailRoleIconImg.color = Color.white;
-                    _detailRoleIconImg.preserveAspect = true;
-                    _detailRoleIconImg.enabled = true;
+                    iconLe.minWidth = iconLe.preferredWidth = hasPortrait ? 36f : 0f;
+                    iconLe.minHeight = iconLe.preferredHeight = hasPortrait ? 36f : 0f;
                 }
-                else
-                {
-                    // R27: sin retrato se oculta el Image en vez de mostrar un cuadro de color.
-                    _detailRoleIconImg.sprite = null;
-                    _detailRoleIconImg.enabled = false;
-                }
+                _detailRoleIconImg.gameObject.SetActive(hasPortrait);
             }
             if (detailDayText != null)
             {
@@ -719,6 +828,12 @@ namespace VillaDelChef.UI
                 detailDayText.color = msg.isRead ? MutedText : UnreadAccent;
             }
             if (detailFullText != null) detailFullText.text = msg.text;
+            if (detailFullText != null)
+            {
+                ScrollRect textScroll = detailFullText.GetComponentInParent<ScrollRect>();
+                if (textScroll != null && textScroll.gameObject.name == "TextScroll")
+                    textScroll.verticalNormalizedPosition = 1f;
+            }
 
             // Mostrar/ocultar botón de encargo
             bool hasQuest = !string.IsNullOrEmpty(msg.linkedQuestId);
@@ -757,14 +872,26 @@ namespace VillaDelChef.UI
 
         private void OnMarkReadClicked()
         {
-            if (!_selectedMessage.HasValue || _messageService == null) return;
+            ResolverServicioMensajes();
+            if (!_selectedMessage.HasValue) return;
+            if (_messageService == null)
+            {
+                ShowToast("No se pudo guardar el mensaje. Intenta de nuevo.");
+                return;
+            }
             _messageService.MarkAsRead(_selectedMessage.Value.messageId);
             RefreshMessageList();
         }
 
         private void OnDeleteClicked()
         {
-            if (!_selectedMessage.HasValue || _messageService == null) return;
+            ResolverServicioMensajes();
+            if (!_selectedMessage.HasValue) return;
+            if (_messageService == null)
+            {
+                ShowToast("No se pudo borrar el mensaje. Intenta de nuevo.");
+                return;
+            }
             _messageService.DeleteMessage(_selectedMessage.Value.messageId);
             _selectedMessage = null;
             RefreshMessageList();
@@ -883,6 +1010,32 @@ namespace VillaDelChef.UI
             // R27: los avatares/retratos se ocultan si no hay sprite; fondos, badges y
             // botones conservan su rectangulo de color como fallback cuando falta el asset.
             img.enabled = sprite != null || !disableIfMissing;
+        }
+
+        private static void StretchToParent(RectTransform rect)
+        {
+            if (rect == null) return;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+        }
+
+        private static void ApplyButtonFrame(GameObject target, bool strong)
+        {
+            if (target == null) return;
+            var outline = target.GetComponent<Outline>();
+            if (outline == null) outline = target.AddComponent<Outline>();
+            outline.effectColor = new Color(0.38f, 0.25f, 0.14f, strong ? 0.80f : 0.50f);
+            outline.effectDistance = new Vector2(1.2f, -1.2f);
+            outline.useGraphicAlpha = true;
+            if (strong && target.GetComponent<Shadow>() == null)
+            {
+                var shadow = target.AddComponent<Shadow>();
+                shadow.effectColor = new Color(0.20f, 0.10f, 0.04f, 0.22f);
+                shadow.effectDistance = new Vector2(0f, -2f);
+                shadow.useGraphicAlpha = true;
+            }
         }
     }
 }

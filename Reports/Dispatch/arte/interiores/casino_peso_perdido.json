@@ -2,7 +2,7 @@
  "id": "casino_peso_perdido",
  "nombre": "Casino El Peso Perdido",
  "anchoPx": 704,
- "altoPx": 480,
+ "altoPx": 560,
  "fondo": "Interiores/casino_peso_perdido_fondo",
  "entradaX": 352,
  "entradaY": 34,
@@ -15,7 +15,7 @@
  "muros": [
   {
    "x": 0,
-   "y": 346,
+   "y": 426,
    "ancho": 704,
    "alto": 134
   },
@@ -23,13 +23,13 @@
    "x": 0,
    "y": 0,
    "ancho": 8,
-   "alto": 480
+   "alto": 560
   },
   {
    "x": 696,
    "y": 0,
    "ancho": 8,
-   "alto": 480
+   "alto": 560
   },
   {
    "x": 0,
@@ -45,13 +45,13 @@
   },
   {
    "x": 30,
-   "y": 312,
+   "y": 392,
    "ancho": 132,
    "alto": 32
   },
   {
    "x": 522,
-   "y": 312,
+   "y": 392,
    "ancho": 150,
    "alto": 32
   }
@@ -60,7 +60,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_maquina1",
    "x": 44,
-   "pieY": 194,
+   "pieY": 274,
    "desdePieSprite": 6,
    "colisionador": {
     "x": 8,
@@ -72,7 +72,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_maquina2",
    "x": 110,
-   "pieY": 194,
+   "pieY": 274,
    "desdePieSprite": 6,
    "colisionador": {
     "x": 8,
@@ -84,7 +84,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_maquina3",
    "x": 176,
-   "pieY": 194,
+   "pieY": 274,
    "desdePieSprite": 6,
    "colisionador": {
     "x": 8,
@@ -96,7 +96,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_maquina4",
    "x": 598,
-   "pieY": 194,
+   "pieY": 274,
    "desdePieSprite": 6,
    "colisionador": {
     "x": 8,
@@ -108,7 +108,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_maquina5",
    "x": 532,
-   "pieY": 194,
+   "pieY": 274,
    "desdePieSprite": 6,
    "colisionador": {
     "x": 8,
@@ -120,7 +120,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_maquina6",
    "x": 466,
-   "pieY": 194,
+   "pieY": 274,
    "desdePieSprite": 6,
    "colisionador": {
     "x": 8,
@@ -132,7 +132,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_taburete1",
    "x": 59,
-   "pieY": 167,
+   "pieY": 247,
    "desdePieSprite": 5,
    "colisionador": {
     "x": 8,
@@ -144,7 +144,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_taburete2",
    "x": 125,
-   "pieY": 167,
+   "pieY": 247,
    "desdePieSprite": 5,
    "colisionador": {
     "x": 8,
@@ -156,7 +156,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_taburete1",
    "x": 191,
-   "pieY": 167,
+   "pieY": 247,
    "desdePieSprite": 5,
    "colisionador": {
     "x": 8,
@@ -168,7 +168,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_taburete2",
    "x": 613,
-   "pieY": 167,
+   "pieY": 247,
    "desdePieSprite": 5,
    "colisionador": {
     "x": 8,
@@ -180,7 +180,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_taburete1",
    "x": 547,
-   "pieY": 167,
+   "pieY": 247,
    "desdePieSprite": 5,
    "colisionador": {
     "x": 8,
@@ -192,7 +192,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_taburete2",
    "x": 481,
-   "pieY": 167,
+   "pieY": 247,
    "desdePieSprite": 5,
    "colisionador": {
     "x": 8,
@@ -204,7 +204,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_gran",
    "x": 276,
-   "pieY": 266,
+   "pieY": 346,
    "desdePieSprite": 7,
    "colisionador": {
     "x": 14,
@@ -216,7 +216,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_caja",
    "x": 30,
-   "pieY": 308,
+   "pieY": 388,
    "desdePieSprite": 6,
    "colisionador": {
     "x": 6,
@@ -228,7 +228,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_repisa",
    "x": 522,
-   "pieY": 343,
+   "pieY": 423,
    "desdePieSprite": 4,
    "colisionador": {
     "x": 0,
@@ -240,7 +240,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_barra",
    "x": 522,
-   "pieY": 308,
+   "pieY": 388,
    "desdePieSprite": 6,
    "colisionador": {
     "x": 5,
@@ -251,20 +251,8 @@
   },
   {
    "sprite": "Interiores/casino_peso_perdido_mesita",
-   "x": 150,
-   "pieY": 82,
-   "desdePieSprite": 5,
-   "colisionador": {
-    "x": 12,
-    "y": 0,
-    "ancho": 29,
-    "alto": 10
-   }
-  },
-  {
-   "sprite": "Interiores/casino_peso_perdido_mesita",
    "x": 502,
-   "pieY": 82,
+   "pieY": 120,
    "desdePieSprite": 5,
    "colisionador": {
     "x": 12,
@@ -274,33 +262,33 @@
    }
   },
   {
-   "sprite": "Interiores/casino_peso_perdido_silla_este",
-   "x": 116,
-   "pieY": 80,
-   "desdePieSprite": 6,
+   "sprite": "Interiores/casino_peso_perdido_pichanga",
+   "x": 104,
+   "pieY": 86,
+   "desdePieSprite": 7,
    "colisionador": {
-    "x": 7,
+    "x": 5,
     "y": 0,
-    "ancho": 26,
-    "alto": 14
+    "ancho": 75,
+    "alto": 46
    }
   },
   {
-   "sprite": "Interiores/casino_peso_perdido_silla_oeste",
+   "sprite": "Interiores/casino_peso_perdido_pichanga",
    "x": 196,
-   "pieY": 80,
-   "desdePieSprite": 6,
+   "pieY": 86,
+   "desdePieSprite": 7,
    "colisionador": {
-    "x": 7,
+    "x": 5,
     "y": 0,
-    "ancho": 26,
-    "alto": 14
+    "ancho": 75,
+    "alto": 46
    }
   },
   {
    "sprite": "Interiores/casino_peso_perdido_silla_este",
    "x": 468,
-   "pieY": 80,
+   "pieY": 118,
    "desdePieSprite": 6,
    "colisionador": {
     "x": 7,
@@ -312,7 +300,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_silla_oeste",
    "x": 548,
-   "pieY": 80,
+   "pieY": 118,
    "desdePieSprite": 6,
    "colisionador": {
     "x": 7,
@@ -323,8 +311,8 @@
   },
   {
    "sprite": "Interiores/casino_peso_perdido_palma",
-   "x": -52,
-   "pieY": 34,
+   "x": -56,
+   "pieY": 30,
    "desdePieSprite": 8,
    "colisionador": {
     "x": 68,
@@ -335,8 +323,8 @@
   },
   {
    "sprite": "Interiores/casino_peso_perdido_palma",
-   "x": 600,
-   "pieY": 34,
+   "x": 604,
+   "pieY": 30,
    "desdePieSprite": 8,
    "colisionador": {
     "x": 68,
@@ -348,7 +336,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_mata",
    "x": 220,
-   "pieY": 266,
+   "pieY": 346,
    "desdePieSprite": 8,
    "colisionador": {
     "x": 30,
@@ -360,7 +348,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_mata",
    "x": 402,
-   "pieY": 266,
+   "pieY": 346,
    "desdePieSprite": 8,
    "colisionador": {
     "x": 30,
@@ -372,7 +360,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_poste",
    "x": 281,
-   "pieY": 150,
+   "pieY": 230,
    "desdePieSprite": 4,
    "colisionador": {
     "x": 5,
@@ -384,7 +372,19 @@
   {
    "sprite": "Interiores/casino_peso_perdido_poste",
    "x": 281,
-   "pieY": 96,
+   "pieY": 170,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 9,
+    "alto": 5
+   }
+  },
+  {
+   "sprite": "Interiores/casino_peso_perdido_poste",
+   "x": 281,
+   "pieY": 110,
    "desdePieSprite": 4,
    "colisionador": {
     "x": 5,
@@ -396,7 +396,7 @@
   {
    "sprite": "Interiores/casino_peso_perdido_poste",
    "x": 405,
-   "pieY": 150,
+   "pieY": 230,
    "desdePieSprite": 4,
    "colisionador": {
     "x": 5,
@@ -408,7 +408,19 @@
   {
    "sprite": "Interiores/casino_peso_perdido_poste",
    "x": 405,
-   "pieY": 96,
+   "pieY": 170,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 9,
+    "alto": 5
+   }
+  },
+  {
+   "sprite": "Interiores/casino_peso_perdido_poste",
+   "x": 405,
+   "pieY": 110,
    "desdePieSprite": 4,
    "colisionador": {
     "x": 5,
@@ -422,13 +434,13 @@
   {
    "personaje": "garzona_trenza",
    "x": 96,
-   "pieY": 334,
+   "pieY": 414,
    "mirada": "abajo"
   },
   {
    "personaje": "mesero_barba",
    "x": 598,
-   "pieY": 332,
+   "pieY": 412,
    "mirada": "abajo"
   },
   {
@@ -442,7 +454,7 @@
   {
    "id": "maquina1",
    "x": 74,
-   "y": 158,
+   "y": 238,
    "radio": 26,
    "texto": "Jugar tragamonedas",
    "accion": "tragamonedas"
@@ -450,7 +462,7 @@
   {
    "id": "maquina2",
    "x": 140,
-   "y": 158,
+   "y": 238,
    "radio": 26,
    "texto": "Jugar tragamonedas",
    "accion": "tragamonedas"
@@ -458,7 +470,7 @@
   {
    "id": "maquina3",
    "x": 206,
-   "y": 158,
+   "y": 238,
    "radio": 26,
    "texto": "Jugar tragamonedas",
    "accion": "tragamonedas"
@@ -466,7 +478,7 @@
   {
    "id": "maquina4",
    "x": 628,
-   "y": 158,
+   "y": 238,
    "radio": 26,
    "texto": "Jugar tragamonedas",
    "accion": "tragamonedas"
@@ -474,7 +486,7 @@
   {
    "id": "maquina5",
    "x": 562,
-   "y": 158,
+   "y": 238,
    "radio": 26,
    "texto": "Jugar tragamonedas",
    "accion": "tragamonedas"
@@ -482,15 +494,31 @@
   {
    "id": "maquina6",
    "x": 496,
-   "y": 158,
+   "y": 238,
    "radio": 26,
    "texto": "Jugar tragamonedas",
    "accion": "tragamonedas"
   },
   {
+   "id": "pichanga1",
+   "x": 146,
+   "y": 72,
+   "radio": 30,
+   "texto": "Jugar Súper Pichanga",
+   "accion": "pichanga"
+  },
+  {
+   "id": "pichanga2",
+   "x": 238,
+   "y": 72,
+   "radio": 30,
+   "texto": "Jugar Súper Pichanga",
+   "accion": "pichanga"
+  },
+  {
    "id": "junta",
    "x": 352,
-   "y": 246,
+   "y": 326,
    "radio": 46,
    "texto": "Jugar Junta y Gana",
    "accion": "junta_gana"
@@ -498,7 +526,7 @@
   {
    "id": "caja",
    "x": 96,
-   "y": 290,
+   "y": 370,
    "radio": 34,
    "texto": "Hablar en la caja",
    "accion": "decir",
@@ -507,7 +535,7 @@
   {
    "id": "barra",
    "x": 598,
-   "y": 290,
+   "y": 370,
    "radio": 34,
    "texto": "Hablar en la barra",
    "accion": "decir",

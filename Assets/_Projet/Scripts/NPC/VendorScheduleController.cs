@@ -54,7 +54,6 @@ namespace VillaDelChef.NPC
         private NPCController vendor;
         private Coroutine travel;
         private bool initialized;
-        private bool missingHomeLogged;
 
         private void Awake() { building = GetComponent<VendorBuilding>(); }
         private void OnEnable()
@@ -174,21 +173,9 @@ namespace VillaDelChef.NPC
                 yield break;
             }
 
-            if (!Application.isPlaying)
+            // Sin ruta a casa (la ciudad por secciones no la tiene) solo se guarda.
+            if (!Application.isPlaying || !HasHomeRoute)
             {
-                vendor.gameObject.SetActive(false);
-                State = ScheduleState.AtHome;
-                travel = null;
-                yield break;
-            }
-
-            if (!HasHomeRoute)
-            {
-                if (!missingHomeLogged)
-                {
-                    Debug.LogWarning("[VendorSchedule] Falta ruta de casona/puesto para " + (building != null ? building.shopID : "unknown") + ". Ocultando vendedor en horario nocturno.");
-                    missingHomeLogged = true;
-                }
                 vendor.gameObject.SetActive(false);
                 State = ScheduleState.AtHome;
                 travel = null;
@@ -206,11 +193,6 @@ namespace VillaDelChef.NPC
 
             if (!canPath)
             {
-                if (!missingHomeLogged)
-                {
-                    Debug.LogWarning($"[VendorSchedule] {(building != null ? building.shopID : null)}: Ruta de regreso a casona fuera de cuadrícula. Ocultando actor en casona en cierre comercial.");
-                    missingHomeLogged = true;
-                }
                 vendor.gameObject.SetActive(false);
                 State = ScheduleState.AtHome;
                 travel = null;
@@ -275,11 +257,6 @@ namespace VillaDelChef.NPC
 
                 if (!canPath)
                 {
-                    if (!missingHomeLogged)
-                    {
-                        Debug.LogWarning($"[VendorSchedule] {(building != null ? building.shopID : null)}: Ruta residencial a {homeEntrance.position} fuera de cuadrícula navegable o pendiente de diseño. Operando en puesto sin simulación falsa.");
-                        missingHomeLogged = true;
-                    }
                     vendor.gameObject.SetActive(true);
                     State = ScheduleState.Working;
                     SetTrading(true);

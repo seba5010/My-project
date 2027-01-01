@@ -6,11 +6,15 @@ Pedido del dueño (2026-12-25): perfiles de amigos, solicitudes de amistad, mens
 - Solo se hablan y llaman quienes ya son amigos. La amistad es mutua: "dejar de seguir" la quita de los dos lados. El juego del otro recibe `removed` y lo saca de la lista sin mostrar un aviso.
 - Se agrega con un **código de amigo** de 8 signos (alfabeto `23456789ABCDEFGHJKMNPQRSTUVWXYZ`). No hay buscador de nombres, correos ni lista de desconocidos.
 - Bloquear quita la amistad, borra solicitudes pendientes, corta la llamada y rechaza todo lo que venga después. A quien fue bloqueado se le responde igual que si el código no existiera.
-- Solo se puede bloquear o reportar a alguien con quien hubo amistad, solicitud o mensajes. Así nadie averigua nombres probando números.
+- Solo se puede bloquear o reportar a alguien con quien hubo amistad, solicitud, mensajes o una sala compartida en los últimos 30 días. Así nadie averigua nombres probando números.
+- **Recientes:** cuando dos cuentas quedan en la misma sala por internet se guarda un `Encuentro` por pareja (última fecha y modo; se actualiza, no se acumula) y se borra a los 30 días.
+- **Salas y bloqueos:** con un bloqueo en cualquier sentido, entrar responde el mismo error de sala inexistente. Si se bloquea a mitad, a los dos les llega `peer_left` y la sala se cierra. Con una apuesta ya partida, el corte espera: en VS a que lleguen los dos resultados, en pool a que alguien pida revancha.
 - Reportar es obligatorio para Google Play y App Store. Los reportes se revisan en el admin de Django.
 - El audio de las llamadas solo se reenvía: nunca se guarda ni se registra.
 - Borrar la cuenta borra perfil, amistades, mensajes, bloqueos y reportes hechos.
 - Nunca se entregan correo, usuario interno ni `device_id`.
+
+En `ws/match/`, los avisos `joined` y `peer_joined` traen además `peer_id` (el `user_id` del otro chef) para ofrecer AGREGAR AMIGO y BLOQUEAR al terminar.
 
 ## HTTP, bajo `/api/v1/social/` y con JWT
 Errores: `{"error": "codigo", "detail": "texto para mostrar"}`.
@@ -20,7 +24,8 @@ Errores: `{"error": "codigo", "detail": "texto para mostrar"}`.
 | GET `me` | | perfil propio + `code`, `accept_requests` |
 | PATCH `me` | `name`, `character_id`, `accept_requests` (todos opcionales) | igual que GET |
 | GET `friends` | | `{"friends":[perfil], "incoming":[solicitud], "outgoing":[solicitud]}` |
-| POST `requests` | `{"code"}` | 201 solicitud; si la otra persona ya había enviado una, quedan amigos y responde `{"friend": perfil}` |
+| POST `requests` | `{"code"}` o `{"user_id"}` (solo con quien se compartió sala) | 201 solicitud; si la otra persona ya había enviado una, quedan amigos y responde `{"friend": perfil}` |
+| GET `recent` | | `{"recent":[{"user_id","name","character_id","level","mode","played_at","relacion"}]}`, máximo 20, sin bloqueados. `relacion`: `ninguna`, `pendiente_enviada`, `pendiente_recibida`, `amigos` |
 | POST `requests/<id>/accept` | | `{"friend": perfil}` |
 | DELETE `requests/<id>` | | 204. Quien la recibió la rechaza, quien la envió la cancela |
 | DELETE `friends/<user_id>` | | 204 |
@@ -36,7 +41,7 @@ Errores: `{"error": "codigo", "detail": "texto para mostrar"}`.
 - **solicitud:** `{"id","user_id","name","character_id","created_at"}`, con los datos de la otra persona.
 - **mensaje:** `{"id","from","to","text","created_at","read","client_id"}`.
 
-Límites: nombre de 1 a 24 signos; mensaje de 1 a 500; 200 amigos; 50 solicitudes enviadas pendientes; 20 solicitudes por hora; 30 mensajes por minuto; 10 reportes por hora; 6 llamadas por minuto; 10 mensajes por segundo en el WebSocket.
+Límites: nombre de 1 a 24 signos; mensaje de 1 a 500; 200 amigos; 50 solicitudes enviadas pendientes; 20 solicitudes por hora; 30 mensajes por minuto; 10 reportes por hora; 6 llamadas por minuto; 6 invitaciones por minuto; 10 mensajes por segundo en el WebSocket.
 
 ## WebSocket `ws/social/?token=ACCESS_JWT`
 Mismo cierre que las partidas: 4401 sin pase, 1013 servidor lleno. Una persona puede tener varias conexiones.
@@ -47,9 +52,10 @@ Mismo cierre que las partidas: 4401 sin pase, 1013 servidor lleno. Una persona p
 - `{"t":"request","request":solicitud}`, `{"t":"accepted","friend":perfil}`, `{"t":"removed","user_id":id}`
 - `{"t":"presence","user_id":id,"online":bool}`, solo a amigos
 - `{"t":"call.incoming","call":"id","user_id","name","character_id"}`, `{"t":"call.ringing","call"}`, `{"t":"call.accepted","call"}`, `{"t":"call.ended","call","reason"}` con `reason`: `rechazada`, `sin_respuesta`, `ocupado`, `no_conectado`, `colgada`, `desconexion`, `limite`
+- `{"t":"invite","user_id","name","character_id","room","mode"}` (vence a los 60 s en el juego)
 - `{"t":"pong"}` y `{"t":"error","err","detail"}`
 
-**Del juego:** `{"t":"ping"}`, `{"t":"call.start","to":user_id}`, `{"t":"call.accept","call"}`, `{"t":"call.decline","call"}`, `{"t":"call.end","call"}`.
+**Del juego:** `{"t":"ping"}`, `{"t":"call.start","to":user_id}`, `{"t":"call.accept","call"}`, `{"t":"call.decline","call"}`, `{"t":"call.end","call"}`, `{"t":"invite","to":user_id,"room":codigo,"mode":modo}` (solo entre amigos conectados; `modo`: `Coop`, `ChefVsChef`, `RecipeTrading`, `Pool`).
 
 **Audio:** tramas binarias. Durante una llamada aceptada, cada trama se reenvía tal cual a la otra persona. Máximo 2048 bytes por trama y 60 por segundo; lo que sobra se descarta. Fuera de una llamada se ignoran. Formato entre los juegos: mono, 16 kHz, mu-law de 8 bits, 20 a 40 ms por trama.
 

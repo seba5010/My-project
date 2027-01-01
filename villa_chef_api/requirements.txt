@@ -1,9 +1,16 @@
+# Versiones exactas ya probadas. Sirve con Python 3.10 o mas nuevo.
 Django==5.2.20
 djangorestframework==3.18.3
 djangorestframework-simplejwt==5.5.1
 channels==4.3.2
 daphne==4.2.3
-django-cors-headers>=4.4
-google-auth>=2.35
-requests>=2.32
-psycopg[binary]>=3.2
+autobahn==24.4.2
+Twisted==26.10.0
+django-cors-headers==4.9.0
+google-auth==2.63.7
+requests==2.34.2
+psycopg[binary]==3.3.11
+pillow==12.3.0
+python-dotenv==1.2.4
+tzdata==2026.6
+# El modulo de salas (salas_rs) va aparte: ruedas/salas_rs-*.whl

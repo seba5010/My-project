@@ -40,12 +40,11 @@ namespace VillaDelChef.UI
         [Header("Settings and Customization")]
         public float currentOpacity = 0.85f;
         public bool isFloatingMode = false;
-        public bool isEditMode = false;
+        /// <summary>La pantalla "MIS CONTROLES" está abierta.</summary>
+        public bool isEditMode => MisControlesUI.Abierta;
 
         private Canvas targetCanvas;
-        private Vector2 editOriginalPosition = new Vector2(36f, 36f);
-        private Action onEditFinishedCallback;
-        private GameObject editOverlayGO;
+        private float alfaAccion = DisposicionControles.AlfaDeFabrica;
         private GameObject floatingTouchAreaGO;
 
         /// <summary>En el celular la interfaz del restaurante se dibuja un cuarto más grande: a tamaño de PC las letras medían menos de 1 mm.</summary>
@@ -117,14 +116,14 @@ namespace VillaDelChef.UI
         private void EsconderSiNoHacenFalta()
         {
             var build = VillaDelChef.Building.BuildManager.Instance;
-            bool hide = !isEditMode && ((build != null && build.isBuildMode) || !EntradaActual.EsPantalla);
+            bool hide = isEditMode || (build != null && build.isBuildMode) || !EntradaActual.EsPantalla;
             if (hide == escondidos) return;
             escondidos = hide;
             if (hide) ResetJoystickState();
             foreach (CanvasGroup group in new[] { joystickCanvasGroup, actionButtonCanvasGroup })
             {
                 if (group == null) continue;
-                group.alpha = hide ? 0f : currentOpacity;
+                group.alpha = hide ? 0f : group == actionButtonCanvasGroup ? alfaAccion : currentOpacity;
                 group.blocksRaycasts = !hide;
                 group.interactable = !hide;
             }
@@ -379,30 +378,73 @@ namespace VillaDelChef.UI
 
         public void LoadPreferences()
         {
-            currentOpacity = PlayerPrefs.GetFloat("TouchPad_Opacity", 0.85f);
-            float posX = PlayerPrefs.GetFloat("TouchPad_PosX", 36f);
-            float posY = PlayerPrefs.GetFloat("TouchPad_PosY", 36f);
+            Vector2 area = Area;
+            if (AreaUtil(area)) DisposicionControles.Migrar(area);
+            currentOpacity = DisposicionControles.Leer(IdControl.Joystick).Alfa;
+            alfaAccion = DisposicionControles.Leer(IdControl.Accion).Alfa;
             isFloatingMode = PlayerPrefs.GetInt("TouchPad_IsFloating", 0) == 1;
 
-            if (joystickBase != null)
-            {
-                joystickBase.anchoredPosition = new Vector2(posX, posY);
-            }
-
-            SetOpacity(currentOpacity, false);
+            AplicarDisposicion();
+            AplicarAlfa();
             UpdateFloatingTouchArea();
+        }
+
+        private Vector2 Area => transform is RectTransform rt ? rt.rect.size : Vector2.zero;
+        private static bool AreaUtil(Vector2 area) => area.x >= 200f && area.y >= 200f;
+
+        /// <summary>Pone el joystick y el botón de acción donde y del tamaño que se eligió.</summary>
+        public void AplicarDisposicion()
+        {
+            Vector2 area = Area;
+            if (!AreaUtil(area) || joystickBase == null || actionButtonRect == null) return;
+
+            Rect joy = DisposicionControles.Resolver(IdControl.Joystick, DisposicionControles.Leer(IdControl.Joystick), area);
+            joystickBase.sizeDelta = joy.size;
+            joystickBase.anchoredPosition = joy.position;
+            if (joystickKnob != null) joystickKnob.sizeDelta = joy.size * 0.5f;
+            joystickRadius = joy.width * 0.375f;
+
+            Rect accion = DisposicionControles.Resolver(IdControl.Accion, DisposicionControles.Leer(IdControl.Accion), area);
+            actionButtonRect.sizeDelta = accion.size;
+            actionButtonRect.anchoredPosition = new Vector2(accion.xMax - area.x, accion.yMin);
+
+            var milagro = UnityEngine.Object.FindAnyObjectByType<MiracleHUDButton>();
+            if (milagro != null) milagro.ApplyPlatformAnchorPosition(true);
+        }
+
+        private void OnRectTransformDimensionsChange() => AplicarDisposicion();
+
+        /// <summary>Lo que ocupan los controles, medido desde abajo a la izquierda del área.</summary>
+        internal Rect[] Ocupados()
+        {
+            if (joystickBase == null || actionButtonRect == null) return Array.Empty<Rect>();
+            Vector2 accion = actionButtonRect.anchoredPosition, medida = actionButtonRect.sizeDelta;
+            return new[]
+            {
+                new Rect(joystickBase.anchoredPosition, joystickBase.sizeDelta),
+                new Rect(new Vector2(Area.x + accion.x - medida.x, accion.y), medida)
+            };
+        }
+
+        private void AplicarAlfa()
+        {
+            if (joystickCanvasGroup != null) joystickCanvasGroup.alpha = escondidos ? 0f : currentOpacity;
+            if (actionButtonCanvasGroup != null) actionButtonCanvasGroup.alpha = escondidos ? 0f : alfaAccion;
         }
 
         public void SetOpacity(float alpha, bool save = true)
         {
-            currentOpacity = Mathf.Clamp(alpha, 0.20f, 1.0f);
-            float targetAlpha = (escondidos && !isEditMode) ? 0f : currentOpacity;
-            if (joystickCanvasGroup != null) joystickCanvasGroup.alpha = targetAlpha;
-            if (actionButtonCanvasGroup != null) actionButtonCanvasGroup.alpha = targetAlpha;
+            currentOpacity = alfaAccion = Mathf.Clamp(alpha, 0.20f, 1.0f);
+            AplicarAlfa();
 
             if (save)
             {
-                PlayerPrefs.SetFloat("TouchPad_Opacity", currentOpacity);
+                foreach (IdControl id in DisposicionControles.DelRestaurante)
+                {
+                    var ajuste = DisposicionControles.Leer(id);
+                    ajuste.Alfa = currentOpacity;
+                    DisposicionControles.Guardar(id, ajuste);
+                }
                 PlayerPrefs.Save();
             }
         }
@@ -426,17 +468,24 @@ namespace VillaDelChef.UI
                 ClampJoystickPosition();
             }
 
-            if (save && joystickBase != null)
+            if (save && joystickBase != null && AreaUtil(Area))
             {
-                PlayerPrefs.SetFloat("TouchPad_PosX", joystickBase.anchoredPosition.x);
-                PlayerPrefs.SetFloat("TouchPad_PosY", joystickBase.anchoredPosition.y);
+                var ajuste = DisposicionControles.Leer(IdControl.Joystick);
+                ajuste.Movido = true;
+                ajuste.Fraccion = DisposicionControles.Fraccion(joystickBase.anchoredPosition + joystickBase.sizeDelta * 0.5f, Area);
+                DisposicionControles.Guardar(IdControl.Joystick, ajuste);
                 PlayerPrefs.Save();
             }
         }
 
         public void ResetToDefaultPosition()
         {
-            SetPosition(new Vector2(36f, 36f), true);
+            var ajuste = DisposicionControles.Leer(IdControl.Joystick);
+            ajuste.Movido = false;
+            DisposicionControles.Guardar(IdControl.Joystick, ajuste);
+            PlayerPrefs.Save();
+            if (joystickBase != null) joystickBase.anchoredPosition = new Vector2(36f, 36f);
+            AplicarDisposicion();
         }
 
         public void ClampJoystickPosition()
@@ -454,162 +503,14 @@ namespace VillaDelChef.UI
             joystickBase.anchoredPosition = new Vector2(clampedX, clampedY);
         }
 
-        /// <summary>
-        /// Inicia el modo de edición interactivo en pantalla que permite al jugador
-        /// arrastrar libremente el pad con el dedo a cualquier coordenada.
-        /// </summary>
+        /// <summary>Abre la pantalla "MIS CONTROLES" (tamaño, lugar y transparencia).</summary>
         public void StartEditMode(Action onFinished = null)
         {
-            isEditMode = true;
-            onEditFinishedCallback = onFinished;
-            if (joystickBase != null) editOriginalPosition = joystickBase.anchoredPosition;
-
-            // Asegurar controles visibles al 100% durante edición
-            if (joystickCanvasGroup != null) joystickCanvasGroup.alpha = 1.0f;
-
-            CreateEditOverlay();
+            ResetJoystickState();
+            MisControlesUI.Abrir(onFinished);
         }
 
-        public void EndEditMode(bool saveChanges)
-        {
-            if (!isEditMode) return;
-            isEditMode = false;
-
-            if (saveChanges && joystickBase != null)
-            {
-                PlayerPrefs.SetFloat("TouchPad_PosX", joystickBase.anchoredPosition.x);
-                PlayerPrefs.SetFloat("TouchPad_PosY", joystickBase.anchoredPosition.y);
-                PlayerPrefs.Save();
-            }
-            else if (!saveChanges && joystickBase != null)
-            {
-                joystickBase.anchoredPosition = editOriginalPosition;
-            }
-
-            if (editOverlayGO != null)
-            {
-                Destroy(editOverlayGO);
-                editOverlayGO = null;
-            }
-
-            SetOpacity(currentOpacity, false);
-
-            var cb = onEditFinishedCallback;
-            onEditFinishedCallback = null;
-            cb?.Invoke();
-        }
-
-        private void CreateEditOverlay()
-        {
-            if (editOverlayGO != null) Destroy(editOverlayGO);
-
-            editOverlayGO = new GameObject("TouchEditOverlay", typeof(RectTransform));
-            editOverlayGO.transform.SetParent(transform, false);
-            var rect = editOverlayGO.GetComponent<RectTransform>();
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.one;
-            rect.offsetMin = Vector2.zero;
-            rect.offsetMax = Vector2.zero;
-
-            // Marco verde guía sobre el joystick
-            if (joystickBase != null)
-            {
-                GameObject frameGO = new GameObject("EditFrame", typeof(RectTransform), typeof(Image));
-                frameGO.transform.SetParent(joystickBase.transform, false);
-                var fRect = frameGO.GetComponent<RectTransform>();
-                fRect.anchorMin = Vector2.zero;
-                fRect.anchorMax = Vector2.one;
-                fRect.offsetMin = new Vector2(-8f, -8f);
-                fRect.offsetMax = new Vector2(8f, 8f);
-
-                Image fImg = frameGO.GetComponent<Image>();
-                fImg.color = new Color(0.24f, 0.88f, 0.42f, 0.45f);
-                fImg.raycastTarget = false;
-
-                // Texto indicativo
-                GameObject lblGO = new GameObject("EditLabel", typeof(RectTransform), typeof(Text));
-                lblGO.transform.SetParent(frameGO.transform, false);
-                var lRect = lblGO.GetComponent<RectTransform>();
-                lRect.anchorMin = new Vector2(0f, 1f);
-                lRect.anchorMax = new Vector2(1f, 1f);
-                lRect.pivot = new Vector2(0.5f, 0f);
-                lRect.anchoredPosition = new Vector2(0f, 6f);
-                lRect.sizeDelta = new Vector2(180f, 28f);
-
-                Text lbl = lblGO.GetComponent<Text>();
-                UIFontHelper.ApplyCozyStyle(lbl, 14, new Color(0.40f, 1.0f, 0.55f), true);
-                lbl.text = "[ ARRASTRAR AQUÍ ]";
-                lbl.alignment = TextAnchor.MiddleCenter;
-            }
-
-            // Barra flotante superior
-            GameObject barGO = new GameObject("EditTopBar", typeof(RectTransform), typeof(Image));
-            barGO.transform.SetParent(editOverlayGO.transform, false);
-            var barRect = barGO.GetComponent<RectTransform>();
-            barRect.anchorMin = new Vector2(0.5f, 1f);
-            barRect.anchorMax = new Vector2(0.5f, 1f);
-            barRect.pivot = new Vector2(0.5f, 1f);
-            barRect.anchoredPosition = new Vector2(0f, -24f);
-            barRect.sizeDelta = new Vector2(620f, 54f);
-
-            Image barImg = barGO.GetComponent<Image>();
-            barImg.color = new Color(0.12f, 0.16f, 0.22f, 0.94f);
-
-            // Texto de instrucción
-            GameObject titleGO = new GameObject("EditTitle", typeof(RectTransform), typeof(Text));
-            titleGO.transform.SetParent(barGO.transform, false);
-            var tRect = titleGO.GetComponent<RectTransform>();
-            tRect.anchorMin = new Vector2(0f, 0f);
-            tRect.anchorMax = new Vector2(0.48f, 1f);
-            tRect.offsetMin = new Vector2(14f, 0f);
-            tRect.offsetMax = Vector2.zero;
-            Text tText = titleGO.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(tText, 14, new Color(1.0f, 0.92f, 0.65f), true);
-            tText.text = "Arrastra el pad con el dedo";
-            tText.alignment = TextAnchor.MiddleLeft;
-
-            // Botón GUARDAR
-            CreateEditBarButton(barGO.transform, "SaveBtn", "✓ GUARDAR", new Vector2(140f, 38f),
-                new Vector2(0.64f, 0.5f), new Color(0.18f, 0.58f, 0.28f), () => EndEditMode(true));
-
-            // Botón CENTRAR
-            CreateEditBarButton(barGO.transform, "ResetBtn", "↺ POR DEFECTO", new Vector2(130f, 38f),
-                new Vector2(0.86f, 0.5f), new Color(0.45f, 0.36f, 0.25f), () => ResetToDefaultPosition());
-
-            // Botón CANCELAR
-            CreateEditBarButton(barGO.transform, "CancelBtn", "✕", new Vector2(44f, 38f),
-                new Vector2(0.97f, 0.5f), new Color(0.68f, 0.22f, 0.18f), () => EndEditMode(false));
-        }
-
-        private void CreateEditBarButton(Transform parent, string name, string label, Vector2 size, Vector2 anchor, Color color, Action onClick)
-        {
-            GameObject btnGO = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
-            btnGO.transform.SetParent(parent, false);
-            var rect = btnGO.GetComponent<RectTransform>();
-            rect.anchorMin = anchor;
-            rect.anchorMax = anchor;
-            rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.sizeDelta = size;
-
-            Image img = btnGO.GetComponent<Image>();
-            img.color = color;
-
-            Button btn = btnGO.GetComponent<Button>();
-            btn.onClick.AddListener(() => onClick?.Invoke());
-
-            GameObject txtGO = new GameObject("Text", typeof(RectTransform), typeof(Text));
-            txtGO.transform.SetParent(btnGO.transform, false);
-            var tRect = txtGO.GetComponent<RectTransform>();
-            tRect.anchorMin = Vector2.zero;
-            tRect.anchorMax = Vector2.one;
-            tRect.offsetMin = Vector2.zero;
-            tRect.offsetMax = Vector2.zero;
-
-            Text txt = txtGO.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(txt, 14, Color.white, true);
-            txt.text = label;
-            txt.alignment = TextAnchor.MiddleCenter;
-        }
+        public void EndEditMode(bool saveChanges) => MisControlesUI.Cerrar(saveChanges);
 
         private void UpdateFloatingTouchArea()
         {
@@ -655,7 +556,8 @@ namespace VillaDelChef.UI
             Camera cam = targetCanvas != null && targetCanvas.renderMode == RenderMode.ScreenSpaceCamera ? targetCanvas.worldCamera : null;
             if (RectTransformUtility.ScreenPointToLocalPointInRectangle(GetComponent<RectTransform>(), eventData.position, cam, out Vector2 localPoint))
             {
-                joystickBase.anchoredPosition = localPoint - joystickBase.sizeDelta * 0.5f;
+                // El punto viene medido desde el pivote del área; el joystick, desde su esquina inferior izquierda.
+                joystickBase.anchoredPosition = localPoint - ((RectTransform)transform).rect.min - joystickBase.sizeDelta * 0.5f;
                 ClampJoystickPosition();
                 HandleJoystickDown(eventData);
             }
@@ -676,15 +578,6 @@ namespace VillaDelChef.UI
         public void HandleJoystickDrag(PointerEventData eventData)
         {
             if (joystickBase == null || joystickKnob == null) return;
-
-            if (isEditMode)
-            {
-                // En modo edición, arrastrar mueve la base del joystick por la pantalla
-                Vector2 delta = eventData.delta / (targetCanvas != null ? targetCanvas.scaleFactor : 1f);
-                joystickBase.anchoredPosition += delta;
-                ClampJoystickPosition();
-                return;
-            }
 
             if (UIInputFocusGuard.BlocksWorldMovementAndCamera)
             {

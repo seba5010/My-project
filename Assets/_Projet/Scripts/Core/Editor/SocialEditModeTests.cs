@@ -82,6 +82,27 @@ namespace VillaDelChef.Core.Editor
         }
 
         [Test]
+        public void Amigos_ServidorCaido_NoRepiteLaCargaEnBucle()
+        {
+            SocialClient.ResolveUrlBase = () => "https://prueba.local";
+            int pedidos = 0;
+            _cliente.EnviarHttpOverride = (metodo, ruta, cuerpo) =>
+            {
+                pedidos++;
+                return Task.FromResult(new SocialHttpResult<string> { Ok = false, ErrorCode = "red" });
+            };
+            PhoneUIController telefono = CrearTelefonoPrueba();
+            _avisoGo = AvisoSocialUI.EnsureInstalled().gameObject;
+            typeof(PhoneUIController).GetField("opened",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(telefono, true);
+
+            telefono.ShowAmigos();
+            telefono.ShowAmigos(); // repintado: no vuelve a pedir
+
+            Assert.AreEqual(2, pedidos, "Perfil y lista, una sola vez.");
+        }
+
+        [Test]
         public void MuLaw_IdaYVuelta_TieneErrorPequeno()
         {
             // Silencio exacto

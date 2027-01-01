@@ -8,6 +8,7 @@ using VillaDelChef.Characters;
 using VillaDelChef.Economy;
 using VillaDelChef.Managers;
 using VillaDelChef.Network;
+using VillaDelChef.Network.Contenido;
 using VillaDelChef.Network.Modes;
 using VillaDelChef.Network.Protocol;
 using VillaDelChef.Save;
@@ -109,6 +110,8 @@ namespace VillaDelChef.UI.Multiplayer
         private int _semilla;
         private EscenarioVs _escenario;
         private bool _esDeDia;
+        private EscenarioExtra _extra; // escenario descargado; null = uno de los 7
+        private Sprite _fondoExtra;
         private bool _conRival;
         private bool _soyAnfitrion;
         private bool _rivalSeFue;
@@ -174,8 +177,36 @@ namespace VillaDelChef.UI.Multiplayer
             ((Activa._vs.State == ChefVsChefState.InMatch && Activa._vs.Arranque <= 0f) || (Activa._enRonda4Tablero && Activa._ronda4EnMarcha));
 
         /// <summary>Partida contra la máquina.</summary>
-        public static Junta3UI Practicar(ModoVs modo = ModoVs.Completo)
+        public static Junta3UI Practicar(ModoVs modo = ModoVs.Completo) => PracticaLocal(modo, null);
+        public static Junta3UI PracticarRing(int dificultad) => PracticaLocal(ModoVs.SoloPelea, dificultad);
+
+        /// <summary>Pelea local de historia contra un rival fijo. No requiere multijugador ni nivel.</summary>
+        public static Junta3UI PelearContra(string personaje, string nombre, int dificultad, Action<bool> alTerminar)
         {
+            var vs = Controlador();
+            vs.Initialize(null);
+            vs.Modo = ModoVs.SoloPelea;
+            vs.StartMatch(); // es parte de la historia: no espera al nivel del multijugador
+
+            int semilla = UnityEngine.Random.Range(1, int.MaxValue);
+            var rival = new Rival { Traje = CharacterOutfit.Normal, Personaje = string.IsNullOrEmpty(personaje) ? "camilo" : personaje, Nombre = string.IsNullOrEmpty(nombre) ? "Rival" : nombre };
+            var ui = Abrir(vs, semilla, true, rival, false, nivel: dificultad);
+            if (ui != null)
+            {
+                ui._alTerminarHistoria = alTerminar;
+                ui._avisoHistoriaEnviado = false;
+                ui._esHistoria = true;
+            }
+            return ui;
+        }
+
+        private int? nivelRing;
+        private Action<bool> _alTerminarHistoria;
+        private bool _avisoHistoriaEnviado;
+        private bool _esHistoria;
+        private static Junta3UI PracticaLocal(ModoVs modo, int? nivel)
+        {
+            if (nivel.HasValue && VsPiezas.Una("fondo_ring") == null) return null;
             if (!ChefVsChefController.IsVsModeUnlocked) return null;
             var vs = Controlador();
             vs.Initialize(null);
@@ -189,14 +220,15 @@ namespace VillaDelChef.UI.Multiplayer
             string rival = ChefsDePrueba?.Length > 1 ? ChefsDePrueba[1] : chefs.Count > 0 ? chefs[semilla % chefs.Count] : "camilo";
             var maquina = new Rival { Personaje = rival };
             if (ChefsDePrueba?.Length > 1) maquina.Nombre = CharacterCatalog.Load(rival)?.displayName ?? rival;
-            return Abrir(vs, semilla, true, maquina, false);
+            return Abrir(vs, semilla, true, maquina, false, nivel: nivel);
         }
 
         /// <summary>Partida contra otra persona. La partida ya debe estar iniciada en el controlador.</summary>
-        public static Junta3UI AbrirConRival(ChefVsChefController vs, int semilla, bool soyAnfitrion, Rival rival, int apuesta = 0, ModoVs modo = ModoVs.Completo)
+        public static Junta3UI AbrirConRival(ChefVsChefController vs, int semilla, bool soyAnfitrion, Rival rival, int apuesta = 0, ModoVs modo = ModoVs.Completo,
+            string[] escenarios = null)
         {
             if (vs != null && vs.Modo != modo) vs.Modo = modo;
-            return Abrir(vs, semilla, soyAnfitrion, rival, true, apuesta);
+            return Abrir(vs, semilla, soyAnfitrion, rival, true, apuesta, escenarios);
         }
 
         private static ChefVsChefController Controlador()
@@ -205,7 +237,7 @@ namespace VillaDelChef.UI.Multiplayer
             return new GameObject("ChefVsChefController").AddComponent<ChefVsChefController>();
         }
 
-        private static Junta3UI Abrir(ChefVsChefController vs, int semilla, bool soyAnfitrion, Rival rival, bool conRival, int apuesta = 0)
+        private static Junta3UI Abrir(ChefVsChefController vs, int semilla, bool soyAnfitrion, Rival rival, bool conRival, int apuesta = 0, string[] escenarios = null, int? nivel = null)
         {
             if (Activa != null) Activa.Cerrar(false);
             var go = new GameObject("Junta3_Canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
@@ -218,19 +250,21 @@ namespace VillaDelChef.UI.Multiplayer
             escala.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             var ui = go.AddComponent<Junta3UI>();
             Activa = ui;
-            ui.Preparar(vs, semilla, soyAnfitrion, rival, conRival, apuesta);
+            ui.nivelRing = nivel;
+            ui.Preparar(vs, semilla, soyAnfitrion, rival, conRival, apuesta, escenarios);
             return ui;
         }
 
-        private void Preparar(ChefVsChefController vs, int semilla, bool soyAnfitrion, Rival rival, bool conRival, int apuesta)
+        private void Preparar(ChefVsChefController vs, int semilla, bool soyAnfitrion, Rival rival, bool conRival, int apuesta, string[] escenarios)
         {
             _votacionEmpate.Limpiar();
             _scoreRonda4Temprano = null;
             _resultadoRonda3 = null;
             _vs = vs;
             _semilla = semilla;
-            _escenario = EscenarioDePrueba ?? EscenarioPelea.Elegir(_semilla);
             _esDeDia = CieloDePrueba ?? EscenarioPelea.EsDeDia(_semilla);
+            // Contra la máquina valen todos los descargados; entre dos personas, solo los que tienen ambos.
+            ElegirEscenario(conRival ? escenarios ?? Array.Empty<string>() : ContenidoRemoto.ClavesEscenarios());
             _soyAnfitrion = soyAnfitrion;
             _rival = rival ?? new Rival();
             _conRival = conRival;
@@ -438,7 +472,8 @@ namespace VillaDelChef.UI.Multiplayer
         }
 
         internal static CharacterOutfit TrajeDeChef(CharacterOutfit traje) =>
-            traje == CharacterOutfit.Normal ? CharacterOutfit.ChefWhite : traje;
+            traje == CharacterOutfit.Normal || traje == CharacterOutfit.ChefBlack
+                ? traje : CharacterOutfit.ChefWhite;
 
         private RectTransform Panel(string nombre, Vector2 lugar, float lado)
         {
@@ -823,12 +858,11 @@ namespace VillaDelChef.UI.Multiplayer
                 _suspenso.clip = Resources.Load<AudioClip>("Music/VS/ultimos_segundos");
             }
             if (_suspenso.clip == null) return;
-            AudioSource musica = AudioManager.Instance != null ? AudioManager.Instance.musicSource : null;
-            if (musica != null)
-            {
-                _suspenso.volume = musica.volume; // respeta el volumen de música que eligió el jugador
-                _suspenso.mute = musica.mute;
-            }
+            AudioSource musica = AudioManager.ExistingInstance != null ? AudioManager.ExistingInstance.musicSource : null;
+            float volumenMusica = musica != null ? musica.volume : 0f;
+            bool bloqueada = AudioManager.MusicBlocked || (musica != null && musica.mute);
+            _suspenso.volume = bloqueada ? 0f : volumenMusica; // respeta el volumen de música que eligió el jugador
+            _suspenso.mute = bloqueada;
             float lugar = SegundosSuspenso - quedan;
             if (!_suspenso.isPlaying)
             {
@@ -908,6 +942,31 @@ namespace VillaDelChef.UI.Multiplayer
         {
             var sprite = VsPiezas.Una(EscenarioPelea.Dibujo(escenario));
             return sprite != null ? sprite : VsPiezas.Una(EscenarioPelea.Dibujo(EscenarioVs.Cocina));
+        }
+
+        private void ElegirEscenario(string[] extras)
+        {
+            LiberarEscenarioExtra();
+            if (nivelRing.HasValue) { _escenario = EscenarioVs.Ring; return; }
+            if (EscenarioDePrueba.HasValue) { _escenario = EscenarioDePrueba.Value; return; }
+            int i = EscenarioPelea.ElegirIndice(_semilla, extras.Length);
+            _escenario = i < 7 ? (EscenarioVs)i : EscenarioVs.Cocina;
+            if (i < 7) return;
+            var extra = ContenidoRemoto.Escenario(extras[i - 7]);
+            if (extra == null) return;
+            _fondoExtra = ContenidoRemoto.CargarSprite(!_esDeDia && extra.RutaNoche != null ? extra.RutaNoche : extra.RutaDia);
+            if (_fondoExtra != null) _extra = extra; // si el dibujo no se puede leer, queda la cocina
+        }
+
+        private Sprite FondoEscenario() => _fondoExtra != null ? _fondoExtra : SpriteEscenario(_escenario);
+
+        private string NombreEscenario() => _extra != null ? _extra.Nombre : EscenarioPelea.Nombre(_escenario);
+
+        private void LiberarEscenarioExtra()
+        {
+            ContenidoRemoto.Liberar(_fondoExtra);
+            _fondoExtra = null;
+            _extra = null;
         }
 
         private void JugarMaquina()
@@ -1303,10 +1362,21 @@ namespace VillaDelChef.UI.Multiplayer
             return "Ronda 4: desempate, empate";
         }
 
+        private void AvisarHistoria(bool gano)
+        {
+            if (_avisoHistoriaEnviado || _alTerminarHistoria == null) return;
+            _avisoHistoriaEnviado = true;
+            var cb = _alTerminarHistoria;
+            _alTerminarHistoria = null;
+            cb(gano);
+        }
+
         private void MostrarResultado(bool peleo)
         {
             _mostroResultado = true;
-            if (!_conRival && !_abandono && _vs != null)
+            if (_alTerminarHistoria != null)
+                AvisarHistoria(_vs != null && _vs.IsLocalWinner && !_abandono);
+            if (!_conRival && !_abandono && _vs != null && !_esHistoria)
             {
                 EstadisticasJugador.RegistrarResultadoVsMaquina(_vs.WinnerId == "Empate", _vs.IsLocalWinner);
             }
@@ -1317,7 +1387,7 @@ namespace VillaDelChef.UI.Multiplayer
             // En Pura pelea nunca hubo tablero: detrás del resultado va el escenario de la partida.
             if (_vs.Modo == ModoVs.SoloPelea)
             {
-                var fondoSprite = SpriteEscenario(_escenario);
+                var fondoSprite = FondoEscenario();
                 var fondoImg = Imagen("CocinaResultado", _raiz, fondoSprite, fondoSprite != null ? Color.white : Color.clear, new Vector2(0f, -40f), new Vector2(3200f, 1520f));
                 if (fondoSprite == null) fondoImg.enabled = false;
             }
@@ -1358,8 +1428,9 @@ namespace VillaDelChef.UI.Multiplayer
             if (peleo && _vs.WinnerId != "Empate") PosarTrasPelea(gane);
             PintarFrases(velo.rectTransform);
             _textoRecord = Texto("Record", cartel.rectTransform, _record, 24, Granate, new Vector2(0f, -72f), new Vector2(780f, 40f));
-            var volver = Boton("Volver", cartel.rectTransform, "VOLVER AL RESTAURANTE", "success", new Vector2(_conRival ? 0f : 195f, -155f), new Vector2(370f, 84f), () => Cerrar(true));
-            if (!_conRival) Boton("OtraVez", cartel.rectTransform, "OTRA VEZ", "primary", new Vector2(-195f, -155f), new Vector2(370f, 84f), () => { var modo = _vs.Modo; Cerrar(true); Practicar(modo); });
+            if (_conRival && _red != null) RivalSocialUI.Crear(velo.rectTransform, new Vector2(0f, -370f), _red.UltimoRivalId, _rival.Nombre);
+            var volver = Boton("Volver", cartel.rectTransform, "VOLVER AL RESTAURANTE", "success", new Vector2((_conRival || _esHistoria) ? 0f : 195f, -155f), new Vector2(370f, 84f), () => Cerrar(true));
+            if (!_conRival && !_esHistoria) Boton("OtraVez", cartel.rectTransform, "OTRA VEZ", "primary", new Vector2(-195f, -155f), new Vector2(370f, 84f), () => { var modo = _vs.Modo; Cerrar(true); Practicar(modo); });
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(volver.gameObject);
             if (gane)
             {
@@ -1450,6 +1521,9 @@ namespace VillaDelChef.UI.Multiplayer
                 CerrarApuesta(FinApuesta.Perdida);
                 Enviar(NetworkPacketType.Disconnect, null);
             }
+            // Pelea de historia: abandonar cuenta como perdida y el aviso llega una sola vez.
+            if (_alTerminarHistoria != null && !_avisoHistoriaEnviado)
+                AvisarHistoria(false);
             StopAllCoroutines();
             _musica?.Apagar(0f);
             if (_suspenso != null) _suspenso.Stop();
@@ -1463,12 +1537,14 @@ namespace VillaDelChef.UI.Multiplayer
             Time.timeScale = _tiempoAntes;
             Application.runInBackground = _segundoPlanoAntes;
             Destroy(gameObject);
+            Core.LiberadorMemoria.Programar(); // suelta las hojas de pelea cuando la pantalla ya no está
             if (desconectar && _conRival && MultiplayerManager.Instance != null) MultiplayerManager.Instance.DisconnectSession();
         }
 
         private void OnDestroy()
         {
             if (Activa == this) Cerrar(false); // cambio de escena con la partida abierta
+            LiberarEscenarioExtra();
         }
     }
 }

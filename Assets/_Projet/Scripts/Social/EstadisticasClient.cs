@@ -36,6 +36,8 @@ namespace VillaDelChef.Social
             public int vs_cpu_losses;
             public int vs_cpu_draws;
             public string character_id = "";
+            public string helper_character_id = "";
+            public string chef_outfit = "";
             public string client_version = "";
             public string platform = "";
             public string session_id = "";
@@ -173,6 +175,8 @@ namespace VillaDelChef.Social
                 vs_cpu_losses = Math.Max(0, save.vsCpuLosses),
                 vs_cpu_draws = Math.Max(0, save.vsCpuDraws),
                 character_id = save.selectedPlayerCharacterID ?? "",
+                helper_character_id = save.selectedHelperCharacterID ?? "",
+                chef_outfit = save.selectedChefOutfit.ToString(),
                 client_version = Application.version ?? "",
                 platform = Application.platform.ToString(),
                 session_id = SessionGuid
@@ -186,6 +190,7 @@ namespace VillaDelChef.Social
             if (string.IsNullOrEmpty(ObtenerUrlBase())) return false;
             if (!TienePaseOPerfilGuardado() && PedirPaseOverride == null) return false;
             if (ahoraUnscaled < _siguienteIntentoPermitidoUnscaled) return false;
+            if (EnviarHttpOverride == null && !EsperaServidor.PuedeIntentar) return false;
             return true;
         }
 
@@ -227,6 +232,7 @@ namespace VillaDelChef.Social
                     return true;
                 }
 
+                if (res != null && res.StatusCode == 401) OnlineRelayTransport.OlvidarPase();
                 RegistrarFallo(ahoraUnscaled);
                 return false;
             }
@@ -262,6 +268,7 @@ namespace VillaDelChef.Social
                 var espera = new TaskCompletionSource<bool>();
                 pedido.SendWebRequest().completed += _ => espera.TrySetResult(true);
                 await espera.Task;
+                EsperaServidor.Registrar(pedido.responseCode);
 
                 bool ok = pedido.result == UnityWebRequest.Result.Success
                     && pedido.responseCode >= 200 && pedido.responseCode < 300;

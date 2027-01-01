@@ -149,7 +149,7 @@ def municipalidad():
         mancha(f,(b-4 if s==0 else a+4),YM-34,2.6,2.6,lambda q:1,ORO,a=.2)
     for a in range(0,181,20): t=math.radians(a); linea(f,m,y0+45,round(m+40*math.cos(t)),round(y0+45-40*math.sin(t)),NOG[1],1)
     [f.px(X,Y,mez(f.P[X,Y],(255,220,140),.55)) for X in range(x0+7,x1-6) for Y in range(y0+6,y0+25) if den(X,Y,x0+6,x1-6,y0+6,YM) and f.P[X,Y][:3]!=c(NOG[1])[:3]]
-    f.R(m-27,y0-23,m+27,y0-11,ORO[3]); f.R(m-26,y0-22,m+26,y0-12,TER[3]); f.txt('ALCALDIA',m-f.ancho('ALCALDIA',L3)//2,y0-19,'fff2d0',TER[5],L3)
+    f.R(m-31,y0-23,m+31,y0-11,ORO[3]); f.R(m-30,y0-22,m+30,y0-12,TER[3]); f.txt('SEGUNDO PISO',m-f.ancho('SEGUNDO PISO',L3)//2,y0-19,'fff2d0',TER[5],L3)
     # quinto arco: mural de ceramica con el valle, sol, parras y rio
     x0,x1=A[4]; ym=YM-14
     def mural(X,Y):
@@ -181,6 +181,6 @@ def municipalidad():
     S.pon('rosas_rojas',CX-122,YM+128); S.pon('rosas_blancas',CX+46,YM+128); S.pon('numerito',138,YM+34)
     S.pon('meson',160,H-82); S.pon('banca',W-254,H-108); S.pon('banca',W-254,H-46); S.pon('rosas_rojas',W-160,H-34); S.pon('rosas_blancas',W-82,H-34); S.pon('rosas_celestes',92,H-26); S.pon('rosas_celestes',14,H-26)
     S.gente('recepcionista_muni',228,H-114); S.punto('informaciones',228,H-74,'Buenos días. Para un trámite saque número; para dos, traiga almuerzo.','Hablar',40)
-    S.punto('busto',CX,YM+138,'Al alcalde que mandó a hacer la torre del reloj. Desde entonces nadie llega tarde... bueno, casi nadie.','Mirar'); S.punto('mural',(A[4][0]+A[4][1])//2,YM+14,'Un mural de cerámica con el sol, los cerros y las parras.','Mirar'); S.punto('permisos',72,YM+14,'PERMISOS DE FERIA Y LOCALES. Atendemos por orden de llegada.','Mirar'); S.punto('tesoreria',214,YM+14,'TESORERÍA. Cerrado por colación.','Mirar'); S.punto('alcaldia',CX,YM+14,'La alcaldía. Solo con hora pedida.','Mirar')
+    S.punto('busto',CX,YM+138,'Al alcalde que mandó a hacer la torre del reloj. Desde entonces nadie llega tarde... bueno, casi nadie.','Mirar'); S.punto('mural',(A[4][0]+A[4][1])//2,YM+14,'Un mural de cerámica con el sol, los cerros y las parras.','Mirar'); S.punto('permisos',72,YM+14,'PERMISOS DE FERIA Y LOCALES. Atendemos por orden de llegada.','Mirar'); S.punto('tesoreria',214,YM+14,'TESORERÍA. Cerrado por colación.','Mirar'); S.escalera(CX,YM+12,'municipalidad_p2','Subir al salón del concejo',(CX,YM+44),30,'escala','escala')
     S.guarda(Q+'02_municipalidad.png')
 if __name__=='__main__': municipalidad()

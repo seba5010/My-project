@@ -25,6 +25,8 @@ class PlayerStats(models.Model):
     vs_cpu_losses = models.PositiveIntegerField(default=0)
     vs_cpu_draws = models.PositiveIntegerField(default=0)
     character_id = models.CharField(max_length=64, blank=True, default='')
+    helper_character_id = models.CharField(max_length=64, blank=True, default='')
+    chef_outfit = models.CharField(max_length=16, blank=True, default='')
     client_version = models.CharField(max_length=32, blank=True, default='')
     platform = models.CharField(max_length=32, blank=True, default='')
     last_session_id = models.CharField(max_length=128, blank=True, default='')

@@ -17,17 +17,25 @@ namespace VillaDelChef.UI
     public partial class PhoneUIController
     {
         private static readonly Color MapActionOchre = new Color(0.62f, 0.35f, 0.08f);
-        private static readonly Color MapRouteColor = new Color(0.11f, 0.48f, 0.86f, 0.96f);
+        private static readonly Color MapRouteColor = new Color(0.11f, 0.70f, 0.86f, 0.96f);
+        private static readonly Color MapButtonCream = new Color(0.96f, 0.92f, 0.82f, 0.98f);
+        private static readonly Color MapButtonBorder = new Color(0.42f, 0.26f, 0.13f, 1f);
+        private static readonly Color MapButtonText = new Color(0.36f, 0.22f, 0.10f, 1f);
+        private const float MapMinZoom = 1.0f;
+        private const float MapMaxZoom = 8.0f;
 
         [Serializable]
-        private class PhoneCityMapJson
+        public class PhoneCityMapJson
         {
             public List<PhoneCityPoiDto> pois = new List<PhoneCityPoiDto>();
             public List<PhoneCityRoadDto> roads = new List<PhoneCityRoadDto>();
+            public List<PhoneCityRiverDto> rivers = new List<PhoneCityRiverDto>();
+            public List<PhoneCityHillDto> hills = new List<PhoneCityHillDto>();
+            public List<PhoneCityHillDto> cerros = new List<PhoneCityHillDto>();
         }
 
         [Serializable]
-        private class PhoneCityPoiDto
+        public class PhoneCityPoiDto
         {
             public string id;
             public string name;
@@ -38,7 +46,7 @@ namespace VillaDelChef.UI
         }
 
         [Serializable]
-        private class PhoneCityRoadDto
+        public class PhoneCityRoadDto
         {
             public string id;
             public string name;
@@ -47,17 +55,33 @@ namespace VillaDelChef.UI
         }
 
         [Serializable]
-        private class PhoneCityRoadSegDto
+        public class PhoneCityRoadSegDto
         {
             public PhoneCityVecDto a;
             public PhoneCityVecDto b;
         }
 
         [Serializable]
-        private class PhoneCityVecDto
+        public class PhoneCityVecDto
         {
             public float x;
             public float y;
+        }
+
+        [Serializable]
+        public class PhoneCityRiverDto
+        {
+            public string name;
+            public List<PhoneCityVecDto> points = new List<PhoneCityVecDto>();
+        }
+
+        [Serializable]
+        public class PhoneCityHillDto
+        {
+            public string name;
+            public float x;
+            public float y;
+            public float radius;
         }
 
         private readonly struct StreetLabelSpec
@@ -76,33 +100,35 @@ namespace VillaDelChef.UI
             }
         }
 
-        private static readonly StreetLabelSpec[] MainStreetLabels =
-        {
-            new StreetLabelSpec("Gabriela Mistral", new Vector2(56f, 55.5f), false, 1),
-            new StreetLabelSpec("Chacabuco",        new Vector2(56f, -1.5f), false, 1),
-            new StreetLabelSpec("San Martín",       new Vector2(22.5f, 27f), true, 1),
-            new StreetLabelSpec("Arturo Prat",      new Vector2(89.5f, 27f), true, 1),
-            new StreetLabelSpec("Yungay",           new Vector2(56f, 97f), false, 2),
-            new StreetLabelSpec("O'Higgins",        new Vector2(56f, -43f), false, 2),
-            new StreetLabelSpec("Infante",          new Vector2(-20f, 27f), true, 3),
-            new StreetLabelSpec("Condell",          new Vector2(169f, 27f), true, 3),
-            new StreetLabelSpec("Baquedano",        new Vector2(198f, 27f), true, 3),
-            new StreetLabelSpec("Freire",           new Vector2(-63f, 27f), true, 3)
-        };
-
         private sealed class MapViewportPinBinding
         {
             public RectTransform Rect;
             public Vector2 NormPos;
-            public bool IsSectionLabel;
+            /// <summary>Superficies (fondo foto): crecen y se mueven con el mapa.</summary>
+            public bool EsArea;
+            public Vector2 NormMin;
+            public Vector2 NormMax;
             public bool IsStreetLabel;
             public int Priority;
+            public bool IsEdgeIndicator;
+            public Vector2 ActualWorld;
         }
 
         private sealed class MapViewportInputHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IScrollHandler
         {
             public PhoneUIController Owner;
             private Vector2 _lastPointerPos;
+            private Vector2 _viewportSize;
+
+            private void LateUpdate()
+            {
+                if (Owner == null || Owner._activeMapViewport != transform) return;
+                var size = Owner._activeMapViewport.rect.size;
+                if (size == _viewportSize || size.x < 10f || size.y < 10f) return;
+                _viewportSize = size;
+                Owner.ClampMapPan();
+                Owner.UpdateMapViewportLive(false);
+            }
 
             public void OnBeginDrag(PointerEventData eventData)
             {
@@ -115,11 +141,14 @@ namespace VillaDelChef.UI
                 RectTransform rt = transform as RectTransform;
                 if (rt == null) return;
 
-                Vector2 delta = eventData.position - _lastPointerPos;
+                if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(rt, eventData.position, eventData.pressEventCamera, out var current) ||
+                    !RectTransformUtility.ScreenPointToLocalPointInRectangle(rt, _lastPointerPos, eventData.pressEventCamera, out var previous)) return;
+                Vector2 delta = current - previous;
                 _lastPointerPos = eventData.position;
 
-                float w = Mathf.Max(100f, rt.rect.width * Owner._mapZoom);
-                float h = Mathf.Max(100f, rt.rect.height * Owner._mapZoom);
+                Vector2 visible = Owner.GetVisibleNormSize(rt);
+                float w = Mathf.Max(40f, rt.rect.width * (1f / Mathf.Max(0.0001f, visible.x)));
+                float h = Mathf.Max(40f, rt.rect.height * (1f / Mathf.Max(0.0001f, visible.y)));
                 Owner._mapPanNorm -= new Vector2(delta.x / w, delta.y / h);
                 Owner.ClampMapPan();
                 Owner.UpdateMapViewportLive(false);
@@ -129,7 +158,7 @@ namespace VillaDelChef.UI
             {
                 if (Owner == null) return;
                 float prevZoom = Owner._mapZoom;
-                Owner._mapZoom = Mathf.Clamp(Owner._mapZoom + eventData.scrollDelta.y * 0.25f, 1.0f, 4.5f);
+                Owner._mapZoom = Mathf.Clamp(Owner._mapZoom + eventData.scrollDelta.y * 0.25f, MapMinZoom, MapMaxZoom);
                 Owner.ClampMapPan();
                 bool clusterChanged = (prevZoom < 2.2f) != (Owner._mapZoom < 2.2f);
                 Owner.UpdateMapViewportLive(clusterChanged);
@@ -157,7 +186,7 @@ namespace VillaDelChef.UI
                     if (Mathf.Abs(curDist - prevDist) > 0.5f)
                     {
                         float prevZoom = Owner._mapZoom;
-                        Owner._mapZoom = Mathf.Clamp(Owner._mapZoom + (curDist - prevDist) * 0.008f, 1.0f, 4.5f);
+                        Owner._mapZoom = Mathf.Clamp(Owner._mapZoom + (curDist - prevDist) * 0.008f, MapMinZoom, MapMaxZoom);
                         clusterChanged |= (prevZoom < 2.2f) != (Owner._mapZoom < 2.2f);
                         changed = true;
                     }
@@ -180,14 +209,14 @@ namespace VillaDelChef.UI
                     if (Mathf.Abs(zoomDelta) > 0.1f)
                     {
                         float prevZoom = Owner._mapZoom;
-                        Owner._mapZoom = Mathf.Clamp(Owner._mapZoom + zoomDelta * 1.4f * Time.unscaledDeltaTime, 1.0f, 4.5f);
+                        Owner._mapZoom = Mathf.Clamp(Owner._mapZoom + zoomDelta * 1.4f * Time.unscaledDeltaTime, MapMinZoom, MapMaxZoom);
                         clusterChanged |= (prevZoom < 2.2f) != (Owner._mapZoom < 2.2f);
                         changed = true;
                     }
                 }
 #endif
                 if (changed) Owner.ClampMapPan();
-                Owner.UpdateMapViewportLive(clusterChanged);
+                if (changed || clusterChanged) Owner.UpdateMapViewportLive(clusterChanged);
             }
         }
 
@@ -198,10 +227,12 @@ namespace VillaDelChef.UI
         private Vector2 _mapPanNorm = new Vector2(0.5f, 0.5f);
         private bool _mapOpenedOnce;
         private string _selectedDestinationId = string.Empty;
+        private bool _mapExpanded;
 
         private Sprite _mapSolidSprite;
         private Sprite _mapCircleSprite;
         private Sprite _mapPlayerArrowSprite;
+        private Texture2D _mapPhotoTexture;
 
         private VicunaRoadVectorGraphic _activeRoadGraphic;
         private RectTransform _activeMapViewport;
@@ -219,6 +250,21 @@ namespace VillaDelChef.UI
                 if (!CityAccessConfig.IsCityAccessAllowed(out _))
                     gameObject.SetActive(false);
             }
+        }
+
+        internal void ResetMapExpanded()
+        {
+            if (!_mapExpanded) return;
+            _mapExpanded = false;
+            if (panel != null)
+                ApplySafeArea();
+        }
+
+        public void SetMapExpanded(bool expanded)
+        {
+            if (_mapExpanded == expanded) return;
+            _mapExpanded = expanded;
+            ApplySafeArea();
         }
 
         private void BuildQuickMapTab()
@@ -266,7 +312,7 @@ namespace VillaDelChef.UI
             Text txt = tRt.gameObject.AddComponent<Text>();
             txt.font = uiFont;
             txt.text = "MAPA";
-            txt.fontSize = 15;
+            txt.fontSize = 16;
             txt.fontStyle = FontStyle.Bold;
             txt.alignment = TextAnchor.MiddleCenter;
             txt.color = new Color(0.22f, 0.14f, 0.08f, 1f);
@@ -299,24 +345,20 @@ namespace VillaDelChef.UI
             if (!_mapOpenedOnce)
             {
                 _mapOpenedOnce = true;
-                CenterMapOnWorldPoint(playerWorld, 1.85f);
+                _mapPanNorm = new Vector2(0.5f, 0.5f);
+                _mapZoom = 1.0f;
+                ClampMapPan();
             }
 
-            // Aviso de modo vista previa cuando la ciudad aun esta cerrada
             if (cityLocked)
             {
                 RectTransform previewCard = AddCard("MapPreviewBanner", 54, new Color(0.98f, 0.91f, 0.74f, 1f));
-                Text previewTxt = AddFullText(previewCard, "Vista previa · La ciudad se abrirá más adelante.", 14, TextAnchor.MiddleCenter, GoldenTitle, true);
+                Text previewTxt = AddFullText(previewCard, "Vista previa · La ciudad se abrirá más adelante.", 16, TextAnchor.MiddleCenter, GoldenTitle, true);
                 previewTxt.raycastTarget = false;
             }
 
-            // Barra de resumen y ruta activa
             BuildMapSummaryCard(playerWorld);
-
-            // Buscador por nombre
             BuildMapSearchRow();
-
-            // Filtros por categoria en una sola fila deslizable en crema con letra oscura >= 14
             CreateScrollableMapFilterRow("MapFiltersScrollRow", new[]
             {
                 ("todos", "Todos"),
@@ -329,20 +371,16 @@ namespace VillaDelChef.UI
                 ("espacio_publico", "Plaza")
             });
 
-            // Lienzo Interactivo con RectMask2D, secciones, calles, plaza, pines agrupables, ruta y flecha en vivo
             BuildInteractiveMapViewport(player, playerWorld);
-
-            // Ficha corta del lugar seleccionado con boton "Llevame ahi"
             BuildSelectedDestinationCard(playerWorld, cityLocked);
 
-            // Directorio rapido de tiendas y lugares
-            AddLabel(screenContent, "LUGARES Y TIENDAS", 14, TextAnchor.MiddleLeft, DarkText, true, 24);
+            AddLabel(screenContent, "LUGARES Y TIENDAS", 16, TextAnchor.MiddleLeft, DarkText, true, 24);
             BuildDirectoryList(playerWorld, cityLocked);
         }
 
         private void BuildMapSummaryCard(Vector2 playerWorld)
         {
-            RectTransform infoCard = AddCard("MapSummaryCard", 64, ScreenCreamColor);
+            RectTransform infoCard = AddCard("MapSummaryCard", 78, ScreenCreamColor);
             VerticalLayoutGroup ivlg = infoCard.gameObject.AddComponent<VerticalLayoutGroup>();
             ivlg.padding = new RectOffset(12, 12, 8, 8);
             ivlg.spacing = 2;
@@ -350,22 +388,39 @@ namespace VillaDelChef.UI
             ivlg.childControlHeight = true;
             ivlg.childForceExpandWidth = true;
             ivlg.childForceExpandHeight = false;
+            AjustarTarjetaAlContenido(infoCard, 78f);
 
             if (GuiaCiudad.GuiaActiva && GuiaCiudad.DestinoActual != null)
             {
                 float dist = GuiaCiudad.CalcularDistanciaRestante(playerWorld);
                 int cuadras = GuiaCiudad.CalcularCuadras(dist);
                 string tiempo = GuiaCiudad.FormatearTiempoCaminando(dist);
-                AddLabel(infoCard, $"Ruta activa: {GuiaCiudad.DestinoActual.Nombre}", 15, TextAnchor.MiddleLeft, EmeraldGreen, true, 24);
-                AddLabel(infoCard, $"{tiempo} · {GuiaCiudad.FormatearCuadras(cuadras)}", 14, TextAnchor.MiddleLeft, DarkText, false, 22);
+                Text l1 = AddLabel(infoCard, $"Ruta activa: {GuiaCiudad.DestinoActual.Nombre}", 16, TextAnchor.MiddleLeft, EmeraldGreen, true, 24);
+                l1.horizontalOverflow = HorizontalWrapMode.Wrap;
+                l1.verticalOverflow = VerticalWrapMode.Overflow;
+                LayoutElement l1Le = l1.GetComponent<LayoutElement>();
+                if (l1Le != null) l1Le.preferredHeight = -1f;
+                Text l2 = AddLabel(infoCard, $"{tiempo} · {GuiaCiudad.FormatearCuadras(cuadras)}", 16, TextAnchor.MiddleLeft, DarkText, false, 22);
+                l2.horizontalOverflow = HorizontalWrapMode.Wrap;
+                l2.verticalOverflow = VerticalWrapMode.Overflow;
+                LayoutElement l2Le = l2.GetComponent<LayoutElement>();
+                if (l2Le != null) l2Le.preferredHeight = -1f;
             }
             else
             {
                 CiudadSecciones.SeccionInfo sec = CiudadSecciones.SeccionEn(playerWorld);
                 string secNombre = sec != null ? sec.NombreVisible : "Centro de Vicuña";
                 int totalPois = _cachedCityMap != null && _cachedCityMap.pois != null ? _cachedCityMap.pois.Count : 0;
-                AddLabel(infoCard, $"Estás en: {secNombre}", 15, TextAnchor.MiddleLeft, DarkText, true, 24);
-                AddLabel(infoCard, $"{totalPois} lugares del centro · Toca un pin para ver detalles", 14, TextAnchor.MiddleLeft, MutedText, false, 22);
+                Text l1 = AddLabel(infoCard, $"Estás en: {secNombre}", 16, TextAnchor.MiddleLeft, DarkText, true, 24);
+                l1.horizontalOverflow = HorizontalWrapMode.Wrap;
+                l1.verticalOverflow = VerticalWrapMode.Overflow;
+                LayoutElement l1Le = l1.GetComponent<LayoutElement>();
+                if (l1Le != null) l1Le.preferredHeight = -1f;
+                Text l2 = AddLabel(infoCard, $"{totalPois} lugares del centro. Toca un pin para ver detalles.", 16, TextAnchor.MiddleLeft, MutedText, false, 22);
+                l2.horizontalOverflow = HorizontalWrapMode.Wrap;
+                l2.verticalOverflow = VerticalWrapMode.Overflow;
+                LayoutElement l2Le = l2.GetComponent<LayoutElement>();
+                if (l2Le != null) l2Le.preferredHeight = -1f;
             }
         }
 
@@ -388,10 +443,10 @@ namespace VillaDelChef.UI
             bg.color = Color.white;
 
             InputField input = inputObj.gameObject.AddComponent<InputField>();
-            Text txt = AddFullText(inputObj, _mapSearchQuery, 15, TextAnchor.MiddleLeft, DarkText);
+            Text txt = AddFullText(inputObj, _mapSearchQuery, 16, TextAnchor.MiddleLeft, DarkText);
             txt.rectTransform.offsetMin = new Vector2(10, 0);
             txt.rectTransform.offsetMax = new Vector2(-10, 0);
-            Text hint = AddFullText(inputObj, "Buscar lugar o tienda...", 14, TextAnchor.MiddleLeft, MutedText);
+            Text hint = AddFullText(inputObj, "Buscar lugar o tienda...", 16, TextAnchor.MiddleLeft, MutedText);
             hint.rectTransform.offsetMin = new Vector2(10, 0);
             hint.rectTransform.offsetMax = new Vector2(-10, 0);
             input.textComponent = txt;
@@ -409,9 +464,12 @@ namespace VillaDelChef.UI
 
             RectTransform searchBtn = NewUIObject("MapSearchBtn", searchCard).GetComponent<RectTransform>();
             LayoutElement ble = searchBtn.gameObject.AddComponent<LayoutElement>();
-            ble.minWidth = ble.preferredWidth = 84f;
+            ble.minWidth = ble.preferredWidth = 92f;
+            ble.minHeight = ble.preferredHeight = 44f;
             Image bImg = searchBtn.gameObject.AddComponent<Image>();
-            bImg.sprite = _mapSolidSprite;
+            Sprite searchSprite = buttonSurface != null ? buttonSurface : (cardSprite != null ? cardSprite : _mapSolidSprite);
+            bImg.sprite = searchSprite;
+            bImg.type = searchSprite == _mapSolidSprite ? Image.Type.Simple : Image.Type.Sliced;
             bImg.color = MapActionOchre;
             Button btn = searchBtn.gameObject.AddComponent<Button>();
             btn.targetGraphic = bImg;
@@ -421,7 +479,7 @@ namespace VillaDelChef.UI
                 _mapSearchQuery = input.text != null ? input.text.Trim() : string.Empty;
                 ShowMapa();
             });
-            Text bTxt = AddFullText(searchBtn, "Buscar", 14, TextAnchor.MiddleCenter, Color.white, true);
+            Text bTxt = AddFullText(searchBtn, "Buscar", 16, TextAnchor.MiddleCenter, Color.white, true);
             bTxt.raycastTarget = false;
         }
 
@@ -430,13 +488,14 @@ namespace VillaDelChef.UI
             float panelH = panel != null ? panel.rect.height : 0f;
             if (panelH < 200f)
                 panelH = MobileTouchControlsUI.IsMobilePlatform() ? MobilePanelHeight : PanelHeight;
-            float usableH = Mathf.Max(420f, panelH - 130f);
-            int mapHeight = Mathf.Max(360, Mathf.RoundToInt(usableH * 0.54f));
+            float usableH = Mathf.Max(420f, panelH - 110f);
+            int mapHeight = Mathf.Max(420, Mathf.RoundToInt(usableH * (_mapExpanded ? 0.82f : 0.72f)));
 
-            RectTransform mapCard = AddCard("MapViewportCard", mapHeight, new Color(0.90f, 0.87f, 0.78f, 1f));
+            RectTransform mapCard = AddCard("MapViewportCard", mapHeight, new Color(0.93f, 0.90f, 0.80f, 1f));
             mapCard.gameObject.AddComponent<RectMask2D>();
             Image cardImg = mapCard.GetComponent<Image>();
             if (cardImg.sprite == null) cardImg.sprite = _mapSolidSprite;
+            cardImg.color = new Color(0.93f, 0.90f, 0.80f, 1f);
 
             var inputHandler = mapCard.gameObject.AddComponent<MapViewportInputHandler>();
             inputHandler.Owner = this;
@@ -444,128 +503,124 @@ namespace VillaDelChef.UI
             _activeMapViewport = mapCard;
             _activeMapBindings.Clear();
 
-            // 1. Capa de las 16 secciones (resaltando la seccion del jugador)
-            CiudadSecciones.SeccionInfo playerSec = CiudadSecciones.SeccionEn(playerWorld);
-            for (int i = 0; i < CiudadSecciones.Todas.Count; i++)
-            {
-                CiudadSecciones.SeccionInfo sec = CiudadSecciones.Todas[i];
-                bool isPlayerHere = playerSec != null && string.Equals(playerSec.Id, sec.Id, StringComparison.Ordinal);
+            BuildMapPhotoBackground(mapCard);
 
-                Vector2 minDoc = GuiaCiudad.WorldToDoc(new Vector2(sec.Rect.xMin, sec.Rect.yMin));
-                Vector2 maxDoc = GuiaCiudad.WorldToDoc(new Vector2(sec.Rect.xMax, sec.Rect.yMax));
-                Vector2 centerDoc = (minDoc + maxDoc) * 0.5f;
-                Vector2 normCenter = NormalizeMapCoord(centerDoc.x, centerDoc.y, _mapMinX, _mapSpanX, _mapMinY, _mapSpanY);
-
-                GameObject secGo = new GameObject("Sec_" + sec.Id, typeof(RectTransform), typeof(Image));
-                secGo.transform.SetParent(mapCard, false);
-                RectTransform srt = secGo.GetComponent<RectTransform>();
-                Vector2 anchor = NormToViewportAnchor(normCenter, _mapZoom);
-                srt.anchorMin = anchor;
-                srt.anchorMax = anchor;
-                srt.pivot = new Vector2(0.5f, 0.5f);
-                srt.sizeDelta = new Vector2(76f, 48f);
-
-                Image sImg = secGo.GetComponent<Image>();
-                sImg.sprite = _mapSolidSprite;
-                sImg.color = isPlayerHere
-                    ? new Color(0.24f, 0.62f, 0.34f, 0.24f)
-                    : new Color(0.45f, 0.36f, 0.24f, 0.06f);
-                sImg.raycastTarget = false;
-
-                Text sLbl = AddFullText(srt, $"{sec.Id} {sec.NombreVisible}", 14, TextAnchor.MiddleCenter,
-                    isPlayerHere ? EmeraldGreen : new Color(0.32f, 0.24f, 0.16f, 0.72f), isPlayerHere);
-                sLbl.resizeTextForBestFit = true;
-                sLbl.resizeTextMinSize = 14;
-                sLbl.resizeTextMaxSize = 14;
-                sLbl.gameObject.SetActive(_mapZoom <= 1.85f);
-                sLbl.raycastTarget = false;
-
-                _activeMapBindings.Add(new MapViewportPinBinding
-                {
-                    Rect = srt,
-                    NormPos = normCenter,
-                    IsSectionLabel = true
-                });
-            }
-
-            // 2. Plaza Gabriela Mistral destacada
-            Vector2 plazaDoc = GuiaCiudad.WorldToDoc(new Vector2(56f, 27f));
-            Vector2 plazaNorm = NormalizeMapCoord(plazaDoc.x, plazaDoc.y, _mapMinX, _mapSpanX, _mapMinY, _mapSpanY);
-            GameObject plazaGo = new GameObject("MapPlazaFill", typeof(RectTransform), typeof(Image));
-            plazaGo.transform.SetParent(mapCard, false);
-            RectTransform prt = plazaGo.GetComponent<RectTransform>();
-            Vector2 pAnchor = NormToViewportAnchor(plazaNorm, _mapZoom);
-            prt.anchorMin = pAnchor;
-            prt.anchorMax = pAnchor;
-            prt.pivot = new Vector2(0.5f, 0.5f);
-            prt.sizeDelta = new Vector2(36f, 28f);
-            Image pImg = plazaGo.GetComponent<Image>();
-            pImg.sprite = _mapSolidSprite;
-            pImg.color = new Color(0.56f, 0.76f, 0.44f, 0.55f);
-            pImg.raycastTarget = false;
-            _activeMapBindings.Add(new MapViewportPinBinding { Rect = prt, NormPos = plazaNorm });
-
-            // 3. Calles vectoriales + Ruta activa
             GameObject roadsGo = new GameObject("VicunaRoadVector", typeof(RectTransform), typeof(CanvasRenderer), typeof(VicunaRoadVectorGraphic));
             roadsGo.transform.SetParent(mapCard, false);
             RectTransform roadsRt = roadsGo.GetComponent<RectTransform>();
             roadsRt.anchorMin = Vector2.zero;
             roadsRt.anchorMax = Vector2.one;
-            roadsRt.offsetMin = new Vector2(8f, 8f);
-            roadsRt.offsetMax = new Vector2(-8f, -8f);
+            roadsRt.offsetMin = Vector2.zero;
+            roadsRt.offsetMax = Vector2.zero;
 
             _activeRoadGraphic = roadsGo.GetComponent<VicunaRoadVectorGraphic>();
             _activeRoadGraphic.raycastTarget = false;
-
-            var lineSegments = new List<VicunaRoadVectorGraphic.RoadSegmentLine>(512);
-            if (_cachedCityMap != null && _cachedCityMap.roads != null)
-            {
-                foreach (var road in _cachedCityMap.roads)
-                {
-                    if (road == null || road.segments == null) continue;
-                    Color32 col = ResolveRoadColor(road.kind);
-                    float w = ResolveRoadWidth(road.kind);
-                    foreach (var seg in road.segments)
-                    {
-                        if (seg == null || seg.a == null || seg.b == null) continue;
-                        lineSegments.Add(new VicunaRoadVectorGraphic.RoadSegmentLine
-                        {
-                            aNorm = NormalizeMapCoord(seg.a.x, seg.a.y, _mapMinX, _mapSpanX, _mapMinY, _mapSpanY),
-                            bNorm = NormalizeMapCoord(seg.b.x, seg.b.y, _mapMinX, _mapSpanX, _mapMinY, _mapSpanY),
-                            widthPx = w,
-                            lineColor = col
-                        });
-                    }
-                }
-            }
-            MapRenderedRoadSegmentCount = lineSegments.Count;
-            _activeRoadGraphic.SetSegments(lineSegments);
+            _activeRoadGraphic.DrawBorders = false;
+            _activeRoadGraphic.SetSegments(new List<VicunaRoadVectorGraphic.RoadSegmentLine>());
+            MapRenderedRoadSegmentCount = 0;
             UpdateActiveRouteOnGraphic();
             _activeRoadGraphic.SetViewportTransform(_mapPanNorm, _mapZoom);
 
-            // 4. Nombres de calles principales (sin taparse entre si)
-            for (int i = 0; i < MainStreetLabels.Length; i++)
+            BuildStreetLabels(roadsRt);
+
+            List<PhoneCityPoiDto> matchingPois = CollectMatchingPois();
+            MapRenderedPoiCount = matchingPois.Count;
+            BuildClusteredPoiPins(roadsRt, matchingPois);
+
+            Vector2 restWorld = new Vector2(56f, -11f);
+            CreateFixedLivePin(roadsRt, "Pin_Restaurante", "R", new Color(0.84f, 0.28f, 0.16f), WorldToNorm(restWorld),
+                () => SelectDestinationById(GuiaCiudad.IdRestaurante), restWorld);
+
+            if (GuiaCiudad.GuiaActiva && GuiaCiudad.DestinoActual != null)
             {
-                StreetLabelSpec sl = MainStreetLabels[i];
-                Vector2 doc = GuiaCiudad.WorldToDoc(sl.WorldPos);
-                Vector2 norm = NormalizeMapCoord(doc.x, doc.y, _mapMinX, _mapSpanX, _mapMinY, _mapSpanY);
-                GameObject lblGo = new GameObject("StreetLbl_" + sl.Name, typeof(RectTransform), typeof(Text));
-                lblGo.transform.SetParent(roadsRt, false);
-                RectTransform lrt = lblGo.GetComponent<RectTransform>();
+                Vector2 destWorld = GuiaCiudad.DestinoActual.PuertaMundo;
+                CreateFixedLivePin(roadsRt, "Pin_Destino", "★", new Color(0.11f, 0.48f, 0.86f), WorldToNorm(destWorld), null, destWorld);
+            }
+
+            Vector2 playerNorm = WorldToNorm(playerWorld);
+            _activePlayerArrowRt = CreatePlayerArrowPin(roadsRt, playerNorm, player != null ? player.FacingDirection : Vector2.down);
+
+            CreateMapControlsOverlay(mapCard, playerWorld);
+            UpdateStreetLabelVisibility();
+        }
+
+        private void BuildMapPhotoBackground(RectTransform mapCard)
+        {
+            if (_mapPhotoTexture == null)
+                _mapPhotoTexture = Resources.Load<Texture2D>("UI/Mapa/ciudad_mapa");
+
+            if (_mapPhotoTexture == null) return;
+
+            GameObject bgGo = new GameObject("MapPhoto", typeof(RectTransform), typeof(RawImage));
+            bgGo.transform.SetParent(mapCard, false);
+            RawImage raw = bgGo.GetComponent<RawImage>();
+            raw.texture = _mapPhotoTexture;
+            raw.uvRect = new Rect(0f, 0f, 1f, 1f);
+            raw.color = Color.white;
+            raw.raycastTarget = false;
+
+            RectTransform rt = bgGo.GetComponent<RectTransform>();
+            Vector2 min = WorldToNorm(new Vector2(CiudadSecciones.LimitesCentro.xMin, CiudadSecciones.LimitesCentro.yMin));
+            Vector2 max = WorldToNorm(new Vector2(CiudadSecciones.LimitesCentro.xMax, CiudadSecciones.LimitesCentro.yMax));
+            RegistrarAreaMapa(rt, min, max);
+        }
+
+        private void BuildStreetLabels(RectTransform parent)
+        {
+            List<StreetLabelSpec> labels = BuildStreetLabelSpecs();
+            for (int i = 0; i < labels.Count; i++)
+            {
+                StreetLabelSpec sl = labels[i];
+                Vector2 norm = WorldToNorm(sl.WorldPos);
+
+                GameObject wrap = new GameObject("StreetLblWrap_" + sl.Name, typeof(RectTransform));
+                wrap.transform.SetParent(parent, false);
+                RectTransform lrt = wrap.GetComponent<RectTransform>();
                 Vector2 a = NormToViewportAnchor(norm, _mapZoom);
                 lrt.anchorMin = a;
                 lrt.anchorMax = a;
                 lrt.pivot = new Vector2(0.5f, 0.5f);
-                lrt.sizeDelta = new Vector2(124f, 20f);
+                lrt.sizeDelta = new Vector2(132f, 28f);
+                lrt.localRotation = sl.Vertical ? Quaternion.Euler(0f, 0f, 90f) : Quaternion.identity;
+
+                GameObject bgGo = new GameObject("Bg", typeof(RectTransform), typeof(Image));
+                bgGo.transform.SetParent(wrap.transform, false);
+                RectTransform bgRt = bgGo.GetComponent<RectTransform>();
+                bgRt.anchorMin = Vector2.zero;
+                bgRt.anchorMax = Vector2.one;
+                bgRt.offsetMin = Vector2.zero;
+                bgRt.offsetMax = Vector2.zero;
+                Image bgImg = bgGo.GetComponent<Image>();
+                bgImg.sprite = cardSprite != null ? cardSprite : _mapSolidSprite;
+                if (bgImg.sprite != null) bgImg.type = Image.Type.Sliced;
+                bgImg.color = new Color(0.18f, 0.12f, 0.08f, 0.55f);
+                bgImg.raycastTarget = false;
+
+                GameObject lblGo = new GameObject("StreetLbl_" + sl.Name, typeof(RectTransform), typeof(Text), typeof(Outline));
+                lblGo.transform.SetParent(wrap.transform, false);
+                RectTransform txtRt = lblGo.GetComponent<RectTransform>();
+                txtRt.anchorMin = Vector2.zero;
+                txtRt.anchorMax = Vector2.one;
+                txtRt.offsetMin = new Vector2(2f, 2f);
+                txtRt.offsetMax = new Vector2(-2f, -2f);
+                txtRt.localRotation = Quaternion.identity;
+
                 Text stTxt = lblGo.GetComponent<Text>();
                 stTxt.font = uiFont;
                 stTxt.text = sl.Name;
-                stTxt.fontSize = 14;
+                stTxt.fontSize = 16;
                 stTxt.fontStyle = FontStyle.Bold;
                 stTxt.alignment = TextAnchor.MiddleCenter;
-                stTxt.color = new Color(0.24f, 0.18f, 0.12f, 0.78f);
+                stTxt.color = Color.white;
+                stTxt.horizontalOverflow = HorizontalWrapMode.Overflow;
+                stTxt.verticalOverflow = VerticalWrapMode.Overflow;
                 stTxt.raycastTarget = false;
-                lblGo.SetActive(_mapZoom >= 1.35f);
+
+                Outline outline = lblGo.GetComponent<Outline>();
+                outline.effectColor = new Color(0.08f, 0.05f, 0.03f, 0.95f);
+                outline.effectDistance = new Vector2(1f, -1f);
+
+                wrap.SetActive(_mapZoom >= 1.15f);
                 _activeMapBindings.Add(new MapViewportPinBinding
                 {
                     Rect = lrt,
@@ -574,36 +629,38 @@ namespace VillaDelChef.UI
                     Priority = sl.Priority
                 });
             }
+        }
 
-            // 5. Pines de todos los POIs del centro (con agrupacion por cercania al alejar)
-            List<PhoneCityPoiDto> matchingPois = CollectMatchingPois();
-            MapRenderedPoiCount = matchingPois.Count;
-            BuildClusteredPoiPins(roadsRt, matchingPois);
-
-            // 6. Pin Restaurante
-            Vector2 restDoc = GuiaCiudad.WorldToDoc(new Vector2(56f, -11f));
-            Vector2 restNorm = NormalizeMapCoord(restDoc.x, restDoc.y, _mapMinX, _mapSpanX, _mapMinY, _mapSpanY);
-            CreateFixedLivePin(roadsRt, "Pin_Restaurante", "R", new Color(0.84f, 0.28f, 0.16f), restNorm,
-                () => SelectDestinationById(GuiaCiudad.IdRestaurante));
-
-            // 7. Pin destino activo destacado
-            if (GuiaCiudad.GuiaActiva && GuiaCiudad.DestinoActual != null)
+        private static List<StreetLabelSpec> BuildStreetLabelSpecs()
+        {
+            var list = new List<StreetLabelSpec>(16);
+            foreach (var kv in RedVialCiudad.CityHorizontalAxes)
             {
-                Vector2 destDoc = GuiaCiudad.DestinoActual.PosicionMapaDoc;
-                Vector2 destNorm = NormalizeMapCoord(destDoc.x, destDoc.y, _mapMinX, _mapSpanX, _mapMinY, _mapSpanY);
-                CreateFixedLivePin(roadsRt, "Pin_Destino", "★", new Color(0.11f, 0.48f, 0.86f), destNorm, null);
+                float y = kv.Value;
+                list.Add(new StreetLabelSpec(kv.Key, new Vector2(56f, y), false, PriorityForHorizontalStreet(y)));
             }
+            foreach (var kv in RedVialCiudad.CityVerticalAxes)
+            {
+                float x = kv.Value;
+                list.Add(new StreetLabelSpec(kv.Key, new Vector2(x, 55f), true, PriorityForVerticalStreet(x)));
+            }
+            return list;
+        }
 
-            // 8. Flecha del jugador que gira y se mueve en vivo
-            Vector2 playerDoc = GuiaCiudad.WorldToDoc(playerWorld);
-            Vector2 playerNorm = NormalizeMapCoord(playerDoc.x, playerDoc.y, _mapMinX, _mapSpanX, _mapMinY, _mapSpanY);
-            _activePlayerArrowRt = CreatePlayerArrowPin(roadsRt, playerNorm, player != null ? player.FacingDirection : Vector2.down);
+        private static int PriorityForHorizontalStreet(float y)
+        {
+            if (Mathf.Abs(y - 55.5f) < 1f) return 1;
+            if (Mathf.Abs(y - (-1.5f)) < 1f) return 1;
+            if (Mathf.Abs(y - 97f) < 1f) return 2;
+            if (Mathf.Abs(y - (-43f)) < 1f) return 2;
+            return 3;
+        }
 
-            // 9. Botones de control: Ver todo, Donde estoy, +, -
-            CreateMapControlsOverlay(mapCard, playerWorld);
-
-            // 10. Evitar que los nombres de calle se encimen segun el acercamiento
-            UpdateStreetLabelVisibility();
+        private static int PriorityForVerticalStreet(float x)
+        {
+            if (Mathf.Abs(x - 22.5f) < 1f) return 1;
+            if (Mathf.Abs(x - 89.5f) < 1f) return 1;
+            return 3;
         }
 
         private List<PhoneCityPoiDto> CollectMatchingPois()
@@ -637,50 +694,67 @@ namespace VillaDelChef.UI
                 if (visited[i]) continue;
                 visited[i] = true;
                 PhoneCityPoiDto seed = pois[i];
-                Vector2 seedNorm = NormalizeMapCoord(seed.x, seed.y, _mapMinX, _mapSpanX, _mapMinY, _mapSpanY);
+                Vector2 seedWorld = ResolvePoiWorld(seed);
+                Vector2 seedNorm = WorldToNorm(seedWorld);
 
                 if (!useClusters)
                 {
-                    CreatePoiPin(viewport, seed, seedNorm);
+                    CreatePoiPin(viewport, seed, seedNorm, seedWorld);
                     continue;
                 }
 
                 var cluster = new List<PhoneCityPoiDto> { seed };
+                var clusterWorlds = new List<Vector2> { seedWorld };
                 Vector2 sumNorm = seedNorm;
                 for (int j = i + 1; j < pois.Count; j++)
                 {
                     if (visited[j]) continue;
-                    Vector2 otherNorm = NormalizeMapCoord(pois[j].x, pois[j].y, _mapMinX, _mapSpanX, _mapMinY, _mapSpanY);
+                    Vector2 otherWorld = ResolvePoiWorld(pois[j]);
+                    Vector2 otherNorm = WorldToNorm(otherWorld);
                     if (Vector2.Distance(seedNorm, otherNorm) <= clusterRadiusNorm)
                     {
                         visited[j] = true;
                         cluster.Add(pois[j]);
+                        clusterWorlds.Add(otherWorld);
                         sumNorm += otherNorm;
                     }
                 }
 
                 if (cluster.Count == 1)
                 {
-                    CreatePoiPin(viewport, seed, seedNorm);
+                    CreatePoiPin(viewport, seed, seedNorm, seedWorld);
                 }
                 else
                 {
                     Vector2 avgNorm = sumNorm / cluster.Count;
-                    CreateClusterPin(viewport, avgNorm, cluster.Count);
+                    Vector2 avgWorld = Vector2.zero;
+                    for (int k = 0; k < clusterWorlds.Count; k++) avgWorld += clusterWorlds[k];
+                    avgWorld /= clusterWorlds.Count;
+                    CreateClusterPin(viewport, avgNorm, avgWorld, cluster.Count);
                 }
             }
         }
 
-        private void CreateClusterPin(RectTransform viewport, Vector2 norm, int count)
+        private Vector2 ResolvePoiWorld(PhoneCityPoiDto poi)
         {
+            if (poi == null) return Vector2.zero;
+            GuiaCiudad.DestinoCiudad dest = GuiaCiudad.BuscarDestino(poi.id);
+            if (dest != null) return dest.PuertaMundo;
+            return GuiaCiudad.DocToWorld(new Vector2(poi.x, poi.y));
+        }
+
+        private void CreateClusterPin(RectTransform viewport, Vector2 norm, Vector2 world, int count)
+        {
+            bool outside;
+            Vector2 clamped = ClampNormToMap(norm, out outside);
             GameObject go = new GameObject($"Cluster_{count}", typeof(RectTransform), typeof(Image), typeof(Button));
             go.transform.SetParent(viewport, false);
             RectTransform rt = go.GetComponent<RectTransform>();
-            Vector2 anchor = NormToViewportAnchor(norm, _mapZoom);
+            Vector2 anchor = NormToViewportAnchor(clamped, _mapZoom);
             rt.anchorMin = anchor;
             rt.anchorMax = anchor;
             rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.sizeDelta = new Vector2(26f, 26f);
+            rt.sizeDelta = new Vector2(28f, 28f);
 
             Image img = go.GetComponent<Image>();
             img.sprite = _mapCircleSprite;
@@ -691,23 +765,26 @@ namespace VillaDelChef.UI
             btn.onClick.AddListener(() =>
             {
                 _mapPanNorm = norm;
-                _mapZoom = Mathf.Clamp(_mapZoom + 1.15f, 1.0f, 4.5f);
+                _mapZoom = Mathf.Clamp(_mapZoom + 1.15f, MapMinZoom, MapMaxZoom);
                 ClampMapPan();
                 ShowMapa();
             });
 
-            Text lbl = AddFullText(rt, count.ToString(), 14, TextAnchor.MiddleCenter, Color.white, true);
+            Text lbl = AddFullText(rt, count.ToString(), 16, TextAnchor.MiddleCenter, Color.white, true);
             lbl.raycastTarget = false;
 
-            _activeMapBindings.Add(new MapViewportPinBinding { Rect = rt, NormPos = norm });
+            _activeMapBindings.Add(new MapViewportPinBinding { Rect = rt, NormPos = clamped, ActualWorld = world, IsEdgeIndicator = outside });
+            if (outside) AddEdgeArrow(rt, norm, clamped);
         }
 
-        private void CreatePoiPin(RectTransform viewport, PhoneCityPoiDto poi, Vector2 norm)
+        private void CreatePoiPin(RectTransform viewport, PhoneCityPoiDto poi, Vector2 norm, Vector2 world)
         {
+            bool outside;
+            Vector2 clamped = ClampNormToMap(norm, out outside);
             GameObject pinGo = new GameObject($"POI_{poi.id}", typeof(RectTransform), typeof(Image), typeof(Button));
             pinGo.transform.SetParent(viewport, false);
             RectTransform rt = pinGo.GetComponent<RectTransform>();
-            Vector2 anchor = NormToViewportAnchor(norm, _mapZoom);
+            Vector2 anchor = NormToViewportAnchor(clamped, _mapZoom);
             rt.anchorMin = anchor;
             rt.anchorMax = anchor;
             rt.pivot = new Vector2(0.5f, 0.2f);
@@ -733,16 +810,19 @@ namespace VillaDelChef.UI
             btn.targetGraphic = img;
             btn.onClick.AddListener(() => SelectDestinationById(poi.id));
 
-            _activeMapBindings.Add(new MapViewportPinBinding { Rect = rt, NormPos = norm });
+            _activeMapBindings.Add(new MapViewportPinBinding { Rect = rt, NormPos = clamped, ActualWorld = world, IsEdgeIndicator = outside });
+            if (outside) AddEdgeArrow(rt, norm, clamped);
         }
 
         private void CreateFixedLivePin(RectTransform viewport, string objName, string tag, Color color,
-            Vector2 norm, UnityEngine.Events.UnityAction onClick)
+            Vector2 norm, UnityEngine.Events.UnityAction onClick, Vector2 world)
         {
+            bool outside;
+            Vector2 clamped = ClampNormToMap(norm, out outside);
             GameObject go = new GameObject(objName, typeof(RectTransform), typeof(Image));
             go.transform.SetParent(viewport, false);
             RectTransform rt = go.GetComponent<RectTransform>();
-            Vector2 anchor = NormToViewportAnchor(norm, _mapZoom);
+            Vector2 anchor = NormToViewportAnchor(clamped, _mapZoom);
             rt.anchorMin = anchor;
             rt.anchorMax = anchor;
             rt.pivot = new Vector2(0.5f, 0.5f);
@@ -760,10 +840,39 @@ namespace VillaDelChef.UI
                 btn.onClick.AddListener(onClick);
             }
 
-            Text lbl = AddFullText(rt, tag, 14, TextAnchor.MiddleCenter, Color.white, true);
+            Text lbl = AddFullText(rt, tag, 16, TextAnchor.MiddleCenter, Color.white, true);
             lbl.raycastTarget = false;
 
-            _activeMapBindings.Add(new MapViewportPinBinding { Rect = rt, NormPos = norm });
+            _activeMapBindings.Add(new MapViewportPinBinding { Rect = rt, NormPos = clamped, ActualWorld = world, IsEdgeIndicator = outside });
+            if (outside) AddEdgeArrow(rt, norm, clamped);
+        }
+
+        private void AddEdgeArrow(RectTransform parent, Vector2 realNorm, Vector2 clampedNorm)
+        {
+            Vector2 dir = (realNorm - clampedNorm);
+            if (dir.sqrMagnitude < 0.000001f) dir = Vector2.up;
+            dir.Normalize();
+            GameObject arrow = new GameObject("EdgeArrow", typeof(RectTransform), typeof(Text), typeof(Outline));
+            arrow.transform.SetParent(parent, false);
+            RectTransform art = arrow.GetComponent<RectTransform>();
+            art.anchorMin = new Vector2(0.5f, 0.5f);
+            art.anchorMax = new Vector2(0.5f, 0.5f);
+            art.pivot = new Vector2(0.5f, 0.5f);
+            art.sizeDelta = new Vector2(18f, 18f);
+            art.anchoredPosition = dir * 14f;
+            Text t = arrow.GetComponent<Text>();
+            t.font = uiFont;
+            t.text = ">";
+            t.fontSize = 16;
+            t.fontStyle = FontStyle.Bold;
+            t.alignment = TextAnchor.MiddleCenter;
+            t.color = new Color(0.84f, 0.28f, 0.16f, 1f);
+            t.raycastTarget = false;
+            Outline o = arrow.GetComponent<Outline>();
+            o.effectColor = Color.white;
+            o.effectDistance = new Vector2(1f, -1f);
+            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            art.localRotation = Quaternion.Euler(0f, 0f, angle);
         }
 
         private RectTransform CreatePlayerArrowPin(RectTransform viewport, Vector2 norm, Vector2 facingDir)
@@ -797,15 +906,14 @@ namespace VillaDelChef.UI
 
         private void CreateMapControlsOverlay(Transform mapCard, Vector2 playerWorld)
         {
-            // Botones arriba a la izquierda: Ver todo / Donde estoy
             GameObject navStrip = new GameObject("MapNavControls", typeof(RectTransform), typeof(HorizontalLayoutGroup));
             navStrip.transform.SetParent(mapCard, false);
             RectTransform nrt = navStrip.GetComponent<RectTransform>();
             nrt.anchorMin = new Vector2(0f, 1f);
-            nrt.anchorMax = new Vector2(0f, 1f);
+            nrt.anchorMax = new Vector2(1f, 1f);
             nrt.pivot = new Vector2(0f, 1f);
             nrt.anchoredPosition = new Vector2(8f, -8f);
-            nrt.sizeDelta = new Vector2(210f, 34f);
+            nrt.sizeDelta = new Vector2(-16f, 52f);
 
             HorizontalLayoutGroup nhlg = navStrip.GetComponent<HorizontalLayoutGroup>();
             nhlg.spacing = 6f;
@@ -813,19 +921,23 @@ namespace VillaDelChef.UI
             nhlg.childForceExpandWidth = true;
             nhlg.childControlHeight = true;
 
-            CreateMapOverlayBtn(navStrip.transform, "Ver todo", () =>
+            CreateMapOverlayBtn(navStrip.transform, "Ver todo", 18, () =>
             {
                 _mapPanNorm = new Vector2(0.5f, 0.5f);
                 _mapZoom = 1.0f;
                 ShowMapa();
             });
-            CreateMapOverlayBtn(navStrip.transform, "Dónde estoy", () =>
+            CreateMapOverlayBtn(navStrip.transform, "Dónde estoy", 18, () =>
             {
                 CenterMapOnWorldPoint(playerWorld, 2.25f);
                 ShowMapa();
             });
+            CreateMapOverlayBtn(navStrip.transform, _mapExpanded ? "Achicar" : "Agrandar", 18, () =>
+            {
+                SetMapExpanded(!_mapExpanded);
+                ShowMapa();
+            });
 
-            // Botones abajo a la derecha: + / -
             GameObject zoomStrip = new GameObject("ZoomControls", typeof(RectTransform), typeof(HorizontalLayoutGroup));
             zoomStrip.transform.SetParent(mapCard, false);
             RectTransform srt = zoomStrip.GetComponent<RectTransform>();
@@ -833,7 +945,7 @@ namespace VillaDelChef.UI
             srt.anchorMax = new Vector2(1f, 0f);
             srt.pivot = new Vector2(1f, 0f);
             srt.anchoredPosition = new Vector2(-8f, 8f);
-            srt.sizeDelta = new Vector2(96f, 34f);
+            srt.sizeDelta = new Vector2(136f, 52f);
 
             HorizontalLayoutGroup zhlg = zoomStrip.GetComponent<HorizontalLayoutGroup>();
             zhlg.spacing = 6f;
@@ -841,35 +953,49 @@ namespace VillaDelChef.UI
             zhlg.childForceExpandWidth = true;
             zhlg.childControlHeight = true;
 
-            CreateMapOverlayBtn(zoomStrip.transform, "+", () =>
+            CreateMapOverlayBtn(zoomStrip.transform, "+", 26, () =>
             {
-                _mapZoom = Mathf.Clamp(_mapZoom + 0.5f, 1.0f, 4.5f);
+                _mapZoom = Mathf.Clamp(_mapZoom + 0.5f, MapMinZoom, MapMaxZoom);
                 ClampMapPan();
                 ShowMapa();
             });
-            CreateMapOverlayBtn(zoomStrip.transform, "-", () =>
+            CreateMapOverlayBtn(zoomStrip.transform, "-", 26, () =>
             {
-                _mapZoom = Mathf.Clamp(_mapZoom - 0.5f, 1.0f, 4.5f);
+                _mapZoom = Mathf.Clamp(_mapZoom - 0.5f, MapMinZoom, MapMaxZoom);
                 ClampMapPan();
                 ShowMapa();
             });
         }
 
-        private void CreateMapOverlayBtn(Transform parent, string label, UnityEngine.Events.UnityAction onClick)
+        private void CreateMapOverlayBtn(Transform parent, string label, int fontSize, UnityEngine.Events.UnityAction onClick)
         {
-            GameObject go = new GameObject("MapBtn_" + label, typeof(RectTransform), typeof(Image), typeof(Button));
+            GameObject go = new GameObject("MapBtn_" + label, typeof(RectTransform), typeof(Image), typeof(Outline), typeof(Button));
             go.transform.SetParent(parent, false);
             Image img = go.GetComponent<Image>();
-            img.sprite = _mapSolidSprite;
-            img.color = new Color(0.24f, 0.17f, 0.12f, 0.92f);
-            EnsureTouchHeight(img, 34f);
+            Sprite sprite = buttonSurface != null ? buttonSurface
+                : (cardSprite != null ? cardSprite : LoadSprite("UI/Buttons/ui_button_secondary_9slice"));
+            if (sprite == null) sprite = _mapSolidSprite;
+            img.sprite = sprite;
+            img.type = sprite == _mapSolidSprite ? Image.Type.Simple : Image.Type.Sliced;
+            img.color = MapButtonCream;
+            EnsureTouchHeight(img, 44f);
+
+            Outline border = go.GetComponent<Outline>();
+            border.effectColor = MapButtonBorder;
+            border.effectDistance = new Vector2(1.5f, -1.5f);
 
             Button btn = go.GetComponent<Button>();
             btn.targetGraphic = img;
             ApplyButtonColors(btn);
             btn.onClick.AddListener(onClick);
 
-            Text txt = AddFullText(go.GetComponent<RectTransform>(), label, 14, TextAnchor.MiddleCenter, Color.white, true);
+            Text txt = AddFullText(go.GetComponent<RectTransform>(), label, Mathf.Max(18, fontSize), TextAnchor.MiddleCenter, MapButtonText, true);
+            txt.rectTransform.offsetMin = new Vector2(4f, 2f);
+            txt.rectTransform.offsetMax = new Vector2(-4f, -2f);
+            txt.resizeTextForBestFit = true;
+            txt.resizeTextMinSize = 14;
+            txt.resizeTextMaxSize = txt.fontSize;
+            txt.verticalOverflow = VerticalWrapMode.Overflow;
             txt.raycastTarget = false;
         }
 
@@ -882,7 +1008,7 @@ namespace VillaDelChef.UI
             if (dest == null)
             {
                 RectTransform emptyCard = AddCard("MapDetailCard", 64, ScreenCreamColor);
-                Text hint = AddFullText(emptyCard, "Elige un punto en el mapa o en la lista para ver horario, distancia e ir.", 14, TextAnchor.MiddleCenter, MutedText, false);
+                Text hint = AddFullText(emptyCard, "Elige un punto en el mapa o en la lista para ver horario, distancia e ir.", 16, TextAnchor.MiddleCenter, MutedText, false);
                 hint.raycastTarget = false;
                 return;
             }
@@ -911,8 +1037,8 @@ namespace VillaDelChef.UI
             vlg.childForceExpandHeight = false;
 
             AddLabel(card, dest.Nombre, 17, TextAnchor.MiddleLeft, GoldenTitle, true, 24);
-            AddLabel(card, $"{dest.TipoLegible}{horarioLine}", 14, TextAnchor.MiddleLeft, DarkText, false, 22);
-            AddLabel(card, $"Distancia: {distStr} ({GuiaCiudad.FormatearTiempoCaminando(dist)})", 14, TextAnchor.MiddleLeft, MutedText, false, 22);
+            AddLabel(card, $"{dest.TipoLegible}{horarioLine}", 16, TextAnchor.MiddleLeft, DarkText, false, 22);
+            AddLabel(card, $"Distancia: {distStr} ({GuiaCiudad.FormatearTiempoCaminando(dist)})", 16, TextAnchor.MiddleLeft, MutedText, false, 22);
 
             RectTransform btnRt = NewUIObject("BtnLlevameAhi", card).GetComponent<RectTransform>();
             LayoutElement ble = btnRt.gameObject.AddComponent<LayoutElement>();
@@ -970,6 +1096,7 @@ namespace VillaDelChef.UI
                           : (selected ? new Color(0.98f, 0.93f, 0.80f, 1f) : ScreenCreamColor);
 
             RectTransform card = AddCard("DirRow_" + d.Id, 74, rowTint);
+            AjustarTarjetaAlContenido(card, 74f);
             HorizontalLayoutGroup hlg = card.gameObject.AddComponent<HorizontalLayoutGroup>();
             hlg.padding = new RectOffset(10, 10, 6, 6);
             hlg.spacing = 8;
@@ -989,7 +1116,7 @@ namespace VillaDelChef.UI
 
             int cuadras = GuiaCiudad.CalcularCuadras(Vector2.Distance(playerWorld, d.PuertaMundo));
             AddLabel(infoCol, d.Nombre, 15, TextAnchor.MiddleLeft, DarkText, true, 22);
-            AddLabel(infoCol, $"{d.TipoLegible} · {GuiaCiudad.FormatearCuadras(cuadras)}", 14, TextAnchor.MiddleLeft, MutedText, false, 20);
+            AddLabel(infoCol, $"{d.TipoLegible} · {GuiaCiudad.FormatearCuadras(cuadras)}", 16, TextAnchor.MiddleLeft, MutedText, false, 20);
 
             Button rowBtn = card.gameObject.AddComponent<Button>();
             rowBtn.targetGraphic = card.GetComponent<Image>();
@@ -1002,7 +1129,9 @@ namespace VillaDelChef.UI
             ble.minHeight = ble.preferredHeight = 44f;
 
             Image bImg = btnCol.gameObject.AddComponent<Image>();
-            bImg.sprite = _mapSolidSprite;
+            Sprite rowBtnSprite = buttonSurface != null ? buttonSurface : (cardSprite != null ? cardSprite : _mapSolidSprite);
+            bImg.sprite = rowBtnSprite;
+            bImg.type = rowBtnSprite == _mapSolidSprite ? Image.Type.Simple : Image.Type.Sliced;
             bImg.color = cityLocked ? new Color(0.58f, 0.54f, 0.50f, 0.85f)
                        : (guided ? EmeraldGreen : MapActionOchre);
 
@@ -1019,7 +1148,7 @@ namespace VillaDelChef.UI
                 ShowMapa();
             });
 
-            Text btnTxt = AddFullText(btnCol, guided ? "En ruta" : "Ver / Ir", 14, TextAnchor.MiddleCenter, Color.white, true);
+            Text btnTxt = AddFullText(btnCol, guided ? "En ruta" : "Ver / Ir", 16, TextAnchor.MiddleCenter, Color.white, true);
             btnTxt.raycastTarget = false;
         }
 
@@ -1029,23 +1158,31 @@ namespace VillaDelChef.UI
             GuiaCiudad.DestinoCiudad dest = GuiaCiudad.BuscarDestino(id);
             if (dest != null)
             {
-                CenterMapOnWorldPoint(dest.PosicionMundo, Mathf.Max(_mapZoom, 2.0f));
+                CenterMapOnWorldPoint(dest.PuertaMundo, Mathf.Max(_mapZoom, 2.0f));
             }
             ShowMapa();
         }
 
         private void CenterMapOnWorldPoint(Vector2 worldPos, float zoom)
         {
-            _mapZoom = Mathf.Clamp(zoom, 1.0f, 4.5f);
-            Vector2 doc = GuiaCiudad.WorldToDoc(worldPos);
-            _mapPanNorm = NormalizeMapCoord(doc.x, doc.y, _mapMinX, _mapSpanX, _mapMinY, _mapSpanY);
+            _mapZoom = Mathf.Clamp(zoom, MapMinZoom, MapMaxZoom);
+            _mapPanNorm = WorldToNorm(ClampWorldToMap(worldPos));
             ClampMapPan();
+        }
+
+        /// <summary>Acerca el mapa sobre el jugador para las capturas de revisión.</summary>
+        public System.Collections.IEnumerator AcercarMapaParaQa(float zoom)
+        {
+            CenterMapOnWorldPoint(ResolvePlayerCityWorldPosition(PlayerController.Instance), zoom);
+            ShowMapa();
+            yield return new WaitForSecondsRealtime(0.8f);
         }
 
         private void ClampMapPan()
         {
-            _mapPanNorm.x = Mathf.Clamp01(_mapPanNorm.x);
-            _mapPanNorm.y = Mathf.Clamp01(_mapPanNorm.y);
+            float vw = _activeMapViewport != null && _activeMapViewport.rect.width > 10f ? _activeMapViewport.rect.width : 420f;
+            float vh = _activeMapViewport != null && _activeMapViewport.rect.height > 10f ? _activeMapViewport.rect.height : 400f;
+            _mapPanNorm = ClampPanForViewport(_mapPanNorm, _mapZoom, vw, vh, _mapSpanX, _mapSpanY);
         }
 
         private void UpdateMapViewportLive(bool rebuildOnClusterChange)
@@ -1073,20 +1210,20 @@ namespace VillaDelChef.UI
                 Vector2 norm = b.NormPos;
                 if (b.Rect == _activePlayerArrowRt)
                 {
-                    Vector2 pDoc = GuiaCiudad.WorldToDoc(playerWorld);
-                    norm = NormalizeMapCoord(pDoc.x, pDoc.y, _mapMinX, _mapSpanX, _mapMinY, _mapSpanY);
+                    norm = WorldToNorm(playerWorld);
                     b.NormPos = norm;
                     ApplyPlayerArrowRotation(_activePlayerArrowRt, player != null ? player.FacingDirection : Vector2.down);
                 }
 
-                Vector2 anchor = NormToViewportAnchor(norm, _mapZoom);
-                b.Rect.anchorMin = anchor;
-                b.Rect.anchorMax = anchor;
-
-                if (b.IsSectionLabel)
+                if (b.EsArea)
                 {
-                    Text t = b.Rect.GetComponentInChildren<Text>(true);
-                    if (t != null) t.gameObject.SetActive(_mapZoom <= 1.85f);
+                    UbicarAreaMapa(b);
+                }
+                else
+                {
+                    Vector2 anchor = NormToViewportAnchor(norm, _mapZoom);
+                    b.Rect.anchorMin = anchor;
+                    b.Rect.anchorMax = anchor;
                 }
             }
             UpdateStreetLabelVisibility();
@@ -1098,7 +1235,7 @@ namespace VillaDelChef.UI
             float vw = _activeMapViewport.rect.width > 20f ? _activeMapViewport.rect.width : 420f;
             float vh = _activeMapViewport.rect.height > 20f ? _activeMapViewport.rect.height : 400f;
 
-            var streetLabels = new List<MapViewportPinBinding>(12);
+            var streetLabels = new List<MapViewportPinBinding>(16);
             for (int i = 0; i < _activeMapBindings.Count; i++)
             {
                 var b = _activeMapBindings[i];
@@ -1125,8 +1262,11 @@ namespace VillaDelChef.UI
                     continue;
                 }
 
-                float w = b.Rect.sizeDelta.x + 8f;
-                float h = b.Rect.sizeDelta.y + 6f;
+                bool vertical = Mathf.Abs(Mathf.DeltaAngle(b.Rect.localEulerAngles.z, 90f)) < 5f;
+                float baseW = b.Rect.sizeDelta.x + 8f;
+                float baseH = b.Rect.sizeDelta.y + 6f;
+                float w = vertical ? baseH : baseW;
+                float h = vertical ? baseW : baseH;
                 Rect r = new Rect(anchor.x * vw - w * 0.5f, anchor.y * vh - h * 0.5f, w, h);
 
                 bool overlaps = false;
@@ -1153,16 +1293,25 @@ namespace VillaDelChef.UI
                 return;
             }
 
-            var routeSegs = new List<VicunaRoadVectorGraphic.RoadSegmentLine>(GuiaCiudad.RutaActual.Count);
+            var routeSegs = new List<VicunaRoadVectorGraphic.RoadSegmentLine>((GuiaCiudad.RutaActual.Count - 1) * 2);
             for (int i = 0; i < GuiaCiudad.RutaActual.Count - 1; i++)
             {
-                Vector2 aDoc = GuiaCiudad.WorldToDoc(GuiaCiudad.RutaActual[i]);
-                Vector2 bDoc = GuiaCiudad.WorldToDoc(GuiaCiudad.RutaActual[i + 1]);
+                Vector2 aWorld = GuiaCiudad.RutaActual[i];
+                Vector2 bWorld = GuiaCiudad.RutaActual[i + 1];
+                Vector2 aNorm = WorldToNorm(aWorld);
+                Vector2 bNorm = WorldToNorm(bWorld);
                 routeSegs.Add(new VicunaRoadVectorGraphic.RoadSegmentLine
                 {
-                    aNorm = NormalizeMapCoord(aDoc.x, aDoc.y, _mapMinX, _mapSpanX, _mapMinY, _mapSpanY),
-                    bNorm = NormalizeMapCoord(bDoc.x, bDoc.y, _mapMinX, _mapSpanX, _mapMinY, _mapSpanY),
-                    widthPx = 4.6f,
+                    aNorm = aNorm,
+                    bNorm = bNorm,
+                    widthPx = 9.5f,
+                    lineColor = new Color32(255, 255, 255, 235)
+                });
+                routeSegs.Add(new VicunaRoadVectorGraphic.RoadSegmentLine
+                {
+                    aNorm = aNorm,
+                    bNorm = bNorm,
+                    widthPx = 5.8f,
                     lineColor = MapRouteColor
                 });
             }
@@ -1187,6 +1336,14 @@ namespace VillaDelChef.UI
             if (json != null && !string.IsNullOrEmpty(json.text))
             {
                 _cachedCityMap = JsonUtility.FromJson<PhoneCityMapJson>(json.text);
+                if (_cachedCityMap != null && _cachedCityMap.pois != null)
+                    foreach (var poi in _cachedCityMap.pois)
+                    {
+                        var destino = poi != null ? GuiaCiudad.BuscarDestino(poi.id) : null;
+                        if (destino == null || string.IsNullOrEmpty(destino.InteriorId)) continue;
+                        poi.x = destino.PosicionMapaDoc.x;
+                        poi.y = destino.PosicionMapaDoc.y;
+                    }
             }
             if (_cachedCityMap == null)
             {
@@ -1196,51 +1353,120 @@ namespace VillaDelChef.UI
 
         private void ComputeCityMapBounds(out float minX, out float maxX, out float minY, out float maxY)
         {
-            minX = -310f; maxX = 400f; minY = -115f; maxY = 285f;
-            if (_cachedCityMap == null || _cachedCityMap.pois == null || _cachedCityMap.pois.Count == 0) return;
-
-            minX = float.MaxValue; maxX = float.MinValue;
-            minY = float.MaxValue; maxY = float.MinValue;
-            foreach (var p in _cachedCityMap.pois)
-            {
-                if (p == null) continue;
-                if (p.x < minX) minX = p.x;
-                if (p.x > maxX) maxX = p.x;
-                if (p.y < minY) minY = p.y;
-                if (p.y > maxY) maxY = p.y;
-            }
-            minX -= 22f; maxX += 22f; minY -= 20f; maxY += 20f;
+            minX = CiudadSecciones.LimitesCentro.xMin;
+            minY = CiudadSecciones.LimitesCentro.yMin;
+            maxX = CiudadSecciones.LimitesCentro.xMax;
+            maxY = CiudadSecciones.LimitesCentro.yMax;
         }
 
-        private static Vector2 NormalizeMapCoord(float x, float y, float minX, float spanX, float minY, float spanY)
+        internal static Vector2 NormalizeMapCoord(float x, float y, float minX, float spanX, float minY, float spanY)
         {
             return new Vector2((x - minX) / spanX, (y - minY) / spanY);
         }
 
+        public static Vector2 WorldToMapNorm(Vector2 world)
+        {
+            RectInt lim = CiudadSecciones.LimitesCentro;
+            return NormalizeMapCoord(world.x, world.y, lim.xMin, lim.width, lim.yMin, lim.height);
+        }
+
+        public static Vector2 MapNormToAnchor(Vector2 norm, Vector2 panNorm, float zoom, float viewportW, float viewportH, float spanX, float spanY)
+        {
+            float vw = Mathf.Max(10f, viewportW);
+            float vh = Mathf.Max(10f, viewportH);
+            float fitWorldPerPixel = Mathf.Min(vw / Mathf.Max(1f, spanX), vh / Mathf.Max(1f, spanY));
+            float contentW = spanX * fitWorldPerPixel * zoom;
+            float contentH = spanY * fitWorldPerPixel * zoom;
+            Vector2 contentRatio = new Vector2(contentW / vw, contentH / vh);
+            return (norm - panNorm) * contentRatio + new Vector2(0.5f, 0.5f);
+        }
+
+        public static Vector2 VisibleNormSizeForViewport(float zoom, float viewportW, float viewportH, float spanX, float spanY)
+        {
+            float vw = Mathf.Max(10f, viewportW);
+            float vh = Mathf.Max(10f, viewportH);
+            float fitWorldPerPixel = Mathf.Min(vw / Mathf.Max(1f, spanX), vh / Mathf.Max(1f, spanY));
+            float contentW = spanX * fitWorldPerPixel * Mathf.Max(0.001f, zoom);
+            float contentH = spanY * fitWorldPerPixel * Mathf.Max(0.001f, zoom);
+            return new Vector2(vw / Mathf.Max(1f, contentW), vh / Mathf.Max(1f, contentH));
+        }
+
+        public static Vector2 ClampPanForViewport(Vector2 panNorm, float zoom, float viewportW, float viewportH, float spanX, float spanY)
+        {
+            Vector2 visible = VisibleNormSizeForViewport(zoom, viewportW, viewportH, spanX, spanY);
+            float halfW = visible.x * 0.5f;
+            float halfH = visible.y * 0.5f;
+            float x = halfW >= 0.5f ? 0.5f : Mathf.Clamp(panNorm.x, halfW, 1f - halfW);
+            float y = halfH >= 0.5f ? 0.5f : Mathf.Clamp(panNorm.y, halfH, 1f - halfH);
+            return new Vector2(x, y);
+        }
+
+        private Vector2 WorldToNorm(Vector2 world)
+        {
+            return NormalizeMapCoord(world.x, world.y, _mapMinX, _mapSpanX, _mapMinY, _mapSpanY);
+        }
+
+        private Vector2 NormToWorld(Vector2 norm)
+        {
+            return new Vector2(_mapMinX + norm.x * _mapSpanX, _mapMinY + norm.y * _mapSpanY);
+        }
+
+        private static Vector2 ClampWorldToMap(Vector2 world)
+        {
+            return new Vector2(
+                Mathf.Clamp(world.x, CiudadSecciones.LimitesCentro.xMin, CiudadSecciones.LimitesCentro.xMax),
+                Mathf.Clamp(world.y, CiudadSecciones.LimitesCentro.yMin, CiudadSecciones.LimitesCentro.yMax));
+        }
+
+        private Vector2 ClampNormToMap(Vector2 norm, out bool wasOutside)
+        {
+            Vector2 clamped = new Vector2(Mathf.Clamp01(norm.x), Mathf.Clamp01(norm.y));
+            wasOutside = (clamped - norm).sqrMagnitude > 0.000001f;
+            return clamped;
+        }
+
+        private Vector2 GetVisibleNormSize(RectTransform viewport)
+        {
+            float vw = viewport != null && viewport.rect.width > 10f ? viewport.rect.width : 420f;
+            float vh = viewport != null && viewport.rect.height > 10f ? viewport.rect.height : 400f;
+            return VisibleNormSizeForViewport(_mapZoom, vw, vh, _mapSpanX, _mapSpanY);
+        }
+
         private Vector2 NormToViewportAnchor(Vector2 norm, float zoom)
         {
-            return (norm - _mapPanNorm) * zoom + new Vector2(0.5f, 0.5f);
+            float vw = _activeMapViewport != null && _activeMapViewport.rect.width > 10f ? _activeMapViewport.rect.width : 420f;
+            float vh = _activeMapViewport != null && _activeMapViewport.rect.height > 10f ? _activeMapViewport.rect.height : 400f;
+            return MapNormToAnchor(norm, _mapPanNorm, zoom, vw, vh, _mapSpanX, _mapSpanY);
         }
 
-        private static Color32 ResolveRoadColor(string kind)
+        private MapViewportPinBinding RegistrarAreaMapa(RectTransform rt, Vector2 normMin, Vector2 normMax)
         {
-            if (string.IsNullOrEmpty(kind)) return new Color32(120, 114, 102, 220);
-            if (kind.Contains("primary") || kind.Contains("secondary")) return new Color32(182, 128, 62, 245);
-            if (kind.Contains("pedestrian") || kind.Contains("footway")) return new Color32(106, 152, 92, 220);
-            return new Color32(115, 118, 126, 225);
+            var binding = new MapViewportPinBinding
+            {
+                Rect = rt,
+                EsArea = true,
+                NormMin = Vector2.Min(normMin, normMax),
+                NormMax = Vector2.Max(normMin, normMax),
+                NormPos = (normMin + normMax) * 0.5f
+            };
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            UbicarAreaMapa(binding);
+            _activeMapBindings.Add(binding);
+            return binding;
         }
 
-        private static float ResolveRoadWidth(string kind)
+        private void UbicarAreaMapa(MapViewportPinBinding area)
         {
-            if (string.IsNullOrEmpty(kind)) return 2.2f;
-            if (kind.Contains("primary") || kind.Contains("secondary")) return 3.6f;
-            if (kind.Contains("pedestrian") || kind.Contains("footway")) return 1.8f;
-            return 2.4f;
+            area.Rect.anchorMin = NormToViewportAnchor(area.NormMin, _mapZoom);
+            area.Rect.anchorMax = NormToViewportAnchor(area.NormMax, _mapZoom);
+            area.Rect.offsetMin = Vector2.zero;
+            area.Rect.offsetMax = Vector2.zero;
         }
 
         private void CreateScrollableMapFilterRow(string rowName, (string id, string label)[] items)
         {
-            RectTransform row = AddCard(rowName, 48, new Color(0.95f, 0.91f, 0.82f, 0.95f));
+            float rowH = Mathf.Max(48f, UIFontHelper.ScaleFontSize(16, 15) + 30f);
+            RectTransform row = AddCard(rowName, rowH, new Color(0.95f, 0.91f, 0.82f, 0.95f));
             row.gameObject.AddComponent<RectMask2D>();
             ScrollRect sr = row.gameObject.AddComponent<ScrollRect>();
             sr.horizontal = true;
@@ -1278,7 +1504,7 @@ namespace VillaDelChef.UI
                 LayoutElement le = bRt.gameObject.AddComponent<LayoutElement>();
                 float w = Mathf.Max(84f, item.label.Length * 9.5f + 22f);
                 le.minWidth = le.preferredWidth = w;
-                le.minHeight = le.preferredHeight = 38f;
+                le.minHeight = le.preferredHeight = Mathf.Max(38f, rowH - 10f);
 
                 Image img = bRt.gameObject.AddComponent<Image>();
                 Sprite btnSp = cardSprite != null ? cardSprite : _mapSolidSprite;
@@ -1295,8 +1521,10 @@ namespace VillaDelChef.UI
                     ShowMapa();
                 });
 
-                Text txt = AddFullText(bRt, item.label, 14, TextAnchor.MiddleCenter, DarkText, active);
-                txt.resizeTextForBestFit = false;
+                Text txt = AddFullText(bRt, item.label, 16, TextAnchor.MiddleCenter, DarkText, active);
+                txt.resizeTextForBestFit = true;
+                txt.resizeTextMinSize = 14;
+                txt.resizeTextMaxSize = txt.fontSize;
                 txt.horizontalOverflow = HorizontalWrapMode.Overflow;
                 txt.raycastTarget = false;
             }

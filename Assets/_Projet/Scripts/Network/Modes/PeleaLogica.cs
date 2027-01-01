@@ -327,7 +327,12 @@ namespace VillaDelChef.Network.Modes
         private EstadoPelea _respondido;
         private int _respondidaCadena;
 
-        public RivalPelea(int semilla) => _azar = new Random(semilla);
+        private readonly int dificultad;
+        public RivalPelea(int semilla, int nivel = 1)
+        {
+            _azar = new Random(semilla);
+            dificultad = Math.Max(0, Math.Min(2, nivel));
+        }
 
         public ControlPelea Decidir(float dt, Peleador yo, Peleador otro)
         {
@@ -339,10 +344,10 @@ namespace VillaDelChef.Network.Modes
             _respondido = EstadoPelea.Guardia;
             if (_piensa <= 0f)
             {
-                _piensa = 0.14f + (float)_azar.NextDouble() * 0.22f;
+                _piensa = (0.14f + (float)_azar.NextDouble() * 0.22f) * (dificultad == 0 ? 1.8f : dificultad == 2 ? .72f : 1f);
                 double dado = _azar.NextDouble();
                 _plan = default;
-                if (otro.Atacando && lejos < 3f && dado < 0.5) _defiende = 0.35f;
+                if (otro.Atacando && lejos < 3f && dado < (0.3 + dificultad * 0.2)) _defiende = 0.35f;
                 else if (otro.Estado == EstadoPelea.Caido) _plan.Mover = lejos < 2.6f ? -hacia : 0f; // deja que se levante
                 else if (lejos > 3.6f)
                 {

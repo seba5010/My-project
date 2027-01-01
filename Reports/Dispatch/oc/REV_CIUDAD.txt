@@ -1,0 +1,1 @@
+﻿Revisión independiente en copia aislada por OpenCode. Revisar interacción transporte con ciudad en línea, pruebas de entrada y salida, velocidad, desconexión y bloqueo. Sin conectar con servidor real ni usar datos reales. No git, no borrar ni instalar, sin cambios en proyecto principal. Entregar INFORME.md con propuesta y pruebas.

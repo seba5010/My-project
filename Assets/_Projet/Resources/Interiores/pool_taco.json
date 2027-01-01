@@ -1,0 +1,310 @@
+{
+  "id": "pool_taco",
+  "nombre": "Pool El Taco Chueco",
+  "anchoPx": 608,
+  "altoPx": 512,
+  "fondo": "Interiores/pool_taco_fondo",
+  "entradaX": 304,
+  "entradaY": 32,
+  "salida": {
+    "x": 278,
+    "y": 0,
+    "ancho": 52,
+    "alto": 14
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 386,
+      "ancho": 608,
+      "alto": 126
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 512
+    },
+    {
+      "x": 600,
+      "y": 0,
+      "ancho": 8,
+      "alto": 512
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 276,
+      "alto": 18
+    },
+    {
+      "x": 332,
+      "y": 0,
+      "ancho": 276,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/pool_taco_mesa1",
+      "x": 108,
+      "pieY": 196,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 152,
+        "alto": 84
+      }
+    },
+    {
+      "sprite": "Interiores/pool_taco_mesa2",
+      "x": 332,
+      "pieY": 196,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 152,
+        "alto": 84
+      }
+    },
+    {
+      "sprite": "Interiores/pool_taco_mesa3",
+      "x": 108,
+      "pieY": 46,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 152,
+        "alto": 84
+      }
+    },
+    {
+      "sprite": "Interiores/pool_taco_mesa4",
+      "x": 332,
+      "pieY": 46,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 152,
+        "alto": 84
+      }
+    },
+    {
+      "sprite": "Interiores/pool_taco_meson",
+      "x": 400,
+      "pieY": 326,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 143,
+        "alto": 30
+      }
+    },
+    {
+      "sprite": "Interiores/pool_taco_nevera",
+      "x": 550,
+      "pieY": 354,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 41,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/pool_taco_banca",
+      "x": 30,
+      "pieY": 346,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 95,
+        "alto": 18
+      }
+    },
+    {
+      "sprite": "Interiores/pool_taco_banca",
+      "x": 150,
+      "pieY": 346,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 95,
+        "alto": 18
+      }
+    },
+    {
+      "sprite": "Interiores/pool_taco_taburete1",
+      "x": 64,
+      "pieY": 262,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 14,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/pool_taco_taburete2",
+      "x": 64,
+      "pieY": 212,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 14,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/pool_taco_taburete1",
+      "x": 64,
+      "pieY": 102,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 14,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/pool_taco_taburete2",
+      "x": 520,
+      "pieY": 250,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 14,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/pool_taco_taburete1",
+      "x": 520,
+      "pieY": 102,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 14,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/pool_taco_taburete2",
+      "x": 520,
+      "pieY": 56,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 14,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/pool_taco_mata",
+      "x": 8,
+      "pieY": 280,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 26,
+        "y": 0,
+        "ancho": 18,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/pool_taco_mata",
+      "x": 536,
+      "pieY": 162,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 26,
+        "y": 0,
+        "ancho": 18,
+        "alto": 10
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "barman",
+      "x": 462,
+      "pieY": 374,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "mesa1",
+      "x": 192,
+      "y": 188,
+      "radio": 44,
+      "texto": "Jugar pool",
+      "accion": "pool"
+    },
+    {
+      "id": "mesa2",
+      "x": 416,
+      "y": 188,
+      "radio": 44,
+      "texto": "Jugar pool",
+      "accion": "pool"
+    },
+    {
+      "id": "mesa3",
+      "x": 192,
+      "y": 38,
+      "radio": 44,
+      "texto": "Jugar pool",
+      "accion": "pool"
+    },
+    {
+      "id": "mesa4",
+      "x": 416,
+      "y": 38,
+      "radio": 44,
+      "texto": "Jugar pool",
+      "accion": "pool"
+    },
+    {
+      "id": "meson",
+      "x": 470,
+      "y": 308,
+      "radio": 38,
+      "texto": "Hablar en el mesón",
+      "accion": "decir",
+      "dice": "La entrada son mil quinientos y el equipo cinco mil. Si traes tu propio taco, el arriendo no se cobra. En El Cachivache, acá a la vuelta por San Martín, los venden."
+    },
+    {
+      "id": "tele",
+      "x": 236,
+      "y": 362,
+      "radio": 26,
+      "texto": "Mirar la tele",
+      "accion": "decir",
+      "dice": "Dan el partido de siempre: los dos equipos juegan mal, pero acá todos opinan como si fueran el técnico."
+    },
+    {
+      "id": "tacos",
+      "x": 70,
+      "y": 336,
+      "radio": 24,
+      "texto": "Mirar los tacos",
+      "accion": "decir",
+      "dice": "Los tacos del local. Hay uno derecho, pero siempre llega alguien antes que tú."
+    }
+  ]
+}

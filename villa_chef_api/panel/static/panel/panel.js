@@ -298,6 +298,17 @@
         setText('kpi-vs-total', t.vs_total);
         setText('kpi-vs-detalle', 'Con ganador: ' + t.vs_ganadas + ' · Empates: ' + t.vs_empatadas);
 
+        if (data.personajes) {
+          var p = data.personajes;
+          setText('kpi-top-jugador', p.top_jugador_id || '—');
+          setText('kpi-top-jugador-n', (p.top_jugador_total || 0) + ' chef(s)');
+          setText('kpi-top-ayudante', p.top_ayudante_id || '—');
+          setText('kpi-top-ayudante-n', (p.top_ayudante_total || 0) + ' chef(s)');
+          setText('kpi-uniformes', (p.uniforme_negro || 0) + ' / ' + (p.uniforme_blanco || 0));
+          setText('kpi-top-negro', 'Con negro: ' + (p.top_negro_id || '—') + ' (' + (p.top_negro_total || 0) + ')');
+          setText('kpi-top-blanco', 'Con blanco: ' + (p.top_blanco_id || '—') + ' (' + (p.top_blanco_total || 0) + ')');
+        }
+
         actualizarGraficos(data.serie);
         actualizarTabla(data.tabla);
       })

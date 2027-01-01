@@ -1,0 +1,9 @@
+Eres disenador de juegos con experiencia en juegos pequenos. No edites archivos ni uses herramientas: responde solo con texto, maximo una pagina, en espanol simple, sin adornos. Se franco: si algo sobra o es riesgoso, dilo. No asumas datos que no estan en la ficha; si te falta uno, anotalo. Responde estas 8 preguntas, con ese mismo numero:
+1. Que es este juego hoy, en una frase para la tienda, y que genero principal le pondrias.
+2. Cual deberia ser el centro que une todo, y como se conecta cada minijuego y la parte de inversiones con ese centro. Nombra lo que hoy queda suelto.
+3. Voto sobre cuando abrir cada cosa, eligiendo entre despues del tutorial, nivel 2, 3, 4 o 5: ciudad, minijuegos, banco e inversiones, multijugador, apuestas y casino. Una razon corta por cada una.
+4. Los 3 riesgos mas grandes (economia que se rompe, edad y tiendas por casino y apuestas, tamano, servidor casero, una sola persona manteniendo todo).
+5. Que dejar para la primera version publica y que guardar para actualizaciones, en dos listas.
+6. Que mover o cambiar en los primeros 15 minutos para que nadie se quede pegado.
+7. Mantener, cambiar o achicar: di una palabra para cada bloque A, B, C, D, E y F, y por que.
+8. Si pudieras hacer una sola mejora este mes, cual.

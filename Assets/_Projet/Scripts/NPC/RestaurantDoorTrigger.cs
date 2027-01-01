@@ -13,7 +13,7 @@ namespace VillaDelChef.NPC
     {
         [Header("Spawn & Return")]
         [Tooltip("Desplazamiento exterior frente a la puerta (fuera del trigger) donde reaparece el jugador al salir.")]
-        public Vector3 exteriorReturnOffset = new Vector3(0f, -1.6f, 0f);
+        public Vector3 exteriorReturnOffset = new Vector3(0f, -1.2f, 0f);
 
         [Tooltip("Posición de aparición dentro de 02_Restaurant frente a Entrance_DoubleDoors.")]
         public Vector3 restaurantInteriorSpawn = new Vector3(0f, 3.0f, 0f);

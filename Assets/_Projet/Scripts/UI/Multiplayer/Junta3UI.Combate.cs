@@ -89,7 +89,7 @@ namespace VillaDelChef.UI.Multiplayer
             _tiempoPelea = PeleaLogica.Segundos;
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
 
-            _arena = new ArenaPelea(this, _semilla, _miPersonaje, _rival.Personaje, _escenario, _esDeDia);
+            _arena = new ArenaPelea(this, _semilla, _miPersonaje, _rival.Personaje, _escenario, _esDeDia, _fondoExtra, _extra == null || _extra.Publico);
             var escena = Imagen("Pelea", _raiz, null, new Color(0.10f, 0.05f, 0.03f), Vector2.zero, Vector2.zero);
             escena.raycastTarget = true;
             Estirar(escena.rectTransform);
@@ -181,7 +181,7 @@ namespace VillaDelChef.UI.Multiplayer
             var anuncio = armada.Anuncio;
             var controles = armada.Controles;
             controles.Mostrar(true);
-            var iaRival = new RivalPelea(_semilla ^ 0x51ED270B);
+            var iaRival = new RivalPelea(_semilla ^ 0x51ED270B, nivelRing ?? 1);
             var iaPropia = new RivalPelea(_semilla ^ 0x2F6E2B1);
 
             bool yaDecidio = false;
@@ -277,7 +277,7 @@ namespace VillaDelChef.UI.Multiplayer
             }
 
             armada.Controles.Mostrar(true);
-            var iaRival = new RivalPelea(_semilla ^ 0x51ED270B ^ 0x4F1BBCDC);
+            var iaRival = new RivalPelea(_semilla ^ 0x51ED270B ^ 0x4F1BBCDC, nivelRing ?? 1);
             var iaPropia = new RivalPelea(_semilla ^ 0x2F6E2B1 ^ 0x4F1BBCDC);
             yield return JugarAsalto(4, false, armada.Lado, armada.Escena, armada.Mundo, armada.Yo, armada.Otro, armada.Reloj, armada.RotuloReloj, armada.Anuncio, armada.Controles, iaRival, iaPropia, esRonda4: true);
 
@@ -312,7 +312,7 @@ namespace VillaDelChef.UI.Multiplayer
                 // Entran corriendo y se miden.
                 StartCoroutine(Anunciar(anuncio, "¡LISTOS!", 1f));
                 if (asalto == 1 && !esRonda4 && anuncio?.Texto != null)
-                    StartCoroutine(MostrarSubtituloEscenario((RectTransform)anuncio.Texto.transform.parent, _escenario));
+                    StartCoroutine(MostrarSubtituloEscenario((RectTransform)anuncio.Texto.transform.parent, NombreEscenario()));
                 yo.Dibujo.Actuar(-lado, true, false);
                 otro.Dibujo.Actuar(lado, true, false);
                 yield return Animar(1f, t =>
@@ -558,10 +558,10 @@ namespace VillaDelChef.UI.Multiplayer
             }
         }
 
-        private static IEnumerator MostrarSubtituloEscenario(RectTransform hud, EscenarioVs escenario)
+        private static IEnumerator MostrarSubtituloEscenario(RectTransform hud, string nombre)
         {
             if (hud == null) yield break;
-            var txt = Texto("NombreEscenario", hud, EscenarioPelea.Nombre(escenario), 28, Crema, new Vector2(0f, 92f), new Vector2(600f, 44f));
+            var txt = Texto("NombreEscenario", hud, nombre, 28, Crema, new Vector2(0f, 92f), new Vector2(600f, 44f));
             Contorno(txt, 3f);
             yield return new WaitForSecondsRealtime(1.25f);
             yield return Animar(0.25f, t =>

@@ -1,0 +1,20 @@
+{% extends "panel/base.html" %}
+{% block title %}{% if objeto %}Editar {{ objeto.codigo }}{% else %}{{ info.nuevo }}{% endif %} — Panel Villa del Chef{% endblock %}
+
+{% block content %}
+<section class="card formulario">
+  <h1>{% if objeto %}Editar {{ info.singular }}: {{ objeto.codigo }}{% else %}{{ info.nuevo }}{% endif %}</h1>
+  {% if not objeto %}<p class="muted">Se guarda como borrador. Los jugadores no lo ven hasta que lo publiques.</p>{% endif %}
+  {% if form.errors %}
+  <div class="alert alert-error" role="alert">No se guardó. Revisa los campos marcados. Si elegiste una imagen, elígela de nuevo.</div>
+  {% endif %}
+  <form method="post" enctype="multipart/form-data" class="campos">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <div class="acciones">
+      <button type="submit" class="btn btn-primary">Guardar</button>
+      <a class="btn btn-secondary" href="{% if objeto %}{% url 'panel:contenido:ver' tipo objeto.pk %}{% else %}{% url 'panel:contenido:inicio' %}{% endif %}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -187,7 +187,7 @@ namespace VillaDelChef.Core
         }
 
         private static void Foto(string dir, string nombre) =>
-            ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"camp_{fotos++:000}_{nombre}.png"));
+            QaCaptura.Guardar(Path.Combine(dir, $"camp_{fotos++:000}_{nombre}.png"));
     }
 }
 #endif

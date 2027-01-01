@@ -215,7 +215,8 @@ namespace VillaDelChef.URBAN.Interiores
 
         public static void EjecutarAccion(string accionSolicitada, string localId)
         {
-            if (string.Equals(accionSolicitada, "abrir_banco", StringComparison.OrdinalIgnoreCase))
+            if (accionSolicitada == "gimnasio") UI.Multiplayer.GimnasioUI.Abrir();
+            else if (string.Equals(accionSolicitada, "abrir_banco", StringComparison.OrdinalIgnoreCase))
             {
                 PhoneUIController phone = PhoneUIController.EnsureInstalled();
                 if (phone != null)
@@ -230,6 +231,22 @@ namespace VillaDelChef.URBAN.Interiores
             else if (string.Equals(accionSolicitada, "junta_gana", StringComparison.OrdinalIgnoreCase))
             {
                 VillaDelChef.UI.Casino.JuntaYGanaUI.Abrir();
+            }
+            else if (string.Equals(accionSolicitada, "pichanga", StringComparison.OrdinalIgnoreCase))
+            {
+                VillaDelChef.UI.Casino.SuperPichangaUI.Abrir();
+            }
+            else if (string.Equals(accionSolicitada, "pool", StringComparison.OrdinalIgnoreCase))
+            {
+                VillaDelChef.UI.Pool.PoolUI.Abrir();
+            }
+            else if (string.Equals(accionSolicitada, "tienda_tacos", StringComparison.OrdinalIgnoreCase))
+            {
+                VillaDelChef.UI.Pool.TiendaTacosUI.Abrir();
+            }
+            else if (string.Equals(accionSolicitada, "abrir_ejecutivos", StringComparison.OrdinalIgnoreCase))
+            {
+                EjecutivosBancoUI.Abrir();
             }
 
             AccionPedida?.Invoke(accionSolicitada, localId);

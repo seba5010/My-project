@@ -73,7 +73,7 @@ def paso(i):
         out.append(o)
     return out
 
-META = open('Assets/_Projet/Resources/Decorations/decor_monumento_mistral.png.meta', encoding='utf-8').read()   # solo se lee como modelo
+META = open('Assets/_Projet/Resources/Decorations/decor_monumento_mistral.png.meta', encoding='utf-8').read().replace('isReadable: 1', 'isReadable: 0')   # solo se lee como modelo
 if __name__ == '__main__':
     sal = sys.argv[1]; os.makedirs(sal, exist_ok=True)
     for q in sys.argv[2:]:

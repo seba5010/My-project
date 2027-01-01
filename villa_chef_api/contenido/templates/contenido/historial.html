@@ -1,0 +1,18 @@
+{% extends "panel/base.html" %}
+{% block title %}Historial — Panel Villa del Chef{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h1>Historial de cambios</h1>
+  <p class="muted">Horas de Chile.</p>
+  {% include "contenido/_historial.html" with filas=pagina.object_list %}
+  <div class="pagination">
+    <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+    <div class="page-actions">
+      {% if pagina.has_previous %}<a class="btn btn-secondary" href="?page={{ pagina.previous_page_number }}">Anterior</a>{% endif %}
+      {% if pagina.has_next %}<a class="btn btn-secondary" href="?page={{ pagina.next_page_number }}">Siguiente</a>{% endif %}
+      <a class="btn btn-secondary" href="{% url 'panel:contenido:inicio' %}">Volver</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

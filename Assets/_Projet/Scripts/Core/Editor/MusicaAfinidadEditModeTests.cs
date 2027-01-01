@@ -1,8 +1,11 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using NUnit.Framework;
+using UnityEngine;
 using VillaDelChef.Economy;
 using VillaDelChef.Phone.MusicProviders;
+using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.Core.Editor
 {
@@ -121,6 +124,49 @@ namespace VillaDelChef.Core.Editor
             Assert.AreEqual(500, MusicTasteTipPolicy.CalculateBonus(10000, 1, heard));
             Assert.AreEqual(1500, MusicTasteTipPolicy.CalculateBonus(90000, 1, heard));
             Assert.AreEqual(95f, 100f * MusicTasteTipPolicy.PatienceDecayMultiplier, 0.001f);
+        }
+
+        [Test]
+        public void AfinidadMusical_TablaNeutraPorConfirmar_NoAsumeGustos()
+        {
+            Assert.IsNull(VillaDelChef.Characters.AfinidadMusical.ObtenerPerfil("personaje_que_no_existe"));
+            var perfil = VillaDelChef.Characters.AfinidadMusical.ObtenerPerfil("lily");
+            Assert.IsNotNull(perfil);
+            Assert.IsFalse(perfil.confirmadoPorPersona);
+            Assert.AreEqual(0, perfil.generosQueLeGustan.Length);
+            Assert.AreEqual(0, perfil.generosQueNoLeGustan.Length);
+            Assert.IsFalse(VillaDelChef.Characters.AfinidadMusical.LeGustaGenero("lily", "pop"));
+            Assert.IsFalse(VillaDelChef.Characters.AfinidadMusical.NoLeGustaGenero("lily", "rock"));
+        }
+
+        [Test]
+        public void AfinidadMusical_LeeGustosDelDatoEditableDelPersonaje()
+        {
+            var personaje = ScriptableObject.CreateInstance<CharacterSO>();
+            try
+            {
+                personaje.characterID = "alex";
+                personaje.preferredMusicGenres = new List<string> { "pop" };
+                var perfil = VillaDelChef.Characters.AfinidadMusical.ObtenerPerfilDesde(personaje);
+                Assert.IsNotNull(perfil);
+                Assert.IsTrue(MusicTasteTipPolicy.IsGenreCompatible("Pop", perfil.generosQueLeGustan));
+                Assert.IsFalse(MusicTasteTipPolicy.IsGenreCompatible("Rock", perfil.generosQueLeGustan));
+                personaje.preferredMusicGenres.Clear();
+                Assert.IsNull(VillaDelChef.Characters.AfinidadMusical.ObtenerPerfilDesde(personaje),
+                    "Sin gustos en el dato editable no se inventa ninguno.");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(personaje);
+            }
+        }
+
+        [Test]
+        public void AfinidadMusical_BonusPacienciaMaximo_EsDiezPorciento()
+        {
+            Assert.AreEqual(0.10f, VillaDelChef.Characters.AfinidadMusical.BonusPacienciaMaximo, 0.001f);
+            string comentario = VillaDelChef.Characters.AfinidadMusical.ComentarioPositivo("pop");
+            Assert.IsFalse(string.IsNullOrWhiteSpace(comentario));
         }
     }
 }

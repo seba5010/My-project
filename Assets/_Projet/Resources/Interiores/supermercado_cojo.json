@@ -1,287 +1,305 @@
 {
   "id": "supermercado_cojo",
   "nombre": "Supermercado El Carrito Cojo",
-  "anchoPx": 704,
-  "altoPx": 448,
+  "anchoPx": 800,
+  "altoPx": 544,
   "fondo": "Interiores/supermercado_cojo_fondo",
-  "entradaX": 352,
-  "entradaY": 34,
+  "entradaX": 400,
+  "entradaY": 44,
   "salida": {
-    "x": 326,
+    "x": 378,
     "y": 0,
-    "ancho": 52,
+    "ancho": 44,
     "alto": 14
   },
   "muros": [
     {
       "x": 0,
-      "y": 342,
-      "ancho": 704,
-      "alto": 106
+      "y": 350,
+      "ancho": 800,
+      "alto": 194
     },
     {
       "x": 0,
       "y": 0,
       "ancho": 8,
-      "alto": 448
+      "alto": 544
     },
     {
-      "x": 696,
+      "x": 792,
       "y": 0,
       "ancho": 8,
-      "alto": 448
+      "alto": 544
     },
     {
       "x": 0,
       "y": 0,
-      "ancho": 324,
+      "ancho": 378,
       "alto": 18
     },
     {
-      "x": 380,
+      "x": 422,
       "y": 0,
-      "ancho": 324,
+      "ancho": 378,
       "alto": 18
     }
   ],
   "muebles": [
     {
-      "sprite": "Interiores/supermercado_cojo_refri_a",
-      "x": 424,
-      "pieY": 272,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 3,
-        "y": 0,
-        "ancho": 123,
-        "alto": 16
-      }
-    },
-    {
-      "sprite": "Interiores/supermercado_cojo_refri_b",
-      "x": 562,
-      "pieY": 272,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 3,
-        "y": 0,
-        "ancho": 123,
-        "alto": 16
-      }
-    },
-    {
-      "sprite": "Interiores/supermercado_cojo_pan",
-      "x": 150,
-      "pieY": 276,
-      "desdePieSprite": 6,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 120,
-        "alto": 14
-      }
-    },
-    {
       "sprite": "Interiores/supermercado_cojo_fruta",
       "x": 16,
-      "pieY": 272,
-      "desdePieSprite": 5,
+      "pieY": 258,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 116,
-        "alto": 30
-      }
-    },
-    {
-      "sprite": "Interiores/supermercado_cojo_fruta2",
-      "x": 16,
-      "pieY": 200,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 4,
-        "y": 0,
-        "ancho": 116,
-        "alto": 30
-      }
-    },
-    {
-      "sprite": "Interiores/supermercado_cojo_gondola0",
-      "x": 170,
-      "pieY": 192,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 4,
+        "x": 6,
         "y": 0,
         "ancho": 120,
-        "alto": 30
+        "alto": 34
       }
     },
     {
-      "sprite": "Interiores/supermercado_cojo_gondola1",
-      "x": 302,
-      "pieY": 192,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/supermercado_cojo_g0",
+      "x": 190,
+      "pieY": 254,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 5,
         "y": 0,
-        "ancho": 120,
-        "alto": 30
+        "ancho": 152,
+        "alto": 28
       }
     },
     {
-      "sprite": "Interiores/supermercado_cojo_gondola2",
-      "x": 434,
-      "pieY": 192,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/supermercado_cojo_g1",
+      "x": 384,
+      "pieY": 254,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 5,
         "y": 0,
-        "ancho": 120,
-        "alto": 30
+        "ancho": 152,
+        "alto": 28
       }
     },
     {
-      "sprite": "Interiores/supermercado_cojo_gondola3",
-      "x": 170,
-      "pieY": 120,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/supermercado_cojo_g3",
+      "x": 578,
+      "pieY": 254,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 5,
         "y": 0,
-        "ancho": 120,
-        "alto": 30
+        "ancho": 152,
+        "alto": 28
       }
     },
     {
-      "sprite": "Interiores/supermercado_cojo_gondola0",
-      "x": 302,
-      "pieY": 120,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/supermercado_cojo_g2",
+      "x": 190,
+      "pieY": 160,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 5,
         "y": 0,
-        "ancho": 120,
-        "alto": 30
+        "ancho": 152,
+        "alto": 28
       }
     },
     {
-      "sprite": "Interiores/supermercado_cojo_gondola1",
-      "x": 434,
-      "pieY": 120,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/supermercado_cojo_g0",
+      "x": 384,
+      "pieY": 160,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 4,
+        "x": 5,
         "y": 0,
-        "ancho": 120,
-        "alto": 30
+        "ancho": 152,
+        "alto": 28
       }
     },
     {
-      "sprite": "Interiores/supermercado_cojo_caja",
-      "x": 40,
-      "pieY": 72,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/supermercado_cojo_g1",
+      "x": 578,
+      "pieY": 160,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 3,
+        "x": 5,
         "y": 0,
-        "ancho": 115,
-        "alto": 26
+        "ancho": 152,
+        "alto": 28
       }
     },
     {
-      "sprite": "Interiores/supermercado_cojo_caja",
-      "x": 564,
-      "pieY": 72,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/supermercado_cojo_aviso",
+      "x": 740,
+      "pieY": 294,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 3,
+        "x": 7,
         "y": 0,
-        "ancho": 115,
-        "alto": 26
+        "ancho": 39,
+        "alto": 12
       }
     },
     {
-      "sprite": "Interiores/supermercado_cojo_caja",
-      "x": 564,
-      "pieY": 152,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/supermercado_cojo_caja1",
+      "x": 20,
+      "pieY": 128,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 3,
+        "x": 5,
         "y": 0,
-        "ancho": 115,
-        "alto": 26
+        "ancho": 114,
+        "alto": 32
       }
     },
     {
-      "sprite": "Interiores/supermercado_cojo_carrito",
-      "x": 160,
-      "pieY": 44,
-      "desdePieSprite": 5,
-      "colisionador": {
-        "x": 8,
-        "y": 0,
-        "ancho": 43,
-        "alto": 14
-      }
-    },
-    {
-      "sprite": "Interiores/supermercado_cojo_carrito",
-      "x": 208,
+      "sprite": "Interiores/supermercado_cojo_caja2",
+      "x": 20,
       "pieY": 40,
-      "desdePieSprite": 5,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 8,
+        "x": 5,
         "y": 0,
-        "ancho": 43,
-        "alto": 14
+        "ancho": 114,
+        "alto": 32
       }
     },
     {
-      "sprite": "Interiores/supermercado_cojo_carrito",
-      "x": 440,
-      "pieY": 42,
-      "desdePieSprite": 5,
+      "sprite": "Interiores/supermercado_cojo_caja3",
+      "x": 560,
+      "pieY": 54,
+      "desdePieSprite": 6,
       "colisionador": {
-        "x": 8,
+        "x": 5,
         "y": 0,
-        "ancho": 43,
-        "alto": 14
+        "ancho": 114,
+        "alto": 32
+      }
+    },
+    {
+      "sprite": "Interiores/supermercado_cojo_carro",
+      "x": 500,
+      "pieY": 66,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 46,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/supermercado_cojo_carro0",
+      "x": 700,
+      "pieY": 54,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 46,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/supermercado_cojo_carro0",
+      "x": 728,
+      "pieY": 38,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 46,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/supermercado_cojo_arco",
+      "x": 322,
+      "pieY": 30,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 15,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/supermercado_cojo_arco",
+      "x": 454,
+      "pieY": 30,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 15,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/supermercado_cojo_aviso",
+      "x": 266,
+      "pieY": 34,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 7,
+        "y": 0,
+        "ancho": 39,
+        "alto": 12
       }
     }
   ],
   "personas": [
     {
       "personaje": "garzona_trenza",
-      "x": 118,
-      "pieY": 112,
+      "x": 152,
+      "pieY": 132,
       "mirada": "abajo"
     },
     {
       "personaje": "garzon_joven",
-      "x": 640,
-      "pieY": 112,
+      "x": 546,
+      "pieY": 36,
       "mirada": "abajo"
     }
   ],
   "puntos": [
     {
       "id": "caja",
-      "x": 100,
-      "y": 56,
-      "radio": 30,
+      "x": 154,
+      "y": 108,
+      "radio": 38,
       "texto": "Hablar",
       "accion": "decir",
       "dice": "¿Junta puntos? Yo tampoco. Pase nomás."
     },
     {
       "id": "carrito",
-      "x": 220,
-      "y": 28,
-      "radio": 30,
+      "x": 474,
+      "y": 58,
+      "radio": 32,
       "texto": "Mirar",
       "accion": "decir",
       "dice": "La rueda de atrás no gira. Nunca ha girado."
+    },
+    {
+      "id": "pan",
+      "x": 300,
+      "y": 342,
+      "radio": 34,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Sale pan caliente cada media hora. Hace dos horas."
+    },
+    {
+      "id": "cerrada",
+      "x": 148,
+      "y": 34,
+      "radio": 28,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Caja 2: cerrada desde la inauguración."
     }
   ]
 }

@@ -1,888 +1,1139 @@
 <!doctype html>
+{% load static %}
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Villa del Chef — Portal público</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=VT323&display=swap" rel="stylesheet">
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
-  }
-}
-</script>
+<meta name="description" content="Villa del Chef — Ranking público, podio Top 3, personajes favoritos y descargas oficiales para PC y Android.">
+<link rel="icon" type="image/svg+xml" href="{% static 'panel/favicon.svg' %}">
+<title>Villa del Chef</title>
 <style>
 :root {
-  --wood: #8B5A2B;
-  --wood-dark: #5D3A1A;
-  --wood-light: #C99A60;
-  --cream: #F6F1E7;
-  --cream-dark: #E8DCC0;
-  --terracotta: #C26A4A;
-  --terracotta-dark: #8F4A32;
-  --olive: #7A8E4A;
-  --olive-dark: #5A6A2F;
-  --ink: #2E2418;
-  --ink-soft: #5B4B33;
-  --glass: rgba(246,241,231,0.72);
-  --shadow: rgba(46,36,24,0.45);
-  --radius: 14px;
+  --bg: #0B1020;
+  --bg-2: #11182C;
+  --surface: rgba(17, 25, 45, 0.84);
+  --surface-solid: #131C33;
+  --surface-elev: rgba(24, 35, 62, 0.90);
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.20);
+  --text: #F8FAFC;
+  --text-muted: #B6C2D9;
+  --accent: #10B981;
+  --accent-btn: #047857;
+  --accent-btn-hover: #065F46;
+  --accent-warm: #F59E0B;
+  --accent-orange: #C2410C;
+  --accent-orange-hover: #9A3412;
+  --indigo: #4F46E5;
+  --indigo-hover: #4338CA;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background-color: #0B1020; }
 body {
   margin: 0;
-  background: var(--cream);
-  color: var(--ink);
-  font-family: 'VT323', monospace;
-  font-size: 1.12rem;
+  min-height: 100vh;
+  position: relative;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
   line-height: 1.55;
-  overflow-x: hidden;
+  background-color: #0B1020;
 }
-h1,h2,h3,.display { font-family: 'Permanent Marker', cursive; letter-spacing: 0.02em; }
-a { color: var(--terracotta); text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-/* background particles canvas */
-#bg-canvas {
+body::before {
+  content: "";
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.16), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.16), transparent 38%),
+    radial-gradient(circle at 50% 95%, rgba(79, 70, 229, 0.14), transparent 44%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
 }
+img { image-rendering: pixelated; }
+a { color: #6EE7B7; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 18px 28px; }
 
-.layer {
-  position: relative;
-  z-index: 1;
-}
-
-.container {
-  width: 100%;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0 1.25rem;
-}
-
-/* header / hero */
-header { padding: 2.2rem 0 1rem; }
-.hero { text-align: center; padding: 1.5rem 0 1.2rem; }
-.hero .badge {
-  display: inline-block;
-  font-size: 0.85rem;
-  padding: 0.35rem 0.9rem;
-  border: 2px solid var(--terracotta);
-  border-radius: 999px;
-  color: var(--terracotta-dark);
-  font-weight: 700;
-  margin-bottom: 1rem;
-  letter-spacing: 0.08em;
-  background: rgba(194,106,74,0.10);
-}
-.hero h1 {
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
-  margin: 0 0 0.6rem;
-  color: var(--ink);
-  text-shadow: 0 4px 0 var(--wood-dark);
-}
-.hero p {
-  font-size: clamp(1rem, 2vw, 1.35rem);
-  color: var(--ink-soft);
-  margin: 0;
-  max-width: 720px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* stats bar */
-.stats {
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 12px;
+  z-index: 20;
+  margin-top: 14px;
+  padding: 10px 16px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem;
-  padding: 1.1rem 0 2rem;
-  justify-content: center;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: rgba(11, 16, 32, 0.80);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+.nav-brand img { width: 32px; height: 32px; display: block; image-rendering: auto; }
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.nav-pill:hover { background: rgba(255, 255, 255, 0.09); color: #FFFFFF; }
+.nav-pill.cta { background: var(--accent-btn); color: #FFFFFF; }
+.nav-pill.cta:hover { background: var(--accent-btn-hover); }
+
+/* Hero */
+.hero {
+  margin-top: 22px;
+  padding: 40px 28px 34px;
+  text-align: center;
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, rgba(245, 158, 11, 0.14), transparent 55%);
+}
+.hero > * { position: relative; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #A7F3D0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.brand-chars {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 14px;
+  margin: 22px auto 14px;
+  padding: 18px 20px 10px;
+  max-width: 780px;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 50% 95%, rgba(245, 158, 11, 0.22), transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+.brand-chars img {
+  height: 130px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.52));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.brand-chars img:hover {
+  transform: translateY(-8px) scale(1.05);
+  filter: drop-shadow(0 18px 24px rgba(16, 185, 129, 0.32));
+}
+.brand-chars img.center-star { height: 146px; }
+h1 {
+  margin: 6px 0 10px;
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+h1 span.gold { color: #FCD34D; }
+.lead {
+  margin: 0 auto;
+  max-width: 680px;
+  font-size: 18px;
+  color: var(--text-muted);
+}
+.nav-links {
+  margin-top: 24px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  background: var(--accent-btn);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 22px rgba(4, 120, 87, 0.32);
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+.nav-link:hover { background: var(--accent-btn-hover); transform: translateY(-2px); }
+.nav-link.alt {
+  background: var(--indigo);
+  box-shadow: 0 8px 22px rgba(79, 70, 229, 0.32);
+}
+.nav-link.alt:hover { background: var(--indigo-hover); }
+.nav-link.ghost {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+  border: 1px solid var(--border-strong);
+}
+.nav-link.ghost:hover { background: rgba(255, 255, 255, 0.14); }
+.nav-link svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+/* Bento KPIs */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 22px 0;
 }
 .stat {
-  background: var(--glass);
-  border: 2px solid var(--wood);
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 0.85rem 1.1rem;
-  min-width: 150px;
-  text-align: center;
-  backdrop-filter: blur(6px);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
 }
- .stat { text-align: left; opacity: 1; }
- .stat:nth-child(2) { opacity: 0.72; }
- .stat:nth-child(2) .value { font-size: 1.45rem; }
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: #FCD34D;
+}
+.stat-icon.green {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.32);
+  color: #6EE7B7;
+}
+.stat-icon.indigo {
+  background: rgba(99, 102, 241, 0.16);
+  border-color: rgba(129, 140, 248, 0.34);
+  color: #C7D2FE;
+}
+.stat-icon svg { width: 26px; height: 26px; }
+.stat-body { min-width: 0; }
 .stat .label {
-  font-size: 0.8rem;
-  color: var(--ink-soft);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  margin-bottom: 0.25rem;
   display: block;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-bottom: 4px;
 }
 .stat .value {
-  font-family: 'Permanent Marker', cursive;
-  font-size: 1.6rem;
-  color: var(--ink);
+  font-size: 32px;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.05;
 }
-.stat .value.demo { color: var(--terracotta-dark); }
-
-.live-indicator {
+.stat .value.live {
+  font-size: 19px;
+  color: #6EE7B7;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.85rem;
-  padding: 0.28rem 0.8rem;
-  border-radius: 999px;
-  background: var(--olive);
-  color: #fff;
-  font-weight: 700;
-  margin-left: 0.6rem;
+  gap: 8px;
 }
-.live-indicator .dot {
-  width: 9px; height: 9px; border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 rgba(255,255,255,0.6);
-  animation: pulse 1.6s infinite;
+.stat .value.live::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+  animation: pulseDot 1.8s infinite;
 }
-.live-indicator.offline { background: #8a6d52; }
-.live-indicator.offline .dot { background: #c9b19e; box-shadow: none; }
-@keyframes pulse {
-  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.7); }
-  70% { transform: scale(1.18); box-shadow: 0 0 0 10px rgba(255,255,255,0); }
-  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+.stat .value.offline {
+  font-size: 19px;
+  color: #FDBA74;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.stat .value.offline::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #F97316;
+}
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.26); }
+  50% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0.06); }
 }
 
-/* section title */
+/* Panels */
+.panel {
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 26px;
+  margin: 22px 0;
+}
 .section-title {
-  font-family: 'Permanent Marker', cursive;
-  font-size: clamp(1.5rem, 3vw, 2.1rem);
-  color: var(--ink);
-  margin: 0 0 1rem;
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3.2vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 12px;
+  line-height: 1.18;
 }
-.section-title .mark {
-  width: 9px; height: 9px; background: var(--terracotta); border-radius: 50%;
+.section-title.centered { justify-content: center; }
+.section-title .accent-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #F59E0B, #10B981);
+  flex: 0 0 auto;
 }
+.section-sub { margin: 0 0 18px; color: var(--text-muted); font-size: 16px; }
 
-/* controls */
+/* Segmented Controls */
 .controls {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: center;
-  margin-bottom: 1.2rem;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 6px;
+  background: rgba(9, 13, 27, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 14px;
 }
 .btn {
-  background: var(--wood);
-  color: var(--cream);
-  border: 2px solid var(--wood-dark);
-  border-radius: 8px;
-  padding: 0.5rem 1rem;
-  font-family: 'Permanent Marker', cursive;
-  font-size: 1rem;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
+  transition: background 0.14s ease, color 0.14s ease;
 }
-.btn:hover { background: var(--wood-dark); }
-.btn.active { background: var(--terracotta); border-color: var(--terracotta-dark); color: #fff; }
-.btn.secondary { background: var(--cream-dark); border-color: var(--ink-soft); color: var(--ink); }
-.btn.secondary:hover { background: var(--ink-soft); color: var(--cream); }
+.btn:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.08); }
+.btn.active { background: var(--accent-btn); color: #FFFFFF; }
+.btn.secondary.active { background: var(--indigo); color: #FFFFFF; }
 
-/* ranking table */
-.ranking-card {
-  background: var(--glass);
-  border: 2px solid var(--wood);
-  border-radius: var(--radius);
-  padding: 1rem;
-  backdrop-filter: blur(8px);
+/* Table */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(9, 13, 27, 0.55);
 }
-table { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
-th, td { padding: 0.55rem 0.7rem; text-align: left; border-bottom: 1px solid rgba(46,36,24,0.12); }
-th { font-family: 'Permanent Marker', cursive; color: var(--ink); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(139,90,43,0.08); }
-td.pos { font-weight: 700; width: 44px; color: var(--terracotta-dark); }
-td.alias { color: var(--ink); font-weight: 600; }
-td .badge-char { font-size: 0.72rem; padding: 0.14rem 0.5rem; border-radius: 6px; background: var(--wood); color: #fff; border: 1px solid var(--wood-dark); }
-tr:hover td { background: rgba(139,90,43,0.06); }
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th, td { padding: 14px 14px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+th {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+tbody tr:hover td { background: rgba(255, 255, 255, 0.04); }
+tbody tr:last-child td { border-bottom: none; }
+td.pos { font-weight: 800; color: #FCD34D; width: 64px; }
+td.empty-row {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 28px 16px;
+  font-weight: 600;
+}
+.badge-char {
+  display: inline-block;
+  padding: 4px 11px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #A7F3D0;
+  border: 1px solid rgba(16, 185, 129, 0.36);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
 
-/* podium */
-.podium-wrap {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 56px;
-  gap: 0.9rem;
-  padding: 0.8rem 0 0.4rem;
-}
- .podium-title { text-align: center; margin: 0 0 0.6rem; }
+/* Podio */
+.podium-wrap { text-align: center; }
 #podium-canvas {
-  width: 100%; height: 360px; max-height: 70vh; z-index: 0; display: block;
+  width: 100%;
+  max-width: 820px;
+  height: 340px;
+  display: block;
+  margin: 0 auto;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: #0D1426;
 }
 .podium-labels {
-  display: flex; justify-content: center; gap: 1rem; margin-top: 0.6rem; z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 820px;
+  margin: 16px auto 0;
 }
 .podium-label {
-  position: relative; text-align: center; color: var(--ink);
-  font-family: 'Permanent Marker', cursive;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 12px;
+  min-height: 86px;
 }
-.podium-label .rank {
-  font-size: 1.5rem; color: var(--terracotta-dark); font-weight: 700;
+.podium-label.first {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.16), rgba(245, 158, 11, 0.05));
+  border-color: rgba(252, 211, 77, 0.45);
 }
-.podium-label .alias { font-size: 0.95rem; margin-top: 0.25rem; color: var(--ink-soft); }
-.podium-label .char { font-size: 0.8rem; color: var(--olive-dark); margin-top: 0.15rem; }
+.podium-label .rank { font-size: 15px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.podium-label.first .rank { color: #FCD34D; }
+.podium-label .alias { font-weight: 800; color: #FFFFFF; margin-top: 4px; font-size: 18px; }
+.podium-label .char { font-size: 15px; color: #A7F3D0; font-weight: 600; }
 
-/* top characters */
+/* Characters Grid */
 .char-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+.char-grid .empty-full {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 22px;
+  margin: 0;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  font-weight: 600;
 }
 .char-card {
-  position: relative;
-  height: 230px;
-  border: 2px solid var(--wood);
-  border-radius: var(--radius);
-  background: var(--glass);
-  backdrop-filter: blur(8px);
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 16px;
   overflow: hidden;
-  cursor: default;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
-.char-card.featured { border-color: var(--terracotta); transform: scale(1.04); z-index: 2; }
+.char-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(16, 185, 129, 0.55);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.42);
+}
+.char-card.featured {
+  border-color: rgba(245, 158, 11, 0.65);
+  box-shadow: 0 12px 28px rgba(245, 158, 11, 0.16);
+}
 .char-card .thumb {
-  position: absolute; inset: 10px 10px 60px 10px;
-  background: linear-gradient(135deg, rgba(255,232,214,0.85), rgba(245,194,163,0.6));
-  border-radius: 8px;
+  height: 220px;
+  width: 100%;
+  flex: 0 0 220px;
   overflow: hidden;
-  display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.22), transparent 62%),
+    linear-gradient(180deg, #1A2440 0%, #10172B 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px 10px 8px;
+  border-bottom: 1px solid var(--border);
 }
 .char-card .thumb img {
-  width: 100%; height: 100%; object-fit: contain; object-position: top;
-  image-rendering: pixelated;
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: bottom;
   display: block;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.5));
 }
-.char-card .thumb .placeholder {
-  width: 100%; height: 100%; display: grid; place-items: center;
-  background: linear-gradient(135deg, var(--terracotta), #a65c3a);
-  color: #fff; font-weight: 900; font-size: 2.6rem; letter-spacing: 0.06em;
-  border-radius: 10px;
-  box-shadow: 0 6px 18px rgba(105,60,35,0.45);
+.char-card .placeholder {
+  width: 100%; height: 100%; display: none; align-items: center; justify-content: center;
+  font-size: 42px; font-weight: 800; color: #94A3B8;
 }
-.char-card .info { position: absolute; bottom: 10px; left: 10px; right: 10px; padding: 0.5rem 0.7rem; background: rgba(46,36,24,0.78); color: #fff; border-radius: 6px; }
-.char-card .info .name { font-family: 'Permanent Marker', cursive; font-size: 1.05rem; }
-.char-card .info .count { font-size: 0.8rem; opacity: 0.9; margin-top: 0.15rem; }
-.char-card .featured-tag {
-  position: absolute; top: 8px; right: 8px;
-  font-size: 0.68rem; padding: 0.18rem 0.5rem; border-radius: 6px;
-  background: var(--terracotta); color: #fff; font-weight: 700; letter-spacing: 0.08em;
+.char-card .info {
+  padding: 14px;
+  background: var(--surface-solid);
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.char-card .name { font-size: 18px; font-weight: 800; color: #FFFFFF; line-height: 1.25; }
+.char-card .count { font-size: 14px; color: var(--text-muted); margin-top: 5px; font-weight: 600; }
+.featured-tag {
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 7px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #1F1300;
+  background: #FCD34D;
+  border-radius: 999px;
 }
 
-/* demo marker */
-.demo-banner {
-  text-align: center; padding: 0.85rem 0; font-size: 0.85rem; color: var(--terracotta-dark);
-  font-weight: 700; letter-spacing: 0.08em;
+/* Downloads */
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
+.download-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.download-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+.download-card.soon { background: rgba(255, 255, 255, 0.02); }
+.dl-head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.dl-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: rgba(79, 70, 229, 0.18);
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #C7D2FE;
+  flex: 0 0 auto;
+}
+.dl-icon svg { width: 26px; height: 26px; }
+.download-card h3 { margin: 0; font-size: 22px; color: #FFFFFF; }
+.download-meta { margin: 0; color: var(--text-muted); font-size: 15px; }
+.download-meta strong { color: #FFFFFF; }
+.dl-actions { margin-top: auto; padding-top: 12px; }
+.dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  background: var(--accent-btn);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 999px;
+  box-shadow: 0 8px 18px rgba(4, 120, 87, 0.30);
+  transition: background 0.14s ease, transform 0.14s ease;
+}
+.dl-btn:hover { background: var(--accent-btn-hover); transform: translateY(-2px); }
+.dl-soon {
+  display: inline-block;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-strong);
+  color: #E2E8F0;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.note { font-size: 15px; color: var(--text-muted); margin: 14px 0 0; }
 
-/* footer */
+/* Footer */
 footer {
-  margin-top: 3rem;
-  padding: 2rem 0 1.5rem;
-  border-top: 2px solid var(--wood);
-  color: var(--ink-soft);
-  font-size: 0.9rem;
+  margin: 26px 0 12px;
+  padding: 22px 18px;
   text-align: center;
+  color: var(--text-muted);
+  background: rgba(9, 13, 27, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 18px;
 }
 footer .brand {
   display: block;
-  font-family: 'Permanent Marker', cursive;
-  font-size: 1.6rem;
-  color: var(--ink);
-  margin-bottom: 0.5rem;
-  letter-spacing: 0.05em;
+  font-size: 24px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 4px;
 }
-footer .aviso {
-  font-size: 0.85rem;
-  color: var(--terracotta-dark);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
+footer .aviso { font-size: 15px; color: var(--text-muted); }
 
-/* mobile */
-@media (max-width: 640px) {
-  .podium-wrap { min-height: 300px; }
-  .stat { min-width: 130px; padding: 0.7rem 0.9rem; }
-  .stat .value { font-size: 1.3rem; }
+@media (max-width: 960px) {
+  .char-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .download-grid { grid-template-columns: 1fr; }
 }
+@media (max-width: 680px) {
+  .navbar { border-radius: 18px; position: static; }
+  .hero { padding: 28px 16px 24px; }
+  .brand-chars { gap: 4px; padding: 12px 6px 8px; }
+  .brand-chars img { height: 96px; }
+  .brand-chars img.center-star { height: 112px; }
+  .stats { grid-template-columns: 1fr; gap: 12px; }
+  .char-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .podium-labels { grid-template-columns: 1fr; max-width: 420px; }
+  .podium-label.first { order: 1; }
+  .podium-label.second { order: 2; }
+  .podium-label.third { order: 3; }
+  #podium-canvas { height: 265px; }
+  .panel { padding: 18px; }
+  .controls { display: flex; flex-direction: column; width: 100%; }
 
-/* reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  /* Mobile ranking cards */
+  .table-wrap { border: none; background: transparent; overflow-x: visible; }
+  #ranking-table thead { display: none; }
+  #ranking-table, #ranking-table tbody, #ranking-table tr, #ranking-table td { display: block; width: 100%; }
+  #ranking-table tr {
+    background: rgba(9, 13, 27, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  #ranking-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    width: 100%;
+    text-align: right;
+  }
+  #ranking-table td:last-child { border-bottom: none; }
+  #ranking-table td::before {
+    content: attr(data-label);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: left;
+  }
+  #ranking-table td.pos { width: 100%; }
+  #ranking-table td.empty-row { display: block; text-align: center; border: none; padding: 18px 8px; }
+  #ranking-table td.empty-row::before { content: none; }
+}
+@media (max-width: 480px) {
+  .char-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn, .nav-link, .dl-btn { width: 100%; text-align: center; }
+  .nav-links { flex-direction: column; gap: 10px; }
 }
 </style>
 </head>
 <body>
-  <canvas id="bg-canvas"></canvas>
+  <div class="wrap">
+    <nav class="navbar" aria-label="Principal">
+      <a class="nav-brand" href="/">
+        <img src="{% static 'panel/favicon.svg' %}" alt="Villa del Chef">
+        <span>Villa del Chef</span>
+      </a>
+      <div class="nav-menu">
+        <a class="nav-pill" href="#ranking-section">Ranking</a>
+        <a class="nav-pill" href="/personajes/">Personajes</a>
+        <a class="nav-pill cta" href="#descargas">Descargar</a>
+      </div>
+    </nav>
 
-  <div class="layer">
-    <header class="container">
-      <div class="hero">
-        <span class="badge">Portal público · Villa del Chef</span>
-        <h1>Villa del Chef</h1>
-        <p>El ranking de chefs de la villa, el pódium 3D y los personajes más elegidos.</p>
+    <header class="hero">
+      <span class="eyebrow">Bienvenidos a Villa del Chef</span>
+      <div class="brand-chars" aria-hidden="true">
+        <img src="{% static 'web/personajes/seba_rnormal.png' %}" alt="">
+        <img src="{% static 'web/personajes/alex_rnormal.png' %}" alt="">
+        <img class="center-star" src="{% static 'web/personajes/conny_rnormal.png' %}" alt="">
+        <img src="{% static 'web/personajes/millaray_rnormal.png' %}" alt="">
+        <img src="{% static 'web/personajes/camilo_rnormal.png' %}" alt="">
+      </div>
+      <h1>Villa del <span class="gold">Chef</span></h1>
+      <p class="lead">El ranking de chefs de la villa, el podio de los mejores y los personajes más elegidos.</p>
+      <div class="nav-links">
+        <a class="nav-link" href="#ranking-section">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+          Ver ranking
+        </a>
+        <a class="nav-link alt" href="/personajes/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+          Página de personajes
+        </a>
+        <a class="nav-link ghost" href="#descargas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+          Descargar
+        </a>
       </div>
     </header>
 
-    <div class="stats container" id="stats">
-      <div class="stat">
-        <span class="label">Jugadores totales</span>
-        <span class="value" id="stat-total">—</span>
+    <main>
+      <div class="stats" id="stats">
+        <div class="stat">
+          <div class="stat-icon indigo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="stat-body">
+            <span class="label">Jugadores totales</span>
+            <span class="value" id="stat-total">—</span>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>
+          </div>
+          <div class="stat-body">
+            <span class="label">Nivel máximo</span>
+            <span class="value" id="stat-maxlevel">—</span>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon green" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.55a11 11 0 0 1 14.08 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01M1.42 9a16 16 0 0 1 21.16 0"/></svg>
+          </div>
+          <div class="stat-body">
+            <span class="label">Estado</span>
+            <span class="value live" id="stat-status">Conectando…</span>
+          </div>
+        </div>
       </div>
-      <div class="stat">
-        <span class="label">Nivel máximo</span>
-        <span class="value" id="stat-maxlevel">—</span>
-      </div>
-      <div class="stat">
-        <span class="label">Estado</span>
-        <span class="value live" id="stat-status">Conectando…</span>
-      </div>
-    </div>
 
-    <section class="container podium-wrap" id="podium-section">
-      <!-- podio: seccion pódium Top 3 -->
-      <div class="section-title podium-title"><span class="mark"></span>Pódium Top 3</div>
-      <canvas id="podium-canvas"></canvas>
-      <div class="podium-labels" id="podium-labels"></div>
-    </section>
+      <section class="panel podium-wrap" id="podium-section">
+        <h2 class="section-title centered"><span class="accent-dot"></span>Podio Top 3</h2>
+        <p class="section-sub">Los mejores chefs de la semana o de siempre, según el tablero.</p>
+        <canvas id="podium-canvas" width="820" height="340" aria-label="Podio de los tres mejores chefs" role="img"></canvas>
+        <div class="podium-labels" id="podium-labels"></div>
+      </section>
 
-    <section class="container ranking-card" id="ranking-section">
-      <div class="section-title"><span class="mark"></span>Ranking público</div>
-      <div class="controls" id="ranking-controls">
-        <button class="btn active" data-board="level">Nivel</button>
-        <button class="btn" data-board="reputation">Reputación</button>
-        <button class="btn secondary" data-period="week">Semana</button>
-        <button class="btn secondary" data-period="all">Siempre</button>
-      </div>
-      <table id="ranking-table">
-        <thead>
-          <tr><th>#</th><th>Alias</th><th>Nivel</th><th>Reputación</th><th>Día</th><th>Personaje</th></tr>
-        </thead>
-        <tbody id="ranking-tbody"></tbody>
-      </table>
-    </section>
+      <section class="panel" id="ranking-section">
+        <h2 class="section-title"><span class="accent-dot"></span>Ranking público</h2>
+        <div class="controls" id="ranking-controls">
+          <button class="btn active" data-board="level" type="button">Nivel</button>
+          <button class="btn" data-board="reputation" type="button">Reputación</button>
+          <button class="btn secondary active" data-period="week" type="button">Semana</button>
+          <button class="btn secondary" data-period="all" type="button">Siempre</button>
+        </div>
+        <div class="table-wrap">
+          <table id="ranking-table">
+            <thead>
+              <tr><th>#</th><th>Alias</th><th>Nivel</th><th>Reputación</th><th>Día</th><th>Personaje</th></tr>
+            </thead>
+            <tbody id="ranking-tbody"></tbody>
+          </table>
+        </div>
+      </section>
 
-    <section class="container">
-      <div class="section-title"><span class="mark"></span>Personaje más elegido</div>
-      <p style="color:var(--ink-soft); font-size:0.9rem; max-width:560px;">Tarjetas ordenadas por popularidad; la primera está destacada. Inclínalas con el ratón.</p>
-      <div class="char-grid" id="char-grid"></div>
-    </section>
+      <section class="panel">
+        <h2 class="section-title"><span class="accent-dot"></span>Personaje más elegido</h2>
+        <p class="section-sub">Los personajes favoritos de la villa. La tarjeta destacada es la más elegida.</p>
+        <div class="char-grid" id="char-grid"></div>
+        <p style="margin:20px 0 0;"><a class="nav-link alt" href="/personajes/">Ver métricas de personajes</a></p>
+      </section>
 
-    <div class="demo-banner container" id="demo-banner" style="display:none;">
-      ⚠️ Datos de demostración (Demo). Se sustituyen por datos reales cuando la API pública tenga registros.
-    </div>
+      <section class="panel" id="descargas">
+        <h2 class="section-title"><span class="accent-dot"></span>Descargar Villa del Chef</h2>
+        <p class="section-sub">Elige tu plataforma. El administrador publica aquí la versión más reciente.</p>
+        <div class="download-grid">
+          {% for d in descargas %}
+          <article class="download-card{% if d.plataforma == 'iphone' or not d.disponible %} soon{% endif %}">
+            <div class="dl-head">
+              <div class="dl-icon" aria-hidden="true">
+                {% if d.plataforma == 'pc' %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                {% elif d.plataforma == 'android' %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M10 17h4M10 7h4"/></svg>
+                {% else %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="3"/><circle cx="12" cy="18" r="1"/></svg>
+                {% endif %}
+              </div>
+              <h3>{{ d.get_plataforma_display }}</h3>
+            </div>
+            {% if d.plataforma == 'iphone' %}
+              <p class="download-meta">La versión para iPhone saldrá más adelante.</p>
+              <div class="dl-actions"><span class="dl-soon">Pronto</span></div>
+            {% elif d.disponible %}
+              <p class="download-meta"><strong>Versión:</strong> {{ d.version|default:"—" }}</p>
+              <p class="download-meta"><strong>Tamaño:</strong> {{ d.tamano_bytes|filesizeformat }}</p>
+              <p class="download-meta"><strong>Fecha:</strong> {% if d.actualizado_en %}{{ d.actualizado_en|date:"d/m/Y H:i" }}{% else %}—{% endif %}</p>
+              <div class="dl-actions"><a class="dl-btn" href="{% url 'web:descargar' d.plataforma %}">Descargar</a></div>
+            {% else %}
+              <p class="download-meta">Todavía no hay archivo publicado.</p>
+              <div class="dl-actions"><span class="dl-soon">Pronto</span></div>
+            {% endif %}
+          </article>
+          {% endfor %}
+        </div>
+        <p class="note">En iPhone la descarga estará disponible más adelante.</p>
+      </section>
+    </main>
+
+    <footer>
+      <span class="brand">Villa del Chef</span>
+      <div class="aviso">Aviso de actualización: los datos se actualizan cada 15 segundos mediante la API pública.</div>
+    </footer>
   </div>
 
-  <footer class="container">
-    <div class="brand">Villa del Chef</div>
-    <div class="aviso">Aviso de actualización: los datos se actualizan cada 15 segundos mediante la API pública.</div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-
-  <script type="module">
-    import * as THREE from 'three';
-
-    /* ---------- config ---------- */
-    const API = '/api/v1/public';
-    const IMG_BASE = '/static/web/personajes';
-
-    /* ---------- state ---------- */
-    const state = {
-      board: 'level',      // level | reputation
-      period: 'week',      // week | all
-      summary: null,
-      leaderboard: [],     // top10
-      characters: [],      // top5 by count
-      ws: null,
-      pollTimer: null,
-      wsOk: false,
-      isDemo: false,
-    };
-
-    /* ---------- dom ---------- */
-    const els = {
-      total: document.getElementById('stat-total'),
-      maxlevel: document.getElementById('stat-maxlevel'),
-      status: document.getElementById('stat-status'),
-      tbody: document.getElementById('ranking-tbody'),
-      controls: document.getElementById('ranking-controls'),
-      podiumCanvas: document.getElementById('podium-canvas'),
-      podiumLabels: document.getElementById('podium-labels'),
-      charGrid: document.getElementById('char-grid'),
-      demoBanner: document.getElementById('demo-banner'),
-    };
-
-    /* ---------- utils ---------- */
-    function el(tag, cls, html) {
-      const e = document.createElement(tag);
-      if (cls) e.className = cls;
-      if (html !== undefined) e.innerHTML = html;
-      return e;
-    }
-
-    function charImgSrc(id) {
-      return `${IMG_BASE}/${id}_rnormal.png`;
-    }
-
-    function fmtNum(n) { return String(n); }
-    function pluralizar(n, singular, plural) { return (Number(n) === 1 ? singular : plural); }
-
-    /* ---------- api ---------- */
-    async function getJSON(path) {
-      const res = await fetch(path);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
-    }
-
-    async function loadData() {
-      try {
-        const [summary, leaderboard, characters] = await Promise.all([
-          getJSON(`${API}/summary`),
-          getJSON(`${API}/leaderboard?board=${state.board}&period=${state.period}`),
-          getJSON(`${API}/characters`),
-        ]);
-        state.summary = summary;
-        state.leaderboard = (Array.isArray(leaderboard) ? leaderboard : ((leaderboard && leaderboard.top) || [])).slice(0, 10);
-        state.characters = (characters && characters.entries
-          ? characters.entries
-          : (characters || [])
-        ).sort((a, b) => (b.count || 0) - (a.count || 0)).slice(0, 5);
-        state.wsOk = true;
-        state.isDemo = false;
-        setStatus('En vivo', true);
-        renderAll();
-      } catch (err) {
-        console.warn('API no disponible, usando demo:', err);
-        state.wsOk = false;
-        state.isDemo = true;
-        setStatus('Sin conexión (demo)', false);
-        renderDemo();
-      }
-    }
-
-    function setStatus(txt, live) {
-      const s = els.status;
-      s.textContent = txt;
-      s.className = 'value live ' + (live ? '' : 'offline');
-    }
-
-    /* ---------- render ---------- */
-    function renderAll() {
-      renderStats();
-      renderPodium();
-      renderRanking();
-      renderCharacters();
-    }
-
-    function renderStats() {
-      const sum = state.summary || {};
-      els.total.textContent = fmtNum(sum.total_players ?? '—');
-      els.maxlevel.textContent = fmtNum(sum.max_level ?? '—');
-    }
-
-    function renderRanking() {
-      const lb = state.leaderboard;
-      els.tbody.innerHTML = '';
-      if (!lb.length) {
-        els.tbody.innerHTML = '<tr><td colspan="6" style="color:var(--ink-soft); text-align:center;">Sin datos</td></tr>';
-        return;
-      }
-      for (const e of lb) {
-        const tr = el('tr');
-        const charBadge = e.character_id
-          ? `<span class="badge-char">${escapeHtml(capitalize(e.character_id))}</span>`
-          : '<span class="badge-char">—</span>';
-        tr.innerHTML = `
-          <td class="pos">#${e.position ?? ''}</td>
-          <td class="alias">${escapeHtml(e.alias ?? '—')}</td>
-          <td>${fmtNum(e.level ?? '—')}</td>
-          <td>${fmtNum(e.reputation ?? '—')}</td>
-          <td>${fmtNum(e.day ?? '—')}</td>
-          <td>${charBadge}</td>
-        `;
-        els.tbody.appendChild(tr);
-      }
-    }
-
-    function renderPodium() {
-      const top3 = (state.leaderboard || []).slice(0, 3);
-      els.podiumLabels.innerHTML = '';
-      // orden visual izquierda→derecha: 2º, 1º (centro, más alto), 3º
-      const order = [1, 0, 2];
-      const displayRanks = ['2º', '1º', '3º'];
-      order.forEach((idx, i) => {
-        const e = top3[idx];
-        if (!e) return;
-        const lab = el('div', 'podium-label');
-        lab.innerHTML = `<div class="rank">${displayRanks[i]}</div><div class="alias">${escapeHtml(e.alias ?? '—')}</div><div class="char">${e.character_id ? escapeHtml(capitalize(e.character_id)) : '—'}</div>`;
-        els.podiumLabels.appendChild(lab);
-      });
-      if (typeof window.initPodium === 'function') {
-        window.initPodium(top3);
-      }
-    }
-
-    function renderCharacters() {
-      els.charGrid.innerHTML = '';
-      const chars = state.characters || [];
-      if (!chars.length) {
-        els.charGrid.innerHTML = '<p style="color:var(--ink-soft); grid-column:1/-1; text-align:center;">Sin datos de personajes</p>';
-        return;
-      }
-      chars.forEach((c, i) => {
-        const card = el('div', 'char-card' + (i === 0 ? ' featured' : ''));
-        const src = charImgSrc(c.character_id);
-        const featured = i === 0 ? '<div class="featured-tag">Más elegido</div>' : '';
-        const initials = (c.character_id || '').split(/[_\- ]/).map(p => p.charAt(0)).filter(Boolean).slice(0, 2).join('').toUpperCase() || '?';
-        card.innerHTML = featured +
-          `<div class="thumb"><img src="${escapeAttr(src)}" alt="${escapeHtml(capitalize(c.character_id))}" onerror="this.style.display='none';this.parentElement.querySelector('.placeholder').style.display='grid'"><div class="placeholder" style="display:none;">${escapeHtml(initials)}</div></div>` +
-           `<div class="info"><div class="name">${escapeHtml(capitalize(c.character_id ?? '—'))}</div><div class="count">${fmtNum(c.count ?? 0)} ${pluralizar(c.count ?? 1, 'elección', 'elecciones')} · ${(c.percentage||0).toFixed(1)}%</div></div>`;
-        els.charGrid.appendChild(card);
-        setupTiltCard(card);
-      });
-      if (state.isDemo) els.demoBanner.style.display = 'block';
-    }
-
-    /* ---------- demo empty state ---------- */
-    function renderDemo() {
-      state.isDemo = true;
-      els.demoBanner.style.display = 'block';
-      setStatus('Sin conexión (demo)', false);
-      renderStats();
-      renderRanking();
-      renderPodium();
-      renderCharacters();
-    }
-
-    /* ---------- tilt + parallax ---------- */
-    function setupTiltCard(card) {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const thumb = card.querySelector('.thumb');
-      const img = thumb && thumb.querySelector('img');
-      const move = (e) => {
-        if (reduced) return;
-        const rect = card.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const dx = (e.clientX - cx) / (rect.width / 2);   // -1..1
-        const dy = (e.clientY - cy) / (rect.height / 2);  // -1..1
-        const rotX = (dy * -12).toFixed(2);
-        const rotY = (dx * 12).toFixed(2);
-        card.style.transform = `perspective(600px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.02,1.02,1.02)`;
-        if (img) img.style.transform = `translate(${dx * -6}px, ${dy * -6}px) scale(1.03)`;
+  <script>
+    (function () {
+      'use strict';
+      var API = '/api/v1/public';
+      var IMG_BASE = '/static/web/personajes';
+      var NOMBRES = {
+        andres_arica: 'Andrés Arica',
+        benja_bacaba: 'Benja Caba',
+        diego_serena: 'Diego Serena',
+        diego_vallenar: 'Diego Vallenar',
+        luis_oscar: 'Luis Óscar',
+        maty_hermano: 'Maty Hermano',
+        bastian: 'Bastián',
+        duvan: 'Duván',
+        valentin: 'Valentín',
+        maria: 'María'
       };
-      const reset = () => {
-        card.style.transform = '';
-        if (img) img.style.transform = '';
+      var state = {
+        board: 'level',
+        period: 'week',
+        summary: null,
+        leaderboard: [],
+        characters: [],
+        ws: null,
+        pollTimer: null
       };
-      card.addEventListener('mousemove', move);
-      card.addEventListener('mouseleave', reset);
-      return { remove: () => { card.removeEventListener('mousemove', move); card.removeEventListener('mouseleave', reset); } };
-    }
 
-    /* ---------- background particles (vapor + particles) ---------- */
-    function initParticles() {
-      const canvas = document.getElementById('bg-canvas');
-      const ctx = canvas.getContext('2d');
-      let w, h, particles = [];
-      function resize() { w = canvas.width = canvas.clientWidth * window.devicePixelRatio; h = canvas.height = canvas.clientHeight * window.devicePixelRatio; }
-      window.addEventListener('resize', resize); resize();
-      const count = Math.min(90, Math.floor((w * h) / 120000));
-      for (let i = 0; i < count; i++) particles.push({
-        x: Math.random() * w, y: Math.random() * h,
-        r: Math.random() * 2 + 0.5,
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: (Math.random() - 0.5) * 0.25,
-        a: Math.random() * 0.6 + 0.2,
-      });
-      let mx = -1e6, my = -1e6;
-      window.addEventListener('mousemove', e => { mx = e.clientX * window.devicePixelRatio; my = e.clientY * window.devicePixelRatio; });
-      function step() {
+      var els = {
+        total: document.getElementById('stat-total'),
+        maxlevel: document.getElementById('stat-maxlevel'),
+        status: document.getElementById('stat-status'),
+        tbody: document.getElementById('ranking-tbody'),
+        controls: document.getElementById('ranking-controls'),
+        podiumCanvas: document.getElementById('podium-canvas'),
+        podiumLabels: document.getElementById('podium-labels'),
+        charGrid: document.getElementById('char-grid')
+      };
+
+      function el(tag, cls, html) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (html !== undefined) e.innerHTML = html;
+        return e;
+      }
+      function charImgSrc(id) { return IMG_BASE + '/' + id + '_rnormal.png'; }
+      function fmtNum(n) { return String(n); }
+      function pluralizar(n, s, p) { return (Number(n) === 1 ? s : p); }
+      function formatName(s) {
+        if (!s) return '—';
+        var key = String(s).toLowerCase();
+        if (NOMBRES[key]) return NOMBRES[key];
+        return key.split('_').map(function (p) { return p ? p.charAt(0).toUpperCase() + p.slice(1) : ''; }).join(' ');
+      }
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function getJSON(path) {
+        return fetch(path).then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        });
+      }
+      function setStatus(txt, live) {
+        els.status.textContent = txt;
+        els.status.className = 'value ' + (live ? 'live' : 'offline');
+      }
+      function renderStats() {
+        var sum = state.summary || {};
+        els.total.textContent = fmtNum(sum.total_players != null ? sum.total_players : '—');
+        els.maxlevel.textContent = fmtNum(sum.max_level != null ? sum.max_level : '—');
+      }
+      function renderRanking() {
+        var lb = state.leaderboard || [];
+        els.tbody.innerHTML = '';
+        if (!lb.length) {
+          els.tbody.innerHTML = '<tr><td colspan="6" class="empty-row">Sin datos por ahora</td></tr>';
+          return;
+        }
+        for (var i = 0; i < lb.length; i++) {
+          var e = lb[i];
+          var tr = el('tr');
+          var charBadge = e.character_id
+            ? '<span class="badge-char">' + escapeHtml(formatName(e.character_id)) + '</span>'
+            : '<span class="badge-char">—</span>';
+          tr.innerHTML =
+            '<td class="pos" data-label="#">#' + (e.position != null ? e.position : '') + '</td>' +
+            '<td data-label="Alias"><strong>' + escapeHtml(e.alias != null ? e.alias : '—') + '</strong></td>' +
+            '<td data-label="Nivel">' + fmtNum(e.level != null ? e.level : '—') + '</td>' +
+            '<td data-label="Reputación">' + fmtNum(e.reputation != null ? e.reputation : '—') + '</td>' +
+            '<td data-label="Día">' + fmtNum(e.day != null ? e.day : '—') + '</td>' +
+            '<td data-label="Personaje">' + charBadge + '</td>';
+          els.tbody.appendChild(tr);
+        }
+      }
+      function renderCharacters() {
+        els.charGrid.innerHTML = '';
+        var chars = state.characters || [];
+        if (!chars.length) {
+          els.charGrid.innerHTML = '<p class="empty-full">Sin datos de personajes todavía.</p>';
+          return;
+        }
+        for (var i = 0; i < chars.length; i++) {
+          (function (c, idx) {
+            var card = el('div', 'char-card' + (idx === 0 ? ' featured' : ''));
+            var src = charImgSrc(c.character_id);
+            var nombre = formatName(c.character_id || 'Personaje');
+            var initials = String(nombre || '').split(/\s+/).map(function (p) { return p.charAt(0); }).filter(Boolean).slice(0, 2).join('').toUpperCase() || '?';
+            var featured = idx === 0 ? '<div class="featured-tag">Más elegido</div>' : '';
+            card.innerHTML =
+              '<div class="thumb">' +
+                '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(nombre) + '">' +
+                '<div class="placeholder">' + escapeHtml(initials) + '</div>' +
+              '</div>' +
+              '<div class="info">' + featured +
+                '<div class="name">' + escapeHtml(nombre) + '</div>' +
+                '<div class="count">' + fmtNum(c.count || 0) + ' ' + pluralizar(c.count || 0, 'elección', 'elecciones') + ' · ' + (c.percentage || 0).toFixed(1) + '%</div>' +
+              '</div>';
+            var img = card.querySelector('img');
+            var ph = card.querySelector('.placeholder');
+            img.onerror = function () { img.style.display = 'none'; ph.style.display = 'flex'; };
+            els.charGrid.appendChild(card);
+          })(chars[i], i);
+        }
+      }
+      function drawPodium(top3) {
+        var canvas = els.podiumCanvas;
+        if (!canvas) return;
+        var ctx = canvas.getContext('2d');
+        var w = canvas.width, h = canvas.height;
         ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = 'rgba(46,36,24,0.16)';
-        for (const p of particles) {
-          p.x += p.vx; p.y += p.vy;
-          // gentle drift toward mouse (parallax)
-          const dx = mx - p.x, dy = my - p.y;
-          p.x += dx * 0.0008; p.y += dy * 0.0008;
-          if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
-          if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
-          ctx.globalAlpha = p.a;
+
+        var bg = ctx.createLinearGradient(0, 0, 0, h);
+        bg.addColorStop(0, '#0F172A');
+        bg.addColorStop(0.65, '#131C33');
+        bg.addColorStop(1, '#0B1120');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        var glow = ctx.createRadialGradient(w * 0.5, h * 0.25, 10, w * 0.5, h * 0.35, 220);
+        glow.addColorStop(0, 'rgba(245, 158, 11, 0.22)');
+        glow.addColorStop(1, 'rgba(245, 158, 11, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+        ctx.fillRect(0, h - 54, w, 54);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+        ctx.fillRect(0, h - 54, w, 2);
+
+        var slots = [
+          { place: 2, idx: 1, x: w * 0.22, bw: 162, bh: 112, c1: '#64748B', c2: '#334155', medal: '#E2E8F0' },
+          { place: 1, idx: 0, x: w * 0.5,  bw: 186, bh: 162, c1: '#F59E0B', c2: '#92400E', medal: '#FEF08A' },
+          { place: 3, idx: 2, x: w * 0.78, bw: 162, bh: 82,  c1: '#B45309', c2: '#78350F', medal: '#FDBA74' }
+        ];
+
+        for (var i = 0; i < slots.length; i++) {
+          var s = slots[i];
+          var x = s.x - s.bw / 2;
+          var y = h - 54 - s.bh;
+          var grad = ctx.createLinearGradient(x, y, x, y + s.bh);
+          grad.addColorStop(0, s.c1);
+          grad.addColorStop(1, s.c2);
+          ctx.fillStyle = grad;
+          ctx.fillRect(x, y, s.bw, s.bh);
+          ctx.fillStyle = 'rgba(255,255,255,0.22)';
+          ctx.fillRect(x, y, s.bw, 4);
+          ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x, y, s.bw, s.bh);
+
+          ctx.fillStyle = s.medal;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.arc(s.x, y + 40, 24, 0, Math.PI * 2);
           ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-        requestAnimationFrame(step);
-      }
-      step();
-    }
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '800 22px system-ui, -apple-system, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(s.place), s.x, y + 41);
 
-    /* ---------- three podium ---------- */
-    window.initPodium = function (top3) {
-      const canvas = els.podiumCanvas;
-      if (!canvas) return;
-      // cleanup
-      if (window._podiumRenderer) {
-        window._podiumRenderer.dispose();
-        window._podiumRenderer = null;
-        window._podiumTextures.forEach(t => t.dispose());
-        window._podiumTextures = [];
-      }
-      window._podiumTextures = [];
-
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight || 1, 0.1, 100);
-      camera.position.set(0, 6, 14);
-      camera.lookAt(0, 2, 0);
-      window._podiumCamera = camera;
-
-      const ambient = new THREE.AmbientLight(0xffffff, 0.6);
-      scene.add(ambient);
-      const dir = new THREE.DirectionalLight(0xfff0e0, 1.0);
-      dir.position.set(4, 10, 6);
-      dir.castShadow = true;
-      dir.shadow.bias = -0.0005;
-      scene.add(dir);
-
-      const woodMat = new THREE.MeshStandardMaterial({ color: 0x8B5A2B, roughness: 0.7 });
-      const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35 });
-
-      // piso cálido y más compacto con degradado suave
-      const floorCanvas = document.createElement('canvas');
-      floorCanvas.width = 256; floorCanvas.height = 256;
-      const fctx = floorCanvas.getContext('2d');
-      const grad = fctx.createLinearGradient(0, 0, 256, 256);
-      grad.addColorStop(0, '#7a5c3a');
-      grad.addColorStop(0.5, '#5c4a3a');
-      grad.addColorStop(1, '#4a3a2a');
-      fctx.fillStyle = grad;
-      fctx.fillRect(0, 0, 256, 256);
-      const floorTex = new THREE.CanvasTexture(floorCanvas);
-      window._podiumTextures.push(floorTex);
-      // piso con sombra suave
-      const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.9 }));
-      floor.rotation.x = -Math.PI / 2;
-      floor.receiveShadow = true;
-      scene.add(floor);
-
-      const heights = [4.4, 3.3, 2.5];
-      // orden visual: 1º centro (x=0), 2º izquierda (x=-2.7), 3º derecha (x=2.7)
-      const xs = [0, -2.7, 2.7];
-      const boxes = [];
-
-      top3.forEach((entry, i) => {
-        // base cube
-        const box = new THREE.Mesh(new THREE.BoxGeometry(2.2, heights[i], 2.2), woodMat);
-        box.position.set(xs[i], heights[i] / 2, 0);
-        box.castShadow = true; box.receiveShadow = true;
-        scene.add(box);
-        boxes.push(box);
-
-        // shadow under box
-        const shadow = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 0.05, 32), shadowMat);
-        shadow.position.set(xs[i], 0.04, 0);
-        shadow.rotation.x = Math.PI / 2;
-        scene.add(shadow);
-
-        // sprite card facing camera
-        const tex = loadPodiumTexture(entry.character_id);
-        const cardMat = new THREE.SpriteMaterial({ map: tex, transparent: true, alphaTest: 0.2, color: 0xffffff });
-        const card = new THREE.Sprite(cardMat);
-        card.position.set(xs[i], heights[i] + 0.95, 0.02);
-        card.scale.set(1.7, 1.7, 1);
-        scene.add(card);
-      });
-
-      let sway = 0;
-      function animate() {
-        requestAnimationFrame(animate);
-        sway += 0.005;
-        camera.position.x = Math.sin(sway) * 0.8;
-        camera.lookAt(0, 2, 0);
-        if (!reduced) {
-          const t = performance.now() * 0.001;
-          boxes.forEach((b, i) => {
-            b.position.y = (heights[i] / 2) + Math.sin(t + i) * 0.06;
-          });
-        }
-        renderer.render(scene, camera);
-      }
-      animate();
-      window._podiumRenderer = renderer;
-    };
-
-    function loadPodiumTexture(charId) {
-      const loader = new THREE.TextureLoader();
-      let tex;
-      if (charId) {
-        tex = loader.load(charImgSrc(charId));
-      } else {
-        // 1x1 colored fallback
-        const c = document.createElement('canvas'); c.width = 64; c.height = 64;
-        const cx = c.getContext('2d');
-        cx.fillStyle = '#C99A60'; cx.fillRect(0,0,64,64);
-        const t = new THREE.CanvasTexture(c);
-        window._podiumTextures.push(t);
-        return t;
-      }
-      tex.magFilter = THREE.NearestFilter;
-      tex.minFilter = THREE.NearestFilter;
-      window._podiumTextures.push(tex);
-      return tex;
-    }
-
-    /* ---------- ws ---------- */
-    function connectWS() {
-      const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const url = `${proto}//${location.host}/ws/ranking/`;
-      let ws;
-      try {
-        ws = new WebSocket(url);
-      } catch (err) {
-        console.warn('WS no se pudo crear', err);
-        schedulePoll();
-        return;
-      }
-      ws.onopen = () => {
-        state.ws = ws;
-        state.wsOk = true;
-        clearTimeout(state.pollTimer);
-        setStatus('En vivo (WS)', true);
-      };
-      ws.onmessage = (ev) => {
-        try {
-          const msg = JSON.parse(ev.data);
-          if (msg.type === 'summary') {
-            state.summary = {
-              total_players: msg.total_players,
-              max_level: msg.max_level,
-              max_day: msg.max_day,
-              top_character_id: msg.top_character_id,
-              top_character_count: msg.top_character_count,
-            };
-            renderStats();
-          } else if (msg.type === 'ranking_update') {
-            state.leaderboard = (msg.leaderboard || []).slice(0, 10);
-            state.characters = (msg.characters || []).slice(0, 5);
-            renderRanking();
-            renderPodium();
-            renderCharacters();
+          var entry = top3[s.idx];
+          var name = entry ? (entry.alias || '—') : '—';
+          var charName = entry && entry.character_id ? formatName(entry.character_id) : '';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 17px system-ui, -apple-system, sans-serif';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(name, s.x, y - 10);
+          if (charName) {
+            ctx.fillStyle = '#6EE7B7';
+            ctx.font = '600 14px system-ui, -apple-system, sans-serif';
+            ctx.fillText(charName, s.x, y - 30);
           }
-        } catch (err) {
-          console.warn('WS mensaje inválido', err);
         }
-      };
-      ws.onclose = () => {
-        state.ws = null;
-        state.wsOk = false;
-        setStatus('WS desconectado (reintento…)', false);
-        schedulePoll();
-      };
-      ws.onerror = () => {
-        state.wsOk = false;
-        setStatus('WS error (demo)', false);
-        ws.close();
-        schedulePoll();
-      };
-    }
-
-    let pollCount = 0;
-    function schedulePoll() {
-      clearTimeout(state.pollTimer);
-      state.pollTimer = setTimeout(() => {
-        pollCount++;
-        fetch(`${API}/leaderboard?board=${state.board}&period=${state.period}`)
-          .then(r => r.json())
-          .then(data => {
-            state.leaderboard = (Array.isArray(data) ? data : ((data && data.top) || [])).slice(0, 10);
-            renderRanking();
-            renderPodium();
-            setStatus('Actualizado (poll 15s)', false);
-          })
-          .catch(() => {})
-          .finally(() => schedulePoll());
-      }, 15000);
-    }
-
-    /* ---------- helpers ---------- */
-    function capitalize(s) {
-      if (!s) return s;
-      return s.charAt(0).toUpperCase() + s.slice(1);
-    }
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;" }[c]));
-    }
-    function escapeAttr(s) { return escapeHtml(s).replace(/'/g, '&#39;'); }
-
-    /* ---------- init ---------- */
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    gsap.registerPlugin(ScrollTrigger);
-    initParticles();
-
-    // header entrance (skip if reduced motion)
-    if (!reduced) {
-      gsap.from('header', { y: 30, opacity: 0, duration: 0.8, ease: 'power2.out' });
-      gsap.from('.stats > .stat', { y: 30, opacity: 0, duration: 0.6, stagger: 0.1, delay: 0.2, ease: 'power2.out' });
-    }
-
-    // controls wiring
-    els.controls.addEventListener('click', ev => {
-      const btn = ev.target.closest('button');
-      if (!btn) return;
-      const board = btn.dataset.board;
-      const period = btn.dataset.period;
-      if (board) {
-        state.board = board;
-        els.controls.querySelectorAll('[data-board]').forEach(b => b.classList.toggle('active', b === btn));
       }
-      if (period) {
-        state.period = period;
-        els.controls.querySelectorAll('[data-period]').forEach(b => b.classList.toggle('active', b === btn));
+      function renderPodium() {
+        var top3 = (state.leaderboard || []).slice(0, 3);
+        els.podiumLabels.innerHTML = '';
+        var order = [
+          { idx: 1, label: '2º lugar', cls: 'second' },
+          { idx: 0, label: '1º lugar', cls: 'first' },
+          { idx: 2, label: '3º lugar', cls: 'third' }
+        ];
+        for (var i = 0; i < order.length; i++) {
+          var o = order[i];
+          var entry = top3[o.idx];
+          var lab = el('div', 'podium-label ' + o.cls);
+          if (entry) {
+            lab.innerHTML = '<div class="rank">' + o.label + '</div>' +
+              '<div class="alias">' + escapeHtml(entry.alias || '—') + '</div>' +
+              '<div class="char">' + (entry.character_id ? escapeHtml(formatName(entry.character_id)) : '—') + '</div>';
+          } else {
+            lab.innerHTML = '<div class="rank">' + o.label + '</div><div class="alias">—</div><div class="char">Sin datos</div>';
+          }
+          els.podiumLabels.appendChild(lab);
+        }
+        drawPodium(top3);
       }
+      function renderAll() { renderStats(); renderRanking(); renderPodium(); renderCharacters(); }
+      function renderDemo() {
+        state.summary = { total_players: 0, max_level: 0 };
+        state.leaderboard = [];
+        state.characters = [];
+        renderAll();
+        setStatus('Reintentando…', false);
+      }
+      function loadData() {
+        Promise.all([
+          getJSON(API + '/summary'),
+          getJSON(API + '/leaderboard?board=' + encodeURIComponent(state.board) + '&period=' + encodeURIComponent(state.period)),
+          getJSON(API + '/characters')
+        ]).then(function (res) {
+          var summary = res[0], leaderboard = res[1], characters = res[2];
+          state.summary = summary;
+          state.leaderboard = (Array.isArray(leaderboard) ? leaderboard : ((leaderboard && leaderboard.top) || [])).slice(0, 10);
+          var entries = (characters && characters.entries) ? characters.entries : (Array.isArray(characters) ? characters : []);
+          state.characters = entries.slice().sort(function (a, b) { return (b.count || 0) - (a.count || 0); }).slice(0, 5);
+          setStatus('En vivo', true);
+          renderAll();
+        }).catch(function (err) {
+          console.warn('API no disponible', err);
+          renderDemo();
+        });
+      }
+      function connectWS() {
+        var proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+        var ws;
+        try { ws = new WebSocket(proto + '//' + location.host + '/ws/ranking/'); } catch (e) { schedulePoll(); return; }
+        ws.onopen = function () { state.ws = ws; clearTimeout(state.pollTimer); setStatus('En vivo', true); };
+        ws.onmessage = function (ev) {
+          try {
+            var msg = JSON.parse(ev.data);
+            if (msg.type === 'summary') {
+              state.summary = {
+                total_players: msg.total_players,
+                max_level: msg.max_level,
+                max_day: msg.max_day,
+                top_character_id: msg.top_character_id,
+                top_character_count: msg.top_character_count
+              };
+              renderStats();
+            } else if (msg.type === 'ranking_update') {
+              state.leaderboard = (msg.leaderboard || []).slice(0, 10);
+              state.characters = (msg.characters || []).slice(0, 5);
+              renderAll();
+              setStatus('En vivo', true);
+            }
+          } catch (e) { console.warn('WS mensaje inválido', e); }
+        };
+        ws.onclose = function () { state.ws = null; setStatus('Reconectando…', false); schedulePoll(); };
+        ws.onerror = function () { try { ws.close(); } catch (e) {} };
+      }
+      function schedulePoll() {
+        clearTimeout(state.pollTimer);
+        state.pollTimer = setTimeout(function () {
+          fetch(API + '/leaderboard?board=' + encodeURIComponent(state.board) + '&period=' + encodeURIComponent(state.period))
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+              state.leaderboard = (Array.isArray(data) ? data : ((data && data.top) || [])).slice(0, 10);
+              renderRanking(); renderPodium(); setStatus('Actualizado (15 s)', true);
+            })
+            .catch(function () {})
+            .finally(function () { schedulePoll(); });
+        }, 15000);
+      }
+      els.controls.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('button');
+        if (!btn) return;
+        var board = btn.getAttribute('data-board');
+        var period = btn.getAttribute('data-period');
+        if (board) {
+          state.board = board;
+          var boardBtns = els.controls.querySelectorAll('[data-board]');
+          for (var i = 0; i < boardBtns.length; i++) boardBtns[i].classList.toggle('active', boardBtns[i] === btn);
+        }
+        if (period) {
+          state.period = period;
+          var periodBtns = els.controls.querySelectorAll('[data-period]');
+          for (var j = 0; j < periodBtns.length; j++) periodBtns[j].classList.toggle('active', periodBtns[j] === btn);
+        }
+        loadData();
+      });
+      window.addEventListener('resize', function () { renderPodium(); });
       loadData();
-    });
-
-    loadData();
-    connectWS();
-
-    // window resize for podium
-    window.addEventListener('resize', () => {
-      const renderer = window._podiumRenderer;
-      const camera = window._podiumCamera;
-      if (!renderer || !camera) return;
-      const canvas = els.podiumCanvas;
-      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
-      camera.aspect = canvas.clientWidth / canvas.clientHeight || 1;
-      camera.updateProjectionMatrix();
-    });
-
+      connectWS();
+    })();
   </script>
 </body>
 </html>

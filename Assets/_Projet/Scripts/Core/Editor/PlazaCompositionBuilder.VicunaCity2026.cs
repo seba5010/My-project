@@ -133,7 +133,8 @@ namespace VillaDelChef.EditorTools
                 { "VIC-042", "Assets/_Projet/Art/Exterior/Facades/facade_colegio_recreo_vicuna.png" },
                 { "VIC-043", "Assets/_Projet/Art/Exterior/Facades/facade_tienda_cachivache_vicuna.png" },
                 { "VIC-044", "Assets/_Projet/Art/Exterior/Facades/facade_escuela_trabalenguas_vicuna.png" },
-                { "VIC-045", "Assets/_Projet/Art/Exterior/Facades/facade_carniceria_huachalomo_vicuna.png" }
+                { "VIC-045", "Assets/_Projet/Art/Exterior/Facades/facade_carniceria_huachalomo_vicuna.png" },
+                { "EXT-01", "Assets/_Projet/Art/Exterior/Facades/facade_hospital_vicuna.png" }
             };
 
         public static bool HasDedicatedPoiFacade(string poiId)
@@ -455,6 +456,7 @@ namespace VillaDelChef.EditorTools
 
             // 7. Reservar primero los hitos y completar el perímetro libre.
             plan.Populate(chunksRoot, chunkMap, culler);
+            InstalarHospital(scene);
 
             // 8. Un solo cartel por esquina y separacion minima de 1.5 casillas entre muebles urbanos (sin mover Torre Bauer)
             DeduplicateAndSeparateStreetFurniture(scene, cityRoot.transform, sidewalkCells, roadCells);
@@ -1733,7 +1735,7 @@ namespace VillaDelChef.EditorTools
             HashSet<Vector3Int> roadCells,
             Dictionary<Vector3Int, int> roadOrientMask)
         {
-            string crosswalkPath = "Assets/_Projet/Art/Environment/Tiles/road_crosswalk_vicuna.png";
+            string crosswalkPath = "Assets/_Projet/Art/Environment/Tiles/road_crosswalk_ancho_vicuna.png"; // 5 casillas de calle por 2 de fondo
             string signPath = "Assets/_Projet/Art/Environment/Decorations/street_sign_vicuna.png";
             var crosswalkPositions = new List<Vector2>(64);
 
@@ -1753,7 +1755,7 @@ namespace VillaDelChef.EditorTools
                     SpriteRenderer sr = cw.GetComponent<SpriteRenderer>();
                     Vector2 native = (sr != null && sr.sprite != null) ? (Vector2)sr.sprite.bounds.size : new Vector2(2f, 2f);
                     float sx = Mathf.Max(0.1f, roadWidthTiles / Mathf.Max(0.1f, native.x));
-                    float sy = Mathf.Max(0.1f, 1.0f / Mathf.Max(0.1f, native.y));
+                    float sy = Mathf.Max(0.1f, 2.0f / Mathf.Max(0.1f, native.y));
                     cw.transform.localScale = new Vector3(sx, sy, 1f);
                 }
             }
@@ -1806,19 +1808,19 @@ namespace VillaDelChef.EditorTools
 
                     // Bocacalle Oeste (calle horizontal, rotZ = 90)
                     if (roadCells.Contains(new Vector3Int(minX - 1, midY, 0)) && !InPlazaCell(minX - 1, midY))
-                        PlaceCrosswalk($"PasoCebra_Cruce{interIdx}_Oeste", new Vector2(minX - 0.5f, cy), 90f, h);
+                        PlaceCrosswalk($"PasoCebra_Cruce{interIdx}_Oeste", new Vector2(minX - 1f, cy), 90f, h);
 
                     // Bocacalle Este (calle horizontal, rotZ = 90)
                     if (roadCells.Contains(new Vector3Int(maxX + 1, midY, 0)) && !InPlazaCell(maxX + 1, midY))
-                        PlaceCrosswalk($"PasoCebra_Cruce{interIdx}_Este", new Vector2(maxX + 1.5f, cy), 90f, h);
+                        PlaceCrosswalk($"PasoCebra_Cruce{interIdx}_Este", new Vector2(maxX + 2f, cy), 90f, h);
 
                     // Bocacalle Sur (calle vertical, rotZ = 0)
                     if (roadCells.Contains(new Vector3Int(midX, minY - 1, 0)) && !InPlazaCell(midX, minY - 1))
-                        PlaceCrosswalk($"PasoCebra_Cruce{interIdx}_Sur", new Vector2(cx, minY - 0.5f), 0f, w);
+                        PlaceCrosswalk($"PasoCebra_Cruce{interIdx}_Sur", new Vector2(cx, minY - 1f), 0f, w);
 
                     // Bocacalle Norte (calle vertical, rotZ = 0)
                     if (roadCells.Contains(new Vector3Int(midX, maxY + 1, 0)) && !InPlazaCell(midX, maxY + 1))
-                        PlaceCrosswalk($"PasoCebra_Cruce{interIdx}_Norte", new Vector2(cx, maxY + 1.5f), 0f, w);
+                        PlaceCrosswalk($"PasoCebra_Cruce{interIdx}_Norte", new Vector2(cx, maxY + 2f), 0f, w);
                 }
             }
 
@@ -2177,23 +2179,23 @@ namespace VillaDelChef.EditorTools
             }
             Transform elevation = facade.transform.Find("FrenteRestaurante");
             if (elevation == null) elevation = CreateGroup(facade.transform, "FrenteRestaurante");
-            elevation.localPosition = Vector3.down * 3f;
+            elevation.localPosition = new Vector3(0f, -0.75f, 0f); // misma línea que los vecinos
             stage.targetRenderer = elevation.GetComponent<SpriteRenderer>();
             if (stage.targetRenderer == null) stage.targetRenderer = elevation.gameObject.AddComponent<SpriteRenderer>();
             stage.targetRenderer.sortingOrder = 5;
             stage.RefreshVisualForCount(0);
-            AddSolidBox(facade, City2026RestaurantFrontageTiles, 7f, new Vector2(0f, 2.5f));
+            AddSolidBox(facade, 5f, 4.75f, new Vector2(0f, 1.625f));
 
-            // Puerta de ingreso al restaurante mirando hacia la vereda comercial y el paso de cebra (Y = -5.6)
+            // Puerta de ingreso delante de la puerta dibujada (lado sur, igual que los locales vecinos)
             Transform doorT = facade.transform.Find("RestaurantDoor");
             GameObject doorGo = doorT != null ? doorT.gameObject : new GameObject("RestaurantDoor");
             doorGo.transform.SetParent(facade.transform, false);
-            doorGo.transform.localPosition = new Vector3(0f, 5.4f, 0f);
+            doorGo.transform.localPosition = new Vector3(0f, -1.2f, 0f);
             BoxCollider2D doorCol = doorGo.GetComponent<BoxCollider2D>();
             if (doorCol == null)
                 doorCol = doorGo.AddComponent<BoxCollider2D>();
             doorCol.isTrigger = true;
-            doorCol.size = new Vector2(2.6f, 1.6f);
+            doorCol.size = new Vector2(1.3f, 0.9f);
             doorCol.offset = Vector2.zero;
             if (doorGo.GetComponent<RestaurantDoorTrigger>() == null)
                 doorGo.AddComponent<RestaurantDoorTrigger>();
@@ -2335,9 +2337,9 @@ namespace VillaDelChef.EditorTools
             CreatePlazaV3Sprite(commercialGroup, "VeredaComercial_Banca_Este",
                 "Assets/_Projet/Resources/Decorations/decor_banca_vicuna.png", 61.5f, -4.6f, 6);
             CreatePlazaV3Sprite(commercialGroup, "VeredaComercial_Farol_Oeste",
-                "Assets/_Projet/Resources/Decorations/street_lamp_vicuna.png", 43.2f, -4.6f, 10);
+                "Assets/_Projet/Resources/Decorations/street_lamp_vicuna.png", 43.2f, -2.85f, 10);
             CreatePlazaV3Sprite(commercialGroup, "VeredaComercial_Farol_Este",
-                "Assets/_Projet/Resources/Decorations/street_lamp_vicuna.png", 66.5f, -4.6f, 10);
+                "Assets/_Projet/Resources/Decorations/street_lamp_vicuna.png", 66.5f, -2.85f, 10);
 
             // R21: Elena (68.5) y Marina (81.5) tienen caja 4x5 en lotes de 5 casillas -> cerrar huecos en X=70 y X=83
             CreateChacabucoGapPlanter(commercialGroup, "Chacabuco_Jardinera_70", 70.5f);
@@ -2495,7 +2497,9 @@ namespace VillaDelChef.EditorTools
                 { "VIC-041", ("colegio_aplicados", "Colegio Los Aplicados", 4.0f, 1.5f) },
                 { "VIC-042", ("colegio_recreo", "Colegio El Recreo", 3.7f, 1.5f) },
                 { "VIC-043", ("tienda_cachivache", "Tienda El Cachivache", 0.44f, 1.5f) },
-                { "EXT-CASINO", ("casino_peso_perdido", "Casino El Peso Perdido", 0f, 2.0f) }
+                { "VIC-044", ("escuela_trabalenguas", "Escuela de Lenguaje El Trabalenguas", 0f, 1.5f) },
+                { "EXT-CASINO", ("casino_peso_perdido", "Casino El Peso Perdido", 0f, 2.0f) },
+                { "EXT-POOL", ("pool_taco", "Pool El Taco Chueco", 0.6f, 2.0f) }
             };
 
         public static IReadOnlyDictionary<string, (string interiorId, string displayName, float doorLocalX, float doorWidth)> GetPoiInteriorDoorSpecsForTests()
@@ -2579,6 +2583,29 @@ namespace VillaDelChef.EditorTools
             door.shopName = spec.displayName;
             door.npcID = string.Empty;
             door.returnOffset = AjustarRetornoLibre(host, returnOffset, new Vector2(facing.x, facing.y));
+
+            // Si el local da a la calle por el costado o por atras, la puerta dibujada en la fachada tambien sirve.
+            Transform frente = host.transform.Find("Puerta_Frente");
+            if (facing == Vector3Int.down)
+            {
+                if (frente != null) UnityEngine.Object.DestroyImmediate(frente.gameObject);
+                return;
+            }
+            GameObject frenteGo = frente != null ? frente.gameObject : new GameObject("Puerta_Frente");
+            frenteGo.transform.SetParent(host.transform, false);
+            float pisoY = colliderOffset.y - buildingHeight * 0.5f;
+            frenteGo.transform.localPosition = new Vector3(colliderOffset.x + spec.doorLocalX, pisoY, 0f);
+            frenteGo.transform.localRotation = Quaternion.identity;
+            frenteGo.transform.localScale = Vector3.one;
+            BoxCollider2D toqueFrente = frenteGo.GetComponent<BoxCollider2D>();
+            if (toqueFrente == null) toqueFrente = frenteGo.AddComponent<BoxCollider2D>();
+            toqueFrente.isTrigger = true;
+            toqueFrente.size = new Vector2(spec.doorWidth, 1.2f);
+            toqueFrente.offset = new Vector2(0f, -0.35f);
+            ShopDoorFrente puertaFrente = frenteGo.GetComponent<ShopDoorFrente>();
+            if (puertaFrente == null) puertaFrente = frenteGo.AddComponent<ShopDoorFrente>();
+            puertaFrente.principal = door;
+            puertaFrente.returnOffset = AjustarRetornoLibre(host, new Vector3(colliderOffset.x + spec.doorLocalX, pisoY - 1.5f, 0f), Vector2.down);
         }
 
         private static Vector3 AjustarRetornoLibre(GameObject host, Vector3 returnOffset, Vector2 dir)
@@ -3007,6 +3034,7 @@ namespace VillaDelChef.EditorTools
                 taken.UnionWith(trails);
                 taken.UnionWith(water);
                 Reserve(new RectInt(26, 2, 61, 51));
+                Reserve(PredioHospital);
                 Reserve(new RectInt(12, 46, 7, 6)); // entorno protegido de la Torre Bauer (costado oeste San Martín, al sur de Gabriela Mistral)
                 // Cuadra de Chacabuco (base Y = -12): Unimarc, Farmacia, Casa Cultura, Restaurante, Museo Entomologico, Elena, Banco Patito, Marina, Pasaje Este
                 Reserve(new RectInt(26, -12, 11, 7)); // Supermercado Unimarc (26..37)
@@ -3102,18 +3130,44 @@ namespace VillaDelChef.EditorTools
 
             public RectInt Locate(TramaPoi poi, Vector2 seed, Sprite sprite, out Vector3Int facing)
             {
+                if (poi.id == "EXT-01") { facing = Vector3Int.down; return new RectInt(72, 180, 14, 7); }
                 int w = Mathf.CeilToInt(sprite.rect.width / sprite.pixelsPerUnit);
                 int h = Mathf.CeilToInt(sprite.rect.height / sprite.pixelsPerUnit);
                 // La leyenda OSM incluye la dirección en el nombre. En las esquinas
                 // preferir la vía vertical, salvo la referencia al bar de Freire.
                 string address = string.IsNullOrEmpty(poi.address) ? poi.name ?? "" : poi.address;
                 float? vertical = null, horizontal = null;
+                int verticalIdx = int.MaxValue;
+                int horizontalIdx = int.MaxValue;
                 if (poi.id != "VIC-038")
+                {
                     foreach (var axis in CityVerticalAxes)
-                        if (address.Contains(axis.Key)) { vertical = axis.Value; break; }
-                if (!vertical.HasValue && poi.id != "VIC-034")
+                    {
+                        int idx = address.IndexOf(axis.Key, StringComparison.Ordinal);
+                        if (idx >= 0 && idx < verticalIdx)
+                        {
+                            verticalIdx = idx;
+                            vertical = axis.Value;
+                        }
+                    }
+                }
+                if (poi.id != "VIC-034")
+                {
                     foreach (var axis in CityHorizontalAxes)
-                        if (address.Contains(axis.Key)) { horizontal = axis.Value; break; }
+                    {
+                        int idx = address.IndexOf(axis.Key, StringComparison.Ordinal);
+                        if (idx >= 0 && idx < horizontalIdx)
+                        {
+                            horizontalIdx = idx;
+                            horizontal = axis.Value;
+                        }
+                    }
+                }
+                if (vertical.HasValue && horizontal.HasValue)
+                {
+                    if (horizontalIdx < verticalIdx) vertical = null;
+                    else horizontal = null;
+                }
                 float best = float.PositiveInfinity;
                 RectInt chosen = default;
                 facing = default;

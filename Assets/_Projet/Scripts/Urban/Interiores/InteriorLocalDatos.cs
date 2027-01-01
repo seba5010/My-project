@@ -109,6 +109,7 @@ namespace VillaDelChef.URBAN.Interiores
             }
 
             if (datos == null || string.IsNullOrWhiteSpace(datos.fondo)) return false;
+            if (datos.id == "gimnasio") return VillaDelChef.UI.Multiplayer.GimnasioUI.Disponible;
             return Resources.Load<Sprite>(datos.fondo.Trim()) != null;
         }
 
@@ -143,6 +144,7 @@ namespace VillaDelChef.URBAN.Interiores
             try
             {
                 datos = JsonUtility.FromJson<InteriorLocalDatos>(json);
+                if (datos?.id == "gimnasio") datos.nombre = VillaDelChef.Network.Modes.EscenarioPelea.NombreGimnasio;
             }
             catch (Exception ex)
             {

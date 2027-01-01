@@ -132,8 +132,9 @@ namespace VillaDelChef.UI.Casino
             fondo.raycastTarget = true; // bloquea clics hacia el mundo
 
             // Barra superior
-            var barra = CasinoUICommon.CrearPanel("BarraSuperior", _safeRoot, "UI/Panels/ui_wood_panel_9slice",
-                UIDesignTheme.ColorWoodDark, new Vector2(0f, 468f), new Vector2(1480f, 88f));
+            var barra = CasinoUICommon.CrearMarco("BarraSuperior", _safeRoot, "UI/Casino/barra_superior_9slice",
+                "UI/Panels/ui_wood_panel_9slice", UIDesignTheme.ColorWoodDark, new Vector2(0f, 468f), new Vector2(1480f, 88f));
+            if (!CasinoUICommon.Usa(barra, "UI/Casino/barra_superior_9slice")) barra.pixelsPerUnitMultiplier = 5f;
             _txtPlata = Junta3UI.Texto("Plata", barra.rectTransform, "", 28, UIDesignTheme.ColorTextLight, new Vector2(-460f, 0f), new Vector2(400f, 56f));
             _txtHoy = Junta3UI.Texto("Hoy", barra.rectTransform, "", 26, UIDesignTheme.ColorTextLight, new Vector2(0f, 0f), new Vector2(440f, 56f));
             _txtLimite = Junta3UI.Texto("Limite", barra.rectTransform, "", 24, new Color(1f, 0.88f, 0.62f), new Vector2(450f, 0f), new Vector2(440f, 56f));
@@ -162,8 +163,9 @@ namespace VillaDelChef.UI.Casino
             // Visor de rodillos
             float anchoVisor = TragamonedasLogica.Rodillos * CeldaAncho + (TragamonedasLogica.Rodillos - 1) * EspacioRodillo + 28f;
             float altoVisor = TragamonedasLogica.Filas * CeldaAlto + 24f;
-            var visor = CasinoUICommon.CrearPanel("VisorRodillos", _maquinaRoot, "UI/Panels/ui_parchment_9slice",
-                UIDesignTheme.ColorParchment, new Vector2(0f, 45f), new Vector2(anchoVisor, altoVisor));
+            // Marco delgado: la máquina ya trae su propio marco y los rodillos llegan casi al borde.
+            var visor = CasinoUICommon.CrearMarco("VisorRodillos", _maquinaRoot, "UI/Casino/caja_papel_9slice",
+                "UI/Panels/ui_parchment_9slice", UIDesignTheme.ColorParchment, new Vector2(0f, 45f), new Vector2(anchoVisor, altoVisor));
 
             // 3 columnas con RectMask2D
             _iconosTira = new Image[TragamonedasLogica.Rodillos, IconosPorTira];
@@ -243,11 +245,11 @@ namespace VillaDelChef.UI.Casino
             _txtContadorPremio.gameObject.SetActive(false);
 
             // Controles inferiores
-            _btnMenos = Junta3UI.Boton("BtnMenos", _maquinaRoot, "-", "secondary", new Vector2(-280f, -285f), new Vector2(86f, 70f), () => CambiarApuesta(-1));
-            _txtApuesta = Junta3UI.Texto("TxtApuesta", _maquinaRoot, "", 28, Color.white, new Vector2(-150f, -285f), new Vector2(160f, 64f));
-            _btnMas = Junta3UI.Boton("BtnMas", _maquinaRoot, "+", "secondary", new Vector2(-20f, -285f), new Vector2(86f, 70f), () => CambiarApuesta(1));
-            _btnGirar = Junta3UI.Boton("BtnGirar", _maquinaRoot, "GIRAR", "success", new Vector2(150f, -285f), new Vector2(210f, 76f), AlTocarGirar);
-            _btnPremios = Junta3UI.Boton("BtnPremios", _maquinaRoot, "PREMIOS", "primary", new Vector2(345f, -285f), new Vector2(155f, 70f), AbrirPremios);
+            _btnMenos = Junta3UI.Boton("BtnMenos", _maquinaRoot, "-", "secondary", new Vector2(-305f, -285f), new Vector2(86f, 70f), () => CambiarApuesta(-1));
+            _txtApuesta = Junta3UI.Texto("TxtApuesta", _maquinaRoot, "", 28, Color.white, new Vector2(-198f, -285f), new Vector2(130f, 64f));
+            _btnMas = Junta3UI.Boton("BtnMas", _maquinaRoot, "+", "secondary", new Vector2(-91f, -285f), new Vector2(86f, 70f), () => CambiarApuesta(1));
+            _btnGirar = Junta3UI.Boton("BtnGirar", _maquinaRoot, "GIRAR", "success", new Vector2(65f, -285f), new Vector2(200f, 76f), AlTocarGirar);
+            _btnPremios = Junta3UI.Boton("BtnPremios", _maquinaRoot, "PREMIOS", "primary", new Vector2(262f, -285f), new Vector2(170f, 70f), AbrirPremios);
 
             ConfigurarNavegacionMando();
 
@@ -417,7 +419,7 @@ namespace VillaDelChef.UI.Casino
                 _txtHoy.color = neto >= 0 ? new Color(0.55f, 0.95f, 0.55f) : new Color(1f, 0.55f, 0.50f);
             }
             if (_txtLimite != null)
-                _txtLimite.text = $"Límite diario: {ChileanCurrency.Format(margen)} / {ChileanCurrency.Format(CasinoLimites.MaxPerdidaNetaDiaria)}";
+                _txtLimite.text = $"Te queda para hoy: {ChileanCurrency.Format(margen)}";
         }
 
         public void AlTocarGirar()
@@ -678,7 +680,7 @@ namespace VillaDelChef.UI.Casino
 
             for (int i = 0; i < cantidad; i++)
             {
-                if (monedas[i] != null) Destroy(monedas[i].gameObject);
+                if (monedas[i] != null) CasinoUICommon.Quitar(monedas[i].gameObject);
             }
         }
 
@@ -756,7 +758,7 @@ namespace VillaDelChef.UI.Casino
                 yield return null;
 
             yield return new WaitForSecondsRealtime(1.8f);
-            if (_panelBono != null) Destroy(_panelBono);
+            if (_panelBono != null) CasinoUICommon.Quitar(_panelBono);
             _panelBono = null;
             _enBono = false;
         }
@@ -784,7 +786,7 @@ namespace VillaDelChef.UI.Casino
                 t += Time.unscaledDeltaTime;
                 yield return null;
             }
-            if (_panelGranPremio != null) Destroy(_panelGranPremio);
+            if (_panelGranPremio != null) CasinoUICommon.Quitar(_panelGranPremio);
             _panelGranPremio = null;
         }
 
@@ -805,8 +807,8 @@ namespace VillaDelChef.UI.Casino
             bg.raycastTarget = true;
             Junta3UI.Estirar(bg.rectTransform);
 
-            var caja = CasinoUICommon.CrearPanel("CajaPremios", _panelPremios.transform, "UI/Panels/ui_parchment_9slice",
-                UIDesignTheme.ColorParchment, Vector2.zero, new Vector2(1060f, 760f));
+            var caja = CasinoUICommon.CrearPanelCremaCasino("CajaPremios", _panelPremios.transform,
+                new Vector2(1060f, 820f), new Vector2(1060f, 760f));
             Junta3UI.Texto("TituloPremios", caja.rectTransform, "TABLA DE PREMIOS Y PROBABILIDADES", 34, UIDesignTheme.ColorTextDark, new Vector2(0f, 325f), new Vector2(960f, 54f));
 
             for (int i = 0; i < TragamonedasLogica.Simbolos.Length; i++)
@@ -881,8 +883,8 @@ namespace VillaDelChef.UI.Casino
             CobrarTodo();
             CasinoUICommon.MostrarResumenAlCerrarSiJugo();
 
-            if (_canvas != null) Destroy(_canvas.gameObject);
-            else Destroy(gameObject);
+            if (_canvas != null) CasinoUICommon.Quitar(_canvas.gameObject);
+            else CasinoUICommon.Quitar(gameObject);
         }
 
         private void OnApplicationPause(bool paused)

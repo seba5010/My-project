@@ -325,5 +325,18 @@
       "accion": "decir",
       "dice": "Los cerros se ponen rosados al atardecer."
     }
+  ],
+  "pasos": [
+    {
+      "id": "ascensor",
+      "x": 86,
+      "y": 270,
+      "radio": 24,
+      "destino": "hotel_viento_p2",
+      "destinoPaso": "ascensor",
+      "texto": "Bajar a las piezas",
+      "llegadaX": 86,
+      "llegadaY": 246
+    }
   ]
 }

@@ -1,0 +1,348 @@
+{
+ "puertas": [
+  {
+   "id": "EXT-CASINO",
+   "interior": "casino_peso_perdido",
+   "puertaX": 94.0,
+   "puertaY": 7.5,
+   "frenteX": 92.5,
+   "frenteY": 7.5
+  },
+  {
+   "id": "EXT-POOL",
+   "interior": "pool_taco",
+   "puertaX": 13.6,
+   "puertaY": 102.0,
+   "frenteX": 13.6,
+   "frenteY": 100.5
+  },
+  {
+   "id": "VIC-002",
+   "interior": "municipalidad",
+   "puertaX": 18.0,
+   "puertaY": 41.9,
+   "frenteX": 19.5,
+   "frenteY": 41.9
+  },
+  {
+   "id": "VIC-003",
+   "interior": "iglesia",
+   "puertaX": 31.0,
+   "puertaY": 60.0,
+   "frenteX": 31.0,
+   "frenteY": 58.5
+  },
+  {
+   "id": "VIC-004",
+   "interior": "museo_sacro",
+   "puertaX": 36.38,
+   "puertaY": 60.0,
+   "frenteX": 36.38,
+   "frenteY": 58.5
+  },
+  {
+   "id": "VIC-005",
+   "interior": "pueblito_artesanos",
+   "puertaX": 49.0,
+   "puertaY": 60.0,
+   "frenteX": 49.0,
+   "frenteY": 58.5
+  },
+  {
+   "id": "VIC-006",
+   "interior": "casa_cultura",
+   "puertaX": 50.67,
+   "puertaY": -12.0,
+   "frenteX": 50.67,
+   "frenteY": -13.5
+  },
+  {
+   "id": "VIC-007",
+   "interior": "teatro_municipal",
+   "puertaX": 18.0,
+   "puertaY": 29.5,
+   "frenteX": 19.5,
+   "frenteY": 29.5
+  },
+  {
+   "id": "VIC-009",
+   "interior": "museo_insectos",
+   "puertaX": 61.06,
+   "puertaY": -12.0,
+   "frenteX": 61.06,
+   "frenteY": -13.5
+  },
+  {
+   "id": "VIC-010",
+   "interior": "heladeria_escarcha",
+   "puertaX": 75.0,
+   "puertaY": 60.0,
+   "frenteX": 75.0,
+   "frenteY": 58.5
+  },
+  {
+   "id": "VIC-011",
+   "interior": "olla_pela",
+   "puertaX": 98.0,
+   "puertaY": 60.0,
+   "frenteX": 98.0,
+   "frenteY": 58.5
+  },
+  {
+   "id": "VIC-012",
+   "interior": "cafe_once",
+   "puertaX": 64.0,
+   "puertaY": 60.0,
+   "frenteX": 64.0,
+   "frenteY": 58.5
+  },
+  {
+   "id": "VIC-013",
+   "interior": "club_compadres",
+   "puertaX": 106.0,
+   "puertaY": 60.0,
+   "frenteX": 106.0,
+   "frenteY": 58.5
+  },
+  {
+   "id": "VIC-014",
+   "interior": "panaderia_porfiada",
+   "puertaX": 116.07,
+   "puertaY": 60.0,
+   "frenteX": 116.07,
+   "frenteY": 58.5
+  },
+  {
+   "id": "VIC-015",
+   "interior": "fuente_chuchoca",
+   "puertaX": 137.5,
+   "puertaY": 60.0,
+   "frenteX": 137.5,
+   "frenteY": 58.5
+  },
+  {
+   "id": "VIC-016",
+   "interior": "chancha_dorada",
+   "puertaX": 144.19,
+   "puertaY": 60.0,
+   "frenteX": 144.19,
+   "frenteY": 58.5
+  },
+  {
+   "id": "VIC-017",
+   "interior": "tacita_greda",
+   "puertaX": 154.4,
+   "puertaY": 60.0,
+   "frenteX": 154.4,
+   "frenteY": 58.5
+  },
+  {
+   "id": "VIC-018",
+   "interior": "farmacia_alivio",
+   "puertaX": 143.5,
+   "puertaY": 51.0,
+   "frenteX": 143.5,
+   "frenteY": 52.5
+  },
+  {
+   "id": "VIC-019",
+   "interior": "farmacia_cataplasma",
+   "puertaX": 40.67,
+   "puertaY": -12.0,
+   "frenteX": 40.67,
+   "frenteY": -13.5
+  },
+  {
+   "id": "VIC-020",
+   "interior": "supermercado_cojo",
+   "puertaX": 31.5,
+   "puertaY": -12.0,
+   "frenteX": 31.5,
+   "frenteY": -13.5
+  },
+  {
+   "id": "VIC-021",
+   "interior": "banco_patito",
+   "puertaX": 74.88,
+   "puertaY": -12.0,
+   "frenteX": 74.88,
+   "frenteY": -13.5
+  },
+  {
+   "id": "VIC-022",
+   "interior": "zapateria_callo",
+   "puertaX": 94.0,
+   "puertaY": -27.0,
+   "frenteX": 92.5,
+   "frenteY": -27.0
+  },
+  {
+   "id": "VIC-023",
+   "interior": "bodega_yapa",
+   "puertaX": 86.0,
+   "puertaY": 105.0,
+   "frenteX": 87.5,
+   "frenteY": 105.0
+  },
+  {
+   "id": "VIC-024",
+   "interior": "hotel_viento",
+   "puertaX": 18.0,
+   "puertaY": 89.5,
+   "frenteX": 19.5,
+   "frenteY": 89.5
+  },
+  {
+   "id": "VIC-025",
+   "interior": "hotel_siesta",
+   "puertaX": 152.5,
+   "puertaY": 51.0,
+   "frenteX": 152.5,
+   "frenteY": 52.5
+  },
+  {
+   "id": "VIC-026",
+   "interior": "casona_damasco",
+   "puertaX": 189.5,
+   "puertaY": 60.0,
+   "frenteX": 189.5,
+   "frenteY": 58.5
+  },
+  {
+   "id": "VIC-027",
+   "interior": "hostal_cachurero",
+   "puertaX": 181.35,
+   "puertaY": 60.0,
+   "frenteX": 181.35,
+   "frenteY": 58.5
+  },
+  {
+   "id": "VIC-028",
+   "interior": "cuchara_palo",
+   "puertaX": 206.44,
+   "puertaY": 60.0,
+   "frenteX": 206.44,
+   "frenteY": 58.5
+  },
+  {
+   "id": "VIC-029",
+   "interior": "hostal_sabana",
+   "puertaX": 205.91,
+   "puertaY": 51.0,
+   "frenteX": 205.91,
+   "frenteY": 52.5
+  },
+  {
+   "id": "VIC-030",
+   "interior": "correo_pueblo",
+   "puertaX": 4.7,
+   "puertaY": 51.0,
+   "frenteX": 4.7,
+   "frenteY": 52.5
+  },
+  {
+   "id": "VIC-031",
+   "interior": "bomberos",
+   "puertaX": 18.0,
+   "puertaY": -14.0,
+   "frenteX": 19.5,
+   "frenteY": -14.0
+  },
+  {
+   "id": "VIC-033",
+   "interior": "registro_civil",
+   "puertaX": 18.0,
+   "puertaY": 62.45,
+   "frenteX": 19.5,
+   "frenteY": 62.45
+  },
+  {
+   "id": "VIC-035",
+   "interior": "optica_charqui",
+   "puertaX": 119.03,
+   "puertaY": 51.0,
+   "frenteX": 119.03,
+   "frenteY": 52.5
+  },
+  {
+   "id": "VIC-036",
+   "interior": "reloj_atrasado",
+   "puertaX": 5.5,
+   "puertaY": 60.0,
+   "frenteX": 5.5,
+   "frenteY": 58.5
+  },
+  {
+   "id": "VIC-037",
+   "interior": "hostal_cieloraso",
+   "puertaX": -58.0,
+   "puertaY": 73.5,
+   "frenteX": -59.5,
+   "frenteY": 73.5
+  },
+  {
+   "id": "VIC-038",
+   "interior": "bar_guatero",
+   "puertaX": -49.5,
+   "puertaY": 60.0,
+   "frenteX": -49.5,
+   "frenteY": 58.5
+  },
+  {
+   "id": "VIC-039",
+   "interior": "hostal_nana",
+   "puertaX": 165.0,
+   "puertaY": 112.5,
+   "frenteX": 166.5,
+   "frenteY": 112.5
+  },
+  {
+   "id": "VIC-040",
+   "interior": "liceo_despertar",
+   "puertaX": 180.5,
+   "puertaY": 51.0,
+   "frenteX": 180.5,
+   "frenteY": 52.5
+  },
+  {
+   "id": "VIC-041",
+   "interior": "colegio_aplicados",
+   "puertaX": 203.0,
+   "puertaY": 100.0,
+   "frenteX": 201.5,
+   "frenteY": 100.0
+  },
+  {
+   "id": "VIC-042",
+   "interior": "colegio_recreo",
+   "puertaX": 194.0,
+   "puertaY": 163.2,
+   "frenteX": 195.5,
+   "frenteY": 163.2
+  },
+  {
+   "id": "VIC-043",
+   "interior": "tienda_cachivache",
+   "puertaX": 18.0,
+   "puertaY": 133.44,
+   "frenteX": 19.5,
+   "frenteY": 133.44
+  },
+  {
+   "id": "VIC-044",
+   "interior": "escuela_trabalenguas",
+   "puertaX": 203.0,
+   "puertaY": 156.5,
+   "frenteX": 201.5,
+   "frenteY": 156.5
+  },
+  {
+   "id": "VIC-045",
+   "interior": "carniceria_huachalomo",
+   "puertaX": -67.0,
+   "puertaY": 151.1,
+   "frenteX": -65.5,
+   "frenteY": 151.1
+  }
+ ]
+}

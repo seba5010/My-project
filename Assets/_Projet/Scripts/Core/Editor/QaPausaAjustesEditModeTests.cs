@@ -226,6 +226,7 @@ namespace VillaDelChef.EditorTests
             EscapeRouter.ResetForTests();
 
             // 3. Con submodal de ajustes táctiles abierto, ESC cierra primero el submodal y mantiene pausa.
+            MobileTouchControlsUI.simulateMobileInEditor = true;
             typeof(PauseMenuUI).GetMethod("OpenTouchSettingsModal", BindingFlags.Instance | BindingFlags.NonPublic)?.Invoke(pause, null);
             GameObject touchModal = typeof(PauseMenuUI).GetField("touchSettingsModalRoot", BindingFlags.Instance | BindingFlags.NonPublic)
                 ?.GetValue(pause) as GameObject;
@@ -235,6 +236,8 @@ namespace VillaDelChef.EditorTests
             Assert.IsTrue(pause.ProcessEscapeAndBack(escapePressedOverride: true));
             Assert.IsFalse(touchModal.activeSelf, "ESC debe cerrar primero el submodal de ajustes táctiles.");
             Assert.IsTrue(PauseMenuUI.IsPaused, "Cerrar el submodal no debe cerrar la pausa en el mismo frame.");
+            MobileTouchControlsUI.simulateMobileInEditor = false;
+            UnityEngine.Object.DestroyImmediate(touchModal);
 
             EscapeRouter.ResetForTests();
 

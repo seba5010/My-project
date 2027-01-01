@@ -40,6 +40,17 @@ namespace VillaDelChef.Core
                 yield break;
             }
 
+            string qaInteriores = Arg("-qaInteriores");
+            if (!string.IsNullOrEmpty(qaInteriores))
+            {
+                GameObject player = null;
+                yield return PrepararCiudadSecciones(p => player = p);
+                int exitCode = 0;
+                yield return QaInteriores.Ejecutar(dir, qaInteriores, player, c => exitCode = c);
+                Application.Quit(exitCode);
+                yield break;
+            }
+
             if (Arg("-qaCiudadSecciones") == "1")
             {
                 yield return QaCiudadSecciones(dir);
@@ -64,7 +75,7 @@ namespace VillaDelChef.Core
             {
                 yield return new WaitForSecondsRealtime(every);
                 string active = SceneManager.GetActiveScene().name;
-                ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"{shot++:000}_{active}.png"));
+                QaCaptura.Guardar(Path.Combine(dir, $"{shot++:000}_{active}.png"));
                 yield return null;
                 if (!jumped && active == "01_MainMenu")
                 {
@@ -92,7 +103,7 @@ namespace VillaDelChef.Core
                     yield return QaCampania.Ejecutar(dir, Number("-qaCampania", 300f), Number("-qaVelocidad", 4f));
                     break;
                 }
-                if (jumped && active == "02_Restaurant" && Arg("-qaTutorial") == "1")
+                if (jumped && active == "02_Restaurant" && !string.IsNullOrEmpty(Arg("-qaTutorial")))
                 {
                     yield return QaTutorial.Correr(dir);
                     break;
@@ -105,6 +116,11 @@ namespace VillaDelChef.Core
                 if (jumped && active == "02_Restaurant" && Arg("-qaTour") == "1")
                 {
                     yield return Tour(dir);
+                    break;
+                }
+                if (jumped && active == "02_Restaurant" && Arg("-qaNuevos") == "1")
+                {
+                    yield return QaNuevos.Ejecutar(dir);
                     break;
                 }
             }
@@ -154,7 +170,14 @@ namespace VillaDelChef.Core
         {
             GameObject player = null;
             yield return PrepararCiudadSecciones(p => player = p);
-            ScreenCapture.CaptureScreenshot(Path.Combine(dir, "ciudad_00_inicio.png"));
+            float hora = Number("-qaHora", -1f);
+            if (hora >= 0f && WorldClockManager.Instance != null)
+            {
+                for (int guard = 0; guard < 1440 && WorldClockManager.Instance.CurrentHour != (int)hora; guard++)
+                    WorldClockManager.Instance.AdvanceGameMinute();
+                yield return new WaitForSecondsRealtime(3f);
+            }
+            QaCaptura.Guardar(Path.Combine(dir, "ciudad_00_inicio.png"));
 
             string irAId = Arg("-qaIrA");
             if (!string.IsNullOrEmpty(irAId) && player != null)
@@ -185,15 +208,29 @@ namespace VillaDelChef.Core
                            Time.realtimeSinceStartup < walkTimeout)
                     {
                         player.transform.position = Vector3.MoveTowards(player.transform.position, target, 6f * Time.unscaledDeltaTime);
+                        if (player.TryGetComponent(out Rigidbody2D rbPaseo)) { rbPaseo.linearVelocity = Vector2.zero; rbPaseo.position = player.transform.position; }
                         yield return null;
                     }
                     if (player == null || SceneManager.GetActiveScene().name == NPC.ShopTransitionManager.ShopInteriorSceneName)
                         yield break;
 
                     yield return new WaitForSecondsRealtime(0.4f);
-                    ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"ciudad_{i + 1:00}_{px:0}_{py:0}.png"));
+                    QaCaptura.Guardar(Path.Combine(dir, $"ciudad_{i + 1:00}_{px:0}_{py:0}.png"));
                     yield return null;
                 }
+            }
+
+            var phone = FindAnyObjectByType<PhoneUIController>(FindObjectsInactive.Include);
+            if (phone != null)
+            {
+                phone.TogglePhone();
+                phone.ShowMapa();
+                yield return new WaitForSecondsRealtime(1.2f);
+                QaCaptura.Guardar(Path.Combine(dir, "mapa_completo.png"));
+                yield return null;
+                yield return phone.AcercarMapaParaQa(2.2f);
+                QaCaptura.Guardar(Path.Combine(dir, "mapa_cerca.png"));
+                yield return null;
             }
         }
 
@@ -211,7 +248,7 @@ namespace VillaDelChef.Core
             {
                 phone.OpenToView(PhoneUIController.View.Mapa);
                 yield return new WaitForSecondsRealtime(0.6f);
-                ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"qa_ira_{destinoId}_mapa.png"));
+                QaCaptura.Guardar(Path.Combine(dir, $"qa_ira_{destinoId}_mapa.png"));
                 yield return null;
                 if (phone.IsOpenForTests) phone.TogglePhone();
                 yield return new WaitForSecondsRealtime(0.3f);
@@ -224,13 +261,15 @@ namespace VillaDelChef.Core
             IEnumerator CapturarEntradaYSalir()
             {
                 yield return new WaitForSecondsRealtime(1f);
-                ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"qa_ira_{destinoId}_dentro.png"));
+                QaCaptura.Guardar(Path.Combine(dir, $"qa_ira_{destinoId}_dentro.png"));
                 Debug.Log($"[QA -qaIrA] entro al local {destinoId}");
             }
 
             // Caminar siguiendo la ruta y capturar en cada cruce
             var ruta = new List<Vector2>(VillaDelChef.URBAN.GuiaCiudad.RutaActual);
             int cruceIdx = 0;
+            Rigidbody2D rbQa = player.GetComponent<Rigidbody2D>();
+            Vector3 posQa = player.transform.position;
             for (int i = 1; i < ruta.Count; i++)
             {
                 if (EntroAlLocal())
@@ -246,10 +285,17 @@ namespace VillaDelChef.Core
                        Time.realtimeSinceStartup < timeout &&
                        VillaDelChef.URBAN.GuiaCiudad.GuiaActiva)
                 {
-                    player.transform.position = Vector3.MoveTowards(
-                        player.transform.position,
+                    posQa = Vector3.MoveTowards(
+                        posQa,
                         target,
                         VillaDelChef.URBAN.GuiaCiudad.VelocidadCaminata * Time.unscaledDeltaTime);
+                    player.transform.position = posQa;
+                    if (rbQa != null)
+                    {
+                        // La interpolación del cuerpo físico devolvía al jugador si solo se movía el transform.
+                        rbQa.linearVelocity = Vector2.zero;
+                        rbQa.position = posQa;
+                    }
                     VillaDelChef.URBAN.GuiaCiudad.ActualizarProgreso(
                         player.transform.position,
                         SceneManager.GetActiveScene().name);
@@ -278,7 +324,7 @@ namespace VillaDelChef.Core
                     yield break;
                 }
 
-                ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"qa_ira_{destinoId}_cruce_{cruceIdx++:00}.png"));
+                QaCaptura.Guardar(Path.Combine(dir, $"qa_ira_{destinoId}_cruce_{cruceIdx++:00}.png"));
                 yield return null;
                 if (EntroAlLocal())
                 {
@@ -296,7 +342,7 @@ namespace VillaDelChef.Core
         private static IEnumerator PartidaVs(string dir)
         {
             int n = 0;
-            void Foto(string name) => ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"vs_{n++:00}_{name}.png"));
+            void Foto(string name) => QaCaptura.Guardar(Path.Combine(dir, $"vs_{n++:00}_{name}.png"));
             string papel = Arg("-qaVs"), archivo = Arg("-qaCodigo");
             Network.Modes.ChefVsChefController.QaPlaytestUnlockEnabled = true;
             UI.Multiplayer.Junta3UI.PeleaAutomatica = true;
@@ -451,7 +497,7 @@ namespace VillaDelChef.Core
                 if (esc.EnCierre)
                 {
                     yield return new WaitForSecondsRealtime(0.8f);
-                    ScreenCapture.CaptureScreenshot(Path.Combine(dir, "escuela_final.png"));
+                    QaCaptura.Guardar(Path.Combine(dir, "escuela_final.png"));
                     yield return new WaitForSecondsRealtime(0.4f);
                     Tocar("EscuelaListo");
                     break;
@@ -460,7 +506,7 @@ namespace VillaDelChef.Core
                 {
                     ultima = esc.LeccionNumero;
                     yield return new WaitForSecondsRealtime(0.4f);
-                    ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"escuela_{ultima:00}.png"));
+                    QaCaptura.Guardar(Path.Combine(dir, $"escuela_{ultima:00}.png"));
                 }
                 yield return null;
             }
@@ -490,7 +536,7 @@ namespace VillaDelChef.Core
                 try { action?.Invoke(); }
                 catch (Exception e) { Debug.LogException(e); }
                 yield return new WaitForSecondsRealtime(wait);
-                ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"secretos_{n++:00}_{name}.png"));
+                QaCaptura.Guardar(Path.Combine(dir, $"secretos_{n++:00}_{name}.png"));
                 yield return null;
             }
 
@@ -674,7 +720,7 @@ namespace VillaDelChef.Core
                 try { action?.Invoke(); }
                 catch (Exception e) { Debug.LogException(e); }
                 yield return new WaitForSecondsRealtime(wait);
-                ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"tour_{n++:00}_{name}.png"));
+                QaCaptura.Guardar(Path.Combine(dir, $"tour_{n++:00}_{name}.png"));
                 yield return null;
                 yield return null;
             }
@@ -692,17 +738,45 @@ namespace VillaDelChef.Core
             yield return Step("carta", () => phone.ShowDishMenu());
             yield return Step("chat", () => phone.ShowChat());
             yield return Step("mensajes", () => phone.ShowMessages());
+            var correo = Narrative.VillageMessageService.Instance;
+            if (correo != null)
+            {
+                for (int i = 1; i <= 4; i++)
+                    correo.QueueMessage(new Narrative.VillageMessage
+                    {
+                        messageId = "qa_msg_" + i, dayGenerated = i,
+                        senderFictionalName = i % 2 == 0 ? "Elena (Mercader del pueblo)" : "Benja Caba",
+                        senderRole = i % 2 == 0 ? Narrative.SenderRole.Merchant : Narrative.SenderRole.Friend,
+                        text = "Mensaje de prueba " + i + ". Hoy llegaron verduras frescas y te guardé las mejores. Pasa cuando cierres el restaurante y conversamos con calma."
+                    });
+                void Pulsar(string boton) => GameObject.Find(boton).GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+                yield return Step("mensajes_lista", () => phone.ShowMessages());
+                yield return Step("mensaje_abierto", () => GameObject.Find("MessageContainer").GetComponentInChildren<UnityEngine.UI.Button>().onClick.Invoke());
+                yield return Step("mensaje_leido", () => Pulsar("MarkReadButton"));
+                yield return Step("mensaje_eliminado", () => { int antes = correo.GetMessagesForPhone().Count; Pulsar("DeleteButton"); Debug.Log($"[QA] mensajes {antes} -> {correo.GetMessagesForPhone().Count}"); });
+            }
+            float letraPrevia = UIFontHelper.GetTextScale();
+            yield return Step("grande_ajustes", () => { PhoneUIController.SetTextScaleSettingExtraLarge(); phone.ShowAjustes(); });
+            yield return Step("grande_inicio", () => phone.ShowHome());
+            yield return Step("grande_mensajes", () => phone.ShowMessages());
+            yield return Step("grande_misiones", () => phone.ShowMissions());
+            yield return Step("grande_mapa", () => phone.ShowMapa());
+            yield return Step("grande_banco", () => phone.ShowBank());
+            yield return Step("grande_normal", () => { UIFontHelper.SetTextScale(letraPrevia); phone.ShowHome(); });
             yield return Step("amigos", () => phone.ShowAmigos());
             yield return Step("personal", () => phone.ShowPersonal());
             yield return Step("milagros", () => phone.ShowMilagros());
             yield return Step("perfil", () => phone.ShowProfile());
             yield return Step("radio", () => phone.ShowMusic());
             yield return Step("ajustes", () => phone.ShowAjustes());
+            yield return Step("transferencias", () => phone.ShowTransferencias());
             yield return Step("mapa", () => phone.ShowMapa());
             yield return Step("album", () => phone.ShowAlbum());
             yield return Step("album_cerrado", () => AlbumUI.EnsureInstance().Hide(), 0.5f);
             yield return Step("inicio", () => phone.ShowHome());
             yield return Step("sin_telefono", () => phone.TogglePhone());
+            yield return Step("pausa", () => FindAnyObjectByType<PauseMenuUI>(FindObjectsInactive.Include).ProcessEscapeAndBack(true, false, false), 0.8f);
+            yield return Step("pausa_cerrada", () => FindAnyObjectByType<PauseMenuUI>(FindObjectsInactive.Include).ProcessEscapeAndBack(true, false, false), 0.6f);
             yield return Step("inventario", () => InventoryUI.Instance.Toggle());
             yield return Step("inventario_cerrado", () => InventoryUI.Instance.Toggle(), 0.6f);
             foreach (var recipe in Resources.LoadAll<ScriptableObjects.RecipeSO>("Recipes"))
@@ -721,7 +795,7 @@ namespace VillaDelChef.Core
             {
                 yield return Step("cocina_" + station.name.Replace(' ', '_'), () => CookStationUI.Instance.OpenForStation(station));
                 yield return Step("cocina_cerrada", () => CookStationUI.Instance.Close(), 0.3f);
-                if (n > 24) break;
+                if (n > 36) break;
             }
             Vector3 dining = new Vector3(0f, -1.5f, 0f);
             yield return Step("pago_efectivo", () => Economy.RestaurantPayments.Instance.Receive(3050, 300, 0, 0, "Millaray", "Completo italiano", "qa", dining, false), 0.8f);

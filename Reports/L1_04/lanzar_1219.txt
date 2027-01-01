@@ -1762,3 +1762,25 @@ marcas_texto fin 00:37 exit=0
 lanzando marcas_texto2 00:38
 marcas_imagen fin 00:40 exit=0
 marcas_texto2 fin 00:54 exit=0
+lanzando deepseek 15:37
+lanzando nemotron 16:13
+nemotron fin 16:19 exit=0
+lanzando ciudad278 17:23
+lanzando plata279 17:24
+ciudad278 fin 17:33 exit=0
+lanzando plata279b 18:08
+plata279b fin 18:25 exit=0
+lanzando partida283 19:16
+lanzando servicio284 19:17
+lanzando movil285 19:17
+lanzando privacidad286 19:17
+servicio284 fin 19:18 exit=0
+partida283 fin 19:18 exit=0
+movil285 fin 19:18 exit=0
+lanzando servicio284b 19:18
+lanzando movil285b 19:19
+privacidad286 fin 19:22 exit=0
+servicio284b fin 19:39 exit=0
+lanzando servicio284c 19:39
+movil285b fin 19:39 exit=0
+servicio284c fin 19:59 exit=0

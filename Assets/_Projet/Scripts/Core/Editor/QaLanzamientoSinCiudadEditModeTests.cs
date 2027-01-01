@@ -64,13 +64,14 @@ namespace VillaDelChef.EditorTools
         }
 
         [Test]
-        public void BanderaUnica_CityAccessConfig_BloqueaLaCiudadPorDefecto()
+        public void BanderaUnica_CityAccessConfig_PideNivel5PorDefecto()
         {
+            using var nivel = new NivelDePrueba(4);
             CityAccessConfig fresh = ScriptableObject.CreateInstance<CityAccessConfig>();
             try
             {
-                Assert.AreEqual(CityAccessMode.Bloqueada, fresh.mode,
-                    "El valor por defecto de CityAccessConfig debe mantener la ciudad cerrada en el lanzamiento.");
+                Assert.AreEqual(CityAccessMode.PorNivel, fresh.mode, "La ciudad se abre por nivel.");
+                Assert.AreEqual(5, fresh.requiredLevel);
                 Assert.IsFalse(fresh.IsCityAccessible(out string reason));
                 Assert.AreEqual(CityAccessConfig.DefaultBlockedMessage, reason);
             }
@@ -83,8 +84,10 @@ namespace VillaDelChef.EditorTools
             CityAccessConfig.ClearOverrideForTests();
             CityAccessConfig.InvalidateCache();
             Assert.IsFalse(CityAccessConfig.IsCityAccessAllowed(out string effectiveReason),
-                "El lanzamiento solo-restaurante exige CityAccessConfig en Bloqueada.");
+                "En nivel 4 la configuración efectiva debe mantener la ciudad cerrada.");
             Assert.IsFalse(string.IsNullOrEmpty(effectiveReason));
+            nivel.Nivel = 5;
+            Assert.IsTrue(CityAccessConfig.IsCityAccessAllowed(out _), "En nivel 5 la ciudad queda abierta.");
         }
 
         [Test]

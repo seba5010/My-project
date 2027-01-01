@@ -1,0 +1,14 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres archivos, no instales nada. Solo usa tus herramientas de leer, buscar y escribir archivos. No leas ni copies Resources/NarrativeV8/FullProfiles, Respaldo_PC_*, _Drop_Archive ni partidas guardadas.  No edites archivos del juego: solo LEE codigo y escribe UN informe nuevo.
+
+TAREA: el juego sale en Android y en PC. Lee estos archivos dentro de Assets/_Projet/Scripts: Input (todo), UI/PhoneUIController*.cs, UI/HUDController.cs, UI/Pool, UI/Casino, UI/Multiplayer, UI/CookStationUI.cs, UI/PauseMenuUI.cs y UI/SafeAreaFitter.cs.
+
+BUSCA SOLO fallas reales al jugar con el dedo en un telefono, con un caso concreto:
+1. acciones que solo existen con teclado o raton y no tienen boton tactil.
+2. ventanas que no se pueden cerrar con el dedo o con el boton atras de Android (tecla Escape), o que dejan al jugador sin poder moverse al cerrarlas.
+3. botones de menos de 44 puntos de alto o textos de menos de 14 en la referencia del CanvasScaler de esa misma ventana. Da el numero que leiste y la linea.
+4. ventanas de pantalla completa que ignoran la zona segura (camara recortada) y dejan un boton debajo.
+5. trabajo pesado en Update que crea memoria en cada cuadro: Find, FindObjectsByType, GetComponentsInChildren, LINQ o texto armado sin cambio.
+
+Para cada falla: archivo y linea, caso, que pasa, que deberia pasar y arreglo minimo. Antes de anotarla vuelve a leer el codigo para comprobar que de verdad ocurre. Es mejor entregar 3 seguras que 20 dudosas. Ordenalas por gravedad.
+
+ENTREGA: Reports/L4_12/REVISA_MOVIL_285.md en espanol. No digas que probaste nada.

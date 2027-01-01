@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using VillaDelChef.Network.Registro;
 using VillaDelChef.Characters;
 using VillaDelChef.Economy;
 using VillaDelChef.Managers;
@@ -505,6 +506,12 @@ namespace VillaDelChef.UI
             if (screenContent == null) EnsureUIBuilt();
             BeginScreen(View.Ajustes, "AJUSTES");
 
+            var presencia = SavingsRow("PresenciaCiudad", 52);
+            CreateSettingsToggleButton(presencia, "VermeCiudad", "VERME EN LA CIUDAD", URBAN.CiudadEnLinea.Visible, () =>
+            {
+                URBAN.CiudadEnLinea.Visible = !URBAN.CiudadEnLinea.Visible;
+                ShowAjustes();
+            });
             float musicVol = GetSavedMusicVolume();
             float sfxVol = GetSavedSfxVolume();
             float radioVol = GetSavedRadioVolume();
@@ -550,8 +557,10 @@ namespace VillaDelChef.UI
             });
             sfxSlider.SetValueWithoutNotify(sfxVol);
 
-            // 2. Tamaño de texto (Normal / Grande, PlayerPrefs VDC_TextScale, R28.4)
-            RectTransform textCard = AddCard("SettingsTextScaleCard", isLargeText ? 176f : 156f);
+            // 2. Tamaño de letra e interfaz (Normal / Grande / Muy grande, PlayerPrefs VDC_TextScale, R28.4)
+            bool isVeryLargeText = UIFontHelper.IsVeryLargeTextEnabled();
+            bool isLargeOnly = isLargeText && !isVeryLargeText;
+            RectTransform textCard = AddCard("SettingsTextScaleCard", isLargeText ? 188f : 156f);
             VerticalLayoutGroup tvlg = textCard.gameObject.AddComponent<VerticalLayoutGroup>();
             tvlg.childAlignment = TextAnchor.UpperCenter;
             tvlg.childControlWidth = true;
@@ -560,34 +569,37 @@ namespace VillaDelChef.UI
             tvlg.childForceExpandHeight = false;
             tvlg.spacing = 8;
             tvlg.padding = new RectOffset(22, 22, 14, 14);
+            AjustarTarjetaAlContenido(textCard, isLargeText ? 188f : 156f);
 
-            Text titleLabel = AddLabel(textCard, "LEGIBILIDAD · TAMAÑO DE TEXTO", 16, TextAnchor.MiddleLeft, GoldenTitle, true, isLargeText ? 32f : 26f);
+            Text titleLabel = AddLabel(textCard, "LEGIBILIDAD · TAMAÑO DE LETRA E INTERFAZ", 16, TextAnchor.MiddleLeft, GoldenTitle, true, isLargeText ? 36f : 26f);
             titleLabel.horizontalOverflow = HorizontalWrapMode.Wrap;
             titleLabel.verticalOverflow = VerticalWrapMode.Overflow;
 
-            Text scaleStatus = AddLabel(
-                textCard,
-                isLargeText ? "Tamaño actual: Grande (lectura ampliada)" : "Tamaño actual: Normal (estándar)",
-                15,
-                TextAnchor.MiddleLeft,
-                MutedText,
-                false,
-                isLargeText ? 44f : 28f);
+            string scaleLabel = isVeryLargeText
+                ? "Tamaño actual: Muy grande (máxima lectura)"
+                : (isLargeOnly ? "Tamaño actual: Grande (lectura ampliada)" : "Tamaño actual: Normal (estándar)");
+            Text scaleStatus = AddLabel(textCard, scaleLabel, 15, TextAnchor.MiddleLeft, MutedText, false, isLargeText ? 44f : 28f);
             scaleStatus.gameObject.name = "TextScaleStatusLabel";
             scaleStatus.horizontalOverflow = HorizontalWrapMode.Wrap;
             scaleStatus.verticalOverflow = VerticalWrapMode.Overflow;
 
-            RectTransform btnRow = CreateAppsHorizontalRow(textCard, "TextScaleButtonsRow", isLargeText ? 48f : 44f, 10);
+            RectTransform btnRow = CreateAppsHorizontalRow(textCard, "TextScaleButtonsRow", isVeryLargeText ? 58f : (isLargeText ? 50f : 44f), 8);
             CreateSettingsToggleButton(btnRow, "BtnTextScale_Normal", "Normal", !isLargeText, () =>
             {
                 SetTextScaleSetting(false);
                 SetStatus("Tamaño de texto: Normal");
                 ShowAjustes();
             });
-            CreateSettingsToggleButton(btnRow, "BtnTextScale_Large", "Grande", isLargeText, () =>
+            CreateSettingsToggleButton(btnRow, "BtnTextScale_Large", "Grande", isLargeOnly, () =>
             {
                 SetTextScaleSetting(true);
                 SetStatus("Tamaño de texto: Grande");
+                ShowAjustes();
+            });
+            CreateSettingsToggleButton(btnRow, "BtnTextScale_ExtraLarge", "Muy grande", isVeryLargeText, () =>
+            {
+                SetTextScaleSettingExtraLarge();
+                SetStatus("Tamaño de texto: Muy grande");
                 ShowAjustes();
             });
 
@@ -602,6 +614,7 @@ namespace VillaDelChef.UI
             actVlg.childForceExpandHeight = false;
             actVlg.spacing = 8;
             actVlg.padding = new RectOffset(22, 22, 14, 14);
+            AjustarTarjetaAlContenido(activityCard, isLargeText ? 192f : 170f);
 
             Text actTitle = AddLabel(activityCard, "COMPARTIR MI ACTIVIDAD", 16, TextAnchor.MiddleLeft, GoldenTitle, true, isLargeText ? 32f : 26f);
             actTitle.horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -619,7 +632,7 @@ namespace VillaDelChef.UI
             actDesc.horizontalOverflow = HorizontalWrapMode.Wrap;
             actDesc.verticalOverflow = VerticalWrapMode.Overflow;
 
-            RectTransform actBtnRow = CreateAppsHorizontalRow(activityCard, "ShareActivityButtonsRow", isLargeText ? 48f : 44f, 10);
+            RectTransform actBtnRow = CreateAppsHorizontalRow(activityCard, "ShareActivityButtonsRow", isVeryLargeText ? 58f : (isLargeText ? 50f : 44f), 10);
             CreateSettingsToggleButton(actBtnRow, "BtnShareActivity_On", "Encendida", shareActivity, () =>
             {
                 EstadisticasClient.CompartirActividadHabilitado = true;
@@ -633,7 +646,54 @@ namespace VillaDelChef.UI
                 ShowAjustes();
             });
 
+            // Informes de errores (registro para reparar fallas)
+            bool sendErrors = RegistroErrores.Activo;
+            RectTransform errorCard = AddCard("SettingsErrorReportsCard", isLargeText ? 224f : 192f);
+            VerticalLayoutGroup errVlg = errorCard.gameObject.AddComponent<VerticalLayoutGroup>();
+            errVlg.childAlignment = TextAnchor.UpperCenter;
+            errVlg.childControlWidth = true;
+            errVlg.childControlHeight = true;
+            errVlg.childForceExpandWidth = true;
+            errVlg.childForceExpandHeight = false;
+            errVlg.spacing = 8;
+            errVlg.padding = new RectOffset(22, 22, 14, 14);
+            AjustarTarjetaAlContenido(errorCard, isLargeText ? 224f : 192f);
+
+            Text errTitle = AddLabel(errorCard, "ENVIAR INFORMES DE ERRORES", 16, TextAnchor.MiddleLeft, GoldenTitle, true, isLargeText ? 32f : 26f);
+            errTitle.horizontalOverflow = HorizontalWrapMode.Wrap;
+            errTitle.verticalOverflow = VerticalWrapMode.Overflow;
+
+            Text errDesc = AddLabel(errorCard, RegistroErrores.Explicacion, 15, TextAnchor.MiddleLeft, MutedText, false, isLargeText ? 90f : 66f);
+            errDesc.horizontalOverflow = HorizontalWrapMode.Wrap;
+            errDesc.verticalOverflow = VerticalWrapMode.Overflow;
+
+            RectTransform errBtnRow = CreateAppsHorizontalRow(errorCard, "ErrorReportsButtonsRow", isVeryLargeText ? 58f : (isLargeText ? 50f : 44f), 10);
+            CreateSettingsToggleButton(errBtnRow, "BtnErrorReports_On", "Encendido", sendErrors, () =>
+            {
+                RegistroErrores.Activo = true;
+                SetStatus("Informes de errores: Encendido");
+                ShowAjustes();
+            });
+            CreateSettingsToggleButton(errBtnRow, "BtnErrorReports_Off", "Apagado", !sendErrors, () =>
+            {
+                RegistroErrores.Activo = false;
+                SetStatus("Informes de errores: Apagado");
+                ShowAjustes();
+            });
+
+            // 4. Controles táctiles (solo en el celular)
+            if (MobileTouchControlsUI.IsMobilePlatform())
+                CreateButton("CONTROLES", SageLight, () => { ForceClosePhone(); MisControlesUI.Abrir(); }, 52);
+
+            CreateButton("GUARDAR EN LA NUBE", EmeraldGreen, AbrirGuardadoNubeDesdeAjustes, 52);
+
             CreateButton("Volver al Inicio del Teléfono", SageLight, ShowHome, 44);
+        }
+
+        private void AbrirGuardadoNubeDesdeAjustes()
+        {
+            ForceClosePhone();
+            CloudSaveConflictUI.MostrarLoginCorreo();
         }
 
         public static float GetSavedMusicVolume()
@@ -753,6 +813,11 @@ namespace VillaDelChef.UI
             UIFontHelper.SetLargeTextEnabled(large);
         }
 
+        public static void SetTextScaleSettingExtraLarge()
+        {
+            UIFontHelper.SetVeryLargeTextEnabled(true);
+        }
+
         private Slider CreateSettingsSlider(RectTransform parent, string name, float initialValue, UnityAction<float> onChanged)
         {
             RectTransform root = NewUIObject(name, parent).GetComponent<RectTransform>();
@@ -784,18 +849,23 @@ namespace VillaDelChef.UI
             fillImg.raycastTarget = false;
 
             RectTransform handleArea = NewUIObject("HandleArea", root).GetComponent<RectTransform>();
-            handleArea.anchorMin = Vector2.zero;
-            handleArea.anchorMax = Vector2.one;
+            // Sin alto propio: el Slider estira la perilla a todo el alto de esta zona.
+            handleArea.anchorMin = new Vector2(0f, 0.5f);
+            handleArea.anchorMax = new Vector2(1f, 0.5f);
             handleArea.offsetMin = new Vector2(12f, 0f);
             handleArea.offsetMax = new Vector2(-12f, 0f);
 
             RectTransform handle = NewUIObject("Handle", handleArea).GetComponent<RectTransform>();
             handle.anchorMin = new Vector2(0f, 0.5f);
             handle.anchorMax = new Vector2(0f, 0.5f);
-            handle.sizeDelta = new Vector2(22f, 22f);
+            handle.pivot = new Vector2(0.5f, 0.5f);
+            handle.anchoredPosition = Vector2.zero;
+            handle.sizeDelta = new Vector2(24f, 24f);
             Image handleImg = handle.gameObject.AddComponent<Image>();
             handleImg.color = WarmAmber;
             handleImg.raycastTarget = false;
+            handleImg.sprite = Resources.Load<Sprite>("UI/Touch/ui_touch_joystick_knob");
+            if (handleImg.sprite != null) handleImg.color = Color.white;
 
             Slider slider = root.gameObject.AddComponent<Slider>();
             slider.targetGraphic = touchBg;
@@ -818,6 +888,7 @@ namespace VillaDelChef.UI
             le.flexibleWidth = 1f;
             le.minHeight = 44f;
             le.preferredHeight = 44f;
+            le.flexibleHeight = 1f;
 
             Image img = btnRt.gameObject.AddComponent<Image>();
             Color bgColor = isActive ? EmeraldGreen : new Color(0.92f, 0.90f, 0.86f, 1f);
@@ -833,6 +904,12 @@ namespace VillaDelChef.UI
             string caption = (isActive ? GetSelectedCheckPrefix() : "") + label;
             Color txtColor = isActive ? Color.white : DarkText;
             Text txt = AddFullText(btnRt, caption, 15, TextAnchor.MiddleCenter, txtColor, true);
+            txt.rectTransform.offsetMin = new Vector2(4f, 2f);
+            txt.rectTransform.offsetMax = new Vector2(-4f, -2f);
+            txt.resizeTextForBestFit = true;
+            txt.resizeTextMinSize = 14;
+            txt.resizeTextMaxSize = txt.fontSize;
+            txt.verticalOverflow = VerticalWrapMode.Overflow;
             txt.raycastTarget = false;
         }
 

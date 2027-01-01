@@ -1,0 +1,159 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3d2c185b5a94940918af83007245704, type: 3}
+  m_Name: RetratosPersonajes
+  m_EditorClassIdentifier: 
+  entradas:
+  - id: alex
+    nombre: Alex
+    retrato: {fileID: 21300000, guid: 89d47ff743aa58c4ab56dcbb6f94550d, type: 3}
+    puedeAyudar: 1
+  - id: amaro
+    nombre: Amaro
+    retrato: {fileID: 21300000, guid: 5737d1ea82314204383c7ac316af227d, type: 3}
+    puedeAyudar: 1
+  - id: andrea
+    nombre: Andrea
+    retrato: {fileID: 21300000, guid: e62a918fc63f7d1478c6f0e0b0488706, type: 3}
+    puedeAyudar: 1
+  - id: andres_arica
+    nombre: Andres Arica
+    retrato: {fileID: 21300000, guid: cc86d4573c06e0347b6b46def25c1d0d, type: 3}
+    puedeAyudar: 1
+  - id: bastian
+    nombre: Bastian
+    retrato: {fileID: 21300000, guid: 4effdb47a8cac7649a5009c3e19d8151, type: 3}
+    puedeAyudar: 1
+  - id: belial
+    nombre: Belial
+    retrato: {fileID: 21300000, guid: f321761b9ea43534995d4ec7aa893640, type: 3}
+    puedeAyudar: 1
+  - id: benja_bacaba
+    nombre: Benja Caba
+    retrato: {fileID: 21300000, guid: 51bf895bf94ca5543b2506ac6532c322, type: 3}
+    puedeAyudar: 1
+  - id: camilo
+    nombre: Camilo
+    retrato: {fileID: 21300000, guid: 5683c4a0e62d9810bbb1b3cf9dd4ca9f, type: 3}
+    puedeAyudar: 1
+  - id: carlos
+    nombre: Carlos
+    retrato: {fileID: 21300000, guid: 793632ac65f3c64448332c111dd5fe34, type: 3}
+    puedeAyudar: 1
+  - id: conny
+    nombre: Conny
+    retrato: {fileID: 21300000, guid: 81612856e30d5834183da7ea22950270, type: 3}
+    puedeAyudar: 1
+  - id: dafne
+    nombre: Dafne
+    retrato: {fileID: 21300000, guid: 53cb5eb86a063e44fa7c7a486005328c, type: 3}
+    puedeAyudar: 1
+  - id: dana
+    nombre: Dana
+    retrato: {fileID: 21300000, guid: 017327858468d7c4fbce738a807d4dfd, type: 3}
+    puedeAyudar: 1
+  - id: diego_serena
+    nombre: Diego Serena
+    retrato: {fileID: 21300000, guid: abb1377dbc19f7241bd57e1f16e2991f, type: 3}
+    puedeAyudar: 1
+  - id: diego_vallenar
+    nombre: Diego Vallenar
+    retrato: {fileID: 21300000, guid: 849595d17f70f6342a5b0c5ee522c6fc, type: 3}
+    puedeAyudar: 1
+  - id: duvan
+    nombre: Duvan
+    retrato: {fileID: 21300000, guid: c92d030f603ad2b46a7d04d64c33381c, type: 3}
+    puedeAyudar: 1
+  - id: erin
+    nombre: Erin
+    retrato: {fileID: 21300000, guid: 814223033023fd84cb5882d63e1fba7a, type: 3}
+    puedeAyudar: 1
+  - id: gabriel
+    nombre: Gabriel
+    retrato: {fileID: 21300000, guid: 701a7cb5edda4a6ab3ed18aa6751d4f8, type: 3}
+    puedeAyudar: 1
+  - id: jerry
+    nombre: Jerry
+    retrato: {fileID: 21300000, guid: e4b21e42e8fe438e9d90858a929d38b6, type: 3}
+    puedeAyudar: 1
+  - id: jorge
+    nombre: Jorge
+    retrato: {fileID: 21300000, guid: 83a4d7476b50f604d9e6ebe5648d54a0, type: 3}
+    puedeAyudar: 1
+  - id: juan
+    nombre: Juan
+    retrato: {fileID: 21300000, guid: 2b3e5a0f4b861c54e80e59b3569fecc7, type: 3}
+    puedeAyudar: 1
+  - id: luis
+    nombre: Luis
+    retrato: {fileID: 21300000, guid: 0a07ea6ce4e94c05aa8424d7310f602d, type: 3}
+    puedeAyudar: 1
+  - id: luis_oscar
+    nombre: "Luis \xD3scar"
+    retrato: {fileID: 21300000, guid: b8d58028b6a540a8b9fc3d401739c4bc, type: 3}
+    puedeAyudar: 1
+  - id: mario
+    nombre: Mario
+    retrato: {fileID: 21300000, guid: efcb1c6d1d3917142bb300c3742bedfb, type: 3}
+    puedeAyudar: 1
+  - id: maty_hermano
+    nombre: Maty Hermano
+    retrato: {fileID: 21300000, guid: e06d284abd7283642b9f79f136749c7b, type: 3}
+    puedeAyudar: 1
+  - id: mauricio
+    nombre: Mauricio
+    retrato: {fileID: 21300000, guid: 97c5abe026b8155499a6a6a9d1f6ebf9, type: 3}
+    puedeAyudar: 1
+  - id: millaray
+    nombre: Millaray
+    retrato: {fileID: 21300000, guid: 3e79c50d55a1defbd6764e5ab44b481d, type: 3}
+    puedeAyudar: 1
+  - id: nico
+    nombre: Nico
+    retrato: {fileID: 21300000, guid: 313dac1c8a486bec1e9fabad7d4987b0, type: 3}
+    puedeAyudar: 1
+  - id: nikol
+    nombre: Nikol
+    retrato: {fileID: 21300000, guid: 757f051cc356395988381f00005b9847, type: 3}
+    puedeAyudar: 1
+  - id: rafa
+    nombre: Rafa
+    retrato: {fileID: 21300000, guid: e9aeaba4a3c96ce4f40754b7ad5fdd43, type: 3}
+    puedeAyudar: 1
+  - id: reinaldo
+    nombre: Reinaldo
+    retrato: {fileID: 21300000, guid: 25e71103e2664234a5f96642ecf5f53b, type: 3}
+    puedeAyudar: 1
+  - id: seba
+    nombre: Seba
+    retrato: {fileID: 21300000, guid: 5fceb43eadf473c04c3fddaa70641549, type: 3}
+    puedeAyudar: 1
+  - id: sebas
+    nombre: Sebas
+    retrato: {fileID: 21300000, guid: 7ce7df569fbf294d0cdc876956ca8a11, type: 3}
+    puedeAyudar: 1
+  - id: tori
+    nombre: Tori
+    retrato: {fileID: 21300000, guid: 4143598fa7d319048e2c55df8271b4c0, type: 3}
+    puedeAyudar: 1
+  - id: valentin
+    nombre: "Valent\xEDn"
+    retrato: {fileID: 21300000, guid: f8be4ddfd6ebd9941ad5d2d5f1c3c181, type: 3}
+    puedeAyudar: 1
+  - id: yisus
+    nombre: Yisus
+    retrato: {fileID: 21300000, guid: 6a4e2781d7e957a4ab65753ce994fec6, type: 3}
+    puedeAyudar: 1
+  - id: zack
+    nombre: Zack
+    retrato: {fileID: 21300000, guid: 1b7a67d93161199af9ef3af1cad1bf8a, type: 3}
+    puedeAyudar: 0

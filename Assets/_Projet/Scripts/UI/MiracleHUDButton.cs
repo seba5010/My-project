@@ -144,7 +144,17 @@ namespace VillaDelChef.UI
             rt.anchorMin = Vector2.zero;
             rt.anchorMax = Vector2.zero;
             rt.pivot = Vector2.zero;
-            rt.anchoredPosition = new Vector2(DefaultAnchoredX, isMobile ? MobileAnchoredY : DesktopAnchoredY);
+            float y = isMobile ? MobileAnchoredY : DesktopAnchoredY;
+            var controles = isMobile ? MobileTouchControlsUI.Instance : null;
+            if (controles != null)
+            {
+                // El joystick y el botón de acción se pueden mover y agrandar: el milagro queda por encima.
+                Rect[] ocupados = controles.Ocupados();
+                for (int vuelta = 0; vuelta < ocupados.Length; vuelta++)
+                    foreach (Rect r in ocupados)
+                        if (new Rect(DefaultAnchoredX, y, rt.sizeDelta.x, rt.sizeDelta.y).Overlaps(r)) y = r.yMax + 12f;
+            }
+            rt.anchoredPosition = new Vector2(DefaultAnchoredX, y);
         }
 
         private void OnEnable()

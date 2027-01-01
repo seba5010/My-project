@@ -294,8 +294,8 @@ namespace VillaDelChef.UI
             float safeLogicalWidth = safe.width / scaleFactor;
             float safeLogicalHeight = safe.height / scaleFactor;
 
-            const float baseWidth = 720f;
-            const float baseHeight = 520f;
+            const float baseWidth = 1024f;
+            const float baseHeight = 590f;
             const float margin = 24f;
 
             float maxScale = MobileTouchControlsUI.MaxEscalaVentana;
@@ -332,6 +332,14 @@ namespace VillaDelChef.UI
             {
                 closeButton.onClick.RemoveListener(Close);
                 closeButton.onClick.AddListener(Close);
+                RectTransform closeRt = closeButton.GetComponent<RectTransform>();
+                if (closeRt != null) closeRt.sizeDelta = new Vector2(Mathf.Max(56f, closeRt.sizeDelta.x), Mathf.Max(56f, closeRt.sizeDelta.y));
+                Image closeImg = closeButton.GetComponent<Image>();
+                if (closeImg != null && closeImg.sprite == null)
+                {
+                    Sprite closeSprite = Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice");
+                    if (closeSprite != null) { closeImg.sprite = closeSprite; closeImg.type = Image.Type.Sliced; closeImg.color = Color.white; }
+                }
                 closeButton.transform.SetAsLastSibling();
             }
 
@@ -381,6 +389,56 @@ namespace VillaDelChef.UI
                 {
                     csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
                 }
+            }
+
+            ApplyCozyWindowStyle();
+        }
+
+        private void ApplyCozyWindowStyle()
+        {
+            if (windowTransform == null) return;
+            Image winImg = windowTransform.GetComponent<Image>();
+            Sprite wood = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+            if (winImg != null && wood != null)
+            {
+                winImg.sprite = wood;
+                winImg.type = Image.Type.Sliced;
+                winImg.color = Color.white;
+            }
+
+            Transform innerTr = windowTransform.Find("ParchmentInner");
+            if (innerTr == null)
+            {
+                GameObject innerGO = new GameObject("ParchmentInner", typeof(RectTransform), typeof(Image));
+                innerGO.transform.SetParent(windowTransform, false);
+                innerGO.transform.SetAsFirstSibling();
+                RectTransform innerRt = innerGO.GetComponent<RectTransform>();
+                innerRt.anchorMin = Vector2.zero;
+                innerRt.anchorMax = Vector2.one;
+                innerRt.offsetMin = new Vector2(18f, 18f);
+                innerRt.offsetMax = new Vector2(-18f, -18f);
+                Image innerImg = innerGO.GetComponent<Image>();
+                Sprite parchment = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice");
+                if (parchment != null) { innerImg.sprite = parchment; innerImg.type = Image.Type.Sliced; innerImg.color = Color.white; }
+                else innerImg.color = new Color(0.96f, 0.92f, 0.82f, 0.98f);
+                innerImg.raycastTarget = false;
+            }
+
+            var header = windowTransform.Find("Header")?.GetComponent<Text>();
+            if (header != null) UIFontHelper.ApplyCozyStyle(header, 30, new Color(0.20f, 0.12f, 0.08f), true);
+            if (totalStarsText != null)
+            {
+                UIFontHelper.ApplyCozyStyle(totalStarsText, 20, new Color(0.20f, 0.12f, 0.08f), true);
+                totalStarsText.horizontalOverflow = HorizontalWrapMode.Wrap;
+                totalStarsText.verticalOverflow = VerticalWrapMode.Overflow;
+            }
+            if (tabLearnedText != null) UIFontHelper.ApplyCozyStyle(tabLearnedText, 20, new Color(0.20f, 0.12f, 0.08f), true);
+            if (tabCluesText != null) UIFontHelper.ApplyCozyStyle(tabCluesText, 20, new Color(1f, 0.95f, 0.85f), true);
+
+            if (closeButton != null)
+            {
+                RectTransform closeRt = closeButton.GetComponent<RectTransform>();
+                if (closeRt != null) closeRt.sizeDelta = new Vector2(Mathf.Max(56f, closeRt.sizeDelta.x), Mathf.Max(56f, closeRt.sizeDelta.y));
             }
         }
 
@@ -455,10 +513,10 @@ namespace VillaDelChef.UI
                 var img = tabLearnedButton.GetComponent<Image>();
                 if (img != null)
                 {
-                    img.color = currentTab == MasteryTab.PlatosAprendidos
-                        ? new Color(0.24f, 0.42f, 0.28f, 1f)
-                        : new Color(0.18f, 0.20f, 0.26f, 0.85f);
+                    if (img.sprite != null) img.color = currentTab == MasteryTab.PlatosAprendidos ? Color.white : new Color(0.78f, 0.72f, 0.64f, 1f);
+                    else img.color = currentTab == MasteryTab.PlatosAprendidos ? new Color(0.24f, 0.42f, 0.28f, 1f) : new Color(0.18f, 0.20f, 0.26f, 0.85f);
                 }
+                if (tabLearnedText != null) tabLearnedText.color = new Color(0.20f, 0.12f, 0.08f);
             }
 
             if (tabCluesButton != null)
@@ -466,10 +524,10 @@ namespace VillaDelChef.UI
                 var img = tabCluesButton.GetComponent<Image>();
                 if (img != null)
                 {
-                    img.color = currentTab == MasteryTab.PistasDescubrimiento
-                        ? new Color(0.40f, 0.28f, 0.52f, 1f)
-                        : new Color(0.18f, 0.20f, 0.26f, 0.85f);
+                    if (img.sprite != null) img.color = currentTab == MasteryTab.PistasDescubrimiento ? Color.white : new Color(0.78f, 0.72f, 0.64f, 1f);
+                    else img.color = currentTab == MasteryTab.PistasDescubrimiento ? new Color(0.40f, 0.28f, 0.52f, 1f) : new Color(0.18f, 0.20f, 0.26f, 0.85f);
                 }
+                if (tabCluesText != null) tabCluesText.color = new Color(1f, 0.95f, 0.85f);
             }
         }
 
@@ -496,7 +554,7 @@ namespace VillaDelChef.UI
 
             if (totalStarsText != null)
             {
-                totalStarsText.text = $"⭐ Estrellas de Maestría Totales: <color=#FFD700>{totalStars}</color>    |    🏆 Platos con Maestría Máxima (5★): <color=#55FF55>{masteredCount}</color>";
+                totalStarsText.text = $"⭐ Estrellas de Maestría Totales: <color=#8A5A10>{totalStars}</color>    |    🏆 Platos con Maestría Máxima (5★): <color=#2F7A2F>{masteredCount}</color>";
             }
 
             if (masteredCountText != null)
@@ -560,20 +618,22 @@ namespace VillaDelChef.UI
             GameObject emptyCard = new GameObject("EmptyStateCard", typeof(RectTransform), typeof(Image));
             emptyCard.transform.SetParent(listContainer, false);
             RectTransform rt = emptyCard.GetComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(0, 80);
+            rt.sizeDelta = new Vector2(0, 100);
             Image bg = emptyCard.GetComponent<Image>();
-            bg.color = new Color(0.15f, 0.14f, 0.20f, 0.85f);
+            Sprite cardSprite = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice");
+            if (cardSprite != null) { bg.sprite = cardSprite; bg.type = Image.Type.Sliced; bg.color = new Color(1f, 0.98f, 0.93f, 1f); }
+            else bg.color = new Color(0.96f, 0.92f, 0.82f, 0.95f);
 
             GameObject textGO = new GameObject("EmptyText", typeof(RectTransform), typeof(Text));
             textGO.transform.SetParent(emptyCard.transform, false);
             RectTransform trt = textGO.GetComponent<RectTransform>();
             trt.anchorMin = Vector2.zero;
             trt.anchorMax = Vector2.one;
-            trt.offsetMin = new Vector2(16, 8);
-            trt.offsetMax = new Vector2(-16, -8);
+            trt.offsetMin = new Vector2(16, 10);
+            trt.offsetMax = new Vector2(-16, -10);
             Text txt = textGO.GetComponent<Text>();
             txt.text = message;
-            UIFontHelper.ApplyCozyStyle(txt, 14, new Color(0.85f, 0.82f, 0.75f), true);
+            UIFontHelper.ApplyCozyStyle(txt, 20, new Color(0.20f, 0.12f, 0.08f), true);
             txt.alignment = TextAnchor.MiddleCenter;
             txt.raycastTarget = false;
         }
@@ -618,13 +678,16 @@ namespace VillaDelChef.UI
             card.transform.SetParent(listContainer, false);
 
             RectTransform rt = card.GetComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(0, 132);
+            rt.sizeDelta = new Vector2(0, 168);
 
             Image bg = card.GetComponent<Image>();
-            // Estado 3: Platillo dominado (5★) vs Estado 2: En progreso (1-4★) vs Estado 1: Aprendido sin estrellas (0★)
-            if (stars >= 5) bg.color = new Color(0.24f, 0.20f, 0.10f, 0.98f);
-            else if (stars > 0) bg.color = new Color(0.15f, 0.19f, 0.28f, 0.95f);
-            else bg.color = new Color(0.15f, 0.15f, 0.19f, 0.92f);
+            Sprite cardSprite = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice");
+            if (cardSprite != null) { bg.sprite = cardSprite; bg.type = Image.Type.Sliced; bg.color = new Color(1f, 0.98f, 0.93f, 1f); }
+            else bg.color = new Color(0.96f, 0.92f, 0.82f, 0.98f);
+
+            Outline outline = card.AddComponent<Outline>();
+            outline.effectColor = stars >= 5 ? new Color(0.80f, 0.62f, 0.18f, 0.55f) : new Color(0.45f, 0.30f, 0.16f, 0.28f);
+            outline.effectDistance = new Vector2(1f, -1f);
 
             // Icono del plato (anclado a la izquierda)
             GameObject iconGO = new GameObject("Icon", typeof(RectTransform), typeof(Image));
@@ -633,8 +696,8 @@ namespace VillaDelChef.UI
             iconRt.anchorMin = new Vector2(0f, 0.5f);
             iconRt.anchorMax = new Vector2(0f, 0.5f);
             iconRt.pivot = new Vector2(0f, 0.5f);
-            iconRt.anchoredPosition = new Vector2(14f, 0f);
-            iconRt.sizeDelta = new Vector2(56, 56);
+            iconRt.anchoredPosition = new Vector2(18f, 0f);
+            iconRt.sizeDelta = new Vector2(64, 64);
             Image img = iconGO.GetComponent<Image>();
             img.sprite = ResolveRecipeIcon(recipe);
             img.enabled = img.sprite != null; // R27: nunca placeholder blanco
@@ -643,50 +706,60 @@ namespace VillaDelChef.UI
 
             string dishName = !string.IsNullOrEmpty(recipe.recipeName) ? recipe.recipeName : recipe.recipeID;
 
-            // Fila 1: Título y Estrellas (fila superior sin solapamiento)
+            // Fila 1: Título y Estrellas
             GameObject titleGO = new GameObject("Title", typeof(RectTransform), typeof(Text));
             titleGO.transform.SetParent(card.transform, false);
             RectTransform titleRt = titleGO.GetComponent<RectTransform>();
             titleRt.anchorMin = new Vector2(0f, 1f);
             titleRt.anchorMax = new Vector2(1f, 1f);
             titleRt.pivot = new Vector2(0f, 1f);
-            titleRt.offsetMin = new Vector2(82f, -42f);
-            titleRt.offsetMax = new Vector2(-14f, -8f);
+            titleRt.offsetMin = new Vector2(96f, -52f);
+            titleRt.offsetMax = new Vector2(-16f, -10f);
 
             Text titleText = titleGO.GetComponent<Text>();
             string starString = new string('★', stars) + new string('☆', 5 - stars);
-            string stateBadge = stars >= 5 
-                ? "<color=#55FF55>[¡DOMINADO!]</color>" 
-                : (stars > 0 ? $"<color=#88CCFF>[Progreso {stars}★]</color>" : "<color=#DDAA77>[Sin Estrellas]</color>");
-            titleText.text = $"{dishName}  <color=#FFD700>{starString}</color> {stateBadge}";
-            UIFontHelper.ApplyCozyStyle(titleText, 16, Color.white, true);
+            string stateBadge = stars >= 5
+                ? "<color=#2F7A2F>[¡DOMINADO!]</color>"
+                : (stars > 0 ? $"<color=#7A4A12>[Progreso {stars}★]</color>" : "<color=#6A4A2A>[Sin Estrellas]</color>");
+            titleText.text = $"{dishName}  <color=#B8860B>{starString}</color> {stateBadge}";
+            UIFontHelper.ApplyCozyStyle(titleText, 22, new Color(0.20f, 0.12f, 0.08f), true);
             titleText.alignment = TextAnchor.MiddleLeft;
+            titleText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            titleText.verticalOverflow = VerticalWrapMode.Truncate;
+            titleText.resizeTextForBestFit = true;
+            titleText.resizeTextMinSize = 16;
+            titleText.resizeTextMaxSize = UIFontHelper.ScaleFontSize(24);
             titleText.raycastTarget = false;
 
-            // Fila 2: Detalle y progreso textual (fila media)
+            // Fila 2: Detalle y progreso textual
             GameObject detailGO = new GameObject("Detail", typeof(RectTransform), typeof(Text));
             detailGO.transform.SetParent(card.transform, false);
             RectTransform detailRt = detailGO.GetComponent<RectTransform>();
             detailRt.anchorMin = new Vector2(0f, 0f);
             detailRt.anchorMax = new Vector2(1f, 1f);
             detailRt.pivot = new Vector2(0f, 0.5f);
-            detailRt.offsetMin = new Vector2(82f, 16f);
-            detailRt.offsetMax = new Vector2(-14f, -42f);
+            detailRt.offsetMin = new Vector2(96f, 30f);
+            detailRt.offsetMax = new Vector2(-16f, -56f);
 
             Text detailText = detailGO.GetComponent<Text>();
             int kitchenBatches = RecipeManager.Instance != null ? RecipeManager.Instance.GetCompletedBatches(recipe.recipeID) : 0;
             int techStars = VillaDelChef.Cooking.CookingRules.MasteryStars(kitchenBatches);
             string techStarStr = new string('★', techStars) + new string('☆', 3 - techStars);
 
-            string progressInfo = stars >= 5 
-                ? "<color=#55FF55>★ Nivel Máximo de Maestría (40+ servidos)</color>" 
-                : $"Servicios a Clientes: <color=#88CCFF>{servings}</color> / {nextThreshold} para la próxima estrella";
+            string progressInfo = stars >= 5
+                ? "<color=#2F7A2F>★ Nivel Máximo de Maestría (40+ servidos)</color>"
+                : $"Servicios a Clientes: <color=#7A4A12>{servings}</color> / {nextThreshold} para la próxima estrella";
 
             string rankTitle = RecipeMasteryManager.GetRankTitle(stars);
-            detailText.text = $"{progressInfo}  <color=#A0AAB8>| Estación: <color=#FFDD44>{techStarStr}</color> ({kitchenBatches} tandas)</color>\nBono Activo: <color=#FFDD44>{rankTitle}</color>";
-            UIFontHelper.ApplyCozyStyle(detailText, 14, new Color(0.85f, 0.88f, 0.92f), true);
-            detailText.alignment = TextAnchor.MiddleLeft;
+            detailText.text = $"{progressInfo}  <color=#5A4632>| Estación: <color=#8A5A10>{techStarStr}</color> ({kitchenBatches} tandas)</color>\nBono Activo: <color=#7A4A12>{rankTitle}</color>";
+            UIFontHelper.ApplyCozyStyle(detailText, 20, new Color(0.20f, 0.12f, 0.08f), true);
+            detailText.alignment = TextAnchor.UpperLeft;
             detailText.supportRichText = true;
+            detailText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            detailText.verticalOverflow = VerticalWrapMode.Truncate;
+            detailText.resizeTextForBestFit = true;
+            detailText.resizeTextMinSize = 16;
+            detailText.resizeTextMaxSize = UIFontHelper.ScaleFontSize(20);
             detailText.raycastTarget = false;
 
             // Fila 3: Mini Barra de Progreso Visual Cómoda
@@ -696,10 +769,10 @@ namespace VillaDelChef.UI
             troughRt.anchorMin = new Vector2(0f, 0f);
             troughRt.anchorMax = new Vector2(1f, 0f);
             troughRt.pivot = new Vector2(0f, 0f);
-            troughRt.offsetMin = new Vector2(82f, 6f);
-            troughRt.offsetMax = new Vector2(-14f, 12f);
+            troughRt.offsetMin = new Vector2(96f, 10f);
+            troughRt.offsetMax = new Vector2(-16f, 22f);
             Image troughImg = barTroughGO.GetComponent<Image>();
-            troughImg.color = new Color(0.08f, 0.10f, 0.14f, 0.85f);
+            troughImg.color = new Color(0.72f, 0.64f, 0.52f, 0.55f);
             troughImg.raycastTarget = false;
 
             GameObject barFillGO = new GameObject("Fill", typeof(RectTransform), typeof(Image));
@@ -714,9 +787,9 @@ namespace VillaDelChef.UI
             fillRt.anchorMax = new Vector2(fillRatio, 1f);
 
             Image fillImg = barFillGO.GetComponent<Image>();
-            fillImg.color = stars >= 5 
-                ? new Color(0.95f, 0.82f, 0.25f, 0.95f) 
-                : new Color(0.35f, 0.78f, 0.95f, 0.95f);
+            fillImg.color = stars >= 5
+                ? new Color(0.95f, 0.82f, 0.25f, 0.95f)
+                : new Color(0.35f, 0.68f, 0.35f, 0.95f);
             fillImg.raycastTarget = false;
         }
 
@@ -730,10 +803,15 @@ namespace VillaDelChef.UI
             card.transform.SetParent(listContainer, false);
 
             RectTransform rt = card.GetComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(0, isExperimentalSecret ? 142f : 116f);
+            rt.sizeDelta = new Vector2(0, isExperimentalSecret ? 170f : 140f);
 
             Image bg = card.GetComponent<Image>();
-            bg.color = new Color(0.14f, 0.13f, 0.17f, 0.92f);
+            Sprite cardSprite = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice");
+            if (cardSprite != null) { bg.sprite = cardSprite; bg.type = Image.Type.Sliced; bg.color = new Color(0.98f, 0.95f, 0.88f, 1f); }
+            else bg.color = new Color(0.94f, 0.90f, 0.80f, 0.96f);
+            Outline outline = card.AddComponent<Outline>();
+            outline.effectColor = new Color(0.45f, 0.30f, 0.16f, 0.25f);
+            outline.effectDistance = new Vector2(1f, -1f);
 
             if (isExperimentalSecret)
             {
@@ -758,8 +836,8 @@ namespace VillaDelChef.UI
             iconRt.anchorMin = new Vector2(0f, 0.5f);
             iconRt.anchorMax = new Vector2(0f, 0.5f);
             iconRt.pivot = new Vector2(0f, 0.5f);
-            iconRt.anchoredPosition = new Vector2(14f, 0f);
-            iconRt.sizeDelta = new Vector2(48, 48);
+            iconRt.anchoredPosition = new Vector2(18f, 0f);
+            iconRt.sizeDelta = new Vector2(64, 64);
             Image img = iconGO.GetComponent<Image>();
             img.sprite = ResolveRecipeIcon(recipe);
             img.enabled = img.sprite != null; // R27: nunca placeholder blanco
@@ -779,48 +857,31 @@ namespace VillaDelChef.UI
             GameObject titleGO = new GameObject("Title", typeof(RectTransform), typeof(Text));
             titleGO.transform.SetParent(card.transform, false);
             RectTransform titleRt = titleGO.GetComponent<RectTransform>();
-            if (isExperimentalSecret)
-            {
-                titleRt.anchorMin = new Vector2(0f, 1f);
-                titleRt.anchorMax = new Vector2(1f, 1f);
-                titleRt.pivot = new Vector2(0f, 1f);
-                titleRt.offsetMin = new Vector2(82f, -40f);
-                titleRt.offsetMax = new Vector2(-14f, -6f);
-            }
-            else
-            {
-                titleRt.anchorMin = new Vector2(0f, 0.55f);
-                titleRt.anchorMax = new Vector2(1f, 1f);
-                titleRt.pivot = new Vector2(0f, 1f);
-                titleRt.offsetMin = new Vector2(82f, 0f);
-                titleRt.offsetMax = new Vector2(-14f, -6f);
-            }
+            titleRt.anchorMin = new Vector2(0f, 1f);
+            titleRt.anchorMax = new Vector2(1f, 1f);
+            titleRt.pivot = new Vector2(0f, 1f);
+            titleRt.offsetMin = new Vector2(96f, -52f);
+            titleRt.offsetMax = new Vector2(-16f, -10f);
 
             Text titleText = titleGO.GetComponent<Text>();
-            titleText.text = $"<color=#CCCCCC>{dishName}</color>  {badge}";
-            UIFontHelper.ApplyCozyStyle(titleText, 15, Color.white, true);
+            titleText.text = $"<color=#5A3A1A>{dishName}</color>  {badge}";
+            UIFontHelper.ApplyCozyStyle(titleText, 22, new Color(0.20f, 0.12f, 0.08f), true);
             titleText.alignment = TextAnchor.MiddleLeft;
+            titleText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            titleText.verticalOverflow = VerticalWrapMode.Truncate;
+            titleText.resizeTextForBestFit = true;
+            titleText.resizeTextMinSize = 16;
+            titleText.resizeTextMaxSize = UIFontHelper.ScaleFontSize(24);
             titleText.raycastTarget = false;
 
             GameObject clueGO = new GameObject("Clue", typeof(RectTransform), typeof(Text));
             clueGO.transform.SetParent(card.transform, false);
             RectTransform clueRt = clueGO.GetComponent<RectTransform>();
-            if (isExperimentalSecret)
-            {
-                clueRt.anchorMin = new Vector2(0f, 0f);
-                clueRt.anchorMax = new Vector2(1f, 1f);
-                clueRt.pivot = new Vector2(0f, 0f);
-                clueRt.offsetMin = new Vector2(82f, 8f);
-                clueRt.offsetMax = new Vector2(-14f, -42f);
-            }
-            else
-            {
-                clueRt.anchorMin = new Vector2(0f, 0f);
-                clueRt.anchorMax = new Vector2(1f, 0.55f);
-                clueRt.pivot = new Vector2(0f, 0f);
-                clueRt.offsetMin = new Vector2(82f, 6f);
-                clueRt.offsetMax = new Vector2(-14f, 0f);
-            }
+            clueRt.anchorMin = new Vector2(0f, 0f);
+            clueRt.anchorMax = new Vector2(1f, 1f);
+            clueRt.pivot = new Vector2(0f, 0f);
+            clueRt.offsetMin = new Vector2(96f, 10f);
+            clueRt.offsetMax = new Vector2(-16f, -56f);
 
             Text clueText = clueGO.GetComponent<Text>();
             string stationLabel = FormatStationName(recipe.requiredStation);
@@ -845,9 +906,13 @@ namespace VillaDelChef.UI
             }
 
             clueText.text = $"<i>{hint}</i>";
-            UIFontHelper.ApplyCozyStyle(clueText, 14, new Color(0.80f, 0.78f, 0.72f), true);
-            clueText.alignment = TextAnchor.MiddleLeft;
+            UIFontHelper.ApplyCozyStyle(clueText, 20, new Color(0.20f, 0.12f, 0.08f), true);
+            clueText.alignment = TextAnchor.UpperLeft;
             clueText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            clueText.verticalOverflow = VerticalWrapMode.Truncate;
+            clueText.resizeTextForBestFit = true;
+            clueText.resizeTextMinSize = 16;
+            clueText.resizeTextMaxSize = UIFontHelper.ScaleFontSize(20);
             clueText.raycastTarget = false;
         }
 
@@ -934,16 +999,31 @@ namespace VillaDelChef.UI
             winRt.anchorMin = new Vector2(0.5f, 0.5f);
             winRt.anchorMax = new Vector2(0.5f, 0.5f);
             winRt.pivot = new Vector2(0.5f, 0.5f);
-            winRt.sizeDelta = new Vector2(720f, 520f);
-            winRt.anchoredPosition = Vector2.zero;
+            winRt.sizeDelta = new Vector2(1024f, 590f);
+            winRt.anchoredPosition = new Vector2(0f, -10f);
 
             Image winImg = windowGO.GetComponent<Image>();
-            winImg.color = new Color(0.11f, 0.12f, 0.17f, 0.98f);
+            Sprite wood = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+            if (wood != null) { winImg.sprite = wood; winImg.type = Image.Type.Sliced; winImg.color = Color.white; }
+            else winImg.color = new Color(0.96f, 0.92f, 0.82f, 0.98f);
             winImg.raycastTarget = true;
 
             Outline winOutline = windowGO.GetComponent<Outline>();
-            winOutline.effectColor = new Color(0.85f, 0.65f, 0.25f, 0.45f);
+            winOutline.effectColor = new Color(0.45f, 0.30f, 0.16f, 0.35f);
             winOutline.effectDistance = new Vector2(2f, -2f);
+
+            GameObject innerGO = new GameObject("ParchmentInner", typeof(RectTransform), typeof(Image));
+            innerGO.transform.SetParent(windowGO.transform, false);
+            RectTransform innerRt = innerGO.GetComponent<RectTransform>();
+            innerRt.anchorMin = Vector2.zero;
+            innerRt.anchorMax = Vector2.one;
+            innerRt.offsetMin = new Vector2(18f, 18f);
+            innerRt.offsetMax = new Vector2(-18f, -18f);
+            Image innerImg = innerGO.GetComponent<Image>();
+            Sprite parchment = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice");
+            if (parchment != null) { innerImg.sprite = parchment; innerImg.type = Image.Type.Sliced; innerImg.color = Color.white; }
+            else innerImg.color = new Color(0.96f, 0.92f, 0.82f, 0.98f);
+            innerImg.raycastTarget = false;
 
             ui.windowTransform = winRt;
 
@@ -954,11 +1034,11 @@ namespace VillaDelChef.UI
             hRt.anchorMin = new Vector2(0f, 1f);
             hRt.anchorMax = new Vector2(1f, 1f);
             hRt.pivot = new Vector2(0.5f, 1f);
-            hRt.sizeDelta = new Vector2(0, 40f);
-            hRt.anchoredPosition = new Vector2(0, -12f);
+            hRt.sizeDelta = new Vector2(0, 52f);
+            hRt.anchoredPosition = new Vector2(0, -24f);
             Text hText = headerGO.GetComponent<Text>();
             hText.text = "⭐ MAESTRÍA CULINARIA DE LA VILLA";
-            UIFontHelper.ApplyCozyStyle(hText, 20, new Color(1f, 0.88f, 0.25f), true);
+            UIFontHelper.ApplyCozyStyle(hText, 30, new Color(0.20f, 0.12f, 0.08f), true);
             hText.alignment = TextAnchor.MiddleCenter;
 
             // 4. Resumen de estrellas
@@ -968,13 +1048,15 @@ namespace VillaDelChef.UI
             sRt.anchorMin = new Vector2(0f, 1f);
             sRt.anchorMax = new Vector2(1f, 1f);
             sRt.pivot = new Vector2(0.5f, 1f);
-            sRt.sizeDelta = new Vector2(-24f, 36f);
-            sRt.anchoredPosition = new Vector2(0, -50f);
+            sRt.sizeDelta = new Vector2(-40f, 44f);
+            sRt.anchoredPosition = new Vector2(0, -74f);
             Text sText = summaryGO.GetComponent<Text>();
             sText.text = "";
-            UIFontHelper.ApplyCozyStyle(sText, 14, new Color(0.90f, 0.92f, 0.95f), true);
+            UIFontHelper.ApplyCozyStyle(sText, 20, new Color(0.20f, 0.12f, 0.08f), true);
             sText.alignment = TextAnchor.MiddleCenter;
             sText.supportRichText = true;
+            sText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            sText.verticalOverflow = VerticalWrapMode.Overflow;
             ui.totalStarsText = sText;
 
             // 5. Botón de Cierre ('✕')
@@ -984,11 +1066,13 @@ namespace VillaDelChef.UI
             closeRt.anchorMin = new Vector2(1f, 1f);
             closeRt.anchorMax = new Vector2(1f, 1f);
             closeRt.pivot = new Vector2(1f, 1f);
-            closeRt.sizeDelta = new Vector2(38f, 38f);
-            closeRt.anchoredPosition = new Vector2(-12f, -12f);
+            closeRt.sizeDelta = new Vector2(56f, 56f);
+            closeRt.anchoredPosition = new Vector2(-16f, -16f);
 
             Image closeImg = closeBtnGO.GetComponent<Image>();
-            closeImg.color = new Color(0.85f, 0.25f, 0.25f, 1f);
+            Sprite closeSprite = Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice");
+            if (closeSprite != null) { closeImg.sprite = closeSprite; closeImg.type = Image.Type.Sliced; closeImg.color = Color.white; }
+            else closeImg.color = new Color(0.85f, 0.25f, 0.25f, 1f);
             ui.closeButton = closeBtnGO.GetComponent<Button>();
             ui.closeButton.onClick.AddListener(ui.Close);
             UIFontHelper.SetupButton(ui.closeButton, 1.10f, 0.90f);
@@ -1002,7 +1086,7 @@ namespace VillaDelChef.UI
             cTxtRt.offsetMax = Vector2.zero;
             Text closeTxt = closeTxtGO.GetComponent<Text>();
             closeTxt.text = "✕";
-            UIFontHelper.ApplyCozyStyle(closeTxt, 18, Color.white, true);
+            UIFontHelper.ApplyCozyStyle(closeTxt, 22, Color.white, true);
             closeTxt.alignment = TextAnchor.MiddleCenter;
 
             // 6. Barra de pestañas fijas
@@ -1012,8 +1096,8 @@ namespace VillaDelChef.UI
             tabRt.anchorMin = new Vector2(0f, 1f);
             tabRt.anchorMax = new Vector2(1f, 1f);
             tabRt.pivot = new Vector2(0.5f, 1f);
-            tabRt.sizeDelta = new Vector2(-40f, 34f);
-            tabRt.anchoredPosition = new Vector2(0, -88f);
+            tabRt.sizeDelta = new Vector2(-80f, 56f);
+            tabRt.anchoredPosition = new Vector2(0, -124f);
 
             // Tab 1: Platos Dominados
             GameObject b1GO = new GameObject("TabLearned", typeof(RectTransform), typeof(Image), typeof(Button));
@@ -1022,9 +1106,12 @@ namespace VillaDelChef.UI
             b1Rt.anchorMin = new Vector2(0.5f, 0.5f);
             b1Rt.anchorMax = new Vector2(0.5f, 0.5f);
             b1Rt.pivot = new Vector2(0.5f, 0.5f);
-            b1Rt.anchoredPosition = new Vector2(-160f, 0);
-            b1Rt.sizeDelta = new Vector2(260f, 32f);
-            b1GO.GetComponent<Image>().color = new Color(0.24f, 0.42f, 0.28f, 1f);
+            b1Rt.anchoredPosition = new Vector2(-190f, 0);
+            b1Rt.sizeDelta = new Vector2(340f, 52f);
+            Image b1Img = b1GO.GetComponent<Image>();
+            Sprite tabSprite = Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice");
+            if (tabSprite != null) { b1Img.sprite = tabSprite; b1Img.type = Image.Type.Sliced; b1Img.color = Color.white; }
+            else b1Img.color = new Color(0.24f, 0.42f, 0.28f, 1f);
             ui.tabLearnedButton = b1GO.GetComponent<Button>();
             ui.tabLearnedButton.onClick.AddListener(() => ui.SwitchTab(MasteryTab.PlatosAprendidos));
             UIFontHelper.SetupButton(ui.tabLearnedButton, 1.05f, 0.95f);
@@ -1034,11 +1121,11 @@ namespace VillaDelChef.UI
             RectTransform b1TRt = b1T.GetComponent<RectTransform>();
             b1TRt.anchorMin = Vector2.zero;
             b1TRt.anchorMax = Vector2.one;
-            b1TRt.offsetMin = Vector2.zero;
-            b1TRt.offsetMax = Vector2.zero;
+            b1TRt.offsetMin = new Vector2(8f, 4f);
+            b1TRt.offsetMax = new Vector2(-8f, -4f);
             Text t1 = b1T.GetComponent<Text>();
             t1.text = "⭐ Platos Dominados";
-            UIFontHelper.ApplyCozyStyle(t1, 14, Color.white, true);
+            UIFontHelper.ApplyCozyStyle(t1, 20, new Color(0.20f, 0.12f, 0.08f), true);
             t1.alignment = TextAnchor.MiddleCenter;
             ui.tabLearnedText = t1;
 
@@ -1049,9 +1136,12 @@ namespace VillaDelChef.UI
             b2Rt.anchorMin = new Vector2(0.5f, 0.5f);
             b2Rt.anchorMax = new Vector2(0.5f, 0.5f);
             b2Rt.pivot = new Vector2(0.5f, 0.5f);
-            b2Rt.anchoredPosition = new Vector2(160f, 0);
-            b2Rt.sizeDelta = new Vector2(260f, 32f);
-            b2GO.GetComponent<Image>().color = new Color(0.18f, 0.20f, 0.26f, 0.85f);
+            b2Rt.anchoredPosition = new Vector2(190f, 0);
+            b2Rt.sizeDelta = new Vector2(340f, 52f);
+            Image b2Img = b2GO.GetComponent<Image>();
+            Sprite tabSprite2 = Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice");
+            if (tabSprite2 != null) { b2Img.sprite = tabSprite2; b2Img.type = Image.Type.Sliced; b2Img.color = Color.white; }
+            else b2Img.color = new Color(0.18f, 0.20f, 0.26f, 0.85f);
             ui.tabCluesButton = b2GO.GetComponent<Button>();
             ui.tabCluesButton.onClick.AddListener(() => ui.SwitchTab(MasteryTab.PistasDescubrimiento));
             UIFontHelper.SetupButton(ui.tabCluesButton, 1.05f, 0.95f);
@@ -1061,11 +1151,11 @@ namespace VillaDelChef.UI
             RectTransform b2TRt = b2T.GetComponent<RectTransform>();
             b2TRt.anchorMin = Vector2.zero;
             b2TRt.anchorMax = Vector2.one;
-            b2TRt.offsetMin = Vector2.zero;
-            b2TRt.offsetMax = Vector2.zero;
+            b2TRt.offsetMin = new Vector2(8f, 4f);
+            b2TRt.offsetMax = new Vector2(-8f, -4f);
             Text t2 = b2T.GetComponent<Text>();
             t2.text = "📜 Pistas y Secretos";
-            UIFontHelper.ApplyCozyStyle(t2, 14, Color.white, true);
+            UIFontHelper.ApplyCozyStyle(t2, 20, new Color(1f, 0.95f, 0.85f), true);
             t2.alignment = TextAnchor.MiddleCenter;
             ui.tabCluesText = t2;
 
@@ -1075,8 +1165,8 @@ namespace VillaDelChef.UI
             RectTransform scRt = scrollGO.GetComponent<RectTransform>();
             scRt.anchorMin = Vector2.zero;
             scRt.anchorMax = Vector2.one;
-            scRt.offsetMin = new Vector2(20f, 20f);
-            scRt.offsetMax = new Vector2(-20f, -130f);
+            scRt.offsetMin = new Vector2(28f, 28f);
+            scRt.offsetMax = new Vector2(-28f, -188f);
 
             ScrollRect sr = scrollGO.GetComponent<ScrollRect>();
             sr.horizontal = false;

@@ -309,12 +309,28 @@ namespace VillaDelChef.UI.Multiplayer
             return clip;
         }
 
+        /// <summary>Quita de _clips los clips que no estén sonando en ninguna de las dos fuentes.</summary>
+        public static void VaciarCache()
+        {
+            var instancia = FindAnyObjectByType<MusicaVs>();
+            if (instancia == null) return;
+            var paraQuitar = new List<string>();
+            foreach (var par in instancia._clips)
+            {
+                bool sonando = (instancia._cancion != null && instancia._cancion.clip == par.Value && instancia._cancion.isPlaying)
+                            || (instancia._puente != null && instancia._puente.clip == par.Value && instancia._puente.isPlaying);
+                if (!sonando) paraQuitar.Add(par.Key);
+            }
+            foreach (var clave in paraQuitar) instancia._clips.Remove(clave);
+        }
+
         private void AplicarVolumen()
         {
             var am = AudioManager.ExistingInstance;
             AudioSource musica = am != null ? am.musicSource : null;
-            float baseVol = musica != null ? musica.volume : 1f;
-            bool mute = musica != null && musica.mute;
+            float baseVol = musica != null ? musica.volume : 0f;
+            bool mute = AudioManager.MusicBlocked || (musica != null && musica.mute);
+            if (AudioManager.MusicBlocked) baseVol = 0f;
 
             if (_cancion != null)
             {

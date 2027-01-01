@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -15,7 +16,7 @@ namespace VillaDelChef.UI
     /// No tapa el centro, no pausa el juego, no bloquea toques fuera de su tarjeta y se oculta
     /// durante Junta3UI, ApuestaUI, el tutorial o cuando el jugador silenció avisos.
     /// </summary>
-    public sealed class AvisoSocialUI : MonoBehaviour
+    public sealed partial class AvisoSocialUI : MonoBehaviour
     {
         public const string ClaveSilenciar = "social_avisos_silenciados";
         public const float DuracionAvisoSegundos = 4f;
@@ -62,6 +63,75 @@ namespace VillaDelChef.UI
         private AudioClip _clipTimbre;
         private Sprite _spriteRespaldo;
         private SocialClient _clienteSuscrito;
+
+        // Aviso del servidor (mantenimiento): usa la misma tarjeta, una vez por texto y por sesión.
+        public const float DuracionAvisoServidorSegundos = 12f;
+        private static readonly HashSet<string> _textosMostrados = new HashSet<string>();
+        private string _pendienteServidor = "";
+        private float _esperaServidor;
+        private bool _avisoServidor;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void OlvidarAvisosServidor() => _textosMostrados.Clear();
+
+        /// <summary>Lo deja esperando: se muestra en el menú o el restaurante cuando no estorbe.</summary>
+        public void AvisarServidor(string texto)
+        {
+            _pendienteServidor = texto ?? "";
+            _esperaServidor = 2f; // que la escena y el tutorial alcancen a partir
+        }
+
+        /// <summary>Devuelve true si se mostró. No lo silencia el ajuste de avisos de amigos.</summary>
+        public bool MostrarAvisoServidor(string texto)
+        {
+            if (string.IsNullOrWhiteSpace(texto) || _textosMostrados.Contains(texto) || ServidorSuprimido()) return false;
+            if (_tarjetaMensaje == null) ConstruirUI();
+            string limpio = texto.Replace('\r', ' ').Replace('\n', ' ').Trim();
+            float alto = Mathf.Clamp(20f * Mathf.Ceil(limpio.Length / 40f), 34f, 170f);
+            MedirTarjeta(alto, true);
+            _avisoServidor = true;
+            UltimoUsuarioAviso = 0; // así tocarla solo la cierra
+            if (_msgNombre != null) _msgNombre.text = "Aviso (toca para cerrar)";
+            if (_msgCuerpo != null) _msgCuerpo.text = limpio;
+            _msgRestante = DuracionAvisoServidorSegundos;
+            _tarjetaMensaje.SetActive(true);
+            PosicionarBajoAreaSegura(_tarjetaMensaje.GetComponent<RectTransform>(), 16f);
+            _textosMostrados.Add(texto);
+            return true;
+        }
+
+        private bool ServidorSuprimido() =>
+            SupresionTemporalForzada || DebeOcultarAviso(Junta3UI.Abierta, ApuestaUI.Activa != null,
+                TutorialManager.IsTutorialInProgress || TutorialUI.IsPanelShowing, false);
+
+        private void RevisarAvisoServidor()
+        {
+            if (_pendienteServidor.Length == 0) return;
+            _esperaServidor -= Time.unscaledDeltaTime;
+            if (_esperaServidor > 0f) return;
+            string escena = SceneManager.GetActiveScene().name;
+            if (escena != "01_MainMenu" && escena != "02_Restaurant") return;
+            if (MostrarAvisoServidor(_pendienteServidor) || _textosMostrados.Contains(_pendienteServidor)) _pendienteServidor = "";
+        }
+
+        private void MedirTarjeta(float altoCuerpo, bool ajustarLetra)
+        {
+            if (_tarjetaMensaje == null || _msgCuerpo == null) return;
+            var medida = _msgCuerpo.GetComponent<LayoutElement>();
+            medida.minHeight = medida.preferredHeight = altoCuerpo;
+            var rt = _tarjetaMensaje.GetComponent<RectTransform>();
+            rt.sizeDelta = new Vector2(rt.sizeDelta.x, 54f + altoCuerpo);
+            _msgCuerpo.resizeTextForBestFit = ajustarLetra;
+            _msgCuerpo.resizeTextMinSize = 12;
+            _msgCuerpo.resizeTextMaxSize = _msgCuerpo.fontSize;
+        }
+
+        private void VolverATarjetaSocial()
+        {
+            if (!_avisoServidor) return;
+            _avisoServidor = false;
+            MedirTarjeta(34f, false);
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void RegistrarGanchoEscena()
@@ -154,12 +224,17 @@ namespace VillaDelChef.UI
         private void Update()
         {
             ActualizarVisibilidadAvisos();
-            if (EstaSuprimido()) return;
+            RevisarAvisoServidor();
 
-            if (AvisoVisible)
+            if (AvisoVisible && (_avisoServidor || !EstaSuprimido()))
             {
                 _msgRestante -= Time.unscaledDeltaTime;
                 if (_msgRestante <= 0f) _tarjetaMensaje.SetActive(false);
+            }
+
+            if (EstaSuprimido())
+            {
+                return;
             }
 
             if (LlamadaVisible && Time.unscaledTime >= _proximoTimbre)
@@ -179,9 +254,11 @@ namespace VillaDelChef.UI
                 SuscribirCliente();
             }
 
+            ActualizarInvitacion();
+
             if (EstaSuprimido())
             {
-                if (AvisoVisible) _tarjetaMensaje.SetActive(false);
+                if (AvisoVisible && (!_avisoServidor || ServidorSuprimido())) _tarjetaMensaje.SetActive(false);
                 if (LlamadaVisible) _tarjetaLlamada.SetActive(false);
                 return;
             }
@@ -232,6 +309,7 @@ namespace VillaDelChef.UI
             if (telefonoAbierto) return;
 
             if (_tarjetaMensaje == null) ConstruirUI();
+            VolverATarjetaSocial();
             UltimoUsuarioAviso = 0;
             if (_msgNombre != null) _msgNombre.text = "Llamada de voz";
             if (_msgCuerpo != null) _msgCuerpo.text = mensaje;
@@ -273,6 +351,7 @@ namespace VillaDelChef.UI
             }
 
             if (_tarjetaMensaje == null) ConstruirUI();
+            VolverATarjetaSocial();
             if (_msgNombre != null) _msgNombre.text = RecortarTexto(_ultimoRemitente, 26);
             if (_msgCuerpo != null) _msgCuerpo.text = RecortarTexto(msg.text, 64);
             _msgRestante = DuracionAvisoSegundos;
@@ -288,8 +367,12 @@ namespace VillaDelChef.UI
             _msgRestante = 0f;
             _llamadaDescartadaId = "";
             SupresionTemporalForzada = false;
+            _pendienteServidor = "";
+            _textosMostrados.Clear();
+            VolverATarjetaSocial();
             if (_tarjetaMensaje != null) _tarjetaMensaje.SetActive(false);
             if (_tarjetaLlamada != null) _tarjetaLlamada.SetActive(false);
+            if (_tarjetaInvitacion != null) _tarjetaInvitacion.SetActive(false);
         }
 
         private void AlCambiarLlamada(SocialCallInfo info)
@@ -360,6 +443,7 @@ namespace VillaDelChef.UI
                 if (clienteFallo != null) clienteFallo.NotificarFallo(error);
                 if (_tarjetaMensaje != null)
                 {
+                    VolverATarjetaSocial();
                     UltimoUsuarioAviso = 0;
                     if (_msgNombre != null) _msgNombre.text = "Llamada de voz";
                     if (_msgCuerpo != null) _msgCuerpo.text = error;

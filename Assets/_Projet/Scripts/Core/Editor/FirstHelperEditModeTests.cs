@@ -399,7 +399,8 @@ namespace VillaDelChef.EditorTests
             Assert.IsNotNull(title);
             Assert.IsNotNull(body);
             Assert.AreEqual(HelperIntroDialogUI.StrangerDialogTitle, title.text);
-            Assert.AreEqual(HelperIntroDialogUI.StrangerDialogBody, body.text);
+            StringAssert.StartsWith(HelperIntroDialogUI.StrangerDialogBody, body.text);
+            StringAssert.Contains("Sueldo:", body.text, "El jugador debe saber cuánto cuesta antes de contratar.");
         }
 
         [Test]

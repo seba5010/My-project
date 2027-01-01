@@ -18,6 +18,13 @@ import sys
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# En el servidor los ajustes viven en un archivo .env junto a manage.py (nunca en el repo).
+try:
+    from dotenv import load_dotenv
+    load_dotenv(BASE_DIR / '.env')
+except ImportError:
+    pass
+
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
@@ -48,6 +55,16 @@ try:
 except ValueError:
     PANEL_PROXIES_CONFIABLES = 0
 
+# Con https delante (Caddy): el proxy avisa que la visita venía cifrada y las cookies solo viajan así.
+if os.environ.get('DJANGO_HTTPS', '').lower() in ('1', 'true', 'yes'):
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    CSRF_TRUSTED_ORIGINS = ['https://' + h for h in ALLOWED_HOSTS if h not in ('localhost', '127.0.0.1')]
+
+# Servidor chico sin Nginx: Django entrega también los estilos y las imágenes del panel.
+SERVIR_ARCHIVOS = os.environ.get('SERVIR_ARCHIVOS', '').lower() in ('1', 'true', 'yes')
+
 
 # Application definition
 
@@ -68,6 +85,7 @@ INSTALLED_APPS = [
     'matches',
     'social',
     'stats',
+    'contenido',
     'panel',
     'web',
     # Terceros
@@ -78,6 +96,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    'telemetry.rendimiento.RendimientoMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -147,6 +166,8 @@ else:
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
             'NAME': BASE_DIR / 'db.sqlite3',
+            # Las transacciones piden turno al empezar y esperan: dos cobros a la vez no chocan.
+            'OPTIONS': {'timeout': 20, 'transaction_mode': 'IMMEDIATE'},
         }
     }
 
@@ -187,6 +208,11 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# Imágenes que sube el dueño desde el panel. Django las sirve solo con DEBUG;
+# en producción las entrega el servidor web desde MEDIA_ROOT.
+MEDIA_URL = (os.environ.get('MEDIA_URL') or '/media/').rstrip('/') + '/'
+MEDIA_ROOT = Path(os.environ.get('MEDIA_ROOT') or BASE_DIR / 'media')
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

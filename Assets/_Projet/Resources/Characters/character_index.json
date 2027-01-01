@@ -51,7 +51,7 @@
     },
     {
       "id": "benja_bacaba",
-      "displayName": "Benja Bacaba",
+      "displayName": "Benja Caba",
       "selectableAsPlayer": true,
       "selectableAsHelper": true,
       "selectableAsCustomer": true
@@ -276,6 +276,20 @@
     {
       "id": "tori",
       "displayName": "Tori",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "valentin",
+      "displayName": "Valentín",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "yisus",
+      "displayName": "Yisus",
       "selectableAsPlayer": true,
       "selectableAsHelper": true,
       "selectableAsCustomer": true

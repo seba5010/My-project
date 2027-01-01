@@ -455,13 +455,18 @@ namespace VillaDelChef.EditorTools
             if (centerCircle != null)
                 centerCircle.transform.localScale = new Vector3(0.74f, 0.74f, 1f);
 
-            // 4. Hitos: Escenario (56,6) GUID protegido R24 + Pedestal central
+            bool usePlazaNueva = HasPlazaNuevaAssets(out PlazaNuevaData plazaNuevaData);
+
+            // 4. Hitos: Escenario (56,6) GUID protegido R24 + Pedestal central (solo si no hay PlazaNueva)
             BuildPlazaV3Escenario(hitoGroup);
-            GameObject pedestal = CreatePlazaV3Sprite(
-                hitoGroup, "Pedestal_Mistral", PlazaV2Path("pedestal.png"),
-                PlazaV3Center.x, PlazaV3Center.y - 1.2f, 8);
-            if (pedestal != null)
-                AddSolidBox(pedestal, 5.6f, 1.3f, new Vector2(0f, 0.65f));
+            if (!usePlazaNueva)
+            {
+                GameObject pedestal = CreatePlazaV3Sprite(
+                    hitoGroup, "Pedestal_Mistral", PlazaV2Path("pedestal.png"),
+                    PlazaV3Center.x, PlazaV3Center.y - 1.2f, 8);
+                if (pedestal != null)
+                    AddSolidBox(pedestal, 5.6f, 1.3f, new Vector2(0f, 0.65f));
+            }
 
             // Asegurar que el memorial protegido quede en el centro (56, 27) si existe en la escena
             RelocateProtectedMemorialToCenter(scene);
@@ -489,32 +494,40 @@ namespace VillaDelChef.EditorTools
 
             // Registro de obstáculos colocados para garantizar cero solapes de faroles/árboles/bancas
             List<Vector2> occupiedPoints = new List<Vector2>();
+            List<Vector2> lampPositions = new List<Vector2>();
 
-            // 6. Prados entre anillos con pimientos (sin invadir anillos, diagonales ni escenario)
-            BuildPlazaV3MeadowTrees(sueloGroup, vegGroup, occupiedPoints);
-
-            // 7. Buganvilias en el césped junto a las 4 esquinas exteriores (fuera de las entradas diagonales)
-            Vector2[] cornerPlanters =
+            if (usePlazaNueva)
             {
-                new Vector2(33.2f, 49.0f),
-                new Vector2(78.8f, 49.0f),
-                new Vector2(29.0f,  9.2f),
-                new Vector2(83.0f,  9.2f)
-            };
-            string planterPath = AssetRoot + "Resources/Decorations/decor_planter_bougainvillea.png";
-            for (int i = 0; i < cornerPlanters.Length; i++)
-            {
-                GameObject fl = CreatePlazaV3Sprite(vegGroup, "Flores_" + i, planterPath, cornerPlanters[i].x, cornerPlanters[i].y, 10);
-                if (fl != null)
-                    AddSolidBox(fl, 0.8f, 0.6f, new Vector2(0f, 0.3f));
-                occupiedPoints.Add(cornerPlanters[i]);
+                BuildPlazaNuevaInScene(scene, plazaNuevaData, sueloGroup, vegGroup, mobGroup, hitoGroup, luzGroup, lampPositions);
             }
+            else
+            {
+                // 6. Prados entre anillos con pimientos (sin invadir anillos, diagonales ni escenario)
+                BuildPlazaV3MeadowTrees(sueloGroup, vegGroup, occupiedPoints);
 
-            // 8. Bancas orientadas alrededor del círculo central y al borde del anillo exterior
-            BuildPlazaV3BenchesAndUtilities(mobGroup, occupiedPoints);
+                // 7. Buganvilias en el césped junto a las 4 esquinas exteriores (fuera de las entradas diagonales)
+                Vector2[] cornerPlanters =
+                {
+                    new Vector2(33.2f, 49.0f),
+                    new Vector2(78.8f, 49.0f),
+                    new Vector2(29.0f,  9.2f),
+                    new Vector2(83.0f,  9.2f)
+                };
+                string planterPath = AssetRoot + "Resources/Decorations/decor_planter_bougainvillea.png";
+                for (int i = 0; i < cornerPlanters.Length; i++)
+                {
+                    GameObject fl = CreatePlazaV3Sprite(vegGroup, "Flores_" + i, planterPath, cornerPlanters[i].x, cornerPlanters[i].y, 10);
+                    if (fl != null)
+                        AddSolidBox(fl, 0.8f, 0.6f, new Vector2(0f, 0.3f));
+                    occupiedPoints.Add(cornerPlanters[i]);
+                }
 
-            // 9. Faroles al borde de los anillos sin solapes
-            List<Vector2> lampPositions = BuildPlazaV3RingLamps(luzGroup, occupiedPoints);
+                // 8. Bancas orientadas alrededor del círculo central y al borde del anillo exterior
+                BuildPlazaV3BenchesAndUtilities(mobGroup, occupiedPoints);
+
+                // 9. Faroles al borde de los anillos sin solapes
+                lampPositions = BuildPlazaV3RingLamps(luzGroup, occupiedPoints);
+            }
 
             // 10. Marcadores vacíos TODO_ARTE_<pieza> sin SpriteRenderer ni Collider para Codex
             BuildPlazaV3TodoArtMarkers(todoGroup, lampPositions);

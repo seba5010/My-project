@@ -62,6 +62,14 @@ namespace VillaDelChef.EditorTools
 
             string projectRoot = Directory.GetParent(Application.dataPath).FullName;
             string targetDir = isRelease ? ReleaseOutputDirectory : OutputDirectory;
+            // Entrega en una carpeta nueva para conservar las compilaciones anteriores.
+            if (isRelease && Application.isBatchMode &&
+                System.Environment.GetCommandLineArgs().Contains("-vdcEntrega"))
+            {
+                targetDir = Path.Combine("Builds", "Windows", "Entrega_" + DateTime.Now.ToString("yyyyMMdd_HHmmss"));
+                if (Directory.Exists(Path.Combine(projectRoot, targetDir)))
+                    throw new BuildFailedException("La carpeta de entrega ya existe.");
+            }
             string outputDirectory = Path.Combine(projectRoot, targetDir);
             string executablePath = Path.Combine(outputDirectory, ExecutableName);
 

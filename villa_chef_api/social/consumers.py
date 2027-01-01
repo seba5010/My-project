@@ -5,6 +5,7 @@ from collections import defaultdict, deque
 from dataclasses import dataclass
 import json
 import logging
+import re
 import secrets
 import time
 from urllib.parse import parse_qs
@@ -14,7 +15,7 @@ from channels.generic.websocket import AsyncWebsocketConsumer
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import AccessToken
 
-from .models import FriendRequest, Message
+from .models import FriendRequest, Message, Transferencia
 from . import services
 
 logger = logging.getLogger(__name__)
@@ -30,6 +31,9 @@ MAX_AUDIO_BYTES = 2048
 MAX_AUDIO_FRAMES_PER_SEC = 60
 MAX_MENSAJES_POR_SEGUNDO = 10
 MAX_LLAMADAS_POR_MINUTO = 6
+MAX_INVITACIONES_POR_MINUTO = 6
+MODOS_INVITACION = ('Coop', 'ChefVsChef', 'RecipeTrading', 'Pool')
+CODIGO_SALA = re.compile(r'[A-Z0-9]{4,12}')
 
 _conexiones = {}
 _por_usuario = defaultdict(set)
@@ -218,13 +222,13 @@ def _pasa_limite(marcas, maximo, ventana):
     return True
 
 
-def _pasa_reciente(user_id):
-    marcas = _llamadas_hechas.get(user_id)
+def _pasa_reciente(marcas):
     return bool(marcas) and marcas[-1] > time.monotonic() - 60.0
 
 
 # Por usuario y no por conexión: reconectarse no reinicia la cuenta.
 _llamadas_hechas = defaultdict(deque)
+_invitaciones_hechas = defaultdict(deque)
 
 
 def _dispatch_from_timeout(events):
@@ -290,7 +294,10 @@ async def _repartir(events):
 def _hello_counts(user_id):
     unread = Message.objects.filter(to_user_id=user_id, read_at__isnull=True).count()
     requests_count = FriendRequest.objects.filter(to_user_id=user_id).count()
-    return unread, requests_count
+    transfers_count = Transferencia.objects.filter(
+        to_user_id=user_id, estado='pendiente'
+    ).count()
+    return unread, requests_count, transfers_count
 
 
 @database_sync_to_async
@@ -330,8 +337,13 @@ class SocialConsumer(AsyncWebsocketConsumer):
         if self.channel_layer is not None:
             await self.channel_layer.group_add(self._group_name, self.channel_name)
 
-        unread, requests_count = await _hello_counts(self._usuario)
-        await _repartir([('channel', self.channel_name, {'t': 'hello', 'unread': unread, 'requests': requests_count})])
+        # Al conectarse se aplican las devoluciones vencidas y se avisa cuántas
+        # transferencias esperan cobro; el teléfono las cobra al sincronizar.
+        await database_sync_to_async(services.devolver_vencidas)(self._usuario)
+        unread, requests_count, transfers_count = await _hello_counts(self._usuario)
+        await _repartir([('channel', self.channel_name, {
+            't': 'hello', 'unread': unread, 'requests': requests_count, 'transfers': transfers_count,
+        })])
 
         if was_offline:
             friends = await _friend_ids(self._usuario)
@@ -401,6 +413,8 @@ class SocialConsumer(AsyncWebsocketConsumer):
                 is_user_online(to_id),
             )
             await _repartir(events)
+        elif tipo == 'invite':
+            await self._invitar(msg)
         elif tipo == 'call.accept':
             call_id = msg.get('call')
             if not isinstance(call_id, str) or not call_id:
@@ -417,6 +431,34 @@ class SocialConsumer(AsyncWebsocketConsumer):
                 await _repartir(_calls.end_call(self._usuario, call_id, reason='colgada'))
         else:
             await self._send_error('tipo_desconocido', 'Tipo de mensaje no soportado.')
+
+    async def _invitar(self, msg):
+        """Invitación a una sala: solo entre amigos conectados. El juego la vence a los 60 s."""
+        to_id, sala, modo = msg.get('to'), msg.get('room'), msg.get('mode')
+        if not isinstance(to_id, int) or isinstance(to_id, bool) or not 0 < to_id < 2**63:
+            await self._send_error('usuario_invalido', 'Falta el destinatario.')
+            return
+        if not isinstance(sala, str) or not CODIGO_SALA.fullmatch(sala) or modo not in MODOS_INVITACION:
+            await self._send_error('invitacion_invalida', 'Esa sala no se puede compartir.')
+            return
+        if not _pasa_limite(_invitaciones_hechas[self._usuario], MAX_INVITACIONES_POR_MINUTO, 60.0):
+            await self._send_error('muchas_invitaciones', 'Espera un minuto antes de volver a invitar.')
+            return
+        allowed, perfil = await _can_call(self._usuario, to_id)
+        if not allowed:
+            await self._send_error('no_son_amigos', 'Solo puedes invitar a tus amigos.')
+            return
+        if not is_user_online(to_id):
+            await self._send_error('no_conectado', 'Tu amigo no está conectado ahora.')
+            return
+        await _repartir([('user', to_id, {
+            't': 'invite',
+            'user_id': self._usuario,
+            'name': perfil['name'],
+            'character_id': perfil['character_id'],
+            'room': sala,
+            'mode': modo,
+        })])
 
     async def _forward_audio(self, bytes_data):
         if len(bytes_data) > MAX_AUDIO_BYTES:
@@ -462,8 +504,9 @@ class SocialConsumer(AsyncWebsocketConsumer):
             remaining = len(user_channels)
             if remaining == 0:
                 _por_usuario.pop(self._usuario, None)
-                if not _pasa_reciente(self._usuario):
-                    _llamadas_hechas.pop(self._usuario, None)
+                for hechas in (_llamadas_hechas, _invitaciones_hechas):
+                    if not _pasa_reciente(hechas.get(self._usuario)):
+                        hechas.pop(self._usuario, None)
         else:
             remaining = 0
 
